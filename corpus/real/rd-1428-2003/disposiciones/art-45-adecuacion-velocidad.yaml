@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-45
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Todo conductor está obligado a respetar los límites de velocidad establecidos y a tener en cuenta, además, sus propias condiciones físicas y psíquicas, las características y el estado de la vía, del vehículo y de su carga, las condiciones meteorológicas, ambientales y de circulación, y, en general, cuantas circunstancias concurran en cada momento, a fin de adecuar la velocidad de su vehículo a ellas, de manera que siempre pueda detenerlo dentro de los límites de su campo de visión y ante cualquier obstáculo que pueda presentarse (artículo 19.1 del texto articulado)."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "persona que conduce un vehículo a motor"
+supuesto:
+  descripcion: "circulación de vehículo en vía sometida a la legislación de tráfico"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "obligación de respetar límites de velocidad y adecuar la velocidad a las circunstancias"
+  accion: respetar_limites_velocidad
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-ART45-001
+    descripcion: "Formalización por IA pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "Artículo 45 - Adecuación de la velocidad a las circunstancias"
+  hash_texto: "sha256:1d4a589739a2a6c0b9b065deaf39199fcaed218406dc1e1e94793c2a57181434"

@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a1-8
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 155. Normas básicas relativas a vehículos de movilidad personal, patines y monopatines. 1. Sin perjuicio de lo dispuesto en el presente artículo, la Autoridad municipal regulará las vías y las zonas por donde podrán circular los patines, monopatines y vehículos de movilidad personal, así como las condiciones de circulación de los mismos. 2. En las vías en las que la Autoridad municipal autorice la circulación de vehículos de movilidad personal, los conductores de éstos y los del resto de vehículos circularán de acuerdo con lo indicado en los apartados 3 a 7 del artículo 153. 3. No podrán conducir vehículos de movilidad personal los menores de quince años. 4. Los conductores de vehículos de movilidad personal deberán utilizar siempre el brazo para advertir al resto de los usuarios de la vía acerca de las maniobras que vayan a efectuar, en la forma que se establece en el artículo 109. 5. Los vehículos de movilidad personal deberán llevar siempre encendido el alumbrado. 6. A los efectos previstos en el presente reglamento, las personas con movilidad reducida que se desplacen en vehículos de movilidad personal al paso de persona tendrán la consideración de peatones. Se añade, con efectos de 1 de octubre de 2026, por el art. único.25 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Texto añadido, publicado el 26/06/2026, en vigor a partir del 01/10/2026."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a1-8"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a1-8"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A1-8-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a1-8"
+  hash_texto: "sha256:7d154375867c2a7f52a1fcbc550059d5a96f57f9d0481d535fbbcd66b79dc856"

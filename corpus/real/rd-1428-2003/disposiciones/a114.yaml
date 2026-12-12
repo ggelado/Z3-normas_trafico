@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a114
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 114. Puertas. 1. Se prohíbe llevar abiertas las puertas del vehículo, abrirlas antes de su completa inmovilización y abrirlas o apearse de aquél sin haberse cerciorado previamente de que ello no implica peligro o entorpecimiento para otros usuarios, especialmente cuando se refiere a conductores de bicicletas (artículo 45 del texto articulado). 2. Como norma general, se entrará y saldrá del vehículo por el lado más próximo al borde de la vía y sólo cuando aquél se halle parado. 3. Toda persona no autorizada se abstendrá de abrir las puertas de los vehículos destinados al transporte colectivo de viajeros, así como cerrarlas en las paradas, entorpeciendo la entrada de viajeros."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a114"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a114"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A114-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a114"
+  hash_texto: "sha256:fab5e413180b6e82206e52bb5053fa4b65411cb5731c3e12a366c69fce7403b9"

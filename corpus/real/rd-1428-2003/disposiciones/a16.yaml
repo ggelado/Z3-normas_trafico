@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a16
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 16. Operaciones de carga y descarga. Las operaciones de carga o descarga deberán llevarse a cabo fuera de la vía. Excepcionalmente, cuando sea inexcusable efectuarlas en ésta, deberán realizarse sin ocasionar peligros ni perturbaciones graves al tránsito de otros usuarios y teniendo en cuenta las normas siguientes: a) Se respetarán las disposiciones sobre paradas y estacionamientos, y, además, en poblado, las que dicten las autoridades municipales sobre horas y lugares adecuados. b) Se efectuarán, en lo posible, por el lado del vehículo más próximo al borde de la calzada. c) Se llevarán a cabo con medios suficientes para conseguir la máxima celeridad, y procurando evitar ruidos y molestias innecesarias. Queda prohibido depositar la mercancía en la calzada, arcén y zonas peatonales. d) Las operaciones de carga y descarga de mercancías molestas, nocivas, insalubres o peligrosas, así como las que entrañen especialidades en su manejo o estiba, se regirán, además, por las disposiciones específicas que regulan la materia."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a16"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a16"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A16-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a16"
+  hash_texto: "sha256:e22d653462d5b059af8261aaae56de3aa71b21183f7d08e2b1bf26fcdce22121"

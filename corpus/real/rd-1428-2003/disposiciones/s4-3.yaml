@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-s4-3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Sección 4.ª Vehículo adelantado"
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "s4-3"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "s4-3"
+  accion: "ninguna"
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-S4-3-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "s4-3"
+  hash_texto: "sha256:97850446cc48361fb524994d7207d4bd3808cac69b5df02a8126a8166b317f88"

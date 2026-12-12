@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a63
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 63. Tramos de gran pendiente. 1. En los tramos de gran pendiente, en los que se den las circunstancias de estrechez señaladas en el artículo 60, la preferencia de paso la tendrá el vehículo que circule en sentido ascendente, salvo si éste pudiera llegar antes a un apartadero establecido al efecto. En caso de duda sobre la inclinación de la pendiente o la distancia al apartadero, se estará a lo establecido en el artículo 62 (artículo 22.2 del texto articulado). Se entienden por tramos de gran pendiente los que tienen una inclinación mínima del siete por ciento. 2. Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme se prevé en el artículo 65.4.c) del texto articulado."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a63"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a63"
+  accion: "ninguna"
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A63-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a63"
+  hash_texto: "sha256:fe180d09eca6d4d59b77e81d45b27ae7857bb4297f245f82ae221b020a6b7d85"

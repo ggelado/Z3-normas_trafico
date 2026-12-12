@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a18
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 18. Otras obligaciones del conductor. 1. El conductor de un vehículo está obligado a mantener su propia libertad de movimientos, el campo necesario de visión y la atención permanente a la conducción, que garanticen su propia seguridad, la del resto de los ocupantes del vehículo y la de los demás usuarios de la vía. A estos efectos, deberá cuidar especialmente de mantener la posición adecuada y que la mantengan el resto de los pasajeros, y la adecuada colocación de los objetos o animales transportados para que no haya interferencia entre el conductor y cualquiera de ellos (artículo 11.2 del texto articulado). Se considera incompatible con la obligatoria atención permanente a la conducción el uso por el conductor con el vehículo en movimiento de dispositivos tales como pantallas con acceso a internet, monitores de televisión y reproductores de vídeo o DVD. Se exceptúan, a estos efectos, el uso de monitores que estén a la vista del conductor y cuya utilización sea necesaria para la visión de acceso o bajada de peatones o para la visión en vehículos con cámara de maniobras traseras, así como el dispositivo GPS. 2. Queda prohibido conducir utilizando cualquier tipo de casco de audio, auriculares o instrumentos similares conectados a aparatos receptores o reproductores de sonido u otros dispositivos que disminuyan la atención permanente a la conducción, excepto durante la correspondiente enseñanza y la realización de las pruebas de aptitud en circuito abierto para la obtención del permiso de conducción cuando así lo exija el Reglamento General de Conductores. Se prohíbe la utilización durante la conducción de dispositivos de telefonía móvil y cualquier otro medio o sistema de comunicación. Se exceptúa de lo dispuesto en los párrafos anteriores: a) la utilización de dispositivos inalámbricos certificados u homologados integrados en el casco de protección de los conductores de motocicletas y ciclomotores, exclusivamente con fines de intercomunicación o navegación, y siempre que no afecten a la seguridad de la conducción. b) cuando el desarrollo de la comunicación tenga lugar sin emplear las manos ni usar cascos, auriculares o instrumentos similares. Quedan exentos de estas prohibiciones los agentes de la autoridad en el ejercicio de las funciones que tengan encomendadas, así como los conductores de los vehículos de las Fuerzas Armadas que circulen en convoy. 3. Se prohíbe instalar o llevar en los vehículos inhibidores de radares o cinemómetros o cualesquiera otros instrumentos encaminados a eludir o a interferir en el correcto funcionamiento de los sistemas de vigilancia del tráfico, así como emitir o hacer señales con dicha finalidad. Asimismo, se prohíbe llevar en el vehículo mecanismos de detección de radares o cinemómetros. Quedan excluidos de esta prohibición los mecanismos de aviso que informan de la posición de los sistemas de vigilancia del tráfico. 4. Las infracciones a este precepto tendrán la consideración de graves conforme se prevé en el artículo 65.4.f) y g) del texto articulado de la Ley sobre tráfico, circulación de vehículos a motor y seguridad vial. Se modifican los apartados 2 y 3, con efectos de 1 de octubre de 2026, por el art. único.2 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Se añade el apartado 4 por el art. único.2 del Real Decreto 965/2006, de 1 de septiembre. Ref. BOE-A-2006-15406. Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Modificación publicada el 05/09/2006, en vigor a partir del 06/09/2006. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a18"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a18"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A18-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a18"
+  hash_texto: "sha256:4a3b380b84dfa04bc1a539064731cc2e02a35882f07595c556a4d8e4468eab41"

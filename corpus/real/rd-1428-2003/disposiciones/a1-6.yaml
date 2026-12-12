@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a1-6
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 153. Normas básicas de circulación de bicicletas. 1. En ausencia de carril o vía específica, las bicicletas circularán por la calzada. Si hay carril bici o vía específica, su uso es preferente, si bien la autoridad competente podrá hacerlo obligatorio mediante la señal R–407a. 2. Los ciclistas no podrán circular por las aceras, con las excepciones previstas en el artículo 152.1 para los menores de doce años cuando así lo establezca la Autoridad municipal, pero sí por el resto de las zonas peatonales, con las limitaciones o restricciones que pueda establecer la Autoridad municipal, y respetando siempre la prioridad y la seguridad de los peatones en estas zonas. 3. Los ciclistas circularán preferentemente por el centro del carril en la medida en que su seguridad y la de los otros usuarios lo permitan. En vías que dispongan de al menos dos carriles de circulación por sentido, los ciclistas circularán por el carril derecho. Podrán circular por los otros carriles cuando vayan a cambiar de dirección, o cuando lo precisen por razones de seguridad. 4. Los conductores de vehículos a motor deberán dejar una separación mínima de cinco metros con los ciclistas que les precedan en el mismo carril y, en caso de adelantamiento, deberán poner especial cuidado en no poner en peligro al ciclista. 5. Los ciclistas podrán adelantar a otros vehículos por la derecha o por la izquierda, según sea más conveniente para su seguridad. En intersecciones reguladas por semáforo y en retenciones de tráfico podrán rebasar a los vehículos que se encuentren detenidos o sometidos a paradas frecuentes, a efectos de la correcta utilización de las marcas de zona de espera adelantada. 6. En las vías urbanas con un solo carril donde la velocidad esté limitada a 30 km/h o inferior, y previa señalización, la Autoridad municipal podrá permitir la circulación de las bicicletas en los dos sentidos de circulación. Cuando los vehículos se encuentren en esta situación se deberán orillar a su derecha para permitir el paso en condiciones de seguridad y, si esto no fuera posible, tendrán prioridad los vehículos que circulen en sentido propio establecido para la vía. 7. La circulación de las bicicletas por las aceras-bici se regulará por ordenanza municipal. Se añade, con efectos de 1 de octubre de 2026, por el art. único.25 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Texto añadido, publicado el 26/06/2026, en vigor a partir del 01/10/2026."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a1-6"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a1-6"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A1-6-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a1-6"
+  hash_texto: "sha256:285bea48860aa7390f3887e56e8e8daa208eb1806c21c0de9918dbfac2627c94"

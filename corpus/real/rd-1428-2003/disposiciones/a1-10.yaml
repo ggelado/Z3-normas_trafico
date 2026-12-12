@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a1-10
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 157. Restricciones por motivos medioambientales. Las autoridades competentes podrán establecer medidas de restricción total o parcial de entrada y circulación de vehículos en las zonas de bajas emisiones, en zonas de prioridad residencial, o cualquiera otra vía que se hallase dentro de su competencia, de acuerdo con los criterios medioambientales que se establezcan. Se añade, con efectos de 1 de octubre de 2026, por el art. único.25 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Texto añadido, publicado el 26/06/2026, en vigor a partir del 01/10/2026."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a1-10"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a1-10"
+  accion: "ejercer_permiso"
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A1-10-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a1-10"
+  hash_texto: "sha256:63797adfeed34a84ddc524a0dc4d151094355f2c3c39c0b5f1026f1017aecf8a"

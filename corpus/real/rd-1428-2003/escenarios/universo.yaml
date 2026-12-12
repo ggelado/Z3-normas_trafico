@@ -1,0 +1,87 @@
+id: Q-RGC-2003
+descripcion: "Universo de escenarios sintéticos para el RD 1428/2003 (Reglamento General de Circulación)"
+escenarios:
+  - id: "S-VEL-001"
+    descripcion: "Turismo circula a 130 km/h en autopista (exceso sobre 120 km/h)"
+    hechos:
+      - "circula(vehiculo1,autopista1)"
+      - "tipo_via(autopista1)"
+      - "velocidad(vehiculo1,130)"
+      - "tipo_vehiculo(vehiculo1,turismo)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-VEL-002"
+    descripcion: "Turismo circula a 110 km/h en autopista (dentro del límite 120 km/h)"
+    hechos:
+      - "circula(vehiculo2,autopista2)"
+      - "tipo_via(autopista2)"
+      - "velocidad(vehiculo2,110)"
+      - "tipo_vehiculo(vehiculo2,turismo)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-VEL-003"
+    descripcion: "Camión circula a 100 km/h en autopista (exceso sobre 90 km/h)"
+    hechos:
+      - "circula(vehiculo3,autopista3)"
+      - "tipo_via(autopista3)"
+      - "velocidad(vehiculo3,100)"
+      - "tipo_vehiculo(vehiculo3,camion)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-VEL-004"
+    descripcion: "Turismo circula a 100 km/h en carretera convencional (exceso sobre 90 km/h)"
+    hechos:
+      - "circula(vehiculo4,carretera1)"
+      - "tipo_via(carretera1)"
+      - "velocidad(vehiculo4,100)"
+      - "tipo_vehiculo(vehiculo4,turismo)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-VEL-005"
+    descripcion: "Turismo circula a 50 km/h en vía urbana de un carril (exceso sobre 30 km/h)"
+    hechos:
+      - "circula(vehiculo5,via_urbana1)"
+      - "tipo_via(via_urbana1)"
+      - "velocidad(vehiculo5,50)"
+      - "tipo_vehiculo(vehiculo5,turismo)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-VEL-006"
+    descripcion: "Vehículo circula a 50 km/h en autopista (velocidad mínima no respetada, < 60 km/h)"
+    hechos:
+      - "circula(vehiculo6,autopista4)"
+      - "tipo_via(autopista4)"
+      - "velocidad(vehiculo6,50)"
+      - "tipo_vehiculo(vehiculo6,turismo)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-ALCO-001"
+    descripcion: "Conductor con tasa de alcohol 0.60 g/l (supera 0.50 g/l límite general)"
+    hechos:
+      - "circula(vehiculo7,via1)"
+      - "tasa_alcohol(vehiculo7,0.60)"
+      - "tipo_vehiculo(vehiculo7,turismo)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-CINTURON-001"
+    descripcion: "Conductor y ocupante sin cinturón de seguridad"
+    hechos:
+      - "circula(vehiculo8,via2)"
+      - "sin_cinturon(vehiculo8)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-CASCO-001"
+    descripcion: "Conductor de motocicleta sin casco"
+    hechos:
+      - "circula(moto1,via3)"
+      - "sin_casco(moto1)"
+      - "tipo_vehiculo(moto1,motocicleta)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-MOVIL-001"
+    descripcion: "Conductor usa teléfono móvil mientras conduce"
+    hechos:
+      - "circula(vehiculo9,via4)"
+      - "usa_telefono_movil(vehiculo9)"
+    constantes: {}
+    origen: "curado"

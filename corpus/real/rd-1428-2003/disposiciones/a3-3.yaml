@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a3-3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 34. Normativa aplicable. Reglas generales. 1. La celebración de actividades o eventos organizados con fines recreativos, turísticos o tradicionales, en los que no existe competición deportiva, pero que precisen para su desarrollo la ocupación total o parcial de la vía, interfiriendo en la fluidez y seguridad ordinaria de la circulación de la misma, deberán ser comunicadas por sus promotores u organizadores con una antelación mínima de diez días hábiles con respecto a su fecha de celebración al organismo autónomo Jefatura Central de Tráfico o, en su caso, autoridad autonómica o local responsable en materia de seguridad vial, para que este organismo pueda estimar la procedencia de su celebración en el momento indicado, teniendo en cuenta la afección provocada y el calendario de restricciones a la circulación y dictar las instrucciones que resulten procedentes en relación a la regulación, ordenación, gestión y vigilancia del tráfico, previa petición de los informes que fueran precisos para su motivación. 2. Se considera que existe una afección a la circulación cuando se dé alguna de las siguientes situaciones: a) Circulación por la calzada de la vía a velocidad anormalmente reducida o invadiendo carriles de sentido contrario. b) Peatones o vehículos obligados a utilizar el arcén, ocupando o invadiendo carriles de la calzada cuando no les corresponda. c) Que alguno de los vehículos participantes o utilizados para la realización de la actividad no cumpla con alguno de los requisitos establecidos reglamentariamente para poder circular por vías de uso público, abiertas al tráfico general de usuarios. d) Cualquier otra que, por sus características, usuarios y participantes, o envergadura, requiera el cierre total o parcial de una vía a fin de garantizar la seguridad de la circulación y del resto de usuarios de la vía. 3. La comunicación de las actividades requerirá la aportación de la información o documentación establecida en el párrafo b) del artículo 2.3 de la sección 1.ª, con excepción de lo establecido en el punto 2.º en relación con su punto 7.º, únicamente será exigible el justificante de la contratación del seguro de responsabilidad civil a que se refiere el artículo 14 de este anexo. 4. El responsable de la actividad también estará obligado a comunicar, por medios electrónicos, el inicio y fin efectivo de la afección a la circulación de la vía a la autoridad responsable de la gestión del Punto de Acceso Nacional en materia de tráfico y movilidad. 5. La alteración de la seguridad y fluidez de la vía debido a la realización de una actividad organizada sin haber obtenido previamente las instrucciones de ordenación y regulación del tráfico correspondiente o la resolución previa que lo apruebe o autorice, o incumpliendo lo dispuesto en ellas, podrá tener la consideración de infracción grave conforme a lo dispuesto en el artículo 76.c) del texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, si se dieran los supuestos allí considerados. Se añade por la disposición final 2.7 del Real Decreto 450/2026, de 3 de junio. Ref. BOE-A-2026-12035 Texto añadido, publicado el 05/06/2026, en vigor a partir del 06/06/2026."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a3-3"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a3-3"
+  accion: "cumplir_obligacion"
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A3-3-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a3-3"
+  hash_texto: "sha256:dba992157f8198085cd1100529ee5e0b9f42e94eb1ba10952be8ed0f88b229ea"

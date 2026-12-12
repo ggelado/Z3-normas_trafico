@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a88
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 88. Vehículos inmovilizados. 1. En el caso de que en la vía se encuentre inmovilizado un vehículo por causa de avería o accidente, o con motivo de la realización de un servicio de urgencia o de auxilio en vías públicas, de mantenimiento de las instalaciones y de la infraestructura de la vía, o funciones de regulación, ordenación y gestión del tráfico, y, en todo o en parte, ocupe la calzada en el carril del sentido de la marcha, los vehículos que lo rebasen deben mantener una anchura de seguridad de al menos 1,5 metros aunque para ello hayan de ocupar la parte de la calzada reservada al sentido contrario, y reducir la velocidad en al menos 20 km/h respecto al límite existente en la vía. 2. Cuando en un tramo de vía en el que esté prohibido el adelantamiento se encuentre inmovilizado un vehículo que, en todo o en parte, ocupe la calzada en el carril del sentido de la marcha, salvo que la inmovilización venga impuesta por necesidades del tráfico, podrá ser rebasado, aunque para ello haya de ocupar la parte de la calzada reservada al sentido contrario, después de haberse cerciorado de que se puede realizar la maniobra sin peligro. Con idénticos requisitos se podrá adelantar a conductores de bicicletas y demás ciclos, ciclomotores, vehículos de movilidad personal, peatones, animales, vehículos de tracción animal y vehículos especiales agrícolas y sus conjuntos cuando por la velocidad a que circulen puedan ser adelantados sin riesgo para ellos ni para la circulación en general. 3. Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme se prevé en el artículo 76.c) del texto refundido. Se modifica, con efectos de 1 de octubre de 2026, por el art. único.14 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a88"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a88"
+  accion: "ejercer_permiso"
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A88-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a88"
+  hash_texto: "sha256:56424acf51c5b9ea76db0d26b3976ce2d3e24613c6fd7db2f21fc82b826bd278"

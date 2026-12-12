@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a71
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 71. Normas de circulación y señalización. 1. Las normas de circulación serán las establecidas en el anexo III de este reglamento, además de las generales que les sean de aplicación. Los vehículos especiales sólo pueden utilizar las vías objeto de la legislación de tráfico para desplazarse, no pudiendo realizar las tareas para las que estén destinados en función de sus características técnicas, con excepción de los que realicen trabajo de construcción, reparación o conservación de las vías exclusivamente en las zonas donde se lleven a cabo dichos trabajos y de los específicamente destinados a remolcar vehículos accidentados, averiados o mal estacionados. Tampoco podrán circular los vehículos especiales transportando carga alguna, salvo los específicamente destinados a prestar servicios de transporte especial, para lo cual deberán proveerse de la oportuna autorización. Los conductores de vehículos especiales y, excepcionalmente, de los que no lo sean, empleados para trabajos de construcción, reparación o conservación de vías, no están obligados a la observancia de las normas de circulación, siempre que se encuentren realizando dichos trabajos en la zona donde se lleven a cabo, tomen las precauciones necesarias y la circulación sea convenientemente regulada. 2. Durante los trabajos, los conductores de vehículos destinados a obras o servicios utilizarán la señal luminosa V-2 a que se refiere el anexo XI del Reglamento General de Vehículos: a) Cuando interrumpan u obstaculicen la circulación, únicamente para indicar su situación a los demás usuarios, si se trata de vehículos específicamente destinados a remolcar a los accidentados, averiados o mal estacionados. b) Cuando trabajen en operaciones de limpieza, conservación, señalización o, en general, de reparación de las vías, únicamente para indicar su situación a los demás usuarios, si ésta puede suponer un peligro para éstos; los vehículos especiales destinados a estos fines, si se trata de una autopista o autovía, también, desde su entrada en ella hasta llegar al lugar donde se realicen los citados trabajos. 3. Durante la circulación, los conductores de vehículos especiales o en régimen de transporte especial deberán utilizar la referida señal luminosa tanto de día como de noche, siempre que circulen por vías de uso público a una velocidad que no supere los 40 km/h. En caso de avería de esta señal, deberá utilizarse la luz de cruce junto con las luces indicadoras de dirección con señal de emergencia. 4. Las infracciones a las normas de este precepto en cuanto a la obligación de llevar instalado en el vehículo la señalización luminosa será sancionado con arreglo a lo dispuesto en el artículo 67.2 del texto articulado. Se modifica el primer párrafo del apartado 2 por el art. único.9 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a71"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a71"
+  accion: "cumplir_obligacion"
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: leve
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A71-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a71"
+  hash_texto: "sha256:2c357da016e96aee1df1ca0f4f004c066a8efb086dbbc08dbd46649b7abac23b"

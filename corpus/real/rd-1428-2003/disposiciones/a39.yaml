@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a39
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 39. Limitaciones a la circulación. 1. Con sujeción a lo dispuesto en los apartados siguientes, se podrán establecer limitaciones de circulación, temporales o permanentes, en las vías objeto de la legislación sobre tráfico, circulación de vehículos a motor y seguridad vial, cuando así lo exijan las condiciones de seguridad o fluidez de la circulación. 2. En determinados itinerarios, o en partes o tramos de ellos comprendidos dentro de las vías públicas interurbanas, así como en tramos urbanos, incluso travesías, se podrán establecer restricciones temporales o permanentes a la circulación de camiones con masa máxima autorizada superior a 3.500 kilogramos, furgones, conjuntos de vehículos, vehículos articulados y vehículos especiales, así como a vehículos en general que no alcancen o no les esté permitido alcanzar la velocidad mínima que pudiera fijarse, cuando, por razón de festividades, vacaciones estacionales o desplazamientos masivos de vehículos, se prevean elevadas intensidades de tráfico, o cuando las condiciones en que ordinariamente se desarrolle aquél lo hagan necesario o conveniente. Asimismo por razones de seguridad podrán establecerse restricciones temporales o permanentes a la circulación de vehículos en los que su propia peligrosidad o la de su carga aconsejen su alejamiento de núcleos urbanos, de zonas ambientalmente sensibles o de tramos singulares como puentes o túneles, o su tránsito fuera de horas de gran intensidad de circulación. 3. Corresponde establecer las aludidas restricciones al organismo autónomo Jefatura Central de Tráfico o, en su caso, a la autoridad de tráfico de la comunidad autónoma que tenga transferida la ejecución de la referida competencia. 4. Las limitaciones serán publicadas, en todo caso, con una antelación mínima de ocho días hábiles en el “Boletín Oficial del Estado” y, facultativamente, en los diarios oficiales de las comunidades autónomas citadas en el apartado anterior. En casos imprevistos o por circunstancias excepcionales, cuando se estime necesario para lograr una mayor fluidez o seguridad de la circulación, la autoridad de tráfico correspondiente, podrá determinar las restricciones mediante la adopción de las medidas oportunas durante el tiempo necesario. Las autoridades competentes a que se ha hecho referencia para autorizar cualquier limitación al tráfico comunicarán por medios electrónicos las medidas acordadas al Punto de Acceso Nacional en materia de tráfico y movilidad. 5. En caso de reconocida urgencia podrán concederse autorizaciones especiales para la circulación de vehículos dentro de los itinerarios y plazos objeto de las restricciones impuestas conforme a lo establecido en los apartados anteriores, previa justificación de la necesidad ineludible de efectuar el desplazamiento por esos itinerarios y en los períodos objeto de restricción. En estas autorizaciones especiales se hará constar la matrícula y características principales del vehículo a que se refieran, mercancía transportada, vías a las que afecta y las condiciones a que en cada caso deben sujetarse. 6. Corresponde otorgar las autorizaciones a que se refiere el apartado anterior a la autoridad que estableció las restricciones. 7. Las restricciones a la circulación reguladas en este artículo son independientes y no excluyen las que establezcan otras autoridades con arreglo a sus específicas competencias. 8. Los supuestos de circulación en vías restringidas sin la autorización contemplada en el apartado 5 tendrán la consideración de infracción, que se sancionará conforme prevé el artículo 67.2 del texto articulado de la Ley sobre tráfico, circulación de vehículos a motor y seguridad vial. Se modifica el apartado 4 por la disposición final 2.2 del Real Decreto 450/2026, de 3 de junio. Ref. BOE-A-2026-12035 Seleccionar redacción: Última actualización, publicada el 05/06/2026, en vigor a partir del 06/06/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a39"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a39"
+  accion: "ejercer_permiso"
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A39-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a39"
+  hash_texto: "sha256:8d091f3971b4de1d8f021f90cf5e84a1da9f1a95ed73162219a055bf3e809248"

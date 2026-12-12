@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a75
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 75. Ejecución de la maniobra de cambio de dirección. 1. Para efectuar la maniobra, el conductor: a) Advertirá su propósito en la forma prevista en el artículo 109. b) Salvo que la vía esté acondicionada o señalizada para realizarla de otra manera, se ceñirá todo lo posible al borde derecho de la calzada, si el cambio de dirección es a la derecha, y al borde izquierdo, si es a la izquierda y la calzada es de un solo sentido. Si es a la izquierda, pero la calzada por la que circula es de doble sentido de la circulación, se ceñirá a la marca longitudinal de separación entre sentidos o, si ésta no existiera, al eje de la calzada, sin invadir la zona destinada al sentido contrario; cuando la calzada sea de doble sentido de circulación y tres carriles, separados por líneas longitudinales discontinuas, deberá colocarse en el carril central. En cualquier caso, la colocación del vehículo en el lugar adecuado se efectuará con la necesaria antelación y la maniobra en el menor espacio y tiempo posibles. c) Si el cambio de dirección es a la izquierda, dejará a la izquierda el centro de la intersección, a no ser que ésta esté acondicionada o señalizada para dejarlo a su derecha. 2. Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme se prevé en el artículo 65.4.c) del texto articulado."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a75"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a75"
+  accion: "cumplir_obligacion"
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A75-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a75"
+  hash_texto: "sha256:3d2bf719273a13723e7c22b93026ea4430d8cc3ab69186da280c73a1fa9f34f9"
