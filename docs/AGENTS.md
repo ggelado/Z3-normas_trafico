@@ -49,6 +49,14 @@ Antes de terminar un cambio, comprueba:
 - Incluye contexto, decisión, alternativas, consecuencias y criterios de revisión.
 - Actualiza el índice `adr/README.md`.
 
+## 6. Reglas de formalización lógica formal (Z3)
+
+- Está terminantemente prohibido usar scripts con palabras clave para formalizar disposiciones (detección de "prohíbe" → `prohibicion`, "velocidad" → `pred: velocidad_maxima`, etc.).
+- Cada disposición debe formalizarse leyendo su `texto_original` completo y analizando su significado jurídico real.
+- Se deben crear predicados específicos del dominio de tráfico y fórmulas lógicas compuestas (`and`, `or`, `not`) que representen condiciones, excepciones y consecuencias.
+- Toda formalización queda en `estado_revision: "propuesta_ia"` pendiente de validación humana.
+- Ver detalles completos en [16 · Reglas de formalización lógica Z3](./16-reglas-formalizacion-logica-z3.md).
+
 ## 6. Validación antes de commitear
 
 ```bash
