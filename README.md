@@ -10,6 +10,7 @@ Aplicación para **formalizar, analizar y verificar automáticamente la coherenc
 
 > **Estado del proyecto:** documentación inicial completada. Implementación no iniciada.
 > **Próximo hito:** Etapa 1 — entorno Python + Z3 y prototipo de verificación.
+> **Textos legales:** los aportará el usuario más adelante. El sistema no los descarga ni los sustituye por paráfrasis; cuando lleguen, se verificarán contra el BOE y se formalizarán con modelos de IA bajo revisión humana.
 
 ## Corpus inicial
 
@@ -19,6 +20,8 @@ Aplicación para **formalizar, analizar y verificar automáticamente la coherenc
 | Reglamento General de Circulación | Real Decreto 1428/2003, de 21 de noviembre | Reglamentario |
 
 El par ley/reglamento se elige deliberadamente: permite estudiar desarrollo reglamentario, habilitación legal y conflictos de jerarquía sobre un mismo ámbito material.
+
+> **Los textos no se incluyen todavía.** El usuario los enviará más adelante para que distintos modelos de IA propongan las formalizaciones. Hasta entonces no se inventa ni se descarga contenido normativo por iniciativa del agente.
 
 ## Qué es y qué no es
 

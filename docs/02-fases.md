@@ -14,14 +14,15 @@ flowchart LR
 
 ## Fase I · Adquisición y estructuración normativa
 
-**Objetivo:** obtener los textos oficiales consolidados e históricos del BOE y convertirlos en una estructura común.
+**Objetivo:** recibir los textos oficiales que aporte el usuario, verificarlos contra el BOE y convertirlos en una estructura común.
 
 **Tareas**
 
-1. Descargar las versiones oficiales consolidadas de:
+1. Recibir las versiones oficiales consolidadas e históricas de:
    - RDL 6/2015, de 30 de octubre.
    - RD 1428/2003, de 21 de noviembre.
 2. Conservar el original, la URL, la fecha de consulta y el hash.
+3. Verificar la integridad y literalidad de lo recibido contra la sede oficial del BOE.
 3. Parsear y extraer:
    - título, preámbulo (como contexto, no como norma), artículos, apartados, letras y subapartados;
    - disposiciones adicionales, transitorias, derogatorias y finales;

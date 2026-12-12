@@ -80,7 +80,7 @@ El sistema es riguroso **respecto de sus hipótesis**, no omnisciente. Deben que
 3. **Universo de consultas finito.** La redundancia y la cobertura se evalúan respecto de un universo `Q` de escenarios y consecuencias declarado. Los resultados son relativos a `Q`, y así se informa.
 4. **Mundo cerrado controlado.** Lo no formalizado no se presume regulado ni libre; se marca como fuera del modelo.
 5. **Conocimiento jurídico explícito.** No se presupone sentido común jurídico: principios, prevalencias y excepciones se declaran.
-6. **Texto oficial como fuente.** Ninguna formalización se construye sobre una paráfrasis no verificada.
+6. **Texto oficial como fuente.** Los textos los aporta el usuario y se verifican contra el BOE. Ninguna formalización se construye sobre una paráfrasis no verificada ni sobre texto generado por el agente.
 
 ## 7. Criterios de éxito (provisionales)
 

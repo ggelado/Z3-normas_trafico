@@ -115,7 +115,7 @@ La estructura se considera una **propuesta** hasta la Etapa 1. Cualquier cambio 
 
 ## 6. Frontera de la IA
 
-La IA se integra mediante una interfaz explícita, no como dependencia oculta:
+La IA se integra mediante una interfaz explícita, no como dependencia oculta. El diseño es **agnóstico al modelo**: distintos proveedores pueden formalizar el mismo texto, y sus propuestas se registran, comparan y validan por el mismo procedimiento.
 
 ```python
 class ProposalProvider(Protocol):

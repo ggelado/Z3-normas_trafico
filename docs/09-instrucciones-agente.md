@@ -18,9 +18,11 @@ Si una petición implica saltarse una puerta de decisión, hay que señalarlo y 
 
 ## 2. Fuente de verdad
 
-- El texto jurídico se obtiene del BOE. **Nunca se inventa ni se parafrasea como si fuera literal.**
-- Si falta el texto, se usa un marcador explícito: `[texto pendiente de verificación contra BOE]`.
+- El texto jurídico **lo aporta el usuario**. El agente no descarga normas ni las genera por iniciativa propia.
+- Todo texto recibido se verifica contra el BOE antes de formalizarse. **Nunca se inventa ni se parafrasea como si fuera literal.**
+- Si falta el texto, se usa un marcador explícito: `[texto pendiente de aportación/verificación contra BOE]`.
 - Las citas incluyen norma, artículo, URL y fecha de consulta.
+- La formalización puede ser producida por distintos modelos de IA. Todas las propuestas pasan por el mismo registro, comparación y validación humana; ningún modelo tiene autoridad final.
 - El plan fundacional y los documentos de `docs/` son la referencia. Si el código contradice la documentación, se corrige uno de los dos de forma explícita, no silenciosa.
 
 ## 3. Separación de los tres niveles

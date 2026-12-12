@@ -71,12 +71,15 @@ Tamaño relativo: S (días), M (semanas), L (varias semanas), XL (fase completa)
 
 **Tareas**
 
-1. Implementar la descarga y el almacenamiento de originales con hash.
-2. Parsear la estructura completa de ambas normas.
-3. Normalizar a un esquema común.
-4. Extraer y resolver referencias cruzadas (o marcarlas como no resueltas).
-5. Registrar versiones y fechas de vigencia.
-6. Verificar una muestra contra el BOE.
+1. Recibir y almacenar los textos que aporte el usuario, con hash y manifiesto de origen.
+2. Verificar que la transcripción coincide con el BOE antes de procesarla.
+3. Parsear la estructura completa de ambas normas.
+4. Normalizar a un esquema común.
+5. Extraer y resolver referencias cruzadas (o marcarlas como no resueltas).
+6. Registrar versiones y fechas de vigencia.
+7. Verificar una muestra contra el BOE.
+
+> Los textos no se descargan ni se generan por iniciativa del agente. La Etapa 2 no se inicia hasta que el usuario los aporte.
 
 **Entregables**
 
