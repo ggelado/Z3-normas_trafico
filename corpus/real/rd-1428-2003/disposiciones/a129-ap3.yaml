@@ -1,0 +1,103 @@
+id: ES-RD-1428-2003:art-a129-ap3
+
+naturaleza: norma
+
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+
+unidad: apartado
+
+texto_original: |
+  Salvo en los casos en que, manifiestamente, no sea necesaria su colaboración, todo usuario de la vía que advierta que se ha producido un accidente de circulación, sin estar implicado en él, deberá cumplimentar, en cuanto le sea posible y le afecten, las prescripciones establecidas en el apartado anterior, a no ser que se hubieran personado en el lugar del hecho la autoridad o sus agentes.
+
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  modificacion: null
+  derogacion: null
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+
+sujeto:
+  - rol: "usuario de la vía"
+    descripcion: "persona que usa las vías públicas y está sometida a la legislación de tráfico"
+  - rol: "conductor"
+    descripcion: "usuario de la vía que conduce un vehículo"
+
+supuesto:
+  descripcion: "Usuario de la vía no implicado que advierte un accidente de circulación"
+  formula:
+    and:
+      - pred: UsuarioVia
+        args: ["x"]
+      - pred: AccidenteCirculacion
+        args: ["a"]
+      - pred: AdvierteAccidente
+        args: ["x", "a"]
+      - pred: NoImplicado
+        args: ["x", "a"]
+
+condiciones:
+  - descripcion: "En cuanto le sea posible y le afecten"
+    formula:
+      pred: PosibleYAfecta
+      args: ["x", "a"]
+  - descripcion: "Cumplimentar las prescripciones establecidas en el apartado anterior (art. 129.2)"
+    formula:
+      pred: CumplimentarPrescripciones
+      args: ["x"]
+
+consecuencia:
+  descripcion: "Cumplimentar las prescripciones del apartado anterior en cuanto le sea posible y le afecten"
+  accion: "cumplimentar_prescripciones_auxilio"
+  formula:
+    pred: CumplimentarPrescripciones
+    args: ["x"]
+
+modalidad: obligacion
+
+excepciones:
+  - id: exc-a129-ap3-1
+    descripcion: "Salvo en los casos en que, manifiestamente, no sea necesaria su colaboración"
+    formula:
+      not:
+        pred: ColaboracionNecesaria
+        args: ["x", "a"]
+    fuente: "art. 129.3, cláusula inicial 'Salvo en los casos en que, manifiestamente, no sea necesaria su colaboración'"
+  - id: exc-a129-ap3-2
+    descripcion: "A no ser que se hubieran personado en el lugar del hecho la autoridad o sus agentes"
+    formula:
+      pred: AutoridadPersonado
+      args: ["a"]
+    fuente: "art. 129.3, cláusula final 'a no ser que se hubieran personado en el lugar del hecho la autoridad o sus agentes'"
+
+relaciones: []
+
+habilitacion: null
+
+calificacion: null
+
+sancion: null
+
+perdida_puntos: null
+
+hipotesis:
+  - id: H-RD1428-A129-AP3-001
+    descripcion: "Se modelan dos excepciones independientes: la falta manifiesta de necesidad de colaboración y la personación de la autoridad o sus agentes. Ambas derrotan el deber del usuario no implicado de cumplimentar las prescripciones del apartado 2."
+    estado: "propuesta"
+
+estado_revision: "propuesta_ia"
+
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "art. 129, apartado 3"
+  hash_texto: "sha256:383DA2B6390881873D4C46CE5327EEC6CC0F9B268F449D4965CB0ED6EC0E462C"

@@ -1,0 +1,81 @@
+id: ES-RD-1428-2003:art-a130-ap5
+
+naturaleza: norma
+
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+
+unidad: apartado
+
+texto_original: |
+  Se prohíbe a los usuarios de las vías cuyo vehículo haya sufrido un accidente cumplimentar el parte de accidente en la plataforma de circulación. Este proceso se llevará a cabo en un lugar seguro fuera de la vía. Se modifica, con efectos de 1 de julio de 2021, por la disposición final 1.5 del Real Decreto 159/2021, de 16 de marzo. Ref. BOE-A-2021-4194 Seleccionar redacción: Última actualización, publicada el 17/03/2021, en vigor a partir del 01/07/2021. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004.
+
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  modificacion: null
+  derogacion: null
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+
+sujeto:
+  - rol: "usuario de la vía"
+    descripcion: "persona que usa las vías públicas y está sometida a la legislación de tráfico"
+  - rol: "conductor"
+    descripcion: "usuario de la vía que conduce un vehículo"
+
+supuesto:
+  descripcion: "Usuario de la vía cuyo vehículo ha sufrido un accidente"
+  formula:
+    and:
+      - pred: UsuarioVia
+        args: ["x"]
+      - pred: Vehiculo
+        args: ["v"]
+      - pred: VehiculoSufridoAccidente
+        args: ["v"]
+
+condiciones: []
+
+consecuencia:
+  descripcion: "No cumplimentar el parte de accidente en la plataforma de circulación (el proceso se realiza en un lugar seguro fuera de la vía)"
+  accion: "no_cumplimentar_parte_plataforma"
+  formula:
+    not:
+      pred: CumplimentarPartePlataforma
+      args: ["x"]
+
+modalidad: prohibicion
+
+excepciones: []
+
+relaciones: []
+
+habilitacion: null
+
+calificacion: null
+
+sancion: null
+
+perdida_puntos: null
+
+hipotesis:
+  - id: H-RD1428-A130-AP5-001
+    descripcion: "La prohibición recae sobre cumplimentar el parte en la plataforma de circulación. El lugar alternativo (lugar seguro fuera de la vía) se registra en justificacion; no se modela como excepción porque no derrota la prohibición, sino que indica dónde debe realizarse el proceso."
+    estado: "propuesta"
+
+estado_revision: "propuesta_ia"
+
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "art. 130, apartado 5"
+  hash_texto: "sha256:7417FFE8ACCB25003EC6F6461ED801E83BBEEBBD219500AE9B6C93919FE946EE"

@@ -23,11 +23,13 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: en las circunstancias del artículo anterior, todo vehículo
-    que encuentre un obstáculo que le obligue a ocupar el espacio del sentido contrario
-    podrá rebasarlo, siempre que se cerciore de que puede hacerlo sin peligro. La
-    misma precaución se observa cuando el obstáculo o vehículo inmovilizado están
-    en tramo donde está permitido el adelantamiento.'
+  descripcion: 'Modalidad permiso: ''podrá rebasarlo, siempre que se haya cerciorado
+    de que puede efectuarlo sin peligro'' (art. 89.1). Supuesto: vehículo que encuentra
+    un obstáculo que le obliga a ocupar el espacio del sentido contrario. Condiciones:
+    circunstancias del art. 88, obstáculo que obliga a ocupar sentido contrario, cerciorarse
+    de maniobra sin peligro, y segundo párrafo (obstáculo/vehículo inmovilizado en
+    tramo con adelantamiento permitido). Consecuencia: puede rebasar el obstáculo.
+    Texto fuente: corpus/real/rd-1428-2003/disposiciones/a89-ap1.yaml.'
   formula:
     pred: vehiculo_encontra_obstaculo_que_le_obliga_a_ocupar_espacio_sentido_contrario
     args:
@@ -36,16 +38,55 @@ supuesto:
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: se_cercio_de_que_puede_efectuarlo_sin_peligro
-    args:
-    - conductor
-    - vehiculo
+    descripcion: circunstancias señaladas en el artículo anterior (art. 88)
+    formula:
+      pred: circunstancias_articulo_88
+      args:
+      - vehiculo
+      - via
+    justificacion: Igualmente, en las circunstancias señaladas en el artículo anterior
+      (art. 89.1)
+- descripcion: Condición 2
+  formula:
+    descripcion: obstáculo que obliga a ocupar el espacio del sentido contrario
+    formula:
+      pred: obstaculo_que_obliga_a_ocupar_espacio_sentido_contrario
+      args:
+      - vehiculo
+      - via
+    justificacion: todo vehículo que encuentre cualquier obstáculo en su camino que
+      le obligue a ocupar el espacio dispuesto para el sentido contrario de su marcha
+      (art. 89.1)
+- descripcion: Condición 3
+  formula:
+    descripcion: cerciorarse de que puede efectuarlo sin peligro
+    formula:
+      pred: se_cercio_de_que_puede_efectuarlo_sin_peligro
+      args:
+      - conductor
+      - vehiculo
+    justificacion: siempre que se haya cerciorado de que puede efectuarlo sin peligro
+      (art. 89.1)
+- descripcion: Condición 4
+  formula:
+    descripcion: obstáculo o vehículo inmovilizado en tramo donde está permitido el
+      adelantamiento
+    formula:
+      pred: obstaculo_o_vehiculo_inmovilizado_en_tramo_con_adelantamiento_permitido
+      args:
+      - vehiculo
+      - via
+    justificacion: La misma precaución se observará cuando el obstáculo o el vehículo
+      inmovilizado se encuentren en un tramo de vía en el que esté permitido el adelantamiento
+      (art. 89.1, segundo párrafo)
 consecuencia:
-  descripcion: 'Apartado 1: en las circunstancias del artículo anterior, todo vehículo
-    que encuentre un obstáculo que le obligue a ocupar el espacio del sentido contrario
-    podrá rebasarlo, siempre que se cerciore de que puede hacerlo sin peligro. La
-    misma precaución se observa cuando el obstáculo o vehículo inmovilizado están
-    en tramo donde está permitido el adelantamiento.'
+  descripcion: 'Modalidad permiso: ''podrá rebasarlo, siempre que se haya cerciorado
+    de que puede efectuarlo sin peligro'' (art. 89.1). Supuesto: vehículo que encuentra
+    un obstáculo que le obliga a ocupar el espacio del sentido contrario. Condiciones:
+    circunstancias del art. 88, obstáculo que obliga a ocupar sentido contrario, cerciorarse
+    de maniobra sin peligro, y segundo párrafo (obstáculo/vehículo inmovilizado en
+    tramo con adelantamiento permitido). Consecuencia: puede rebasar el obstáculo.
+    Texto fuente: corpus/real/rd-1428-2003/disposiciones/a89-ap1.yaml.'
   accion: rebasar_obstaculo
   formula:
     pred: puede_rebasar_el_obstaculo

@@ -26,12 +26,15 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: si hay un vehículo inmovilizado en la calzada (por avería,
-    accidente, servicio de urgencia/auxilio, mantenimiento, o funciones de regulación)
-    que ocupa total o parcialmente el carril del sentido de la marcha, los vehículos
-    que lo rebasen deben mantener al menos 1,5 m de anchura de seguridad (aunque ocupen
-    la parte reservada al sentido contrario) y reducir la velocidad al menos 20 km/h
-    respecto al límite de la vía.'
+  descripcion: 'Modalidad obligación: ''los vehículos que lo rebasen deben mantener
+    una anchura de seguridad de al menos 1,5 metros... y reducir la velocidad en al
+    menos 20 km/h respecto al límite existente en la vía'' (art. 88.1). Supuesto:
+    vehículo inmovilizado en calzada ocupando carril del sentido de la marcha. Condiciones:
+    causa de inmovilización (avería/accidente/servicio urgente/mantenimiento/funciones
+    de regulación) y ocupación total o parcial del carril. Atributos numéricos como
+    argumentos independientes: 1.5 (metros de anchura de seguridad) y 20 (km/h de
+    reducción respecto al límite). Consecuencia: mantener anchura mínima y reducir
+    velocidad. Texto fuente: corpus/real/rd-1428-2003/disposiciones/a88-ap1.yaml.'
   formula:
     pred: vehiculo_inmovilizado_en_calzada_carril_sentido_marcha
     args:
@@ -40,30 +43,45 @@ supuesto:
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: vehiculo_inmovilizado_por_averia_accidente_servicio_urgente_auxilio_mantenimiento_instalaciones_infraestructura_o_funciones_regulacion_ordenacion_gestion_trafico
-    args:
-    - vehiculo
-    - via
+    descripcion: vehículo inmovilizado por avería, accidente, servicio de urgencia/auxilio,
+      mantenimiento o funciones de regulación
+    formula:
+      pred: vehiculo_inmovilizado_por_averia_accidente_servicio_urgente_auxilio_mantenimiento_instalaciones_infraestructura_o_funciones_regulacion_ordenacion_gestion_trafico
+      args:
+      - vehiculo
+      - via
+    justificacion: por causa de avería o accidente, o con motivo de la realización
+      de un servicio de urgencia o de auxilio en vías públicas, de mantenimiento de
+      las instalaciones y de la infraestructura de la vía, o funciones de regulación,
+      ordenación y gestión del tráfico (art. 88.1)
 - descripcion: Condición 2
   formula:
-    pred: ocupa_en_todo_o_en_parte_la_calzada_en_carril_sentido_marcha
-    args:
-    - vehiculo
-    - via
+    descripcion: ocupa en todo o en parte la calzada en el carril del sentido de la
+      marcha
+    formula:
+      pred: ocupa_en_todo_o_en_parte_la_calzada_en_carril_sentido_marcha
+      args:
+      - vehiculo
+      - via
+    justificacion: y, en todo o en parte, ocupe la calzada en el carril del sentido
+      de la marcha (art. 88.1)
 consecuencia:
-  descripcion: 'Apartado 1: si hay un vehículo inmovilizado en la calzada (por avería,
-    accidente, servicio de urgencia/auxilio, mantenimiento, o funciones de regulación)
-    que ocupa total o parcialmente el carril del sentido de la marcha, los vehículos
-    que lo rebasen deben mantener al menos 1,5 m de anchura de seguridad (aunque ocupen
-    la parte reservada al sentido contrario) y reducir la velocidad al menos 20 km/h
-    respecto al límite de la vía.'
+  descripcion: 'Modalidad obligación: ''los vehículos que lo rebasen deben mantener
+    una anchura de seguridad de al menos 1,5 metros... y reducir la velocidad en al
+    menos 20 km/h respecto al límite existente en la vía'' (art. 88.1). Supuesto:
+    vehículo inmovilizado en calzada ocupando carril del sentido de la marcha. Condiciones:
+    causa de inmovilización (avería/accidente/servicio urgente/mantenimiento/funciones
+    de regulación) y ocupación total o parcial del carril. Atributos numéricos como
+    argumentos independientes: 1.5 (metros de anchura de seguridad) y 20 (km/h de
+    reducción respecto al límite). Consecuencia: mantener anchura mínima y reducir
+    velocidad. Texto fuente: corpus/real/rd-1428-2003/disposiciones/a88-ap1.yaml.'
   accion: rebasar_vehiculo_inmovilizado_con_seguridad
   formula:
-    pred: mantener_anchura_seguridad_minima_1_5_metros_y_reducir_velocidad_al_menos_20_km_h_respecto_al_limite
+    pred: mantener_anchura_seguridad_minima_y_reducir_velocidad_respecto_al_limite
     args:
     - vehiculo
-    - valor_metros
-    - valor_km_h
+    - 1.5
+    - 20
 modalidad: obligacion
 excepciones: []
 relaciones: []

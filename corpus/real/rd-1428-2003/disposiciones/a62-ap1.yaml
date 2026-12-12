@@ -34,117 +34,90 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1 artículo 62: orden de preferencia entre tipos de vehículos
-    cuando uno de ellos tenga que dar marcha atrás; a) vehículos especiales que exceden
-    masas/dimensiones, b) conjunto de vehículos (salvo d), c) tracción animal, d)
-    turismos con remolque hasta 750 kg MMA y autocaravanas, e) transporte colectivo
-    de viajeros, f) camiones/tractocamiones/furgones, g) turismos y derivados, h)
-    vehículos especiales sin exceder masas/dimensiones, cuadriciclos y cuadriciclos
-    ligeros, i) tres ruedas/motocicletas con sidecar/ciclomotores tres ruedas, j)
-    motocicletas/ciclomotores dos ruedas/bicicletas. Desempate: mayor distancia de
-    marcha atrás, y en igualdad mayor anchura, longitud o MMA. Valor numérico: 750
-    kilogramos de masa máxima autorizada (párrafo d).'
+  descripcion: 'Apartado 1: ''Sin perjuicio de lo que pueda ordenar el agente...''
+    -> ausencia de orden de agente/señalización (condicion). ''el orden de preferencia
+    ... cuando uno de ellos tenga que dar marcha atrás es el siguiente'' -> supuesto
+    de marcha atrás y jerarquia por tipo (condicion). Letra d) ''remolques de hasta
+    750 kilogramos de masa máxima autorizada'' -> umbral 750 kg (condicion). Letra
+    b) ''Conjunto de vehículos, excepto los contemplados en el párrafo d)'' -> excepción
+    por tipo (excepcion). ''Cuando se trate de vehículos del mismo tipo o de supuestos
+    no enumerados ... mayor distancia y, en caso de igualdad, del que tenga mayor
+    anchura, longitud o masa máxima autorizada'' -> excepción/desempate por mismos
+    tipos o no enumerados, criterios distancia, anchura, longitud, MMA (excepcion
+    y condiciones).'
   formula:
-    pred: and
+    pred: vehiculo_debe_dar_marcha_atras
     args:
-    - pred: dos_vehiculos_marcha_atras
-      args:
-      - v1
-      - v2
-    - pred: tramo_sin_senalizacion_prioridad
-      args: []
-    - pred: no_ordena_agente_autoridad
-      args: []
-    - pred: no_indica_personal_obras_especiales
-      args: []
+    - vehiculo_a
+    - vehiculo_b
 condiciones:
 - descripcion: Condición 1
   formula:
-    id: cond-a62-ap1-tipo-v1
-    formula:
-      pred: tipo_vehiculo
-      args:
-      - v1
-      - t1
-    justificacion: 'Listado jerárquico a)-j) del apartado 1: tipo de cada vehículo
-      determina su posición en el orden de preferencia.'
+    pred: ausencia_orden_agente_senializacion_obras
+    args: []
 - descripcion: Condición 2
   formula:
-    id: cond-a62-ap1-tipo-v2
-    formula:
-      pred: tipo_vehiculo
-      args:
-      - v2
-      - t2
-    justificacion: 'Listado jerárquico a)-j) del apartado 1: tipo de cada vehículo
-      determina su posición en el orden de preferencia.'
+    pred: jerarquia_preferencia_por_tipo_vehiculo
+    args:
+    - vehiculo_a
+    - vehiculo_b
 - descripcion: Condición 3
   formula:
-    id: cond-a62-ap1-jerarquia
-    formula:
-      pred: rango_preferencia_menor
-      args:
-      - t1
-      - t2
-    justificacion: Orden a) mayor preferencia → j) menor preferencia del apartado
-      1 del artículo 62.
-consecuencia:
-  descripcion: 'Apartado 1 artículo 62: orden de preferencia entre tipos de vehículos
-    cuando uno de ellos tenga que dar marcha atrás; a) vehículos especiales que exceden
-    masas/dimensiones, b) conjunto de vehículos (salvo d), c) tracción animal, d)
-    turismos con remolque hasta 750 kg MMA y autocaravanas, e) transporte colectivo
-    de viajeros, f) camiones/tractocamiones/furgones, g) turismos y derivados, h)
-    vehículos especiales sin exceder masas/dimensiones, cuadriciclos y cuadriciclos
-    ligeros, i) tres ruedas/motocicletas con sidecar/ciclomotores tres ruedas, j)
-    motocicletas/ciclomotores dos ruedas/bicicletas. Desempate: mayor distancia de
-    marcha atrás, y en igualdad mayor anchura, longitud o MMA. Valor numérico: 750
-    kilogramos de masa máxima autorizada (párrafo d).'
-  accion: ceder_paso_vehiculo_mayor_rango
-  formula:
-    pred: prioridad_paso_marcha_atras
+    pred: masa_maxima_autorizada
     args:
-    - v1
-    - v2
+    - vehiculo
+    - '750'
+- descripcion: Condición 4
+  formula:
+    pred: distancia_marcha_atras_mayor
+    args:
+    - vehiculo_a
+    - vehiculo_b
+- descripcion: Condición 5
+  formula:
+    pred: anchura_mayor
+    args:
+    - vehiculo_a
+    - vehiculo_b
+- descripcion: Condición 6
+  formula:
+    pred: longitud_mayor
+    args:
+    - vehiculo_a
+    - vehiculo_b
+consecuencia:
+  descripcion: 'Apartado 1: ''Sin perjuicio de lo que pueda ordenar el agente...''
+    -> ausencia de orden de agente/señalización (condicion). ''el orden de preferencia
+    ... cuando uno de ellos tenga que dar marcha atrás es el siguiente'' -> supuesto
+    de marcha atrás y jerarquia por tipo (condicion). Letra d) ''remolques de hasta
+    750 kilogramos de masa máxima autorizada'' -> umbral 750 kg (condicion). Letra
+    b) ''Conjunto de vehículos, excepto los contemplados en el párrafo d)'' -> excepción
+    por tipo (excepcion). ''Cuando se trate de vehículos del mismo tipo o de supuestos
+    no enumerados ... mayor distancia y, en caso de igualdad, del que tenga mayor
+    anchura, longitud o masa máxima autorizada'' -> excepción/desempate por mismos
+    tipos o no enumerados, criterios distancia, anchura, longitud, MMA (excepcion
+    y condiciones).'
+  accion: ceder_paso_segun_jerarquia_y_medidas
+  formula:
+    pred: otorgar_preferencia_paso
+    args:
+    - vehiculo
 modalidad: obligacion
 excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    id: exc-a62-ap1-agente
-    formula:
-      pred: not
-      args:
-      - pred: ordena_agente_autoridad
-        args: []
-    justificacion: '''Sin perjuicio de lo que pueda ordenar el agente de la autoridad''
-      (inicio del apartado 1).'
+    pred: mismos_tipos_o_supuestos_no_enumerados
+    args:
+    - vehiculo_a
+    - vehiculo_b
   fuente: texto_original
 - id: EXC-002
   descripcion: Excepción 2
   formula:
-    id: exc-a62-ap1-personal-obras
-    formula:
-      pred: not
-      args:
-      - pred: indica_personal_obras_acompanamiento
-        args: []
-    justificacion: '''o, en su caso, indicar el personal de obras y el de acompañamiento
-      de vehículos especiales o en régimen de transporte especial'' (inicio del apartado
-      1).'
-  fuente: texto_original
-- id: EXC-003
-  descripcion: Excepción 3
-  formula:
-    id: exc-a62-ap1-conjunto-excepcion-d
-    formula:
-      pred: not
-      args:
-      - pred: tipo_vehiculo
-        args:
-        - v
-        - turismo_arrastra_remolque_750kg_o_autocaravana
-    justificacion: b) 'Conjunto de vehículos, excepto los contemplados en el párrafo
-      d)'.
+    pred: conjunto_vehiculos_excepto_pardazo_d
+    args:
+    - vehiculo
   fuente: texto_original
 relaciones: []
 habilitacion: null

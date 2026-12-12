@@ -1,0 +1,82 @@
+id: ES-RD-1428-2003:art-a139-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: ArtÃ­culo 139. Responsabilidad. 2. La autoridad encargada de la regulaciÃ³n,
+  ordenaciÃ³n y gestiÃ³n del trÃ¡fico serÃ¡ responsable de la seÃ±alizaciÃ³n de carÃ¡cter
+  circunstancial en razÃ³n de las contingencias de aquel y de la seÃ±alizaciÃ³n variable
+  necesaria para su control, de acuerdo con la normativa de carreteras.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2: Â«La autoridad encargada de la regulaciÃ³n, ordenaciÃ³n
+    y gestiÃ³n del trÃ¡fico serÃ¡ responsable de la seÃ±alizaciÃ³n de carÃ¡cter circunstancial
+    en razÃ³n de las contingencias de aquel y de la seÃ±alizaciÃ³n variable necesaria
+    para su controlÂ». TambiÃ©n determina clases/tramos, caracterÃ­sticas, instalaciÃ³n/mantenimiento
+    y usos/mensajes de paneles de mensaje variable. ExcepciÃ³n: Â«la instalaciÃ³n
+    de las seÃ±ales que indican la ubicaciÃ³n de los elementos de control y vigilancia
+    del trÃ¡fico ... previa autorizaciÃ³n del titular la vÃ­aÂ». Sin valor numÃ©rico.'
+  formula:
+    pred: es_autoridad_encargada_regulacion_ordenacion_gestion_trafico
+    args:
+    - autoridad
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: hay_contingencias_de_trafico_o_senalizacion_variable_necesaria
+    args:
+    - autoridad
+    - via
+consecuencia:
+  descripcion: 'Apartado 2: Â«La autoridad encargada de la regulaciÃ³n, ordenaciÃ³n
+    y gestiÃ³n del trÃ¡fico serÃ¡ responsable de la seÃ±alizaciÃ³n de carÃ¡cter circunstancial
+    en razÃ³n de las contingencias de aquel y de la seÃ±alizaciÃ³n variable necesaria
+    para su controlÂ». TambiÃ©n determina clases/tramos, caracterÃ­sticas, instalaciÃ³n/mantenimiento
+    y usos/mensajes de paneles de mensaje variable. ExcepciÃ³n: Â«la instalaciÃ³n
+    de las seÃ±ales que indican la ubicaciÃ³n de los elementos de control y vigilancia
+    del trÃ¡fico ... previa autorizaciÃ³n del titular la vÃ­aÂ». Sin valor numÃ©rico.'
+  accion: gestionar_senalizacion_circunstancial_y_variable
+  formula:
+    pred: responsable_de_senalizacion_circunstancial_y_variable
+    args:
+    - autoridad
+    - via
+modalidad: obligacion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: senal_ubicacion_elementos_control_vigilancia
+    args:
+    - autoridad
+    efecto: requiere_autorizacion_previa_del_titular_de_la_via
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a139-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 139
+  hash_texto: sha256:pendiente

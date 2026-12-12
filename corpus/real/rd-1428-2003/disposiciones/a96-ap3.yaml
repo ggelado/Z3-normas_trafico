@@ -1,0 +1,89 @@
+id: ES-RD-1428-2003:art-a96-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. Ningún usuario deberá penetrar en un túnel o paso inferior si en
+  la boca de éste un semáforo no le permite el paso, con excepción de los equipos
+  de los servicios de urgencia, asistencia mecánica y conservación de carreteras.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Condición: ''si en la boca de éste un semáforo no le permite el paso''.
+    Excepción (not): ''con excepción de los equipos de los servicios de urgencia,
+    asistencia mecánica y conservación de carreteras''. Consecuencia: ''Ningún usuario
+    deberá penetrar en un túnel o paso inferior''.'
+  formula:
+    pred: usuario_penetra_tunel_paso_inferior
+    args:
+    - usuario
+    - tunel
+condiciones:
+- descripcion: Condición 1
+  formula:
+    descripcion: en la boca del túnel o paso inferior un semáforo no permite el paso
+    formula:
+      pred: semaforo_no_permite_paso_boca_tunel
+      args:
+      - tunel
+      - usuario
+consecuencia:
+  descripcion: 'Condición: ''si en la boca de éste un semáforo no le permite el paso''.
+    Excepción (not): ''con excepción de los equipos de los servicios de urgencia,
+    asistencia mecánica y conservación de carreteras''. Consecuencia: ''Ningún usuario
+    deberá penetrar en un túnel o paso inferior''.'
+  accion: no_penetrar_tunel_paso_inferior
+  formula:
+    pred: no_debe_penetrar_tunel_paso_inferior
+    args:
+    - usuario
+    - tunel
+modalidad: prohibicion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    id: EXC-A96-3-001
+    descripcion: equipos de los servicios de urgencia, asistencia mecánica y conservación
+      de carreteras
+    formula:
+      or:
+      - pred: equipo_servicio_urgencia
+        args:
+        - usuario
+      - pred: equipo_asistencia_mecanica
+        args:
+        - usuario
+      - pred: equipo_conservacion_carreteras
+        args:
+        - usuario
+    fuente: texto_original apartado 3
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a96-ap3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 96
+  hash_texto: sha256:pendiente

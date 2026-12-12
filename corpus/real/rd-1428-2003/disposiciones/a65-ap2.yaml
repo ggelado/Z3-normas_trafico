@@ -20,46 +20,43 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2 artículo 65: ''los conductores tienen la obligación de
-    dejar pasar a los peatones que circulen por ellas (artículo 25.2 del texto refundido)''.'
+  descripcion: 'Art. 65 apartado 2: en zonas peatonales, cuando los vehículos las
+    crucen por zonas habilitadas, los conductores tienen la obligación de dejar pasar
+    a los peatones que circulen por ellas. Cita: apartado 2 íntegro.'
   formula:
-    pred: and
+    pred: vehiculo_cruza_zona_peatonal_por_zona_habilitada
     args:
-    - pred: zona_peatonal
-      args:
-      - via
-    - pred: vehiculo_cruza_por_zona_habilitada
-      args:
-      - v
-      - via
+    - vehiculo
+    - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    id: cond-a65-ap2-zona-peatonal
+    descripcion: vía es zona peatonal
     formula:
       pred: zona_peatonal
       args:
       - via
-    justificacion: '''En las zonas peatonales'' (apartado 2).'
+    justificacion_cita: En las zonas peatonales
 - descripcion: Condición 2
   formula:
-    id: cond-a65-ap2-cruce-habilitado
+    descripcion: peatones circulan por la zona peatonal
     formula:
-      pred: vehiculo_cruza_por_zona_habilitada
+      pred: peatones_circulan_por_ella
       args:
-      - v
+      - peaton
       - via
-    justificacion: '''cuando los vehículos las crucen por las zonas habilitadas al
-      efecto'' (apartado 2).'
+    justificacion_cita: los peatones que circulen por ellas
 consecuencia:
-  descripcion: 'Apartado 2 artículo 65: ''los conductores tienen la obligación de
-    dejar pasar a los peatones que circulen por ellas (artículo 25.2 del texto refundido)''.'
-  accion: dejar_pasar_peatones_zona_peatonal
+  descripcion: 'Art. 65 apartado 2: en zonas peatonales, cuando los vehículos las
+    crucen por zonas habilitadas, los conductores tienen la obligación de dejar pasar
+    a los peatones que circulen por ellas. Cita: apartado 2 íntegro.'
+  accion: ceder_paso_a_peatones_zona_peatonal
   formula:
-    pred: obligacion_dejar_pasar_peatones
+    pred: conductor_deja_pasar_a_peatones
     args:
     - conductor
-    - peatones_que_circulan_por_zona_peatonal
+    - vehiculo
+    - peaton
 modalidad: obligacion
 excepciones: []
 relaciones: []

@@ -23,78 +23,68 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1 artículo 66: prioridad de conductores sobre animales salvo
-    en los casos a), b), c).'
+  descripcion: 'Art. 66 apartado 1: los conductores tienen prioridad sobre los animales
+    salvo en los tres casos a)-c), donde deben ceder el paso al animal. Cita: apartado
+    1, inciso inicial y letras a) a c).'
   formula:
-    pred: vehiculo_con_animales_cerca
+    pred: animales_cruzan_o_circulan_por_via
     args:
-    - v
+    - animal
+    - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    id: cond-a66-ap1-regla-general
+    descripcion: cañada debidamente señalizada
     formula:
-      pred: prioridad_paso_conductor_respecto_animales
+      pred: canada_debidamente_senalizada
       args:
-      - v
-    justificacion: '''Los conductores tienen prioridad de paso para sus vehículos,
-      respecto de los animales'' (apartado 1).'
-consecuencia:
-  descripcion: 'Apartado 1 artículo 66: prioridad de conductores sobre animales salvo
-    en los casos a), b), c).'
-  accion: conductor_tiene_prioridad_salvo_excepciones_a_b_c
+      - via
+    justificacion_cita: a) En las cañadas debidamente señalizadas
+- descripcion: Condición 2
   formula:
-    pred: prioridad_paso
+    descripcion: vehículo gira para entrar en otra vía y hay animales cruzando
+    formula:
+      pred: vehiculo_gira_para_entrar_otra_via_y_hay_animales_cruzando
+      args:
+      - vehiculo
+      - animal
+    justificacion_cita: b) Cuando vayan a girar con su vehículo para entrar en otra
+      vía y haya animales cruzándola, aunque no exista paso para éstos
+- descripcion: Condición 3
+  formula:
+    descripcion: vehículo cruza un arcén con animales que no disponen de cañada
+    formula:
+      pred: vehiculo_cruza_arcen_con_animales_sin_canada
+      args:
+      - vehiculo
+      - animal
+    justificacion_cita: c) Cuando el vehículo cruce un arcén por el que estén circulando
+      animales que no dispongan de cañada
+consecuencia:
+  descripcion: 'Art. 66 apartado 1: los conductores tienen prioridad sobre los animales
+    salvo en los tres casos a)-c), donde deben ceder el paso al animal. Cita: apartado
+    1, inciso inicial y letras a) a c).'
+  accion: ceder_paso_a_animales
+  formula:
+    pred: conductor_deja_pasar_a_animales
     args:
-    - conductor_vehiculo
-    - animales
+    - conductor
+    - vehiculo
+    - animal
 modalidad: obligacion
 excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    id: exc-a66-ap1-canada-senalizada
+    descripcion: 'excepción: los conductores no tienen prioridad cuando concurre alguna
+      de las condiciones a)-c) y deben ceder el paso'
     formula:
-      pred: not
-      args:
-      - pred: canada_debidamente_senalizada
-        args: []
-    justificacion: a) 'En las cañadas debidamente señalizadas' (apartado 1).
-  fuente: texto_original
-- id: EXC-002
-  descripcion: Excepción 2
-  formula:
-    id: exc-a66-ap1-girar-animales-cruzan
-    formula:
-      pred: not
-      args:
-      - pred: and
+      not:
+        pred: conductor_tiene_prioridad_sobre_animales
         args:
-        - pred: vehiculo_va_a_girar_para_entrar_en_otra_via
-          args:
-          - v
-        - pred: hay_animales_cruzando_la_via
-          args: []
-    justificacion: b) 'Cuando vayan a girar con su vehículo para entrar en otra vía
-      y haya animales cruzándola, aunque no exista paso para éstos' (apartado 1).
-  fuente: texto_original
-- id: EXC-003
-  descripcion: Excepción 3
-  formula:
-    id: exc-a66-ap1-cruce-arcen-animales-sin-canada
-    formula:
-      pred: not
-      args:
-      - pred: and
-        args:
-        - pred: vehiculo_cruza_arcen
-          args:
-          - v
-        - pred: animales_circulan_por_arcen_sin_canada
-          args: []
-    justificacion: c) 'Cuando el vehículo cruce un arcén por el que estén circulando
-      animales que no dispongan de cañada (artículo 23.4 del texto articulado)' (apartado
-      1).
+        - vehiculo
+        - animal
+    justificacion_cita: 'salvo en los casos siguientes: a), b), c)'
   fuente: texto_original
 relaciones: []
 habilitacion: null

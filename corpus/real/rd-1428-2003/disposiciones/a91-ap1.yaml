@@ -1,0 +1,74 @@
+id: ES-RD-1428-2003:art-a91-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: "Artículo 91. Modo y forma de ejecución. 1. La parada y el estacionamiento deberán efectuarse de tal manera que el vehículo no obstaculice la circulación ni constituya un riesgo para el resto de los usuarios de la vía, cuidando especialmente la colocación del vehículo y evitar que pueda ponerse en movimiento en ausencia del conductor."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "Apartado 1: la parada y el estacionamiento de un vehículo"
+  formula:
+    pred: parada_o_estacionamiento_de_vehiculo
+    args: [vehiculo, via]
+condiciones:
+  - descripcion: "el vehículo no obstaculice la circulación"
+    formula:
+      pred: no_obstaculiza_la_circulacion
+        args: [vehiculo, via]
+  - descripcion: "el vehículo no constituya un riesgo para el resto de los usuarios de la vía"
+    formula:
+      pred: no_constituye_riesgo_para_usuarios_de_la_via
+        args: [vehiculo, via]
+  - descripcion: "cuidando especialmente la colocación del vehículo"
+    formula:
+      pred: colocacion_del_vehiculo_cuidada
+        args: [vehiculo]
+  - descripcion: "evitar que el vehículo pueda ponerse en movimiento en ausencia del conductor"
+    formula:
+      pred: evitar_que_se_ponga_en_movimiento_en_ausencia_del_conductor
+        args: [vehiculo]
+consecuencia:
+  descripcion: "Apartado 1: la parada y el estacionamiento se efectúan de modo que no obstaculicen la circulación, no constituyan riesgo, tengan colocación cuidadosa y no se pongan en movimiento sin conductor"
+  accion: ejecutar_parada_estacionamiento_sin_obstaculizar_ni_riesgo
+  formula:
+    and:
+      - pred: no_obstaculiza_la_circulacion
+        args: [vehiculo, via]
+      - pred: no_constituye_riesgo_para_usuarios_de_la_via
+        args: [vehiculo, via]
+      - pred: colocacion_del_vehiculo_cuidada
+        args: [vehiculo]
+      - pred: evitar_que_se_ponga_en_movimiento_en_ausencia_del_conductor
+        args: [vehiculo]
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-art-a91-ap1-001
+    descripcion: "Formalización por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "artículo 91, apartado 1"
+  hash_texto: "pendiente"

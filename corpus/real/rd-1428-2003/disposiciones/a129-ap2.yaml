@@ -1,0 +1,136 @@
+id: ES-RD-1428-2003:art-a129-ap2
+
+naturaleza: norma
+
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+
+unidad: apartado
+
+texto_original: |
+  Todo usuario de la vía implicado en un accidente de circulación deberá, en la medida de lo posible: a) Detenerse de forma que no cree un nuevo peligro para la circulación. b) Hacerse una idea de conjunto de las circunstancias y consecuencias del accidente, que le permita establecer un orden de preferencias, según la situación, respecto a las medidas a adoptar para garantizar la seguridad de la circulación, auxiliar a las víctimas, facilitar su identidad y colaborar con la autoridad o sus agentes. c) Esforzarse por restablecer o mantener la seguridad de la circulación y si, aparentemente, hubiera resultado muerta o gravemente herida alguna persona o se hubiera avisado a la autoridad o sus agentes, evitar la modificación del estado de las cosas y de las huellas u otras pruebas que puedan ser útiles para determinar la responsabilidad, salvo que con ello se perjudique la seguridad de los heridos o de la circulación. d) Prestar a los heridos el auxilio que resulte más adecuado, según las circunstancias, y, especialmente, recabar auxilio sanitario de los servicios que pudieran existir al efecto. e) Avisar a la autoridad o a sus agentes si, aparentemente, hubiera resultado herida o muerta alguna persona, así como permanecer o volver al lugar del accidente hasta su llegada, a menos que hubiera sido autorizado por éstos a abandonar el lugar o debiera prestar auxilio a los heridos o ser él mismo atendido; no será necesario, en cambio, avisar a la autoridad o a sus agentes, ni permanecer en el lugar del hecho, si sólo se han producido heridas claramente leves, la seguridad de la circulación está restablecida y ninguna de las personas implicadas en el accidente lo solicita. f) Comunicar, en todo caso, su identidad a otras personas implicadas en el accidente, si se lo pidiesen; cuando sólo se hubieran ocasionado daños materiales y alguna parte afectada no estuviera presente, tomar las medidas adecuadas para proporcionarle, cuanto antes, su nombre y dirección, bien directamente, bien, en su defecto, por intermedio de los agentes de la autoridad. g) Facilitar los datos del vehículo a otras personas implicadas en el accidente, si lo pidiesen.
+
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  modificacion: null
+  derogacion: null
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+
+sujeto:
+  - rol: "usuario de la vía"
+    descripcion: "persona que usa las vías públicas y está sometida a la legislación de tráfico"
+  - rol: "conductor"
+    descripcion: "usuario de la vía que conduce un vehículo"
+
+supuesto:
+  descripcion: "Usuario de la vía implicado en un accidente de circulación"
+  formula:
+    and:
+      - pred: UsuarioVia
+        args: ["x"]
+      - pred: AccidenteCirculacion
+        args: ["a"]
+      - pred: Implicado
+        args: ["x", "a"]
+
+condiciones:
+  - descripcion: "En la medida de lo posible (moderador de las medidas a adoptar)"
+    formula:
+      pred: EnMedidaDeLoPosible
+      args: ["x"]
+  - descripcion: "a) Detenerse de forma que no cree un nuevo peligro para la circulación"
+    formula:
+      pred: DetenerseSinNuevoPeligro
+      args: ["x", "v"]
+  - descripcion: "b) Hacerse idea de conjunto de las circunstancias y consecuencias del accidente"
+    formula:
+      pred: IdeaConjuntoAccidente
+      args: ["x", "a"]
+  - descripcion: "c) Esforzarse por restablecer o mantener la seguridad de la circulación"
+    formula:
+      pred: RestablecerMantenerSeguridad
+      args: ["x"]
+  - descripcion: "d) Prestar a los heridos el auxilio más adecuado y recabar auxilio sanitario"
+    formula:
+      and:
+        - pred: PrestarAuxilioHeridos
+          args: ["x"]
+        - pred: RecabarAuxilioSanitario
+          args: ["x"]
+  - descripcion: "f) Comunicar su identidad a otras personas implicadas si se lo piden"
+    formula:
+      pred: ComunicarIdentidad
+      args: ["x", "y"]
+  - descripcion: "g) Facilitar los datos del vehículo a otras personas implicadas si lo piden"
+    formula:
+      pred: DatosVehiculo
+      args: ["x", "y"]
+
+consecuencia:
+  descripcion: "Adoptar las medidas de a) a g) para garantizar la seguridad de la circulación, auxiliar a las víctimas, facilitar la identidad y colaborar con la autoridad o sus agentes"
+  accion: "adoptar_medidas_accidente_implicado"
+  formula:
+    and:
+      - pred: GarantizarSeguridadCirculacion
+        args: ["x"]
+      - pred: AuxiliarVictimas
+        args: ["x"]
+      - pred: FacilitarIdentidad
+        args: ["x"]
+      - pred: ColaborarAutoridad
+        args: ["x"]
+
+modalidad: obligacion
+
+excepciones:
+  - id: exc-a129-ap2-c
+    descripcion: "c) Salvo que con ello se perjudique la seguridad de los heridos o de la circulación (evitar modificación del estado de las cosas, huellas y pruebas)"
+    formula:
+      not:
+        pred: PerjudicarSeguridadHeridosCirculacion
+        args: ["x"]
+    fuente: "art. 129.2.c, cláusula 'salvo que con ello se perjudique la seguridad de los heridos o de la circulación'"
+  - id: exc-a129-ap2-e
+    descripcion: "e) No será necesario avisar a la autoridad ni permanecer en el lugar si sólo se han producido heridas claramente leves, la seguridad de la circulación está restablecida y ninguna de las personas implicadas lo solicita"
+    formula:
+      and:
+        - pred: SoloHeridasLeves
+          args: ["a"]
+        - pred: SeguridadCirculacionRestablecida
+          args: []
+        - pred: NadieSolicita
+          args: ["a"]
+    fuente: "art. 129.2.e, cláusula 'no será necesario, en cambio, avisar a la autoridad o a sus agentes, ni permanecer en el lugar del hecho, si sólo se han producido heridas claramente leves, la seguridad de la circulación está restablecida y ninguna de las personas implicadas en el accidente lo solicita'"
+
+relaciones: []
+
+habilitacion: null
+
+calificacion: null
+
+sancion: null
+
+perdida_puntos: null
+
+hipotesis:
+  - id: H-RD1428-A129-AP2-001
+    descripcion: "Las medidas a)-g) del apartado 2 se modelan como condiciones del supuesto (deberá, en la medida de lo posible) más que como consecuencias independientes, para conservar que todas son deberes del mismo usuario implicado. La excepción e) modela el conjunto de tres requisitos (heridas leves, seguridad restablecida, nadie solicita) como circunstancia que derrota el deber de avisar y permanecer."
+    estado: "propuesta"
+
+estado_revision: "propuesta_ia"
+
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "art. 129, apartado 2 (letras a a g)"
+  hash_texto: "sha256:8AE15A06FD55026F2CDE793FE99B24E200BF2C924B636BAF0AF014E048D8A815"

@@ -1,0 +1,73 @@
+id: ES-RD-1428-2003:art-a142-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: ArtÃ­culo 142. SeÃ±alizaciÃ³n circunstancial, elementos de balizamiento
+  y sistemas de contenciÃ³n de vehÃ­culos. 2. Los sÃ­mbolos utilizados en la seÃ±alizaciÃ³n
+  circunstancial se ajustarÃ¡n al CatÃ¡logo oficial de seÃ±ales de la circulaciÃ³n
+  y marcas viales. Justificadamente y siempre que no exista equivalente en el CatÃ¡logo
+  se podrÃ¡n usar otros sÃ­mbolos.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: Condición 'Los símbolos utilizados en la señalización circunstancial
+    se ajustarán al Catálogo oficial de señales de la circulación y marcas viales'
+    (texto_original ap.2). Excepción 'siempre que no exista equivalente en el Catálogo'
+    modelada como not(existe_equivalente_en_catálogo) (texto_original ap.2). Consecuencia
+    'se podrán usar otros símbolos' (texto_original ap.2).
+  formula:
+    pred: utilizar_simbolos_senalizacion_circunstancial
+    args: []
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: ajustar_catálogo_oficial_señales_marcas_viales
+    args: []
+consecuencia:
+  descripcion: Condición 'Los símbolos utilizados en la señalización circunstancial
+    se ajustarán al Catálogo oficial de señales de la circulación y marcas viales'
+    (texto_original ap.2). Excepción 'siempre que no exista equivalente en el Catálogo'
+    modelada como not(existe_equivalente_en_catálogo) (texto_original ap.2). Consecuencia
+    'se podrán usar otros símbolos' (texto_original ap.2).
+  accion: usar_otros_simbolos_sin_equivalente
+  formula:
+    pred: usar_otros_simbolos
+    args: []
+modalidad: obligacion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: existe_equivalente_en_catálogo
+    args: []
+    negado: true
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a142-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 142
+  hash_texto: sha256:pendiente

@@ -8,27 +8,48 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 136. Visibilidad. Con el fin de que sean más visibles y legibles por la noche, las señales viales deben estar provistas de materiales o dispositivos retrorreflectantes, según lo dispuesto en la normativa técnica básica de interés general establecida a estos fines por el Ministerio de Transportes y Movilidad Sostenible. Se modifica por el art. único.15 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 136. Visibilidad. Con el fin de que sean más visibles y
+  legibles por la noche, las señales viales deben estar provistas de materiales o
+  dispositivos retrorreflectantes, según lo dispuesto en la normativa técnica básica
+  de interés general establecida a estos fines por el Ministerio de Transportes y
+  Movilidad Sostenible. Se modifica por el art. único.15 del Real Decreto 465/2025,
+  de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización,
+  publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado
+  el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a136"
+  descripcion: 'ObligaciÃ³n de resultado: Â«las seÃ±ales viales deben estar provistas
+    de materiales o dispositivos retrorreflectantesÂ». Finalidad Â«Con el fin de que
+    sean mÃ¡s visibles y legibles por la nocheÂ» modelada como propÃ³sito de la retrorreflectancia,
+    no como condiciÃ³n de aplicaciÃ³n. Norma tÃ©cnica remisiÃ³n al Ministerio de Transportes
+    y Movilidad Sostenible, sin valor numÃ©rico. Sin excepciones. Sin atributos numÃ©ricos.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
+    pred: es_senal_vial
+    args:
+    - senal
 condiciones: []
 consecuencia:
-  descripcion: "a136"
-  accion: "ninguna"
-modalidad: ninguna
+  descripcion: 'ObligaciÃ³n de resultado: Â«las seÃ±ales viales deben estar provistas
+    de materiales o dispositivos retrorreflectantesÂ». Finalidad Â«Con el fin de que
+    sean mÃ¡s visibles y legibles por la nocheÂ» modelada como propÃ³sito de la retrorreflectancia,
+    no como condiciÃ³n de aplicaciÃ³n. Norma tÃ©cnica remisiÃ³n al Ministerio de Transportes
+    y Movilidad Sostenible, sin valor numÃ©rico. Sin excepciones. Sin atributos numÃ©ricos.'
+  accion: proveer_retrorreflectancia_senal
+  formula:
+    pred: esta_provista_de
+    args:
+    - senal
+    - material_o_dispositivo_retrorreflectante
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +57,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A136-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A136-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a136"
-  hash_texto: "sha256:98e5be08ab374993842cd8c3e98ac258f8c7245892f9995b9294aa8ed63ad164"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a136
+  hash_texto: sha256:98e5be08ab374993842cd8c3e98ac258f8c7245892f9995b9294aa8ed63ad164

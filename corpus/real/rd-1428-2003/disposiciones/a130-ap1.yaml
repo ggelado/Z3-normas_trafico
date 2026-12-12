@@ -1,0 +1,93 @@
+id: ES-RD-1428-2003:art-a130-ap1
+
+naturaleza: norma
+
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+
+unidad: apartado
+
+texto_original: |
+  Si por causa de accidente o avería el vehículo o su carga obstaculizasen la calzada, los conductores, tras señalizar convenientemente el vehículo o el obstáculo creado, adoptarán las medidas necesarias para que sea retirado en el menor tiempo posible, deberán sacarlo de la calzada y situarlo cumpliendo las normas de estacionamiento siempre que sea factible (artículo 51.2 del texto refundido).
+
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  modificacion: null
+  derogacion: null
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+
+sujeto:
+  - rol: "conductor"
+    descripcion: "usuario de la vía que conduce un vehículo sometido a la legislación de tráfico"
+
+supuesto:
+  descripcion: "Vehículo o su carga obstaculizan la calzada por causa de accidente o avería"
+  formula:
+    and:
+      - pred: Vehiculo
+        args: ["v"]
+      - pred: CargaVehiculo
+        args: ["v"]
+      - pred: AccidenteOAveria
+        args: ["a"]
+      - pred: ObstaculizarCalzada
+        args: ["v", "via"]
+
+condiciones:
+  - descripcion: "Tras señalizar convenientemente el vehículo o el obstáculo creado"
+    formula:
+      pred: SeñalizarConvenientemente
+      args: ["x", "v"]
+  - descripcion: "Situarlo cumpliendo las normas de estacionamiento siempre que sea factible"
+    formula:
+      pred: Factible
+      args: []
+
+consecuencia:
+  descripcion: "Adoptar las medidas necesarias para retirar en el menor tiempo posible, sacar de la calzada y situar cumpliendo las normas de estacionamiento"
+  accion: "retirar_vehiculo_obstaculiza_calzada"
+  formula:
+    and:
+      - pred: RetirarMenorTiempo
+        args: ["x", "v"]
+      - pred: SacarCalzada
+        args: ["v"]
+      - pred: EstacionamientoNormas
+        args: ["v"]
+
+modalidad: obligacion
+
+excepciones: []
+
+relaciones: []
+
+habilitacion: null
+
+calificacion: null
+
+sancion: null
+
+perdida_puntos: null
+
+hipotesis:
+  - id: H-RD1428-A130-AP1-001
+    descripcion: "'Siempre que sea factible' se modela como condición que condiciona el estacionamiento conforme a normas, no como excepción que deroga la regla. El señalizar es condición previa de las medidas de retirada."
+    estado: "propuesta"
+
+estado_revision: "propuesta_ia"
+
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "art. 130, apartado 1"
+  hash_texto: "sha256:4E5F3288207818A8E876C26DC6CFFAA4E4B91D11FAF7C147700FF17E54C8F4F4"

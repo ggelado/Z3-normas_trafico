@@ -35,16 +35,15 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: queda prohibido adelantar en: a) curvas/cambios de rasante
-    de visibilidad reducida o lugares con visibilidad insuficiente (salvo que los
-    dos sentidos estén delimitados y se pueda sin invadir sentido contrario); también
-    prohíbe adelantar detrás de vehículo que realiza la misma maniobra si sus dimensiones
-    impiden visibilidad; b) pasos para peatones señalizados, intersecciones con vías
-    para ciclistas, pasos a nivel y proximidades; c) intersecciones y proximidades
-    (salvo glorieta, adelantamiento por derecha art. 82.2, calzada con prioridad en
-    intersección con señal expresa, o adelantamiento a vehículos de dos ruedas); d)
-    túneles/pasos inferiores/tramos con señal Túnel (S-5) con un solo carril para
-    el sentido del vehículo que pretende adelantar.'
+  descripcion: 'Modalidad prohibición: ''Queda prohibido adelantar'' (art. 87.1).
+    Supuesto: efectuar un adelantamiento. Condiciones: curvas/cambios de rasante de
+    visibilidad reducida, visibilidad insuficiente, pasos para peatones señalizados,
+    intersecciones con vías para ciclistas, pasos a nivel, intersecciones y proximidades,
+    túneles/tramos con señal S-5 y un solo carril. Excepciones (not): dos sentidos
+    delimitados sin invasión del contrario (a), glorieta (c.1.º), adelantamiento por
+    derecha art. 82.2 (c.2.º), calzada con prioridad y señal expresa (c.3.º), adelantamiento
+    a vehículos de dos ruedas (c.4.º). Consecuencia: no efectuar el adelantamiento.
+    Texto fuente: corpus/real/rd-1428-2003/disposiciones/a87-ap1.yaml.'
   formula:
     pred: efectuar_adelantamiento
     args:
@@ -54,51 +53,78 @@ supuesto:
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: curvas_o_cambios_de_rasante_de_visibilidad_reducida
-    args:
-    - via
+    descripcion: curvas o cambios de rasante de visibilidad reducida
+    formula:
+      pred: curvas_o_cambios_de_rasante_de_visibilidad_reducida
+      args:
+      - via
+    justificacion: a) En las curvas y cambios de rasante de visibilidad reducida (art.
+      87.1.a, párrafo 1)
 - descripcion: Condición 2
   formula:
-    pred: visibilidad_disponible_no_suficiente_para_efectuar_maniobra_o_desistir
-    args:
-    - vehiculo
-    - via
+    descripcion: visibilidad disponible no suficiente para efectuar la maniobra o
+      desistir
+    formula:
+      pred: visibilidad_disponible_no_suficiente_para_efectuar_maniobra_o_desistir
+      args:
+      - vehiculo
+      - via
+    justificacion: y, en general, en todo lugar o circunstancia en que la visibilidad
+      disponible no sea suficiente para poder efectuar la maniobra o desistir de ella
+      una vez iniciada (art. 87.1.a, párrafo 1)
 - descripcion: Condición 3
   formula:
-    pred: paso_para_peatones_senalizado
-    args:
-    - via
+    descripcion: paso para peatones señalizado
+    formula:
+      pred: paso_para_peatones_senalizado
+      args:
+      - via
+    justificacion: b) En los pasos para peatones señalizados como tales (art. 87.1.b)
 - descripcion: Condición 4
   formula:
-    pred: interseccion_con_vias_para_ciclistas
-    args:
-    - via
+    descripcion: intersección con vías para ciclistas
+    formula:
+      pred: interseccion_con_vias_para_ciclistas
+      args:
+      - via
+    justificacion: b) En las intersecciones con vías para ciclistas (art. 87.1.b)
 - descripcion: Condición 5
   formula:
-    pred: paso_a_nivel
-    args:
-    - via
+    descripcion: paso a nivel
+    formula:
+      pred: paso_a_nivel
+      args:
+      - via
+    justificacion: b) En los pasos a nivel, y en sus proximidades (art. 87.1.b)
 - descripcion: Condición 6
   formula:
-    pred: interseccion_o_sus_proximidades
-    args:
-    - via
+    descripcion: intersección y sus proximidades
+    formula:
+      pred: interseccion_o_sus_proximidades
+      args:
+      - via
+    justificacion: c) En las intersecciones y en sus proximidades (art. 87.1.c)
 - descripcion: Condición 7
   formula:
-    pred: tunel_o_paso_inferior_o_tramo_afectado_por_senal_tunel_S-5_con_un_solo_carril_sentido
-    args:
-    - via
+    descripcion: túnel, paso inferior o tramo afectado por señal Túnel (S-5) con un
+      solo carril
+    formula:
+      pred: tunel_o_paso_inferior_o_tramo_afectado_por_senal_tunel_S-5_con_un_solo_carril_sentido
+      args:
+      - via
+    justificacion: d) En los túneles, pasos inferiores y tramos de vía afectados por
+      la señal «Túnel» (S-5) en los que sólo se disponga de un carril para el sentido
+      de circulación del vehículo que pretende adelantar (art. 87.1.d)
 consecuencia:
-  descripcion: 'Apartado 1: queda prohibido adelantar en: a) curvas/cambios de rasante
-    de visibilidad reducida o lugares con visibilidad insuficiente (salvo que los
-    dos sentidos estén delimitados y se pueda sin invadir sentido contrario); también
-    prohíbe adelantar detrás de vehículo que realiza la misma maniobra si sus dimensiones
-    impiden visibilidad; b) pasos para peatones señalizados, intersecciones con vías
-    para ciclistas, pasos a nivel y proximidades; c) intersecciones y proximidades
-    (salvo glorieta, adelantamiento por derecha art. 82.2, calzada con prioridad en
-    intersección con señal expresa, o adelantamiento a vehículos de dos ruedas); d)
-    túneles/pasos inferiores/tramos con señal Túnel (S-5) con un solo carril para
-    el sentido del vehículo que pretende adelantar.'
+  descripcion: 'Modalidad prohibición: ''Queda prohibido adelantar'' (art. 87.1).
+    Supuesto: efectuar un adelantamiento. Condiciones: curvas/cambios de rasante de
+    visibilidad reducida, visibilidad insuficiente, pasos para peatones señalizados,
+    intersecciones con vías para ciclistas, pasos a nivel, intersecciones y proximidades,
+    túneles/tramos con señal S-5 y un solo carril. Excepciones (not): dos sentidos
+    delimitados sin invasión del contrario (a), glorieta (c.1.º), adelantamiento por
+    derecha art. 82.2 (c.2.º), calzada con prioridad y señal expresa (c.3.º), adelantamiento
+    a vehículos de dos ruedas (c.4.º). Consecuencia: no efectuar el adelantamiento.
+    Texto fuente: corpus/real/rd-1428-2003/disposiciones/a87-ap1.yaml.'
   accion: no_adelantar_en_situaciones_prohibidas
   formula:
     pred: no_efectuar_adelantamiento
@@ -110,39 +136,71 @@ excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    pred: dos_sentidos_circulacion_claramente_delimitados_y_maniobra_puede_efectuarse_sin_invadir_zona_sentido_contrario
-    args:
-    - via
+    id: EXC-A87-1
+    descripcion: dos sentidos de circulación claramente delimitados y maniobra sin
+      invadir sentido contrario
+    formula:
+      not:
+        pred: dos_sentidos_circulacion_claramente_delimitados_y_maniobra_puede_efectuarse_sin_invadir_zona_sentido_contrario
+        args:
+        - via
+    justificacion: a no ser que los dos sentidos de la circulación estén claramente
+      delimitados y la maniobra pueda efectuarse sin invadir la zona reservada al
+      sentido contrario (art. 87.1.a, párrafo 1)
   fuente: texto_original
 - id: EXC-002
   descripcion: Excepción 2
   formula:
-    pred: plaza_de_circulacion_giratoria_o_glorieta
-    args:
-    - via
+    id: EXC-A87-2
+    descripcion: plaza de circulación giratoria o glorieta
+    formula:
+      not:
+        pred: plaza_de_circulacion_giratoria_o_glorieta
+        args:
+        - via
+    justificacion: 'c) salvo cuando: 1.º Se trate de una plaza de circulación giratoria
+      o glorieta (art. 87.1.c.1.º)'
   fuente: texto_original
 - id: EXC-003
   descripcion: Excepción 3
   formula:
-    pred: adelantamiento_por_derecha_conforme_articulo_82_2
-    args:
-    - vehiculo
-    - otro_vehiculo
+    id: EXC-A87-3
+    descripcion: adelantamiento por la derecha conforme art. 82.2
+    formula:
+      not:
+        pred: adelantamiento_por_derecha_conforme_articulo_82_2
+        args:
+        - vehiculo
+        - otro_vehiculo
+    justificacion: 'c) salvo cuando: 2.º El adelantamiento deba efectuarse por la
+      derecha, según lo previsto en el artículo 82.2 (art. 87.1.c.2.º)'
   fuente: texto_original
 - id: EXC-004
   descripcion: Excepción 4
   formula:
-    pred: calzada_goya_prioridad_en_interseccion_con_senal_expresa
-    args:
-    - via
+    id: EXC-A87-4
+    descripcion: calzada con prioridad en la intersección con señal expresa
+    formula:
+      not:
+        pred: calzada_con_prioridad_en_interseccion_con_senal_expresa
+        args:
+        - via
+    justificacion: 'c) salvo cuando: 3.º La calzada en que se realice goce de prioridad
+      en la intersección y haya señal expresa que lo indique (art. 87.1.c.3.º)'
   fuente: texto_original
 - id: EXC-005
   descripcion: Excepción 5
   formula:
-    pred: adelantamiento_a_vehiculos_de_dos_ruedas
-    args:
-    - vehiculo
-    - otro_vehiculo
+    id: EXC-A87-5
+    descripcion: adelantamiento a vehículos de dos ruedas
+    formula:
+      not:
+        pred: adelantamiento_a_vehiculos_de_dos_ruedas
+        args:
+        - vehiculo
+        - otro_vehiculo
+    justificacion: 'c) salvo cuando: 4.º El adelantamiento se realice a vehículos
+      de dos ruedas (art. 87.1.c.4.º, artículo 36.3 del texto articulado)'
   fuente: texto_original
 relaciones: []
 habilitacion: null

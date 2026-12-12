@@ -1,0 +1,77 @@
+id: ES-RD-1428-2003:art-a143-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'ArtÃ­culo 143. Tipos de semÃ¡foros. 1. Los tipos de semÃ¡foros son:
+  a) SemÃ¡foros reservados para peatones. b) SemÃ¡foros circulares para vehÃ­culos.
+  c) SemÃ¡foros cuadrados para vehÃ­culos, o de carril. d) SemÃ¡foros reservados a
+  determinados vehÃ­culos.'
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Condición ''Los tipos de semáforos son: a) Semáforos reservados para
+    peatones. b) Semáforos circulares para vehículos. c) Semáforos cuadrados para
+    vehículos, o de carril. d) Semáforos reservados a determinados vehículos'' (texto_original
+    ap.1). ''o de carril'' en el inciso c) se modela como tipo alternativo dentro
+    del predicado es_semaforo_cuadrado_vehiculos_o_de_carril.'
+  formula:
+    pred: existe_semaforo
+    args: []
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: es_semaforo_reservado_peatones
+    args: []
+- descripcion: Condición 2
+  formula:
+    pred: es_semaforo_circular_vehiculos
+    args: []
+- descripcion: Condición 3
+  formula:
+    pred: es_semaforo_cuadrado_vehiculos_o_de_carril
+    args: []
+- descripcion: Condición 4
+  formula:
+    pred: es_semaforo_reservado_determinados_vehiculos
+    args: []
+consecuencia:
+  descripcion: 'Condición ''Los tipos de semáforos son: a) Semáforos reservados para
+    peatones. b) Semáforos circulares para vehículos. c) Semáforos cuadrados para
+    vehículos, o de carril. d) Semáforos reservados a determinados vehículos'' (texto_original
+    ap.1). ''o de carril'' en el inciso c) se modela como tipo alternativo dentro
+    del predicado es_semaforo_cuadrado_vehiculos_o_de_carril.'
+  accion: clasificar_tipos_semaforos
+  formula:
+    pred: clasificar_tipo_semaforo
+    args: []
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a143-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 143
+  hash_texto: sha256:pendiente

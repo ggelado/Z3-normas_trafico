@@ -1,0 +1,78 @@
+id: ES-RD-1428-2003:art-a145-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. Las señales de reglamentación colocadas al lado o en la vertical
+  de una señal que indique el nombre del poblado significan que la reglamentación
+  se aplica a todo el poblado, excepto si en este se indicara otra reglamentación
+  distinta mediante otras señales en ciertos tramos de la vía.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: Condición 'Las señales de reglamentación colocadas al lado o en la
+    vertical de una señal que indique el nombre del poblado significan que la reglamentación
+    se aplica a todo el poblado' (texto_original ap.3). Excepción 'excepto si en este
+    se indicara otra reglamentación distinta mediante otras señales en ciertos tramos
+    de la vía' modelada as not(existe_otra_reglamentación_distinta_ciertos_tramos)
+    (texto_original ap.3). Consecuencia 'la reglamentación se aplica a todo el poblado'
+    (texto_original ap.3).
+  formula:
+    pred: existe_senal_reglamentacion_lado_o_vertical_senal_nombre_poblado
+    args: []
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: reglamentación_se_aplica_a_todo_el_poblado
+    args: []
+consecuencia:
+  descripcion: Condición 'Las señales de reglamentación colocadas al lado o en la
+    vertical de una señal que indique el nombre del poblado significan que la reglamentación
+    se aplica a todo el poblado' (texto_original ap.3). Excepción 'excepto si en este
+    se indicara otra reglamentación distinta mediante otras señales en ciertos tramos
+    de la vía' modelada as not(existe_otra_reglamentación_distinta_ciertos_tramos)
+    (texto_original ap.3). Consecuencia 'la reglamentación se aplica a todo el poblado'
+    (texto_original ap.3).
+  accion: aplicar_reglamentación_poblado
+  formula:
+    pred: aplicar_reglamentación_a_todo_el_poblado
+    args: []
+modalidad: obligacion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: existe_otra_reglamentación_distinta_ciertos_tramos
+    args:
+    - poblado
+    - vía
+    negado: true
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a145-ap3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 145
+  hash_texto: sha256:pendiente

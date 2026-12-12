@@ -1,0 +1,99 @@
+id: ES-RD-1428-2003:art-a140-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: ArtÃ­culo 140. Obligaciones relativas a la seÃ±alizaciÃ³n. 3. Se prohÃ­be
+  modificar el contenido de las seÃ±ales o colocar sobre ellas o en sus inmediaciones
+  placas, carteles, marcas u otros objetos que puedan inducir a confusiÃ³n, reducir
+  su visibilidad o su eficacia, deslumbrar a los usuarios de la vÃ­a o distraer su
+  atenciÃ³n, sin perjuicio de las competencias de los titulares de las vÃ­as.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 3, primera parte: Â«Se prohÃ­be modificar el contenido de
+    las seÃ±ales o colocar sobre ellas o en sus inmediaciones placas, carteles, marcas
+    u otros objetos que puedan inducir a confusiÃ³n, reducir su visibilidad o su eficacia,
+    deslumbrar a los usuarios de la vÃ­a o distraer su atenciÃ³nÂ». Alternativa de
+    objeto: Â«placas, carteles, marcas u otros objetosÂ». Alternativa de ubicaciÃ³n:
+    Â«sobre ellasÂ» o Â«en sus inmediacionesÂ». Alternativa de efecto: Â«inducir a
+    confusiÃ³nÂ» o Â«reducir su visibilidad o su eficaciaÂ» o Â«deslumbrar a los usuariosÂ»
+    o Â«distraer su atenciÃ³nÂ». ExcepciÃ³n: Â«sin perjuicio de las competencias de
+    los titulares de las vÃ­asÂ». Segunda oraciÃ³n: facultad de Jefatura Central de
+    TrÃ¡fico o autoridad autonÃ³mica/local para alterar contenido de seÃ±ales del
+    art. 142.1 en todo momento, sin perjuicio de competencias de titulares de vÃ­as.
+    Sin valor numÃ©rico.'
+  formula:
+    pred: es_senal_vial
+    args:
+    - senal
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: puede_inducir_a_confusion_o_reducir_visibilidad_eficacia_o_deslumbrar_o_distraer
+    args:
+    - placa_o_cartel_o_marca_o_objeto
+    - senal
+- descripcion: Condición 2
+  formula:
+    pred: ubicacion_sobre_senal_o_inmediaciones
+    args:
+    - placa_o_cartel_o_marca_o_objeto
+    - senal
+consecuencia:
+  descripcion: 'Apartado 3, primera parte: Â«Se prohÃ­be modificar el contenido de
+    las seÃ±ales o colocar sobre ellas o en sus inmediaciones placas, carteles, marcas
+    u otros objetos que puedan inducir a confusiÃ³n, reducir su visibilidad o su eficacia,
+    deslumbrar a los usuarios de la vÃ­a o distraer su atenciÃ³nÂ». Alternativa de
+    objeto: Â«placas, carteles, marcas u otros objetosÂ». Alternativa de ubicaciÃ³n:
+    Â«sobre ellasÂ» o Â«en sus inmediacionesÂ». Alternativa de efecto: Â«inducir a
+    confusiÃ³nÂ» o Â«reducir su visibilidad o su eficaciaÂ» o Â«deslumbrar a los usuariosÂ»
+    o Â«distraer su atenciÃ³nÂ». ExcepciÃ³n: Â«sin perjuicio de las competencias de
+    los titulares de las vÃ­asÂ». Segunda oraciÃ³n: facultad de Jefatura Central de
+    TrÃ¡fico o autoridad autonÃ³mica/local para alterar contenido de seÃ±ales del
+    art. 142.1 en todo momento, sin perjuicio de competencias de titulares de vÃ­as.
+    Sin valor numÃ©rico.'
+  accion: no_modificar_contenido_senal
+  formula:
+    pred: no_debe_modificar_contenido_senal_o_colocar_objetos_confusos
+    args:
+    - persona
+    - senal
+modalidad: prohibicion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: competencia_de_titular_de_via
+    args:
+    - titular_de_la_via
+    efecto: no_se_aplica_prohibicion
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a140-ap3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 140
+  hash_texto: sha256:pendiente

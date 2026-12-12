@@ -27,13 +27,15 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: en tramo con adelantamiento prohibido, si hay vehículo
-    inmovilizado que ocupa el carril del sentido de la marcha (salvo que la inmovilización
-    sea por necesidades del tráfico), podrá ser rebasado aunque haya que ocupar la
-    parte reservada al sentido contrario, después de cerciorarse de que se puede hacer
-    sin peligro. Con idénticos requisitos se podrá adelantar a ciclistas, ciclos,
-    ciclomotores, VMP, peatones, animales, vehículos de tracción animal y vehículos
-    especiales agrícolas cuando por su velocidad puedan ser adelantados sin riesgo.'
+  descripcion: 'Modalidad permiso: ''podrá ser rebasado, aunque para ello haya de
+    ocupar la parte de la calzada reservada al sentido contrario'' (art. 88.2). Supuesto:
+    vehículo inmovilizado en tramo con adelantamiento prohibido ocupando carril del
+    sentido de la marcha. Condiciones: tramo con adelantamiento prohibido, ocupación
+    del carril, cerciorarse de maniobra sin peligro. Excepción (not): inmovilización
+    impuesta por necesidades del tráfico (''salvo que...''). Segunda frase del apartado:
+    idénticos requisitos para bicicletas, ciclos, ciclomotores, VMP, peatones, animales,
+    vehículos de tracción animal y vehículos especiales agrícolas y sus conjuntos
+    cuando por su velocidad puedan ser adelantados sin riesgo. Texto fuente: corpus/real/rd-1428-2003/disposiciones/a88-ap2.yaml.'
   formula:
     pred: vehiculo_inmovilizado_en_tramo_con_adelantamiento_prohibido
     args:
@@ -42,23 +44,44 @@ supuesto:
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: inmovilizacion_no_viene_impuesta_por_necesidades_del_trafico
-    args:
-    - vehiculo
+    descripcion: tramo de vía con adelantamiento prohibido
+    formula:
+      pred: tramo_con_adelantamiento_prohibido
+      args:
+      - via
+    justificacion: Cuando en un tramo de vía en el que esté prohibido el adelantamiento
+      (art. 88.2)
 - descripcion: Condición 2
   formula:
-    pred: se_cercio_de_que_puede_realizarse_la_maniobra_sin_peligro
-    args:
-    - conductor
-    - vehiculo
+    descripcion: vehículo inmovilizado que ocupa en todo o en parte el carril del
+      sentido de la marcha
+    formula:
+      pred: vehiculo_inmovilizado_ocupando_carril_sentido_marcha
+      args:
+      - vehiculo
+      - via
+    justificacion: se encuentre inmovilizado un vehículo que, en todo o en parte,
+      ocupe la calzada en el carril del sentido de la marcha (art. 88.2)
+- descripcion: Condición 3
+  formula:
+    descripcion: cerciorarse de que se puede realizar la maniobra sin peligro
+    formula:
+      pred: se_cercio_de_que_puede_realizarse_la_maniobra_sin_peligro
+      args:
+      - conductor
+      - vehiculo
+    justificacion: después de haberse cerciorado de que se puede realizar la maniobra
+      sin peligro (art. 88.2)
 consecuencia:
-  descripcion: 'Apartado 2: en tramo con adelantamiento prohibido, si hay vehículo
-    inmovilizado que ocupa el carril del sentido de la marcha (salvo que la inmovilización
-    sea por necesidades del tráfico), podrá ser rebasado aunque haya que ocupar la
-    parte reservada al sentido contrario, después de cerciorarse de que se puede hacer
-    sin peligro. Con idénticos requisitos se podrá adelantar a ciclistas, ciclos,
-    ciclomotores, VMP, peatones, animales, vehículos de tracción animal y vehículos
-    especiales agrícolas cuando por su velocidad puedan ser adelantados sin riesgo.'
+  descripcion: 'Modalidad permiso: ''podrá ser rebasado, aunque para ello haya de
+    ocupar la parte de la calzada reservada al sentido contrario'' (art. 88.2). Supuesto:
+    vehículo inmovilizado en tramo con adelantamiento prohibido ocupando carril del
+    sentido de la marcha. Condiciones: tramo con adelantamiento prohibido, ocupación
+    del carril, cerciorarse de maniobra sin peligro. Excepción (not): inmovilización
+    impuesta por necesidades del tráfico (''salvo que...''). Segunda frase del apartado:
+    idénticos requisitos para bicicletas, ciclos, ciclomotores, VMP, peatones, animales,
+    vehículos de tracción animal y vehículos especiales agrícolas y sus conjuntos
+    cuando por su velocidad puedan ser adelantados sin riesgo. Texto fuente: corpus/real/rd-1428-2003/disposiciones/a88-ap2.yaml.'
   accion: rebasar_vehiculo_inmovilizado_en_tramo_prohibido
   formula:
     pred: puede_ser_rebasado_ocupando_parte_reservada_sentido_contrario
@@ -66,7 +89,20 @@ consecuencia:
     - vehiculo
     - via
 modalidad: permiso
-excepciones: []
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    id: EXC-A88-2-1
+    descripcion: inmovilización impuesta por necesidades del tráfico
+    formula:
+      not:
+        pred: inmovilizacion_viene_impuesta_por_necesidades_del_trafico
+        args:
+        - vehiculo
+    justificacion: salvo que la inmovilización venga impuesta por necesidades del
+      tráfico (art. 88.2)
+  fuente: texto_original
 relaciones: []
 habilitacion: null
 calificacion: null

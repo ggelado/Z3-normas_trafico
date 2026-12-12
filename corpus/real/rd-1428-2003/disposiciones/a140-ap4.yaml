@@ -1,0 +1,72 @@
+id: ES-RD-1428-2003:art-a140-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: ArtÃ­culo 140. Obligaciones relativas a la seÃ±alizaciÃ³n. 4. La realizaciÃ³n
+  en la vÃ­a de obras sin autorizaciÃ³n correspondiente, asÃ­ como los supuestos de
+  retirada, ocultaciÃ³n, alteraciÃ³n o deterioro de la seÃ±alizaciÃ³n permanente u
+  ocasional tendrÃ¡n la consideraciÃ³n de infracciones muy graves, conforme se prevÃ©
+  en el artÃ­culo 77.n) del texto refundido.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 4, segunda parte: Â«La realizaciÃ³n en la vÃ­a de obras sin
+    autorizaciÃ³n correspondiente, asÃ­ como los supuestos de retirada, ocultaciÃ³n,
+    alteraciÃ³n o deterioro de la seÃ±alizaciÃ³n permanente u ocasional tendrÃ¡n la
+    consideraciÃ³n de infracciones muy graves, conforme se prevÃ© en el artÃ­culo
+    77.n) del texto refundidoÂ». Alternativa de supuesto: Â«obras sin autorizaciÃ³n
+    correspondienteÂ» o Â«retiradaÂ» u Â«ocultaciÃ³nÂ» u Â«alteraciÃ³nÂ» u Â«deterioro
+    de la seÃ±alizaciÃ³n permanente u ocasionalÂ». Referencia normativa: artÃ­culo
+    77.n) del texto refundido. Sin valor numÃ©rico. Sin excepciones.'
+  formula:
+    pred: es_realizacion_de_obras_sin_autorizacion_o_retirada_ocultacion_alteracion_deterioro_senalizacion
+    args:
+    - obras_o_senalizacion
+    - via
+condiciones: []
+consecuencia:
+  descripcion: 'Apartado 4, segunda parte: Â«La realizaciÃ³n en la vÃ­a de obras sin
+    autorizaciÃ³n correspondiente, asÃ­ como los supuestos de retirada, ocultaciÃ³n,
+    alteraciÃ³n o deterioro de la seÃ±alizaciÃ³n permanente u ocasional tendrÃ¡n la
+    consideraciÃ³n de infracciones muy graves, conforme se prevÃ© en el artÃ­culo
+    77.n) del texto refundidoÂ». Alternativa de supuesto: Â«obras sin autorizaciÃ³n
+    correspondienteÂ» o Â«retiradaÂ» u Â«ocultaciÃ³nÂ» u Â«alteraciÃ³nÂ» u Â«deterioro
+    de la seÃ±alizaciÃ³n permanente u ocasionalÂ». Referencia normativa: artÃ­culo
+    77.n) del texto refundido. Sin valor numÃ©rico. Sin excepciones.'
+  accion: calificar_infraccion_muy_grave
+  formula:
+    pred: consideracion_infraccion_muy_grave
+    args:
+    - obras_o_senalizacion
+    - articulo_77_n_texto_refundido
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a140-ap4-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 140
+  hash_texto: sha256:pendiente

@@ -1,0 +1,64 @@
+id: ES-RD-1428-2003:art-a91-ap2-m
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: letra
+texto_original: "Artículo 91. 2. m) Las paradas o estacionamientos que, sin estar incluidos en los párrafos anteriores, constituyan un peligro u obstaculicen gravemente el tráfico de peatones, vehículos o animales."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "Apartado 2 letra m): paradas o estacionamientos no incluidos en letras anteriores que constituyan peligro u obstaculicen gravemente"
+  formula:
+    pred: parada_o_estacionamiento_no_incluido_en_letras_anteriores
+    args: [vehiculo, via]
+condiciones:
+  - descripcion: "no esté incluido en los párrafos anteriores (a a l)"
+    formula:
+      pred: not
+        args:
+          - pred: incluido_en_supuestos_anteriores_apartado_2
+            args: [vehiculo, via]
+  - descripcion: "constituyan un peligro u obstaculicen gravemente el tráfico de peatones, vehículos o animales"
+    formula:
+      or:
+        - pred: constituye_peligro_para_trafico_peatones_vehiculos_animales
+          args: [vehiculo, via]
+        - pred: obstaculiza_gravemente_trafico_peatones_vehiculos_animales
+          args: [vehiculo, via]
+consecuencia:
+  descripcion: "Apartado 2 letra m): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
+  accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente
+  formula:
+    pred: lugar_peligroso_o_obstaculiza_gravemente_circulacion
+    args: [vehiculo, via]
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-art-a91-ap2-m-001
+    descripcion: "Formalización por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "artículo 91, apartado 2, letra m)"
+  hash_texto: "pendiente"
