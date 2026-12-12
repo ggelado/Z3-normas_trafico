@@ -53,10 +53,13 @@ Antes de terminar un cambio, comprueba:
 
 ```bash
 # JSON
-python -c "import json; json.load(open('docs/esquema/disposicion.schema.json', encoding='utf-8'))"
+python -c "import json; [json.load(open(p, encoding='utf-8')) for p in ['docs/esquema/norma.schema.json','docs/esquema/disposicion.schema.json','docs/esquema/infraccion.schema.json']]"
 
 # YAML
-python -c "import yaml; list(yaml.safe_load_all(open('docs/plantillas/plantilla-disposicion.yaml', encoding='utf-8')))"
+python -c "import yaml; [list(yaml.safe_load_all(open(p, encoding='utf-8'))) for p in ['docs/plantillas/plantilla-norma.yaml','docs/plantillas/plantilla-disposicion.yaml','docs/plantillas/plantilla-infraccion.yaml']]"
+
+# Validación de ejemplos contra esquema (jsonschema)
+python -c "import json,yaml,jsonschema; pares=[('norma','norma'),('disposicion','disposicion'),('infraccion','infraccion')]; [jsonschema.validate(d, json.load(open(f'docs/esquema/{s}.schema.json', encoding='utf-8'))) for s,_ in pares for d in yaml.safe_load_all(open(f'docs/plantillas/ejemplo-{s}.yaml', encoding='utf-8')) if d]"
 
 # Enlaces relativos (script local o herramienta equivalente)
 ```
