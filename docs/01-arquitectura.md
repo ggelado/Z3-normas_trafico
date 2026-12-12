@@ -38,7 +38,9 @@ Las versiones exactas se fijan en la Etapa 1 y se registran en el informe de rep
 ```mermaid
 flowchart LR
     BOE["Textos oficiales<br/>aportados por el usuario"] --> C["Capa de corpus<br/>normas + ARCI + versiones"]
+    C --> REG["Registro normativo<br/>rango, competencia, reservas"]
     C --> M["Capa de modelo<br/>disposiciones, infracciones, relaciones"]
+    REG --> M
     M --> F["Capa formal<br/>traducción a Z3 + validaciones"]
     F --> E["Capa de motores<br/>A–F · G–I · T"]
     E --> O["Orquestación<br/>análisis global"]
@@ -51,6 +53,7 @@ flowchart LR
 | Capa | Responsabilidad | No debe hacer |
 |---|---|---|
 | `corpus` | Recibir, parsear, normalizar, versionar normas y ARCI | Interpretar ni formalizar |
+| `registro` | Catalogar rango, competencia, reservas, habilitaciones y relaciones | Declarar nulidad ni sustituir la interpretación |
 | `modelo` | Validar disposiciones, infracciones, vocabulario y relaciones | Invocar Z3 |
 | `formal` | Traducir disposiciones a fórmulas, declarar axiomas y restricciones temporales | Decidir validez jurídica |
 | `motores` | Formular consultas y clasificar resultados (A–F, G–I, T) | Redactar conclusiones jurídicas |
@@ -99,6 +102,9 @@ z3-rgc/
 │   ├── disposiciones/       # un YAML por disposición o bloque
 │   ├── infracciones/        # códigos ARCI vinculados a preceptos
 │   └── propuestas/          # salidas de IA pendientes de revisión
+├── registro/                # fichas de normas, competencias y relaciones
+│   ├── normas/
+│   └── relaciones/
 ├── src/auditoria/
 │   ├── corpus/
 │   ├── modelo/

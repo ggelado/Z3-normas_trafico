@@ -13,12 +13,14 @@ Este repositorio construye un **sistema de auditoría lógica y jurídica de la 
 
 1. [`docs/10-objetivo-principal-y-prioridades.md`](docs/10-objetivo-principal-y-prioridades.md) — documento rector: finalidad, prioridades y jerarquía.
 2. [`docs/11-adenda-1-corpus-ampliado.md`](docs/11-adenda-1-corpus-ampliado.md) — corpus ampliado, módulos G–I, ARCI y temporalidad.
-3. [`docs/00-vision-y-alcance.md`](docs/00-vision-y-alcance.md) — alcance y límites.
-4. [`docs/01-arquitectura.md`](docs/01-arquitectura.md) — capas, stack y estructura.
-5. [`docs/03-modelo-formal.md`](docs/03-modelo-formal.md) — representación de disposiciones e infracciones.
-6. [`docs/04-motores-de-verificacion.md`](docs/04-motores-de-verificacion.md) — qué se comprueba y cómo.
-7. [`docs/07-plan-de-ejecucion.md`](docs/07-plan-de-ejecucion.md) — orden de construcción y puertas.
-8. [`docs/06-rigor-y-trazabilidad.md`](docs/06-rigor-y-trazabilidad.md) y [`docs/09-instrucciones-agente.md`](docs/09-instrucciones-agente.md) — reglas de trabajo.
+3. [`docs/12-registro-jerarquia-rango-competencia.md`](docs/12-registro-jerarquia-rango-competencia.md) — registro de rango y competencia.
+4. [`docs/13-jerarquia-normativa-espanola.md`](docs/13-jerarquia-normativa-espanola.md) — fundamentos de jerarquía.
+5. [`docs/00-vision-y-alcance.md`](docs/00-vision-y-alcance.md) — alcance y límites.
+6. [`docs/01-arquitectura.md`](docs/01-arquitectura.md) — capas, stack y estructura.
+7. [`docs/03-modelo-formal.md`](docs/03-modelo-formal.md) — representación de disposiciones e infracciones.
+8. [`docs/04-motores-de-verificacion.md`](docs/04-motores-de-verificacion.md) — qué se comprueba y cómo.
+9. [`docs/07-plan-de-ejecucion.md`](docs/07-plan-de-ejecucion.md) — orden de construcción y puertas.
+10. [`docs/06-rigor-y-trazabilidad.md`](docs/06-rigor-y-trazabilidad.md) y [`docs/09-instrucciones-agente.md`](docs/09-instrucciones-agente.md) — reglas de trabajo.
 
 ## 3. Invariantes que no se negocian
 

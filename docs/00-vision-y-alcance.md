@@ -64,6 +64,7 @@ Cada hallazgo debe poder recorrerse en los cinco sentidos: del resultado a la f�
 | ¿Qué se deriva necesariamente de qué? | D · Implicaciones | Grafo individual y colectivo |
 | ¿Qué supuestos quedan sin regular? | E · Cobertura | Lagunas del modelo vs. posibles lagunas jurídicas |
 | ¿Hay tensiones ley/reglamento, especialidad o habilitación? | F · Jerarquía | Conflictos, desarrollo, exceso, restricción |
+| ¿Qué rango, competencia y límites tiene cada norma? | R · Registro | Ficha, mapas, reservas, alertas `J1`–`J6` |
 | ¿Cada infracción tiene tipificación, calificación y sanción coherentes? | G · Infracciones y ARCI | Discrepancias de tipificación, sanción, puntos, código |
 | ¿El procedimiento respeta competencia, plazos y garantías? | H · Procedimiento | Incompatibilidades y alertas por fase |
 | ¿Los requisitos de conductores y autorizaciones son coherentes? | I · Conductores | Incompatibilidades y condiciones |
@@ -74,6 +75,7 @@ Cada hallazgo debe poder recorrerse en los cinco sentidos: del resultado a la f�
 ### Dentro del alcance
 
 - **Corpus:** RDL 6/2015, RD 1428/2003, Ley 39/2015, RD 320/1994, RD 818/2009 y fichero ARCI, en sus versiones consolidadas e históricas relevantes.
+- **Registro normativo:** ficha de rango, naturaleza, competencia, reservas y habilitaciones de cada norma.
 - Estructura completa: artículos, apartados, letras, disposiciones adicionales, transitorias, derogatorias y finales.
 - Referencias cruzadas entre disposiciones y entre normas.
 - Relaciones explícitas de desarrollo, complemento, supletoriedad, especialidad, temporalidad y correspondencia ARCI.
@@ -142,6 +144,8 @@ Los umbrales son objetivos de ingeniería, no garantías jurídicas.
 
 - [10 · Objetivo principal](./10-objetivo-principal-y-prioridades.md): finalidad y prioridades.
 - [11 · Adenda 1](./11-adenda-1-corpus-ampliado.md): corpus y módulos sancionadores.
+- [12 · Registro normativo](./12-registro-jerarquia-rango-competencia.md): rango, competencia y límites.
+- [13 · Jerarquía normativa](./13-jerarquia-normativa-espanola.md): fundamentos.
 - [01 · Arquitectura](./01-arquitectura.md)
 - [03 · Modelo formal](./03-modelo-formal.md)
 - [04 · Motores](./04-motores-de-verificacion.md)

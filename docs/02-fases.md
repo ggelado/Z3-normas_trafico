@@ -96,7 +96,8 @@ flowchart LR
 **Tareas**
 
 1. Incorporar rangos legal y reglamentario.
-2. Modelar desarrollo, habilitación, complemento y supletoriedad.
+2. Construir el **registro R** de cada norma: ficha, rango, competencia, reservas y habilitaciones ([12](./12-registro-jerarquia-rango-competencia.md)).
+3. Modelar desarrollo, habilitación, complemento y supletoriedad.
 3. Modelar especialidad y temporalidad.
 4. Registrar derogaciones, remisiones y excepciones.
 5. Definir relaciones de prevalencia y sus límites.
@@ -128,6 +129,7 @@ flowchart LR
 |---|---|
 | A · Consistencia | Contradicciones e incompatibilidades, taxonomía `C1`–`C5` |
 | F · Jerarquía | Rango, desarrollo, habilitación, especialidad, prevalencia |
+| R · Registro | Ficha, competencia, reservas, habilitaciones, alertas `J1`–`J6` |
 | T · Temporalidad | Versiones, vigencia, remisiones desactualizadas |
 
 ### Prioridad 2 · Depuración

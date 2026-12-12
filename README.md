@@ -71,6 +71,8 @@ El conjunto permite estudiar desarrollo reglamentario, habilitación legal, supl
 | [09 · Instrucciones al agente](./docs/09-instrucciones-agente.md) | Reglas operativas para la IA desarrolladora |
 | [10 · Objetivo principal](./docs/10-objetivo-principal-y-prioridades.md) | **Documento rector:** finalidad, prioridades y jerarquía desde el inicio |
 | [11 · Adenda 1](./docs/11-adenda-1-corpus-ampliado.md) | Corpus ampliado, módulos G–I, ARCI y temporalidad |
+| [12 · Registro normativo](./docs/12-registro-jerarquia-rango-competencia.md) | Módulo R: rango, competencia, reservas y habilitaciones |
+| [13 · Jerarquía normativa](./docs/13-jerarquia-normativa-espanola.md) | Fundamentos, categorías y advertencias |
 | [ADR](./docs/adr/README.md) | Decisiones de arquitectura propuestas y su motivación |
 | [Plantillas](./docs/plantillas/) | Plantilla de disposición, infracción e informe |
 | [Esquemas](./docs/esquema/) | JSON Schema en borrador de disposición e infracción |
@@ -79,11 +81,12 @@ El conjunto permite estudiar desarrollo reglamentario, habilitación legal, supl
 
 1. `10` para entender la finalidad, las prioridades y la regla de jerarquía.
 2. `11` para conocer el corpus ampliado y los módulos sancionadores.
-3. `00` para entender qué se busca y qué queda fuera.
-4. `01` y `03` para entender cómo se representa una norma y una infracción.
-5. `04` para entender qué se comprueba exactamente.
-6. `07` para saber en qué orden se construye.
-7. `06` y `09` antes de escribir código.
+3. `12` y `13` para el registro normativo y los fundamentos de jerarquía.
+4. `00` para entender qué se busca y qué queda fuera.
+5. `01` y `03` para entender cómo se representa una norma y una infracción.
+6. `04` para entender qué se comprueba exactamente.
+7. `07` para saber en qué orden se construye.
+8. `06` y `09` antes de escribir código.
 
 ## Estructura prevista del repositorio
 
