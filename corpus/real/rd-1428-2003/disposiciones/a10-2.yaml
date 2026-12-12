@@ -30,32 +30,26 @@ supuesto:
   descripcion: 'Anexo II, Art. 10: La organización dispondrá de la presencia obligatoria,
     como mínimo, de una ambulancia y un médico.'
   formula:
-    pred: organizacion_prueba_deportiva_proporciona_servicios_sanitarios
+    pred: es_vehiculo
     args:
-    - organizacion
-    - evento
+    - vehiculo
 condiciones:
-- descripcion: Presencia obligatoria de al menos una ambulancia y un médico para la
-    asistencia de todos los participantes.
+- descripcion: Condición 1
   formula:
-    pred: ambulancia_y_medico_presentes
-    args:
-    - evento
-- descripcion: Si la participación supera los 750 deportistas, mínimo dos médicos,
-    dos socorristas y dos ambulancias, más una ambulancia y un médico por cada fracción
-    suplementaria de 1.000 participantes.
-  formula:
-    pred: participacion_supera_750_deportistas
-    args:
-    - evento
+    descripcion: Presencia obligatoria de al menos una ambulancia y un médico
+    formula:
+      pred: tiene_permiso_conducir
+      args:
+      - conductor
 consecuencia:
   descripcion: 'Anexo II, Art. 10: La organización dispondrá de la presencia obligatoria,
     como mínimo, de una ambulancia y un médico.'
-  accion: proporcionar_servicios_sanitarios_prueba_deportiva
+  accion: proporcionar_servicios_sanitarios
   formula:
-    pred: servicios_sanitarios_adecuados
+    pred: circula_por
     args:
-    - evento
+    - vehiculo
+    - via
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -65,13 +59,12 @@ sancion: null
 perdida_puntos: null
 hipotesis:
 - id: H-RD1428-a10-2-001
-  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
-    jurídica humana.
+  descripcion: Formalización por IA pendiente de validación humana
   estado: propuesta
 estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
   fecha_consulta: '2026-12-12'
-  fragmento: a10-2.yaml
+  fragmento: a10-2
   hash_texto: sha256:9ea7af9b4eb70c8311e4dcab3c32ebfe58e0c185a3f5dc10f59f00b94b8b2cae

@@ -1,0 +1,113 @@
+id: RGC-art-48-ap1-c2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'c) Para vehículos especiales y conjuntos de vehículos, también especiales, aunque sólo
+  tenga tal naturaleza uno de los que integran el conjunto:
+
+  2.º Los restantes vehículos especiales: 40 kilómetros por hora, salvo cuando puedan desarrollar una
+  velocidad superior a los 60 kilómetros por hora en llano con arreglo a sus características, y cumplan
+  las condiciones que se señalan en las normas reguladoras de los vehículos; en tal caso, la velocidad
+  máxima será de 70 kilómetros por hora.'
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2018-18002
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: 'Restantes vehículos especiales: 40 km/h, o 70 km/h si pueden superar 60 km/h en llano
+    y cumplen las condiciones'
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - not:
+        pred: esta_en_poblado
+        args:
+        - via
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_especial
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - conjunto_vehiculos
+    - pred: tiene_senalizacion_frenado
+      args:
+      - v
+    - not:
+        pred: tiene_remolque
+        args:
+        - v
+    - not:
+        pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - motocultor
+condiciones: []
+consecuencia:
+  descripcion: 'Restantes vehículos especiales: 40 km/h, o 70 km/h si pueden superar 60 km/h en llano
+    y cumplen las condiciones'
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      valor: 40
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: 'Puede desarrollar más de 60 km/h en llano y cumple las condiciones reguladoras: el límite
+    pasa a 70 km/h'
+  formula:
+    and:
+    - cmp:
+        fn: velocidad_posible_en_llano
+        args:
+        - v
+        op: '>'
+        valor: 60
+    - pred: cumple_condiciones_vehiculo_especial
+      args:
+      - v
+  fuente: Artículo 48. Velocidades máximas en vías fuera de poblado.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-48-ap1-c2-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-12'
+  fragmento: Artículo 48. Velocidades máximas en vías fuera de poblado. · párrafos [7, 9]
+  hash_texto: sha256:48a921e1038c4890f38212bb6a38b6c81d93b210f16181cf4f82b7c1211c05f0

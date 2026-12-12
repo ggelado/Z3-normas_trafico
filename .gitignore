@@ -27,4 +27,8 @@ Thumbs.db
 # CodeQL
 .codeql/
 codeql-db/
+codeql-python-db/
+codeql-actions-db/
 codeql-results.sarif
+codeql-python-results.sarif
+codeql-actions-results.sarif

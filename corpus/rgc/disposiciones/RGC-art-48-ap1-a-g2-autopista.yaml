@@ -1,0 +1,134 @@
+id: RGC-art-48-ap1-a-g2-autopista
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. Las velocidades máximas que no deberán ser rebasadas, salvo en los supuestos previstos
+  en el artículo 51, son las siguientes:
+
+  a)
+
+  [TABLA]  | Turismos, motocicletas, autocaravanas de masa máxima autorizada igual o inferior a 3.500
+  kg, Pick-up | Camiones, tractocamiones, furgonetas, autocaravanas de masa máxima autorizada superior
+  a 3.500 kg, vehículos articulados, automóviles con remolque y resto de vehículos | Autobuses, vehículos
+  derivados de turismo y vehículos mixtos adaptables
+
+  Autopista y autovía | 120 | 90 | 100
+
+  Convencional | 90 | 80 | 90'
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2018-18002
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: 'Camiones y resto de vehículos: 90 km/h en autopista y autovía'
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - not:
+        pred: esta_en_poblado
+        args:
+        - via
+    - or:
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autopista
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autovia
+    - not:
+        or:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - turismo
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - motocicleta
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - pick_up
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - autobus
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - vehiculo_derivado_turismo
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - vehiculo_mixto_adaptable
+        - and:
+          - pred: tiene_tipo_vehiculo
+            args:
+            - v
+            - autocaravana
+          - cmp:
+              fn: masa_maxima_autorizada
+              args:
+              - v
+              op: <=
+              valor: 3500
+condiciones: []
+consecuencia:
+  descripcion: 'Camiones y resto de vehículos: 90 km/h en autopista y autovía'
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      valor: 90
+modalidad: obligacion
+excepciones: []
+relaciones:
+- tipo: excepcion_de
+  destino: RGC-art-51
+  nota: el art. 51 permite rebasar estos límites en adelantamientos
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-48-ap1-a-g2-autopista-01
+  descripcion: '«resto de vehículos» = todo vehículo que no está en el grupo 1 ni en el grupo 3. Los vehículos
+    con límite propio (letras c, e, h) quedan además sujetos a su regla: es especialidad, no contradicción.'
+  estado: propuesta
+- id: H-art-48-ap1-a-g2-autopista-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-12'
+  fragmento: Artículo 48. Velocidades máximas en vías fuera de poblado. · párrafos [0, 1, 2]
+  hash_texto: sha256:8260ff8a1c48319bbe089023659d65d96ab09e949f5e01c85e7429f87584bac4

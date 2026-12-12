@@ -26,29 +26,48 @@ sujeto:
 - rol: conductor
   descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: 'Art. 14 bis: La organización del evento comunicará el inicio y fin
-    efectivo del uso excepcional de la vía.'
+  descripcion: 'Artículo 14 bis: ''La organización del evento será responsable de
+    comunicar... el inicio y fin efectivo del uso excepcional de la vía, a la autoridad
+    responsable de la gestión del Punto de Acceso Nacional... por los medios electrónicos
+    que el órgano competente... haga constar en la autorización.'' Supuesto: organizacion_responsable_evento(organizacion,
+    evento). Condiciones: uso_excepcional_via(evento, via) y medios_electronicos_autorizados(organo_competente,
+    via). Consecuencia: comunica_inicio(organizacion, autoridad_punto_acceso, evento)
+    (análogamente comunica_fin). Predicados atómicos: organizacion_responsable_evento,
+    uso_excepcional_via, medios_electronicos_autorizados, comunica_inicio.'
   formula:
-    pred: organizacion_evento_comunica_inicio_fin
+    pred: organizacion_responsable_evento
     args:
     - organizacion
-    - autoridad_traffic
-    - via
+    - evento
 condiciones:
-- descripcion: La organización es responsable de comunicar por medios electrónicos.
+- descripcion: Condición 1
   formula:
-    pred: organizacion_responsable_comunicacion
+    pred: uso_excepcional_via
     args:
-    - organizacion
+    - evento
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: medios_electronicos_autorizados
+    args:
+    - organo_competente
+    - via
 consecuencia:
-  descripcion: 'Art. 14 bis: La organización del evento comunicará el inicio y fin
-    efectivo del uso excepcional de la vía.'
+  descripcion: 'Artículo 14 bis: ''La organización del evento será responsable de
+    comunicar... el inicio y fin efectivo del uso excepcional de la vía, a la autoridad
+    responsable de la gestión del Punto de Acceso Nacional... por los medios electrónicos
+    que el órgano competente... haga constar en la autorización.'' Supuesto: organizacion_responsable_evento(organizacion,
+    evento). Condiciones: uso_excepcional_via(evento, via) y medios_electronicos_autorizados(organo_competente,
+    via). Consecuencia: comunica_inicio(organizacion, autoridad_punto_acceso, evento)
+    (análogamente comunica_fin). Predicados atómicos: organizacion_responsable_evento,
+    uso_excepcional_via, medios_electronicos_autorizados, comunica_inicio.'
   accion: enviar_comunicacion_inicio_fin_uso_excepcional_via
   formula:
-    pred: comunicacion_enviada_a_autoridad_punto_acceso
+    pred: comunica_inicio
     args:
     - organizacion
-    - autoridad_traffic
+    - autoridad_punto_acceso
+    - evento
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -57,14 +76,13 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-- id: H-RD1428-a1-3-001
-  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
-    jurídica humana.
+- id: H-RD1428-art-a1-3-001
+  descripcion: Formalización por IA pendiente de validación humana
   estado: propuesta
 estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
   fecha_consulta: '2026-12-12'
-  fragmento: a1-3.yaml
+  fragmento: art-a1-3
   hash_texto: sha256:a9be8ac33556ed4a857863081f107968c715541a4cf2adba1f225628ab94e31f

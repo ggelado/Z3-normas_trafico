@@ -1,0 +1,105 @@
+id: RGC-art-48-ap1-g
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: g) Los vehículos a los que, por razones de ensayo o experimentación, les haya sido concedido
+  un permiso especial para ensayos podrán rebasar las velocidades establecidas como máximas en 30 kilómetros
+  por hora, pero sólo dentro del itinerario fijado y en ningún caso cuando circulen por vías urbanas,
+  travesías o por tramos en los que exista señalización específica que limite la velocidad.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2018-18002
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Vehículos de ensayo pueden rebasar en 30 km/h los máximos, solo en el itinerario fijado
+    y no en vía urbana, travesía o tramo con límite señalizado
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: tiene_permiso_ensayo
+      args:
+      - v
+    - pred: circula_por_itinerario_fijado
+      args:
+      - v
+condiciones: []
+consecuencia:
+  descripcion: Vehículos de ensayo pueden rebasar en 30 km/h los máximos, solo en el itinerario fijado
+    y no en vía urbana, travesía o tramo con límite señalizado
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      contra:
+        fn: limite_velocidad_general
+        args:
+        - v
+      mas: 30
+modalidad: permiso
+excepciones:
+- id: e1
+  descripcion: Vías urbanas o travesías
+  formula:
+    or:
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - via_urbana
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - travesia
+  fuente: Artículo 48. Velocidades máximas en vías fuera de poblado.
+- id: e2
+  descripcion: Tramo con señalización específica que limita la velocidad
+  formula:
+    pred: hay_senal
+    args:
+    - via
+    - r_301
+  fuente: Artículo 48. Velocidades máximas en vías fuera de poblado.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-48-ap1-g-01
+  descripcion: «Señalización específica que limita la velocidad» se aproxima con la señal R-301 (limitación
+    de velocidad máxima) en el tramo.
+  estado: propuesta
+- id: H-art-48-ap1-g-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-12'
+  fragmento: Artículo 48. Velocidades máximas en vías fuera de poblado. · párrafos [13]
+  hash_texto: sha256:4189d207f349583cfdc84f7df21145941a99b3e6e259774a838d2e0193558fcf

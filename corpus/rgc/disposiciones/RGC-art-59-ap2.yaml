@@ -1,0 +1,84 @@
+id: RGC-art-59-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Todo conductor que tenga detenido su vehículo en una intersección regulada por semáforo
+  y su situación constituya obstáculo para la circulación deberá salir de aquélla sin esperar a que se
+  permita la circulación en la dirección que se propone tomar, siempre que al hacerlo no entorpezca la
+  marcha de los demás usuarios que avancen en el sentido permitido (artículo 24.3 del texto articulado).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Obligación de salir de la intersección regulada por semáforo si se es obstáculo, sin esperar
+    al verde, salvo que se entorpezca a quien circula en sentido permitido
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: esta_detenido
+      args:
+      - v
+    - pred: esta_en
+      args:
+      - v
+      - i
+    - pred: es_obstaculo_para_circulacion
+      args:
+      - v
+      - i
+condiciones: []
+consecuencia:
+  descripcion: Obligación de salir de la intersección regulada por semáforo si se es obstáculo, sin esperar
+    al verde, salvo que se entorpezca a quien circula en sentido permitido
+  accion: salir_de
+  formula:
+    pred: salir_de
+    args:
+    - c
+    - i
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: Al salir entorpecería la marcha de usuarios que avanzan en el sentido permitido
+  formula:
+    pred: existe_peligro
+    args:
+    - v
+  fuente: Artículo 59. Intersecciones.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-59-ap2-01
+  descripcion: '«Entorpecer la marcha de los demás usuarios» se aproxima con existe_peligro(v). Es una
+    aproximación a revisar: conviene un predicado propio ''entorpece_marcha_de_usuarios'' en extensión.'
+  estado: propuesta
+- id: H-art-59-ap2-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-12'
+  fragmento: Artículo 59. Intersecciones. · párrafos [1]
+  hash_texto: sha256:0fba3fa7fd65f9c74cb5942dfdbee18196938984378d518bd6a5a78c473b3242

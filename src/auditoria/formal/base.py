@@ -102,6 +102,8 @@ def accion_de(disposicion: Disposicion) -> Accion | None:
         formula = consecuencia.formula
         if formula.pred is not None:
             return Accion(disposicion.modalidad, formula.pred)
+        if formula.cmp is not None:
+            return Accion(disposicion.modalidad, f"cmp:{formula.cmp.fn}")
         return Accion(disposicion.modalidad, "formula:compuesta")
     return None
 
@@ -124,6 +126,27 @@ def formula_a_z3(formula: Formula, atomos: dict[str, z3.BoolRef]) -> z3.BoolRef:
         return z3.Or([formula_a_z3(f, atomos) for f in formula.or_])
     if formula.not_ is not None:
         return z3.Not(formula_a_z3(formula.not_, atomos))
+    if formula.cmp is not None:
+        c = formula.cmp
+
+        def _num(fn: str, args: list[object]) -> z3.ArithRef:
+            return z3.Real(f"num_{fn}({','.join(str(a) for a in args)})")
+
+        izq = _num(c.fn, c.args)
+        der = (
+            _num(c.contra["fn"], c.contra.get("args", [])) + c.mas
+            if c.contra is not None
+            else z3.RealVal(c.valor)
+        )
+        ops = {
+            "<": izq < der,
+            "<=": izq <= der,
+            ">": izq > der,
+            ">=": izq >= der,
+            "==": izq == der,
+            "!=": izq != der,
+        }
+        return ops[c.op]
     raise ErrorDeFormalizacion("Fórmula sin operador")
 
 

@@ -1,696 +1,814 @@
-# Base común de predicados para formalizaciones Z3 del RD 1428/2003
+# Base común de predicados atómicos para formalizaciones Z3 del Reglamento General de Circulación
 
-Este documento es el vocabulario único de predicados lógicos usados en las formalizaciones
-de disposiciones del Reglamento General de Circulación. Su propósito es garantizar que un
-mismo concepto fáctico o jurídico se represente siempre con el mismo predicado y los mismos
-argumentos, de modo que el motor Z3 pueda detectar contradicciones entre disposiciones.
+Este documento es el vocabulario ÚNICO de predicados lógicos atómicos. Está diseñado para ser reutilizable en CUALQUIER ley de tráfico, no solo el RD 1428/2003.
 
-Cada predicado tiene:
-- `pred`: nombre del predicado (úsalo exactamente así en todas las fórmulas)
-- `descripcion`: significado jurídico/fáctico
-- `args`: lista de argumentos con `nombre`, `tipo` y `descripcion`
-- `numerico`: true si al menos un argumento es un número (entero o decimal) para comparación
-- `dominio`: artículos del RD 1428/2003 donde se usa (indicativo, se amplía con cada formalización)
+## REGLA DE ATOMICIDAD (OBLIGATORIA)
 
-Cuando necesites un predicado nuevo, agrégalo a este archivo y documenta su significado.
-No reutilices un predicado para un significado distinto, y no inventes un nombre nuevo si
-ya existe uno que capture el mismo concepto.
+Cada predicado expresa UN SOLO HECHO ATÓMICO. Nunca combinar múltiples conceptos.
+
+| ❌ MAL (no atómico) | ✅ BIEN (atómico) |
+|---------------------|-------------------|
+| `circula_por_izquierda_sin_peligro` | `circula_por(v, via, derecha)` + `sin_peligro(v, via)` |
+| `tiene_velocidad_superior_40_kmh` | `tiene_velocidad(v, 40)` + `es_limite_40(via)` |
+| `participante_comunica_inicio_fin` | `es_participante(p, e)` + `comunica_inicio(p)` + `comunica_fin(p)` |
+| `conductor_no_penetrar_interseccion_si_quedar_detenido_obstruir` | `conductor_está_en(interseccion)` + `quedaría_detenido(conductor)` + `obstruiría_circulacion_transversal(via)` |
 
 predicados:
-  - pred: velocidad_vehiculo
-    descripcion: Velocidad a la que circula un vehículo en una vía concreta
+
+# ============================================================
+# 1. ENTIDADES BÁSICAS (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: es_vehiculo
+  descripcion: Un elemento es un vehículo
+  args:
+    - { nombre: elemento, tipo: constante, descripcion: identificador del elemento }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_conductor
+  descripcion: Un elemento es un conductor
+  args:
+    - { nombre: elemento, tipo: constante, descripcion: identificador del elemento }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_peatón
+  descripcion: Un elemento es un peatón
+  args:
+    - { nombre: elemento, tipo: constante, descripcion: identificador del elemento }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_ciclista
+  descripcion: Un elemento es un ciclista
+  args:
+    - { nombre: elemento, tipo: constante, descripcion: identificador del elemento }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_via
+  descripcion: Un elemento es una vía
+  args:
+    - { nombre: elemento, tipo: constante, descripcion: identificador del elemento }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_vehiculo_prioritario
+  descripcion: Un vehículo es prioritario (policía, bomberos, ambulancia, etc.)
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 2. ATRIBUTOS NUMÉRICOS (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: tiene_velocidad
+  descripcion: Un vehículo tiene una velocidad en km/h
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: kmh, tipo: numerico, descripcion: velocidad en km/h }
+  numerico: true
+  dominio: [universal]
+
+- pred: tiene_edad
+  descripcion: Una persona tiene una edad en años
+  args:
+    - { nombre: persona, tipo: constante, descripcion: identificador de la persona }
+    - { nombre: anos, tipo: numerico, descripcion: edad en años }
+  numerico: true
+  dominio: [universal]
+
+- pred: tiene_masa
+  descripcion: Un vehículo tiene una masa en kg
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: kg, tipo: numerico, descripcion: masa en kg }
+  numerico: true
+  dominio: [universal]
+
+- pred: tiene_distancia
+  descripcion: Dos elementos tienen una distancia entre sí en metros
+  args:
+    - { nombre: e1, tipo: constante, descripcion: identificador del elemento 1 }
+    - { nombre: e2, tipo: constante, descripcion: identificador del elemento 2 }
+    - { nombre: m, tipo: numerico, descripcion: distancia en metros }
+  numerico: true
+  dominio: [universal]
+
+- pred: tiene_tasa_alcohol_sangre
+  descripcion: Un conductor tiene una tasa de alcohol en sangre en g/l
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    - { nombre: g_l, tipo: numerico, descripcion: gramos por litro }
+  numerico: true
+  dominio: [universal]
+
+- pred: tiene_tasa_alcohol_aire
+  descripcion: Un conductor tiene una tasa de alcohol en aire espirado en mg/l
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    - { nombre: mg_l, tipo: numerico, descripcion: miligramos por litro }
+  numerico: true
+  dominio: [universal]
+
+# ============================================================
+# 3. UBICACIÓN Y MOVIMIENTO (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: circula_por
+  descripcion: Un vehículo circula por una vía
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: circula_por_derecha
+  descripcion: Un vehículo circula por la derecha de una vía
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: circula_por_izquierda
+  descripcion: Un vehículo circula por la izquierda de una vía
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: cambia_de_carril
+  descripcion: Un vehículo cambia de carril en una vía
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: gira_a_izquierda
+  descripcion: Un vehículo gira a la izquierda en una vía
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: gira_a_derecha
+  descripcion: Un vehículo gira a la derecha en una vía
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: da_marcha_atras
+  descripcion: Un vehículo da marcha atrás en una vía
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: adelanta
+  descripcion: Un vehículo adelanta a otro en una vía
+  args:
+    - { nombre: adelantante, tipo: constante, descripcion: identificador del vehículo que adelanta }
+    - { nombre: adelantado, tipo: constante, descripcion: identificador del vehículo adelantado }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: esta_detenido
+  descripcion: Un vehículo está detenido
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+  numerico: false
+  dominio: [universal]
+
+- pred: esta_en_movimiento
+  descripcion: Un vehículo está en movimiento
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+  numerico: false
+  dominio: [universal]
+
+- pred: esta_estacionado
+  descripcion: Un vehículo está estacionado
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: esta_inmovilizado
+  descripcion: Un vehículo está inmovilizado
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+  numerico: false
+  dominio: [universal]
+
+- pred: esta_acompañado_de
+  descripcion: Una persona está acompañada de otra persona
+  args:
+    - { nombre: persona1, tipo: constante, descripcion: identificador de la persona 1 }
+    - { nombre: persona2, tipo: constante, descripcion: identificador de la persona 2 }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 4. TIPOS DE VÍA (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: es_via_urbana
+  descripcion: Una vía es urbana (dentro de poblado)
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_via_interurbana
+  descripcion: Una vía es interurbana (fuera de poblado)
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_autopista
+  descripcion: Una vía es autopista o autovía
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_via_convencional
+  descripcion: Una vía es vía convencional
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_travesia
+  descripcion: Una vía es travesía
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_via_con_acera
+  descripcion: Una vía tiene acera
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_via_con_carril_bici
+  descripcion: Una vía tiene carril bici
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_via_con_arcen
+  descripcion: Una vía tiene arcén
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: tiene_senalizacion
+  descripcion: Una vía tiene señalización de un tipo específico
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    - { nombre: tipo_senal, tipo: constante, descripcion: tipo de señal }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 5. SEGURIDAD Y CONDICIONES (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: distancia_segura_mantenida
+  descripcion: Dos vehículos mantienen distancia de seguridad
+  args:
+    - { nombre: v1, tipo: constante, descripcion: identificador del vehículo 1 }
+    - { nombre: v2, tipo: constante, descripcion: identificador del vehículo 2 }
+    - { nombre: m, tipo: numerico, descripcion: distancia mínima en metros }
+  numerico: true
+  dominio: [universal]
+
+- pred: distancia_segura_no_mantenida
+  descripcion: Dos vehículos NO mantienen distancia de seguridad
+  args:
+    - { nombre: v1, tipo: constante, descripcion: identificador del vehículo 1 }
+    - { nombre: v2, tipo: constante, descripcion: identificador del vehículo 2 }
+    - { nombre: m, tipo: numerico, descripcion: distancia mínima en metros }
+  numerico: true
+  dominio: [universal]
+
+- pred: separacion_lateral_mantenida
+  descripcion: Dos vehículos mantienen separación lateral en metros
+  args:
+    - { nombre: v1, tipo: constante, descripcion: identificador del vehículo 1 }
+    - { nombre: v2, tipo: constante, descripcion: identificador del vehículo 2 }
+    - { nombre: m, tipo: numerico, descripcion: separación en metros }
+  numerico: true
+  dominio: [universal]
+
+- pred: hay_pequeña_visibilidad
+  descripcion: Hay visibilidad reducida en una vía
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: hay_peaton
+  descripcion: Hay un peatón en una vía
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    - { nombre: peatón, tipo: constante, descripcion: identificador del peatón }
+  numerico: false
+  dominio: [universal]
+
+- pred: hay_animal
+  descripcion: Hay un animal en una vía
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    - { nombre: animal, tipo: constante, descripcion: identificador del animal }
+  numerico: false
+  dominio: [universal]
+
+- pred: hay_obstaculo
+  descripcion: Hay un obstáculo en una vía
+  args:
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    - { nombre: obstaculo, tipo: constante, descripcion: identificador del obstáculo }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 6. EQUIPAMIENTO Y SEGURIDAD (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: tiene_casco
+  descripcion: Un conductor lleva casco homologado
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+  numerico: false
+  dominio: [universal]
+
+- pred: tiene_cinto_seguridad
+  descripcion: Un ocupante lleva cinturón de seguridad
+  args:
+    - { nombre: ocupante, tipo: constante, descripcion: identificador del ocupante }
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+  numerico: false
+  dominio: [universal]
+
+- pred: usa_senal_luminosa
+  descripcion: Un vehículo usa señal luminosa de un tipo específico
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: tipo, tipo: constante, descripcion: tipo de señal }
+  numerico: false
+  dominio: [universal]
+
+- pred: usa_aviso_acustico
+  descripcion: Un vehículo usa aviso acústico de un tipo específico
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: tipo, tipo: constante, descripcion: tipo de aviso }
+  numerico: false
+  dominio: [universal]
+
+- pred: tiene_luces_encendidas
+  descripcion: Un vehículo tiene un tipo de luz encendida
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: tipo, tipo: constante, descripcion: tipo de luz }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 7. CONDUCTORES Y PERMISOS (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: es_conductor_novato
+  descripcion: Un conductor es novato (menos de 2 años de carné)
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+  numerico: false
+  dominio: [universal]
+
+- pred: es_conductor_profesional
+  descripcion: Un conductor es profesional
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+  numerico: false
+  dominio: [universal]
+
+- pred: tiene_permiso_conducir
+  descripcion: Un conductor tiene permiso de conducir en vigor
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+  numerico: false
+  dominio: [universal]
+
+- pred: tasa_alcohol_superior_limite
+  descripcion: La tasa de alcohol de un conductor supera el límite
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    - { nombre: g_l, tipo: numerico, descripcion: límite en g/l }
+  numerico: true
+  dominio: [universal]
+
+- pred: tasa_alcohol_superior_limite_aire
+  descripcion: La tasa de alcohol en aire de un conductor supera el límite
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    - { nombre: mg_l, tipo: numerico, descripcion: límite en mg/l }
+  numerico: true
+  dominio: [universal]
+
+- pred: se_negara_a_prueba
+  descripcion: Un conductor se niega a someterse a una prueba de detección
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    - { nombre: tipo_prueba, tipo: constante, descripcion: tipo de prueba }
+  numerico: false
+  dominio: [universal]
+
+- pred: esta_bajo_efecto_sustancias
+  descripcion: Un conductor está bajo el efecto de sustancias
+  args:
+    - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 8. PRIORIDAD Y PRECEDENCIA (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: cede_paso
+  descripcion: Un vehículo cede el paso a otro en una vía
+  args:
+    - { nombre: cedente, tipo: constante, descripcion: identificador del vehículo que cede }
+    - { nombre: cedido, tipo: constante, descripcion: identificador del vehículo al que se cede }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: tiene_prioridad
+  descripcion: Un vehículo tiene prioridad de paso sobre otro en una vía
+  args:
+    - { nombre: v1, tipo: constante, descripcion: identificador del vehículo 1 }
+    - { nombre: v2, tipo: constante, descripcion: identificador del vehículo 2 }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: esta_en_servicio_urgencia
+  descripcion: Un vehículo está en servicio de urgencia
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 9. ESTACIONAMIENTO Y DETENIDO (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: estaciona_en_acera
+  descripcion: Un vehículo está estacionado en una acera
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: acera, tipo: constante, descripcion: identificador de la acera }
+  numerico: false
+  dominio: [universal]
+
+- pred: estaciona_en_calzada
+  descripcion: Un vehículo está estacionado en una calzada
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: estaciona_en_lugar_prohibido
+  descripcion: Un vehículo está estacionado en un lugar prohibido
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: lugar, tipo: constante, descripcion: identificador del lugar }
+  numerico: false
+  dominio: [universal]
+
+- pred: inmovilizado_en_carretera
+  descripcion: Un vehículo está inmovilizado en una carretera
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+- pred: peligra_circulacion
+  descripcion: Un vehículo peligra la circulación
+  args:
+    - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+  numerico: false
+  dominio: [universal]
+
+# ============================================================
+# 10. NORMAS Y REGLAS (reutilizables en cualquier ley)
+# ============================================================
+
+- pred: norma_derogada
+  descripcion: Una norma está derogada y sin vigencia jurídica actual
+  args:
+    - { nombre: norma, tipo: constante, descripcion: identificador de la norma }
+  numerico: false
+  dominio: [universal]
+
+- pred: norma_en_vigor
+  descripcion: Una norma está en vigor
+  args:
+    - { nombre: norma, tipo: constante, descripcion: identificador de la norma }
+  numerico: false
+  dominio: [universal]
+
+- pred: requiere_autorizacion_previa
+  descripcion: Una actividad requiere autorización previa de una autoridad
+  args:
+    - { nombre: actividad, tipo: constante, descripcion: identificador de la actividad }
+    - { nombre: autoridad, tipo: constante, descripcion: identificador de la autoridad }
+  numerico: false
+  dominio: [universal]
+
+- pred: tiene_autorizacion_previa
+  descripcion: Una actividad tiene autorización previa concedida
+  args:
+    - { nombre: actividad, tipo: constante, descripcion: identificador de la actividad }
+    - { nombre: autoridad, tipo: constante, descripcion: identificador de la autoridad }
+  numerico: false
+  dominio: [universal]
+
+  - pred: se_celebra_prueba_deportiva_competitiva
+    descripcion: Se celebra una prueba deportiva competitiva organizada en una vía
+    args:
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: via_objeto_legislacion_trafico
+    descripcion: Una vía es objeto de la legislación de tráfico
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: uso_excepcional_via
+    descripcion: Un evento hace uso excepcional de una vía
+    args:
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: organizacion_responsable_evento
+    descripcion: Una organización es responsable de un evento
+    args:
+      - { nombre: organizacion, tipo: constante, descripcion: identificador de la organización }
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+    numerico: false
+    dominio: [universal]
+
+  - pred: comunica_inicio
+    descripcion: Una organización comunica el inicio del uso de una vía a una autoridad
+    args:
+      - { nombre: organizacion, tipo: constante, descripcion: identificador de la organización }
+      - { nombre: autoridad, tipo: constante, descripcion: identificador de la autoridad }
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+    numerico: false
+    dominio: [universal]
+
+  - pred: comunica_fin
+    descripcion: Una organización comunica el fin del uso de una vía a una autoridad
+    args:
+      - { nombre: organizacion, tipo: constante, descripcion: identificador de la organización }
+      - { nombre: autoridad, tipo: constante, descripcion: identificador de la autoridad }
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+    numerico: false
+    dominio: [universal]
+
+  - pred: medios_electronicos_autorizados
+    descripcion: Un órgano competente autoriza medios electrónicos para una comunicación en una vía
+    args:
+      - { nombre: organo, tipo: constante, descripcion: identificador del órgano competente }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: se_regulan_aspectos_circulacion_urbana
+    descripcion: Un título regula aspectos específicos de la circulación en una vía urbana
+    args:
+      - { nombre: titulo, tipo: constante, descripcion: identificador del título }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: normas_urbanas_aplicables_sin_perjuicio_otras
+    descripcion: Las normas urbanas son aplicables sin perjuicio de otros preceptos
+    args:
+      - { nombre: titulo, tipo: constante, descripcion: identificador del título }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: peatones_usando_espacio_via_publica
+    descripcion: Los peatones usan el espacio de la vía pública para movilidad y estancia
+    args:
+      - { nombre: peatones, tipo: constante, descripcion: identificador de los peatones }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: aceras_espacio_reservado_peatones
+    descripcion: Las aceras son espacio reservado para movilidad y estancia de peatones
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: no_circular_vehiculo_por_acera
+    descripcion: Un vehículo no circula por una acera
     args:
       - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
-    numerico: true
-    dominio: [48, 49, 50, 51, 52, 53, 54]
+    numerico: false
+    dominio: [universal]
 
-  - pred: velocidad_maxima_permitida
-    descripcion: Límite máximo de velocidad permitido para un tipo de vehículo en un tipo de vía
+  - pred: respetar_prioridad_peatones
+    descripcion: Se respeta la prioridad y seguridad de los peatones en una zona
     args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
-      - { nombre: valor_kmh, tipo: numerico, descripcion: límite en km/h }
-    numerico: true
-    dominio: [48, 49, 50]
-
-  - pred: velocidad_minima_permitida
-    descripcion: Límite mínimo de velocidad permitido en una vía
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
-      - { nombre: valor_kmh, tipo: numerico, descripcion: mínimo en km/h }
-    numerico: true
-    dominio: [49]
-
-  - pred: tasa_alcohol_sangre
-    descripcion: Tasa de alcohol en sangre de un conductor
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: valor_g_l, tipo: numerico, descripcion: gramos por litro }
-    numerico: true
-    dominio: [20]
-
-  - pred: tasa_alcohol_aire_espirado
-    descripcion: Tasa de alcohol en aire espirado de un conductor
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: valor_mg_l, tipo: numerico, descripcion: miligramos por litro }
-    numerico: true
-    dominio: [20]
-
-  - pred: tasa_alcohol_maxima_permitida_sangre
-    descripcion: Límite máximo de alcohol en sangre permitido para un tipo de conductor
-    args:
-      - { nombre: tipo_conductor, tipo: constante, descripcion: tipo de conductor (ordinario, profesional, novel) }
-      - { nombre: valor_g_l, tipo: numerico, descripcion: límite en g/l }
-    numerico: true
-    dominio: [20]
-
-  - pred: tasa_alcohol_maxima_permitida_aire
-    descripcion: Límite máximo de alcohol en aire espirado permitido para un tipo de conductor
-    args:
-      - { nombre: tipo_conductor, tipo: constante, descripcion: tipo de conductor }
-      - { nombre: valor_mg_l, tipo: numerico, descripcion: límite en mg/l }
-    numerico: true
-    dominio: [20]
-
-  - pred: edad_conductor
-    descripcion: Edad de un conductor en años
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: valor_anos, tipo: numerico, descripcion: edad en años }
-    numerico: true
-    dominio: [32]
-
-  - pred: edad_minima_conducir
-    descripcion: Edad mínima para conducir un tipo de vehículo
-    args:
-      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
-      - { nombre: valor_anos, tipo: numerico, descripcion: edad mínima en años }
-    numerico: true
-    dominio: [32]
-
-  - pred: distancia_entre_vehiculos
-    descripcion: Distancia de seguridad entre dos vehículos
-    args:
-      - { nombre: vehiculo_1, tipo: constante, descripcion: identificador del vehículo 1 }
-      - { nombre: vehiculo_2, tipo: constante, descripcion: identificador del vehículo 2 }
-      - { nombre: valor_metros, tipo: numerico, descripcion: distancia en metros }
-    numerico: true
-    dominio: [54]
-
-  - pred: distancia_minima_entre_vehiculos
-    descripcion: Distancia mínima de seguridad obligatoria entre vehículos
-    args:
-      - { nombre: vehiculo_1, tipo: constante, descripcion: identificador del vehículo 1 }
-      - { nombre: vehiculo_2, tipo: constante, descripcion: identificador del vehículo 2 }
-      - { nombre: valor_metros, tipo: numerico, descripcion: distancia mínima en metros }
-    numerico: true
-    dominio: [54]
-
-  - pred: masa_vehiculo
-    descripcion: Masa máxima autorizada de un vehículo
-    args:
+      - { nombre: peatones, tipo: constante, descripcion: identificador de los peatones }
       - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: valor_kg, tipo: numerico, descripcion: masa en kg }
-    numerico: true
-    dominio: [54]
-
-  - pred: longitud_vehiculo
-    descripcion: Longitud de un vehículo
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: valor_metros, tipo: numerico, descripcion: longitud en metros }
-    numerico: true
-    dominio: [54]
-
-  - pred: circula_por_acera
-    descripcion: Un vehículo circula por una acera
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: acera, tipo: constante, descripcion: identificador de la acera }
-    numerico: false
-    dominio: [152]
-
-  - pred: usa_casco_proteccion
-    descripcion: Un conductor usa casco de protección homologado
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
-    numerico: false
-    dominio: [32]
-
-  - pred: usa_cinto_seguridad
-    descripcion: Un ocupante usa cinturón de seguridad
-    args:
-      - { nombre: ocupante, tipo: constante, descripcion: identificador del ocupante }
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [11]
-
-  - pred: existe_senalizacion
-    descripcion: Existe señalización de tráfico en una vía
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: tipo_senal, tipo: constante, descripcion: tipo de señal }
-    numerico: false
-    dominio: [52]
-
-  - pred: es_fuera_de_poblado
-    descripcion: Una vía está fuera de poblado
-    args:
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [48, 49, 50]
+    dominio: [universal]
 
-  - pred: es_dentro_de_poblado
-    descripcion: Una vía está dentro de poblado
+  - pred: autorizacion_coexistencia_peatones_ciclistas_vmp
+    descripcion: La autoridad municipal autoriza la coexistencia de peatones con ciclistas y VMP en una vía
     args:
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: autoridad, tipo: constante, descripcion: identificador de la autoridad municipal }
     numerico: false
-    dominio: [50]
+    dominio: [universal]
 
-  - pred: es_autopista
-    descripcion: Una vía es autopista o autovía
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [48, 49, 50]
-
-  - pred: es_via_convencional
-    descripcion: Una vía es vía convencional
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [48]
-
-  - pred: es_via_urbana
-    descripcion: Una vía es vía urbana
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [50]
-
-  - pred: es_travesia
-    descripcion: Una vía es travesía
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [50]
-
-  - pred: agente_senaliza
-    descripcion: Un agente de tráfico está señalizando
-    args:
-      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
-      - { nombre: tipo_senal, tipo: constante, descripcion: tipo de señal del agente }
-    numerico: false
-    dominio: [1]
-
-  - pred: ordenanza_se_opone_a_precepto
-    descripcion: Una ordenanza municipal se opone a un precepto del reglamento
-    args:
-      - { nombre: ordenanza, tipo: constante, descripcion: identificador de la ordenanza }
-      - { nombre: precepto, tipo: constante, descripcion: identificador del precepto }
-    numerico: false
-    dominio: [151]
-
-  - pred: tiene_competencia_ordenanza
-    descripcion: Un municipio tiene competencia para dictar una ordenanza
-    args:
-      - { nombre: municipio, tipo: constante, descripcion: identificador del municipio }
-    numerico: false
-    dominio: [151]
-
-  - pred: es_menor_edad
-    descripcion: Una persona es menor de la edad indicada
-    args:
-      - { nombre: persona, tipo: constante, descripcion: identificador de la persona }
-      - { nombre: valor_anos, tipo: numerico, descripcion: edad límite en años }
-    numerico: true
-    dominio: [32, 152]
-
-  - pred: va_acompanado_adulto_a_pie
-    descripcion: Un menor va acompañado de un adulto que camina
+  - pred: menor_12_bici_por_acera_con_adulto_a_pie
+    descripcion: Un menor de doce años circula en bicicleta por acera a cargo de un adulto que circula a pie
     args:
       - { nombre: menor, tipo: constante, descripcion: identificador del menor }
       - { nombre: adulto, tipo: constante, descripcion: identificador del adulto }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [152]
+    dominio: [universal]
 
-  - pred: no_existe_carril_bici
-    descripcion: No existe carril bici ni vía específica para bicicletas
+  - pred: ausencia_carril_bici_o_via_especifica
+    descripcion: Ausencia de carril o vía específica para bicicletas
     args:
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [153]
+    dominio: [universal]
 
-  - pred: es_emergencia
-    descripcion: Una situación es de emergencia
+  - pred: ciclista_circula_por_calzada
+    descripcion: Un ciclista circula por la calzada
     args:
-      - { nombre: situacion, tipo: constante, descripcion: identificador de la situación }
+      - { nombre: ciclista, tipo: constante, descripcion: identificador del ciclista }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [varios]
+    dominio: [universal]
 
-  - pred: detenerse_ante_agente
-    descripcion: Un conductor debe detenerse ante un agente de tráfico
+  - pred: existe_carril_bici_o_via_especifica
+    descripcion: Existe carril bici o vía específica para bicicletas
     args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [1]
+    dominio: [universal]
 
-  - pred: inmovilizar_vehiculo
-    descripcion: Un vehículo debe ser inmovilizado
+  - pred: uso_carril_bici_preferente
+    descripcion: El uso del carril bici o vía específica es preferente para las bicicletas
+    args:
+      - { nombre: ciclista, tipo: constante, descripcion: identificador del ciclista }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: autoridad_puede_obligar_carril_bici
+    descripcion: La autoridad competente puede hacer obligatorio el uso del carril bici mediante señal
+    args:
+      - { nombre: autoridad, tipo: constante, descripcion: identificador de la autoridad competente }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: tipo_senal, tipo: constante, descripcion: tipo de señal }
+    numerico: false
+    dominio: [universal]
+
+  - pred: prohibido_ciclista_circula_por_acera
+    descripcion: Está prohibido que un ciclista circule por las aceras
+    args:
+      - { nombre: ciclista, tipo: constante, descripcion: identificador del ciclista }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: ciclista_circula_centro_carril
+    descripcion: Un ciclista circula preferentemente por el centro del carril
+    args:
+      - { nombre: ciclista, tipo: constante, descripcion: identificador del ciclista }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: via_dos_o_mas_carriles_por_sentido
+    descripcion: Una vía dispone de al menos dos carriles de circulación por sentido
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: ciclista_circula_carril_derecho
+    descripcion: Un ciclista circula por el carril derecho
+    args:
+      - { nombre: ciclista, tipo: constante, descripcion: identificador del ciclista }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [universal]
+
+  - pred: separacion_minima_metros
+    descripcion: Un vehículo mantiene una separación mínima en metros con un ciclista que le precede
     args:
       - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [25]
-
-  - pred: verdadero
-    descripcion: Predicado siempre verdadero (usado cuando no hay supuesto restrictivo)
-    args: []
-    numerico: false
-    dominio: [varios]
-
-  - pred: vehiculo_va_a_adelantar
-    descripcion: Un vehículo va a adelantar a otro en una vía
-    args:
-      - { nombre: vehiculo_adelantante, tipo: constante, descripcion: identificador del vehículo que adelanta }
-      - { nombre: vehiculo_adelantado, tipo: constante, descripcion: identificador del vehículo que es adelantado }
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [82, 83, 84, 85, 86]
-
-  - pred: adelantar_por_izquierda
-    descripcion: Un vehículo adelanta a otro por su izquierda
-    args:
-      - { nombre: vehiculo_adelantante, tipo: constante, descripcion: identificador del vehículo que adelanta }
-      - { nombre: vehiculo_adelantado, tipo: constante, descripcion: identificador del vehículo que es adelantado }
-    numerico: false
-    dominio: [82, 83, 84, 85, 86]
-
-  - pred: adelantar_por_derecha
-    descripcion: Un vehículo adelanta a otro por su derecha
-    args:
-      - { nombre: vehiculo_adelantante, tipo: constante, descripcion: identificador del vehículo que adelanta }
-      - { nombre: vehiculo_adelantado, tipo: constante, descripcion: identificador del vehículo que es adelantado }
-    numerico: false
-    dominio: [82, 83]
-
-  - pred: vehiculo_avisa_giro_izquierda_o_parada
-    descripcion: Un vehículo indica claramente su propósito de cambiar de dirección a la izquierda o parar en ese lado
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [82]
-
-  - pred: via_doble_sentido_con_tranvia_zona_central
-    descripcion: Vía con circulación en ambos sentidos y tranvías que marchan por la zona central
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [82]
-
-  - pred: calzada_con_dos_o_mas_carriles_mismo_sentido
-    descripcion: Calzada con al menos dos carriles reservados a la circulación en el mismo sentido de marcha
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [82]
-
-  - pred: carriles_delimitados_por_marcas_longitudinales
-    descripcion: Los carriles están delimitados por marcas longitudinales
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [82]
-
-  - pred: vehiculo_estacionado
-    descripcion: Un vehículo está estacionado o parado en una vía
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [90, 91, 92]
-
-  - pred: via_urbana
-    descripcion: Una vía es urbana
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [90, 91, 92, 94]
-
-  - pred: via_interurbana
-    descripcion: Una vía es interurbana (fuera de poblado)
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [90]
-
-  - pred: borde_derecho_calzada
-    descripcion: Un vehículo está situado en el borde derecho de la calzada
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [90, 91, 92]
-
-  - pred: parte_transitable_arcen_libre
-    descripcion: La parte transitable del arcén está dejada libre
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [90]
-
-  - pred: vehiculo_no_obstaculiza_circulacion
-    descripcion: Un vehículo estacionado no obstaculiza la circulación ni constituye riesgo para los usuarios
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [91]
-
-  - pred: vehiculo_paralelo_borde_calzada
-    descripcion: Un vehículo está situado paralelamente al borde de la calzada
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [92]
-
-  - pred: vehiculo_velocidad_superior_40_kmh
-    descripcion: Un vehículo circula a más de 40 km/h
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [100]
-
-  - pred: alumbrado_largo_alcance_encendido
-    descripcion: Un vehículo lleva encendido el alumbrado de largo alcance o carretera
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [100]
-
-  - pred: alumbrado_corto_alcance_encendido
-    descripcion: Un vehículo lleva encendido el alumbrado de corto alcance o de cruce
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [100]
-
-  - pred: via_insuficientemente_iluminada
-    descripcion: Una vía está insuficientemente iluminada
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [100]
-
-  - pred: alumbrado_posicion_encendido
-    descripcion: Un vehículo lleva encendidas las luces de posición
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [99]
-
-  - pred: alumbrado_grupo_encendido
-    descripcion: Un vehículo lleva encendida la luz de grupo
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [99]
-
-  - pred: anchura_vehiculo_superior_2_10_m
-    descripcion: La anchura del vehículo excede de 2,10 metros
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [99]
-
-  - pred: via_sujeta_a_legislacion_trafico
-    descripcion: Una vía es objeto de la legislación sobre tráfico, circulación de vehículos a motor y seguridad vial
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [82]
-
-  - pred: control_prueba_por_agente
-    descripcion: Control de prueba deportiva encomendado a agente de la autoridad
-    args:
-      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
-      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
-    numerico: false
-    dominio: [5]
-
-  - pred: orden_prueba_por_personal
-    descripcion: Orden de prueba deportiva encomendado a personal de la organización habilitado
-    args:
-      - { nombre: personal, tipo: constante, descripcion: identificador del personal }
-      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
-    numerico: false
-    dominio: [5]
-
-  - pred: actuar_segun_directrices_agente
-    descripcion: Actuar siguiendo las directrices del agente de la autoridad
-    args:
-      - { nombre: agente_o_personal, tipo: constante, descripcion: identificador del agente o personal }
-      - { nombre: agente, tipo: constante, descripcion: identificador del agente de la autoridad }
-    numerico: false
-    dominio: [5]
-
-  - pred: actuar_segun_directrices_responsable
-    descripcion: Actuar siguiendo las directrices del responsable de seguridad vial
-    args:
-      - { nombre: agente_o_personal, tipo: constante, descripcion: identificador del agente o personal }
-      - { nombre: responsable, tipo: constante, descripcion: identificador del responsable de seguridad vial }
-    numerico: false
-    dominio: [5]
-
-  - pred: norma_derogada
-    descripcion: Norma derogada, sin vigencia jurídica actual
-    args:
-      - { nombre: articulo, tipo: constante, descripcion: identificador del artículo derogado }
-    numerico: false
-    dominio: [51]
-
-  - pred: velocidad_prevalente_por_senal
-    descripcion: Velocidad prevalente establecida a través de la correspondiente señal
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
+      - { nombre: ciclista, tipo: constante, descripcion: identificador del ciclista }
+      - { nombre: m, tipo: numerico, descripcion: separación mínima en metros }
     numerico: true
-    dominio: [52]
+    dominio: [universal]
 
-  - pred: velocidad_prevalente_por_circunstancias_conductor
-    descripcion: Velocidad prevalente establecida a un conductor por sus circunstancias personales
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
-    numerico: true
-    dominio: [52]
-
-  - pred: velocidad_prevalente_por_conductor_novel
-    descripcion: Velocidad prevalente establecida a un conductor novel
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
-    numerico: true
-    dominio: [52]
-
-  - pred: velocidad_prevalente_por_vehiculo_caracteristicas_carga
-    descripcion: Velocidad prevalente establecida a un vehículo o conjunto por sus especiales características o naturaleza de su carga
-    args:
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
-    numerico: true
-    dominio: [52]
-
-  - pred: obligacion_llevar_senal_limitacion_velocidad_trasera
-    descripcion: Obligación de llevar en la parte posterior del vehículo, visible en todo momento, la señal de limitación de velocidad
+  - pred: adelantar_ciclista_con_cuidado
+    descripcion: Un vehículo adelanta a un ciclista poniendo especial cuidado en no ponerle en peligro
     args:
       - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [52]
-
-  - pred: infraccion_exceso_velocidad_grave
-    descripcion: Infracción grave por exceso de velocidad (artículo 65.4.c))
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-    numerico: false
-    dominio: [52]
-
-  - pred: infraccion_exceso_velocidad_muy_grave
-    descripcion: Infracción muy grave por exceso de velocidad (artículo 65.5.e))
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-    numerico: false
-    dominio: [52]
-
-
-  - pred: prueba_deportiva_requiere_autorizacion_previa
-    descripcion: Prueba deportiva requiere autorización previa expedida conforme al anexo II
-    args:
-      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
-    numerico: false
-    dominio: [55]
-
-  - pred: prohibido_entablar_competiciones_velocidad_vias_publicas
-    descripcion: Prohibido entablar competiciones de velocidad en vías públicas o de uso público
-    args:
-      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+      - { nombre: ciclista, tipo: constante, descripcion: identificador del ciclista }
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [55]
+    dominio: [universal]
 
-  - pred: infraccion_muy_grave_prueba_deportiva_no_autorizada
-    descripcion: Infracción muy grave por celebración de prueba deportiva no autorizada (artículo 65.5.g))
+  - pred: via_urbana_un_carril_velocidad_30
+    descripcion: Vía urbana con un solo carril y velocidad limitada a 30 km/h o inferior
     args:
-      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
-    numerico: false
-    dominio: [55]
-
-  - pred: preferencia_paso_ajusta_senializacion
-    descripcion: Preferencia de paso en intersección se ajusta a la señalización que la regula
-    args:
-      - { nombre: interseccion, tipo: constante, descripcion: identificador de la intersección }
-    numerico: false
-    dominio: [56]
-
-  - pred: conductor_detiene_vehiculo_orden_agente
-    descripcion: Conductor detiene vehículo cuando agente de circulación lo ordena mediante señales del artículo 141
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
-    numerico: false
-    dominio: [56]
-
-  - pred: conductor_actua_segun_semaforos
-    descripcion: Conductor actúa conforme al apartado 4 del anexo I respecto a semáforos circulares para vehículos
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-    numerico: false
-    dominio: [56]
-
-  - pred: conductor_tiene_prioridad_paso_señal_prioridad
-    descripcion: Conductor tiene prioridad de paso sobre vehículos de otra vía por señal de intersección con prioridad o calzada con prioridad
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [56]
+    dominio: [universal]
 
-  - pred: conductor_cede_paso_señal_cede_el_paso_o_stop
-    descripcion: Conductor cede siempre el paso a vehículos que transiten por vía preferente en intersección con señal de ceda el paso o detención obligatoria
+  - pred: circulacion_bici_dos_sentidos_permitida
+    descripcion: La autoridad municipal permite la circulación de bicicletas en los dos sentidos
     args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: autoridad, tipo: constante, descripcion: identificador de la autoridad municipal }
     numerico: false
-    dominio: [56]
+    dominio: [universal]
 
-  - pred: infraccion_grave_preferencia_paso
-    descripcion: Infracción grave por normas de preferencia de paso (artículo 76.c))
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-    numerico: false
-    dominio: [56]
-
-  - pred: conductor_cede_paso_vehiculos_derecha
-    descripcion: Conductor cede el paso a vehículos que se aproximen por su derecha en intersección sin señal
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
-    numerico: false
-    dominio: [57]
-
-  - pred: vehiculo_pavimentado_tiene_prioridad_sin_pavimentar
-    descripcion: Vehículo que circula por vía pavimentada tiene derecho de preferencia sobre los procedentes de vía sin pavimentar
+  - pred: orillar_derecha
+    descripcion: Un vehículo se orilla a su derecha para permitir el paso en condiciones de seguridad
     args:
       - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [57]
-
-  - pred: vehiculo_railes_tiene_prioridad_sobre_demas
-    descripcion: Vehículo que circula por raíles tiene derecho de prioridad de paso sobre los demás usuarios
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [57]
-
-  - pred: en_glorieta_dentro_tiene_prioridad_sobre_acceder
-    descripcion: En glorietas, los que se hallen dentro de la vía circular tienen preferencia de paso sobre los que pretendan acceder
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [57]
-
-  - pred: vehiculo_autopista_tiene_prioridad_sobre_acceder
-    descripcion: Vehículos que circulan por autopista o autovía tienen preferencia de paso sobre los que pretenden acceder a ella
-    args:
-      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
-    numerico: false
-    dominio: [57]
-
-  - pred: infraccion_grave_normas_prioridad_paso
-    descripcion: Infracción grave por normas de este precepto de prioridad de paso (artículo 65.4.c))
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-    numerico: false
-    dominio: [57]
-
-  - pred: conductor_ceder_paso_no_forzar_modificar_trayectoria
-    descripcion: Conductor que cede el paso no inicia ni continúa marcha hasta asegurarse de no forzar al conductor con prioridad a modificar bruscamente trayectoria o velocidad
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
       - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [58]
+    dominio: [universal]
 
-  - pred: normas_capitulo_prioridad_considerar_apartado_anterior
-    descripcion: En todos los preceptos de este capítulo que regulan prioridad de paso se tendrán en cuenta las normas del apartado anterior
+  - pred: prioridad_vehiculo_sentido_establecido
+    descripcion: Un vehículo tiene prioridad por circular en el sentido propio establecido para la vía
     args:
-      - { nombre: capitulo, tipo: constante, descripcion: identificador del capítulo }
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [58]
+    dominio: [universal]
 
-  - pred: infraccion_grave_normas_capitulo_prioridad
-    descripcion: Infracción grave por normas de este precepto de prioridad de paso (artículo 65.4.c))
+  - pred: circulacion_bici_por_aceras_bici
+    descripcion: La circulación de bicicletas por aceras-bici se regula por ordenanza municipal
     args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
     numerico: false
-    dominio: [58]
+    dominio: [universal]
 
-  - pred: conductor_no_penetrar_interseccion_si_quedar_detenido_obstruir
-    descripcion: Conductor que goza de prioridad de paso no penetra en intersección o paso para peatones/ciclistas si previsiblemente quedará detenido impidiendo u obstruyendo circulación transversal
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: interseccion, tipo: constante, descripcion: identificador de la intersección }
-    numerico: false
-    dominio: [59]
-
-  - pred: conductor_salir_interseccion_semaforo_si_obstaculo_circulacion
-    descripcion: Conductor detenido en intersección regulada por semáforo que constituye obstáculo sale de ella sin esperar permiso de circulación en dirección que propone tomar, si no entorpece marcha de demás usuarios
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-      - { nombre: interseccion, tipo: constante, descripcion: identificador de la intersección }
-    numerico: false
-    dominio: [59]
-
-  - pred: infraccion_grave_normas_intersecciones
-    descripcion: Infracción grave por normas de este precepto de intersecciones (artículo 65.4.c))
-    args:
-      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
-    numerico: false
-    dominio: [59]
-
-reglas_uso:
-reglas_uso:
+rules_of_use:
   - Un mismo concepto fáctico debe usar siempre el mismo predicado y los mismos argumentos.
   - Los valores numéricos van como argumentos independientes (tipo: numerico), nunca embebidos en strings.
   - No crear un predicado nuevo si ya existe uno con el mismo significado; amplía este archivo si falta uno.
   - Cada formalización debe indicar en `justificacion` qué predicados usa y por qué.
-  - **Atomicidad:** cada predicado debe expresar un solo hecho atómico, no una conjunción de conceptos. Ej: no usar `control_orden_prueba_por_agente_o_personal`; usar `control_prueba_por_agente` y `orden_prueba_por_personal` por separado.
+  - Atomicidad estricta: cada predicado = un hecho simple. No combinar múltiples conceptos.
+    Ejemplo MAL: `prueba_deportiva_requiere_autorizacion_previa`
+    Ejemplo BIEN: `requiere_autorizacion_previa(evento, autoridad)` + `es_prueba_deportiva(evento)`

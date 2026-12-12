@@ -1,0 +1,80 @@
+id: RGC-art-48-ap1-b-reduccion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: b) Para los vehículos que realicen transporte escolar y de menores o que transporten mercancías
+  peligrosas, se reducirá en 10 kilómetros por hora la velocidad máxima fijada en el párrafo a) en función
+  del tipo de vehículo y de la vía por la que circula.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2018-18002
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: 'Transporte escolar y de menores o de mercancías peligrosas: 10 km/h menos que el límite
+    del apartado a)'
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: transporta_escolares
+        args:
+        - v
+      - pred: transporta_mercancias_peligrosas
+        args:
+        - v
+condiciones: []
+consecuencia:
+  descripcion: 'Transporte escolar y de menores o de mercancías peligrosas: 10 km/h menos que el límite
+    del apartado a)'
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      contra:
+        fn: limite_velocidad_general
+        args:
+        - v
+      mas: -10
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-48-ap1-b-reduccion-01
+  descripcion: limite_velocidad_general(v) es el límite que resulta de la tabla del apartado 1.a) para
+    ese vehículo y esa vía; la regla fija un límite relativo (−10 km/h).
+  estado: propuesta
+- id: H-art-48-ap1-b-reduccion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-12'
+  fragmento: Artículo 48. Velocidades máximas en vías fuera de poblado. · párrafos [5]
+  hash_texto: sha256:75619d435a5fcf676ba36b40472dcef79cdedbc69da39813430b4137ea08cb35

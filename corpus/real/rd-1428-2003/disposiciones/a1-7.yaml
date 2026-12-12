@@ -42,36 +42,38 @@ sujeto:
 - rol: conductor
   descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: 'Art. 154.1: En bicicletas y demás ciclos se podrá transportar carga
-    y pasajeros si el conductor es mayor de edad y se reúnen los requisitos técnicos.'
+  descripcion: 'Art. 154.1: En las bicicletas y demás ciclos se podrá transportar
+    carga y pasajeros si el conductor es mayor de edad y se reúnen los requisitos
+    técnicos establecidos.'
   formula:
-    pred: transportar_carga_o_pasajeros_en_bici
+    pred: es_vehiculo
     args:
-    - ciclista
-    - bici
-    - via
+    - vehiculo
 condiciones:
-- descripcion: El conductor es mayor de edad y se reúnen los requisitos técnicos establecidos.
+- descripcion: Condición 1
   formula:
-    pred: conductor_mayor_edad_y_requisitos_tecnicos
-    args:
-    - ciclista
-- descripcion: El transporte de personas o carga no puede arrastrar, caer, desplazarse
-    peligrosamente, comprometer estabilidad ni ocultar dispositivos de alumbrado.
+    descripcion: El conductor es mayor de edad
+    formula:
+      pred: es_conductor
+      args:
+      - conductor
+- descripcion: Condición 2
   formula:
-    pred: transporte_seguro_sin_riesgos
-    args:
-    - ciclista
-    - bici
+    descripcion: Se reúnen los requisitos técnicos establecidos
+    formula:
+      pred: tiene_permiso_conducir
+      args:
+      - conductor
 consecuencia:
-  descripcion: 'Art. 154.1: En bicicletas y demás ciclos se podrá transportar carga
-    y pasajeros si el conductor es mayor de edad y se reúnen los requisitos técnicos.'
-  accion: transportar_carga_o_pasajeros_en_bici_de_forma_segura
+  descripcion: 'Art. 154.1: En las bicicletas y demás ciclos se podrá transportar
+    carga y pasajeros si el conductor es mayor de edad y se reúnen los requisitos
+    técnicos establecidos.'
+  accion: transportar_carga_o_pasajeros_en_bici
   formula:
-    pred: transporte_carga_pasajeros_permitido
+    pred: circula_por
     args:
-    - ciclista
-    - bici
+    - vehiculo
+    - via
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -81,13 +83,12 @@ sancion: null
 perdida_puntos: null
 hipotesis:
 - id: H-RD1428-a1-7-001
-  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
-    jurídica humana.
+  descripcion: Formalización por IA pendiente de validación humana
   estado: propuesta
 estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
   fecha_consulta: '2026-12-12'
-  fragmento: a1-7.yaml
+  fragmento: a1-7
   hash_texto: sha256:866ab21846c8d3fd4eb510e75a3fa0295cf9d72ecf890d7b19a49db9bfc035bd

@@ -1,0 +1,349 @@
+# Art. 48 RGC — Velocidades máximas fuera de poblado. Patrón de referencia para magnitudes (cmp),
+# grupos de vehículos (or sobre enums) y relaciones de especialidad.
+unidad: art-48
+disposiciones:
+  # ---- Tabla del apartado 1.a) : 3 grupos de vehículos x 2 tipos de vía ----
+  - id: ap1-a-g1-autopista
+    parrafos: [0, 1, 2]
+    descripcion: "Turismos, motos, pick-up y autocaravanas <=3.500 kg: 120 km/h en autopista y autovía"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+            - {pred: tiene_tipo_vehiculo, args: [v, pick_up]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, autocaravana]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 120}}}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-51, nota: "el art. 51 permite rebasar estos límites en adelantamientos"}
+  - id: ap1-a-g1-convencional
+    parrafos: [0, 1, 2]
+    descripcion: "Turismos, motos, pick-up y autocaravanas <=3.500 kg: 90 km/h en carretera convencional"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - {pred: tiene_tipo_via, args: [via, carretera_convencional]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+            - {pred: tiene_tipo_vehiculo, args: [v, pick_up]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, autocaravana]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 90}}}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-51, nota: "el art. 51 permite rebasar estos límites en adelantamientos"}
+  - id: ap1-a-g2-autopista
+    parrafos: [0, 1, 2]
+    descripcion: "Camiones y resto de vehículos: 90 km/h en autopista y autovía"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - not:
+            or:
+              - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+              - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+              - {pred: tiene_tipo_vehiculo, args: [v, pick_up]}
+              - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+              - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_derivado_turismo]}
+              - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_mixto_adaptable]}
+              - and:
+                  - {pred: tiene_tipo_vehiculo, args: [v, autocaravana]}
+                  - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 90}}}
+    hipotesis:
+      - "«resto de vehículos» = todo vehículo que no está en el grupo 1 ni en el grupo 3. Los vehículos con límite propio (letras c, e, h) quedan además sujetos a su regla: es especialidad, no contradicción."
+    relaciones:
+      - {tipo: excepcion_de, destino: art-51, nota: "el art. 51 permite rebasar estos límites en adelantamientos"}
+  - id: ap1-a-g2-convencional
+    parrafos: [0, 1, 2]
+    descripcion: "Camiones y resto de vehículos: 80 km/h en carretera convencional"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - {pred: tiene_tipo_via, args: [via, carretera_convencional]}
+        - not:
+            or:
+              - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+              - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+              - {pred: tiene_tipo_vehiculo, args: [v, pick_up]}
+              - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+              - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_derivado_turismo]}
+              - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_mixto_adaptable]}
+              - and:
+                  - {pred: tiene_tipo_vehiculo, args: [v, autocaravana]}
+                  - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 80}}}
+    hipotesis:
+      - "«resto de vehículos» = todo vehículo que no está en el grupo 1 ni en el grupo 3 (ver ap1-a-g2-autopista)."
+    relaciones:
+      - {tipo: excepcion_de, destino: art-51, nota: "el art. 51 permite rebasar estos límites en adelantamientos"}
+  - id: ap1-a-g3-autopista
+    parrafos: [0, 1, 2]
+    descripcion: "Autobuses, derivados de turismo y mixtos adaptables: 100 km/h en autopista y autovía"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_derivado_turismo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_mixto_adaptable]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 100}}}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-51, nota: "el art. 51 permite rebasar estos límites en adelantamientos"}
+  - id: ap1-a-g3-convencional
+    parrafos: [0, 1, 2]
+    descripcion: "Autobuses, derivados de turismo y mixtos adaptables: 90 km/h en carretera convencional"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - {pred: tiene_tipo_via, args: [via, carretera_convencional]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_derivado_turismo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_mixto_adaptable]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 90}}}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-51, nota: "el art. 51 permite rebasar estos límites en adelantamientos"}
+  # ---- Facultades y reducciones ----
+  - id: ap1-a-1o
+    parrafos: [3]
+    descripcion: "El titular de la vía puede fijar 100 km/h en convencional con separación física de sentidos para turismos, motos y autocaravanas <=3.500 kg"
+    variables: {t: Titular, via: Via}
+    modalidad: facultad
+    sujeto: Titular
+    supuesto:
+      and:
+        - {pred: es_titular_de, args: [t, via]}
+        - {pred: tiene_tipo_via, args: [via, carretera_convencional]}
+    consecuencia: {accion: senalizar_via, args: [t, via]}
+    hipotesis:
+      - "La facultad es la de fijar (mediante señalización) un límite de 100 km/h; se modela con la acción senalizar_via. El límite resultante (100 km/h) es objeto de la señal y no se codifica aquí. La condición «separación física de los dos sentidos» requiere un predicado de extensión (tiene_separacion_fisica_sentidos)."
+  - id: ap1-a-2o
+    parrafos: [4]
+    descripcion: "Los vehículos de tres ruedas asimilados a motocicletas tienen los mismos límites que las motocicletas"
+    modalidad: ninguna
+    tipo_contenido: remision
+  - id: ap1-b-reduccion
+    parrafos: [5]
+    descripcion: "Transporte escolar y de menores o de mercancías peligrosas: 10 km/h menos que el límite del apartado a)"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: transporta_escolares, args: [v]}
+            - {pred: transporta_mercancias_peligrosas, args: [v]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", contra: {fn: limite_velocidad_general, args: [v]}, mas: -10}}}
+    hipotesis:
+      - "limite_velocidad_general(v) es el límite que resulta de la tabla del apartado 1.a) para ese vehículo y esa vía; la regla fija un límite relativo (−10 km/h)."
+  - id: ap1-b-autobus
+    parrafos: [6]
+    descripcion: "Autobús con viajeros de pie o sin cinturones: 80 km/h en cualquier vía fuera de poblado"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+        - or:
+            - {not: {pred: tiene_cinturon, args: [v]}}
+            - {cmp: {fn: numero_viajeros_de_pie, args: [v], op: ">", valor: 0}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 80}}}
+  # ---- Letras c) a h) ----
+  - id: ap1-c1
+    parrafos: [7, 8]
+    descripcion: "Vehículos especiales sin señalización de frenado, con remolque o motocultores: 25 km/h"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, conjunto_vehiculos]}
+        - or:
+            - {not: {pred: tiene_senalizacion_frenado, args: [v]}}
+            - {pred: tiene_remolque, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, motocultor]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 25}}}
+    hipotesis:
+      - "«aunque sólo tenga tal naturaleza uno de los que integran el conjunto»: se aproxima con el tipo conjunto_vehiculos; la composición del conjunto requiere un predicado de extensión si se desea precisión."
+  - id: ap1-c2
+    parrafos: [7, 9]
+    descripcion: "Restantes vehículos especiales: 40 km/h, o 70 km/h si pueden superar 60 km/h en llano y cumplen las condiciones"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, conjunto_vehiculos]}
+        - {pred: tiene_senalizacion_frenado, args: [v]}
+        - {not: {pred: tiene_remolque, args: [v]}}
+        - {not: {pred: tiene_tipo_vehiculo, args: [v, motocultor]}}
+    excepciones:
+      - id: e1
+        descripcion: "Puede desarrollar más de 60 km/h en llano y cumple las condiciones reguladoras: el límite pasa a 70 km/h"
+        formula:
+          and:
+            - {cmp: {fn: velocidad_posible_en_llano, args: [v], op: ">", valor: 60}}
+            - {pred: cumple_condiciones_vehiculo_especial, args: [v]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 40}}}
+  - id: ap1-c2-ampliado
+    parrafos: [9]
+    descripcion: "Vehículos especiales rápidos que cumplen condiciones: 70 km/h"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+        - {pred: tiene_senalizacion_frenado, args: [v]}
+        - {not: {pred: tiene_remolque, args: [v]}}
+        - {not: {pred: tiene_tipo_vehiculo, args: [v, motocultor]}}
+        - {cmp: {fn: velocidad_posible_en_llano, args: [v], op: ">", valor: 60}}
+        - {pred: cumple_condiciones_vehiculo_especial, args: [v]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 70}}}
+  - id: ap1-d
+    parrafos: [10]
+    descripcion: "Vehículos en régimen de transporte especial: la velocidad señalada en el anexo III"
+    modalidad: ninguna
+    tipo_contenido: remision
+    relaciones:
+      - {tipo: remision, destino: anexo-3, nota: "el límite aplicable se fija en el anexo III"}
+  - id: ap1-e
+    parrafos: [11]
+    descripcion: "Ciclos, ciclomotores y cuadriciclos ligeros: 45 km/h; las bicicletas pueden superarlo si la vía lo permite"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+            - {pred: tiene_tipo_vehiculo, args: [v, cuadriciclo_ligero]}
+    excepciones:
+      - id: e1
+        descripcion: "Bicicletas en tramos cuyas circunstancias permiten una velocidad superior"
+        formula: {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 45}}}
+    hipotesis:
+      - "La excepción de las bicicletas se condiciona a «circunstancias de la vía»; se aproxima con tipo bicicleta. El criterio fáctico exacto queda por validar."
+  - id: ap1-f
+    parrafos: [12]
+    descripcion: "Vías sin pavimentar: 30 km/h"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_pavimentada, args: [via]}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 30}}}
+  - id: ap1-g
+    parrafos: [13]
+    descripcion: "Vehículos de ensayo pueden rebasar en 30 km/h los máximos, solo en el itinerario fijado y no en vía urbana, travesía o tramo con límite señalizado"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_permiso_ensayo, args: [v]}
+        - {pred: circula_por_itinerario_fijado, args: [v]}
+    excepciones:
+      - id: e1
+        descripcion: "Vías urbanas o travesías"
+        formula:
+          or:
+            - {pred: tiene_tipo_via, args: [via, via_urbana]}
+            - {pred: tiene_tipo_via, args: [via, travesia]}
+      - id: e2
+        descripcion: "Tramo con señalización específica que limita la velocidad"
+        formula: {pred: hay_senal, args: [via, r_301]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", contra: {fn: limite_velocidad_general, args: [v]}, mas: 30}}}
+    hipotesis:
+      - "«Señalización específica que limita la velocidad» se aproxima con la señal R-301 (limitación de velocidad máxima) en el tramo."
+  - id: ap1-h
+    parrafos: [14]
+    descripcion: "Vehículos de tres ruedas y cuadriciclos: 70 km/h en cualquier vía"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_tres_ruedas]}
+            - {pred: tiene_tipo_vehiculo, args: [v, cuadriciclo]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 70}}}
+  - id: ap2
+    parrafos: [15]
+    descripcion: "Infracciones graves o muy graves según el exceso de velocidad (arts. 76.a y 77.a del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

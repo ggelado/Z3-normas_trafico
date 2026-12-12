@@ -1,0 +1,49 @@
+unidad: art-59
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: Prohibido penetrar en intersección o paso si previsiblemente se quedará detenido obstruyendo la circulación transversal
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: quedara_detenido_previsiblemente, args: [v, i]}
+        - {pred: obstruye_circulacion_transversal, args: [v, i]}
+    consecuencia: {accion: penetrar_en, args: [c, i]}
+    hipotesis:
+      - >-
+        «Aun cuando goce de prioridad de paso» significa que tener prioridad NO excluye la
+        prohibición; por eso 'tiene_prioridad_de_paso' no figura en el supuesto ni como excepción.
+      - >-
+        «Intersección o paso para peatones o ciclistas»: se modelan ambos como Interseccion
+        (los pasos de peatones se tratarán como subsort en una extensión si se necesita distinguirlos).
+    relaciones:
+      - {tipo: desarrollo, destino: art-58, nota: "complementa las normas generales de prioridad del art. 58"}
+  - id: ap2
+    parrafos: [1]
+    descripcion: Obligación de salir de la intersección regulada por semáforo si se es obstáculo, sin esperar al verde, salvo que se entorpezca a quien circula en sentido permitido
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_detenido, args: [v]}
+        - {pred: esta_en, args: [v, i]}
+        - {pred: es_obstaculo_para_circulacion, args: [v, i]}
+    consecuencia: {accion: salir_de, args: [c, i]}
+    excepciones:
+      - id: e1
+        descripcion: Al salir entorpecería la marcha de usuarios que avanzan en el sentido permitido
+        formula: {pred: existe_peligro, args: [v]}
+    hipotesis:
+      - >-
+        «Entorpecer la marcha de los demás usuarios» se aproxima con existe_peligro(v). Es una
+        aproximación a revisar: conviene un predicado propio 'entorpece_marcha_de_usuarios' en extensión.
+  - id: ap3
+    parrafos: [2]
+    descripcion: Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
