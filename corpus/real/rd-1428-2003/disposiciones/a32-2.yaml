@@ -8,26 +8,71 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 32. Participación de vehículos históricos. Comunicación previa. Los eventos en que participen vehículos históricos conceptuados como tales de acuerdo con el Real Decreto 892/2024, de 10 de septiembre, por el que se aprueba el Reglamento de Vehículos Históricos, o de más de treinta años de antigüedad en número superior a 15 vehículos, en los que se establezca una clasificación de velocidad o regularidad inferior a 50 kilómetros por hora de media, así como otros eventos consistentes en acontecimientos o manifestaciones turísticas, concentraciones, concursos de conservación o elegancia y, en general, cualquier clase de evento en los que no se establezca clasificación alguna sobre la base del movimiento de los vehículos, ya sea en función de su velocidad o de la regularidad, deberán ser comunicados con una antelación previa de veinte días hábiles a su inicio, a la autoridad encargada de la regulación, gestión y vigilancia del tráfico. Cuando los eventos de vehículos a los que se refiere el párrafo anterior no precisen el cierre total o parcial a la circulación de la vía, bastará con realizar la comunicación a la autoridad encargada de la regulación, gestión y vigilancia del tráfico, que requerirá la aportación de la siguiente información o documentación: a) Nombre del evento y, en su caso, número cronológico de la edición. b) Fecha de celebración y horario. c) Identificación del responsable de la organización. d) Número aproximado de participantes previstos. La autoridad competente acusará recibo de la comunicación recordando la obligación de cumplir las normas de circulación. Se modifica por la disposición final 2.6 del Real Decreto 450/2026, de 3 de junio. Ref. BOE-A-2026-12035 Seleccionar redacción: Última actualización, publicada el 05/06/2026, en vigor a partir del 06/06/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 32. Participación de vehículos históricos. Comunicación
+  previa. Los eventos en que participen vehículos históricos conceptuados como tales
+  de acuerdo con el Real Decreto 892/2024, de 10 de septiembre, por el que se aprueba
+  el Reglamento de Vehículos Históricos, o de más de treinta años de antigüedad en
+  número superior a 15 vehículos, en los que se establezca una clasificación de velocidad
+  o regularidad inferior a 50 kilómetros por hora de media, así como otros eventos
+  consistentes en acontecimientos o manifestaciones turísticas, concentraciones, concursos
+  de conservación o elegancia y, en general, cualquier clase de evento en los que
+  no se establezca clasificación alguna sobre la base del movimiento de los vehículos,
+  ya sea en función de su velocidad o de la regularidad, deberán ser comunicados con
+  una antelación previa de veinte días hábiles a su inicio, a la autoridad encargada
+  de la regulación, gestión y vigilancia del tráfico. Cuando los eventos de vehículos
+  a los que se refiere el párrafo anterior no precisen el cierre total o parcial a
+  la circulación de la vía, bastará con realizar la comunicación a la autoridad encargada
+  de la regulación, gestión y vigilancia del tráfico, que requerirá la aportación
+  de la siguiente información o documentación: a) Nombre del evento y, en su caso,
+  número cronológico de la edición. b) Fecha de celebración y horario. c) Identificación
+  del responsable de la organización. d) Número aproximado de participantes previstos.
+  La autoridad competente acusará recibo de la comunicación recordando la obligación
+  de cumplir las normas de circulación. Se modifica por la disposición final 2.6 del
+  Real Decreto 450/2026, de 3 de junio. Ref. BOE-A-2026-12035 Seleccionar redacción:
+  Última actualización, publicada el 05/06/2026, en vigor a partir del 06/06/2026.
+  Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a32-2"
+  descripcion: 'Anexo II, Art. 32: Los eventos en que participen vehículos históricos
+    deberán ser comunicados con una antelación previa de veinte días hábiles a su
+    inicio, a la autoridad encargada de la regulación, gestión y vigilancia del tráfico.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: evento_vehiculos_historicos_participa
+    args:
+    - evento
+condiciones:
+- descripcion: Los eventos en que participen vehículos históricos conceptuados como
+    tales de acuerdo con el Real Decreto 892/2024, de 10 de septiembre, o de más de
+    treinta años de antigüedad en número superior a 15 vehículos, en los que se establezca
+    una clasificación de velocidad o regularidad inferior a 50 kilómetros por hora
+    de media, así como otros eventos consistentes en acontecimientos o manifestaciones
+    turísticas, concentraciones, concursos de conservación o elegancia y, en general,
+    cualquier clase de evento en los que no se establezca clasificación alguna sobre
+    la base del movimiento de los vehículos, deberán ser comunicados con una antelación
+    previa de veinte días hábiles a su inicio, a la autoridad encargada de la regulación,
+    gestión y vigilancia del tráfico.
+  formula:
+    pred: comunicar_evento_vehiculos_historicos_20_dias_habiles_antes
+    args:
+    - evento
 consecuencia:
-  descripcion: "a32-2"
-  accion: "cumplir_obligacion"
+  descripcion: 'Anexo II, Art. 32: Los eventos en que participen vehículos históricos
+    deberán ser comunicados con una antelación previa de veinte días hábiles a su
+    inicio, a la autoridad encargada de la regulación, gestión y vigilancia del tráfico.'
+  accion: comunicar_evento_vehiculos_historicos_con_antelacion
+  formula:
+    pred: evento_comunicado_con_antelacion
+    args:
+    - evento
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +81,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A32-2-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a32-2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a32-2"
-  hash_texto: "sha256:a25768ea4e3cce6c212c2ff2604b8b1fbdede99cb960cb65ac40661fb5aefe72"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a32-2.yaml
+  hash_texto: sha256:a25768ea4e3cce6c212c2ff2604b8b1fbdede99cb960cb65ac40661fb5aefe72
