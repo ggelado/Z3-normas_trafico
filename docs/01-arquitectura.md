@@ -8,6 +8,8 @@
 4. **La IA propone; el humano valida.** Ninguna salida de IA entra directamente en la base formal.
 5. **Verificación incremental.** El modelo se construye una vez y se consulta muchas veces con `push`/`pop`.
 6. **Fallar de forma visible.** Una formalización incompleta o una consulta no concluyente se declara como tal; no se rellena con suposiciones.
+7. **Naturaleza de la fuente explícita.** Cada artefacto declara si es norma, codificación administrativa o relación; la ARCI nunca se trata como norma.
+8. **Jerarquía desde el inicio.** Rango, desarrollo, habilitación y prevalencia se modelan desde la primera fase; no se usan para ocultar hallazgos.
 
 ## 2. Stack
 
@@ -35,10 +37,10 @@ Las versiones exactas se fijan en la Etapa 1 y se registran en el informe de rep
 
 ```mermaid
 flowchart LR
-    BOE["BOE<br/>textos oficiales"] --> C["Capa de corpus<br/>descarga, normalización, versionado"]
-    C --> M["Capa de modelo<br/>esquema, validación, grafo"]
-    M --> F["Capa formal<br/>vocabulario, traducción a Z3"]
-    F --> E["Capa de motores<br/>A–F"]
+    BOE["Textos oficiales<br/>aportados por el usuario"] --> C["Capa de corpus<br/>normas + ARCI + versiones"]
+    C --> M["Capa de modelo<br/>disposiciones, infracciones, relaciones"]
+    M --> F["Capa formal<br/>traducción a Z3 + validaciones"]
+    F --> E["Capa de motores<br/>A–F · G–I · T"]
     E --> O["Orquestación<br/>análisis global"]
     O --> R["Capa de informes<br/>JSON, Markdown, evidencia"]
     R --> U["Interfaz de usuario"]
@@ -48,10 +50,10 @@ flowchart LR
 
 | Capa | Responsabilidad | No debe hacer |
 |---|---|---|
-| `corpus` | Descargar, parsear, normalizar, versionar textos | Interpretar ni formalizar |
-| `modelo` | Validar disposiciones, gestionar vocabulario y relaciones | Invocar Z3 |
-| `formal` | Traducir disposiciones a fórmulas, declarar axiomas | Decidir validez jurídica |
-| `motores` | Formular consultas y clasificar resultados | Redactar conclusiones jurídicas |
+| `corpus` | Recibir, parsear, normalizar, versionar normas y ARCI | Interpretar ni formalizar |
+| `modelo` | Validar disposiciones, infracciones, vocabulario y relaciones | Invocar Z3 |
+| `formal` | Traducir disposiciones a fórmulas, declarar axiomas y restricciones temporales | Decidir validez jurídica |
+| `motores` | Formular consultas y clasificar resultados (A–F, G–I, T) | Redactar conclusiones jurídicas |
 | `orquestacion` | Ejecutar pipeline, cachear, ordenar evidencia | Duplicar lógica de motores |
 | `informes` | Renderizar, enlazar evidencia, calcular hashes | Introducir hechos nuevos |
 | `ui` | Presentar y recoger validación humana | Alterar el modelo sin registro |
@@ -65,18 +67,18 @@ sequenceDiagram
     participant M as Modelo
     participant Z as Z3
     participant R as Informe
-    U->>C: cargar norma (fecha de corte)
-    C->>C: descargar, parsear, versionar
-    C->>M: disposiciones estructuradas
-    M->>M: validar esquema y vocabulario
-    M->>Z: base formal + axiomas + universo Q
-    Z->>Z: consultas incrementales
-    Z->>R: modelos, cores, perfiles
-    R->>U: informe + evidencia reproducible
+    U->>C: aportar normas y ARCI (fecha de corte / hechos)
+    C->>C: verificar, parsear, versionar
+    C->>M: disposiciones, infracciones y relaciones
+    M->>M: validar esquema, vocabulario y naturaleza
+    M->>Z: base formal + axiomas + universo Q + fecha
+    Z->>Z: consultas incrementales (A–F, G–I, T)
+    Z->>R: modelos, cores, perfiles, correspondencias
+    R->>U: informe integral + evidencia reproducible
     U->>M: validar/corregir formalización
 ```
 
-Cada ejecución produce un **bundle de reproducibilidad**: versión del corpus, versión del vocabulario, hash de formalizaciones, versión de Z3, fecha de corte, universo `Q`, semilla y orden de consultas.
+Cada ejecución produce un **bundle de reproducibilidad**: versión del corpus, versión de la ARCI, versión del vocabulario, hash de formalizaciones, versión de Z3, fecha de corte, fecha de hechos, universo `Q`, semilla y orden de consultas.
 
 ## 5. Estructura propuesta del repositorio
 
@@ -88,12 +90,14 @@ z3-rgc/
 │   ├── plantillas/
 │   └── esquema/
 ├── corpus/
-│   ├── raw/                 # descargas originales (HTML/XML/PDF)
+│   ├── raw/                 # originales aportados (HTML/XML/PDF/CSV)
 │   ├── normalized/          # estructura común por norma y versión
+│   ├── arci/                # versiones normalizadas de la codificación
 │   └── manifests/           # hashes, fechas, URL, licencia
 ├── formalizaciones/
 │   ├── vocabulario/         # sorts, predicados, acciones, axiomas de puente
 │   ├── disposiciones/       # un YAML por disposición o bloque
+│   ├── infracciones/        # códigos ARCI vinculados a preceptos
 │   └── propuestas/          # salidas de IA pendientes de revisión
 ├── src/auditoria/
 │   ├── corpus/
@@ -122,6 +126,9 @@ class ProposalProvider(Protocol):
     def proponer_formalizacion(self, disposicion: Disposicion) -> PropuestaFormalizacion: ...
     def proponer_predicados(self, texto: str, vocabulario: Vocabulario) -> list[Predicado]: ...
     def detectar_referencias(self, texto: str) -> list[Referencia]: ...
+    def proponer_relaciones(self, disposicion: Disposicion, corpus: Corpus) -> list[Relacion]: ...
+    def proponer_infraccion(self, codigo_arci: CodigoARCI) -> PropuestaInfraccion: ...
+    def proponer_mapeo_arci(self, codigo: CodigoARCI, candidatos: list[Disposicion]) -> MapeoARCI: ...
 ```
 
 Reglas:
@@ -136,7 +143,10 @@ Reglas:
 | Artefacto | Formato | Versionado |
 |---|---|---|
 | Texto oficial | HTML/XML original + normalizado | Hash y snapshot inmutable |
+| Codificación ARCI | CSV/JSON original + normalizado | Versión y fecha de actualización |
 | Disposición formalizada | YAML | Git + `valid_from`/`valid_to` |
+| Infracción formalizada | YAML | Git + versión ARCI y fecha |
+| Relaciones jurídicas | YAML/JSON | Git + versión del corpus |
 | Vocabulario | YAML | Git + versión semántica |
 | Informe | JSON + Markdown | Git o almacenamiento de salida |
 | Evidencia | JSON (modelos, cores, consultas) | Incluida en el bundle |
@@ -146,10 +156,11 @@ No se sobrescribe una formalización validada: se crea una nueva versión enlaza
 ## 8. Determinismo y reproducibilidad
 
 - Ordenar iteraciones de diccionarios y conjuntos antes de generar fórmulas e informes.
-- Prohibir `datetime.now()` dentro del cálculo; la fecha de corte es un parámetro.
+- Prohibir `datetime.now()` dentro del cálculo; la fecha de corte y la fecha de hechos son parámetros.
 - Fijar la versión de Z3 y registrar su hash.
 - Serializar el modelo Z3 y las consultas para poder repetirlas.
 - Los informes incluyen un `run_id` derivado del hash de las entradas, no aleatorio.
+- Las validaciones de ARCI y de relaciones se ejecutan en orden determinista y con versión fijada.
 
 ## 9. Estrategia de pruebas
 
@@ -174,6 +185,10 @@ Cada motor debe tener, como mínimo, un test positivo, uno negativo y un caso l�
 | Explosión combinatoria del universo `Q` | Medio | Generación t-wise, caché y presupuesto de consultas |
 | Interpretaciones jurídicas divergentes | Alto | Registro de hipótesis y revisión experta |
 | Deriva de alcance | Medio | Puertas de decisión en el plan de ejecución |
+| Versiones de ARCI desactualizadas | Alto | Manifiesto, fecha y validación de correspondencia |
+| Relaciones jurídicas mal declaradas | Alto | Revisión jurídica y tests de coherencia del grafo |
+| Complejidad del procedimiento sancionador | Alto | Modelo por fases y prototipo acotado |
+| Corpus histórico incompleto | Medio | Declarar cobertura y no suplir con suposiciones |
 
 ## 11. Decisiones pendientes
 
