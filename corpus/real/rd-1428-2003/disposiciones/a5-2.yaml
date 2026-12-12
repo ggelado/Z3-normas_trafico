@@ -8,27 +8,64 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 5. Control de las pruebas deportivas. El control y orden de la prueba, tanto por lo que respecta a los participantes como al resto de usuarios de la vía, estará encomendado a los agentes de la autoridad o al personal de la organización habilitado, que actuará siguiendo las directrices de los agentes o del responsable de seguridad vial."
+texto_original: Artículo 5. Control de las pruebas deportivas. El control y orden
+  de la prueba, tanto por lo que respecta a los participantes como al resto de usuarios
+  de la vía, estará encomendado a los agentes de la autoridad o al personal de la
+  organización habilitado, que actuará siguiendo las directrices de los agentes o
+  del responsable de seguridad vial.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a5-2"
+  descripcion: 'Anexo II, Art. 5: El control y orden de la prueba estará encomendado
+    a los agentes de la autoridad o al personal de la organización habilitado.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: control_prueba_por_agente
+    args:
+    - agente
+    - evento
+condiciones:
+- descripcion: El control de la prueba estará encomendado a los agentes de la autoridad.
+  formula:
+    pred: control_prueba_por_agente
+    args:
+    - agente
+    - evento
+- descripcion: El orden de la prueba estará encomendado al personal de la organización
+    habilitado.
+  formula:
+    pred: orden_prueba_por_personal
+    args:
+    - personal
+    - evento
+- descripcion: El personal actuará siguiendo las directrices de los agentes o del
+    responsable de seguridad vial.
+  formula:
+    or:
+    - pred: actuar_segun_directrices_agente
+      args:
+      - personal
+      - evento
+    - pred: actuar_segun_directrices_responsable
+      args:
+      - personal
+      - evento
 consecuencia:
-  descripcion: "a5-2"
-  accion: "ninguna"
-modalidad: ninguna
+  descripcion: 'Anexo II, Art. 5: El control y orden de la prueba estará encomendado
+    a los agentes de la autoridad o al personal de la organización habilitado.'
+  accion: controlar_y_ordenar_prueba_deportiva
+  formula:
+    pred: control_orden_prueba_ejecutado
+    args:
+    - evento
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +73,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A5-2-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a5-2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a5-2"
-  hash_texto: "sha256:9c5e76db7049cd3df23bf34f58ef71d072e88e1f50c8125c465a7f7390adf444"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a5-2.yaml
+  hash_texto: sha256:9c5e76db7049cd3df23bf34f58ef71d072e88e1f50c8125c465a7f7390adf444

@@ -436,8 +436,104 @@ predicados:
     numerico: false
     dominio: [82]
 
+  - pred: control_prueba_por_agente
+    descripcion: Control de prueba deportiva encomendado a agente de la autoridad
+    args:
+      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+    numerico: false
+    dominio: [5]
+
+  - pred: orden_prueba_por_personal
+    descripcion: Orden de prueba deportiva encomendado a personal de la organización habilitado
+    args:
+      - { nombre: personal, tipo: constante, descripcion: identificador del personal }
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+    numerico: false
+    dominio: [5]
+
+  - pred: actuar_segun_directrices_agente
+    descripcion: Actuar siguiendo las directrices del agente de la autoridad
+    args:
+      - { nombre: agente_o_personal, tipo: constante, descripcion: identificador del agente o personal }
+      - { nombre: agente, tipo: constante, descripcion: identificador del agente de la autoridad }
+    numerico: false
+    dominio: [5]
+
+  - pred: actuar_segun_directrices_responsable
+    descripcion: Actuar siguiendo las directrices del responsable de seguridad vial
+    args:
+      - { nombre: agente_o_personal, tipo: constante, descripcion: identificador del agente o personal }
+      - { nombre: responsable, tipo: constante, descripcion: identificador del responsable de seguridad vial }
+    numerico: false
+    dominio: [5]
+
+  - pred: norma_derogada
+    descripcion: Norma derogada, sin vigencia jurídica actual
+    args:
+      - { nombre: articulo, tipo: constante, descripcion: identificador del artículo derogado }
+    numerico: false
+    dominio: [51]
+
+  - pred: velocidad_prevalente_por_senal
+    descripcion: Velocidad prevalente establecida a través de la correspondiente señal
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
+    numerico: true
+    dominio: [52]
+
+  - pred: velocidad_prevalente_por_circunstancias_conductor
+    descripcion: Velocidad prevalente establecida a un conductor por sus circunstancias personales
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
+    numerico: true
+    dominio: [52]
+
+  - pred: velocidad_prevalente_por_conductor_novel
+    descripcion: Velocidad prevalente establecida a un conductor novel
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
+    numerico: true
+    dominio: [52]
+
+  - pred: velocidad_prevalente_por_vehiculo_caracteristicas_carga
+    descripcion: Velocidad prevalente establecida a un vehículo o conjunto por sus especiales características o naturaleza de su carga
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
+    numerico: true
+    dominio: [52]
+
+  - pred: obligacion_llevar_senal_limitacion_velocidad_trasera
+    descripcion: Obligación de llevar en la parte posterior del vehículo, visible en todo momento, la señal de limitación de velocidad
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [52]
+
+  - pred: infraccion_exceso_velocidad_grave
+    descripcion: Infracción grave por exceso de velocidad (artículo 65.4.c))
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    numerico: false
+    dominio: [52]
+
+  - pred: infraccion_exceso_velocidad_muy_grave
+    descripcion: Infracción muy grave por exceso de velocidad (artículo 65.5.e))
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    numerico: false
+    dominio: [52]
+
 reglas_uso:
   - Un mismo concepto fáctico debe usar siempre el mismo predicado y los mismos argumentos.
   - Los valores numéricos van como argumentos independientes (tipo: numerico), nunca embebidos en strings.
   - No crear un predicado nuevo si ya existe uno con el mismo significado; amplía este archivo si falta uno.
   - Cada formalización debe indicar en `justificacion` qué predicados usa y por qué.
+  - **Atomicidad:** cada predicado debe expresar un solo hecho atómico, no una conjunción de conceptos. Ej: no usar `control_orden_prueba_por_agente_o_personal`; usar `control_prueba_por_agente` y `orden_prueba_por_personal` por separado.

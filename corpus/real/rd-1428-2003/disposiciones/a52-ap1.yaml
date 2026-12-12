@@ -22,52 +22,61 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: sobre las velocidades máximas generales prevalecen las
-    fijadas por señales, conductores noveles, circunstancias personales especiales,
-    o vehículos con características/carga especiales.'
+  descripcion: 'Art. 52.1: Sobre las velocidades máximas indicadas en los artículos
+    anteriores prevalecerán las que se fijen a través de las correspondientes señales,
+    a determinados conductores en razón a sus circunstancias personales, a los conductores
+    noveles, o a determinados vehículos o conjuntos de vehículos por sus especiales
+    características o por la naturaleza de su carga.'
   formula:
-    pred: circula
+    pred: velocidad_maxima_establecida_articulos_anteriores
     args:
-    - vehiculo
     - via
+    - tipo_vehiculo
+    - valor_kmh
 condiciones:
-- descripcion: Condición 1
+- descripcion: Sobre las velocidades máximas indicadas en los artículos anteriores
+    prevalecerán las que se fijen a través de las correspondientes señales.
   formula:
-    pred: existe_senal_limitacion_velocidad
+    pred: velocidad_prevalente_por_senal
     args:
     - via
-- descripcion: Condición 2
+    - tipo_vehiculo
+    - valor_kmh
+- descripcion: A determinados conductores en razón a sus circunstancias personales.
   formula:
-    pred: es_conductor_noveles
+    pred: velocidad_prevalente_por_circunstancias_conductor
     args:
-    - conductor
-- descripcion: Condición 3
+    - via
+    - tipo_vehiculo
+    - valor_kmh
+- descripcion: A los conductores noveles.
   formula:
-    pred: tiene_circunstancias_personales_especiales
+    pred: velocidad_prevalente_por_conductor_novel
     args:
-    - conductor
-- descripcion: Condición 4
+    - via
+    - tipo_vehiculo
+    - valor_kmh
+- descripcion: A determinados vehículos o conjuntos de vehículos por sus especiales
+    características o por la naturaleza de su carga.
   formula:
-    pred: vehiculo_tiene_caracteristicas_especiales
+    pred: velocidad_prevalente_por_vehiculo_caracteristicas_carga
     args:
-    - vehiculo
-- descripcion: Condición 5
-  formula:
-    pred: carga_tiene_naturaleza_especial
-    args:
-    - vehiculo
-    - carga
+    - via
+    - tipo_vehiculo
+    - valor_kmh
 consecuencia:
-  descripcion: 'Apartado 1: sobre las velocidades máximas generales prevalecen las
-    fijadas por señales, conductores noveles, circunstancias personales especiales,
-    o vehículos con características/carga especiales.'
-  accion: respetar_velocidad_prevalente
+  descripcion: 'Art. 52.1: Sobre las velocidades máximas indicadas en los artículos
+    anteriores prevalecerán las que se fijen a través de las correspondientes señales,
+    a determinados conductores en razón a sus circunstancias personales, a los conductores
+    noveles, o a determinados vehículos o conjuntos de vehículos por sus especiales
+    características o por la naturaleza de su carga.'
+  accion: aplicar_velocidad_prevalente_según_circunstancias
   formula:
-    pred: velocidad_respeta_limite_prevalente
+    pred: velocidad_prevalente_aplicada
     args:
-    - vehiculo
     - via
-    - limite_velocidad
+    - tipo_vehiculo
+    - valor_kmh
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -76,14 +85,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-- id: H-RD1428-art-a52-ap1-001
+- id: H-RD1428-a52-ap1-001
   descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
-    jurídica humana
+    jurídica humana.
   estado: propuesta
 estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
   fecha_consulta: '2026-12-12'
-  fragmento: artículo 52
-  hash_texto: sha256:pendiente
+  fragmento: a52-ap1.yaml
+  hash_texto: sha256:dfd1f7660e515ed6d13aabee37b74a55486f1c487d04e67719deae3a5b1e2cf3
