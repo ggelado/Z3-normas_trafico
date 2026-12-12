@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://z3-rgc.local/schemas/disposicion.schema.json",
+  "title": "Disposición normativa formalizada",
+  "description": "BORRADOR. Esquema de una disposición formalizada del sistema de auditoría lógica legislativa. Los campos y enums pueden cambiar mediante ADR.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "norma",
+    "unidad",
+    "texto_original",
+    "version",
+    "sujeto",
+    "supuesto",
+    "consecuencia",
+    "modalidad",
+    "hipotesis",
+    "estado_revision",
+    "trazabilidad"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+:[a-z0-9.-]+(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+      "description": "Identificador estable. Ejemplo: ES-RDL-6-2015:art-13.1"
+    },
+    "norma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "titulo", "rango", "boe_ref"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "titulo": { "type": "string", "minLength": 1 },
+        "rango": { "enum": ["legal", "reglamentario"] },
+        "boe_ref": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unidad": {
+      "enum": ["articulo", "apartado", "letra", "da", "dt", "dd", "df", "anexo"]
+    },
+    "texto_original": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Transcripción literal del texto oficial. No admite paráfrasis."
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version_id", "valid_from", "valid_to"],
+      "properties": {
+        "version_id": { "type": "string", "minLength": 1 },
+        "valid_from": { "type": "string", "format": "date" },
+        "valid_to": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "sujeto": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rol", "descripcion"],
+        "properties": {
+          "rol": { "type": "string", "minLength": 1 },
+          "descripcion": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "supuesto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descripcion", "formula"],
+      "properties": {
+        "descripcion": { "type": "string", "minLength": 1 },
+        "formula": { "$ref": "#/$defs/formula" }
+      }
+    },
+    "condiciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["descripcion", "formula"],
+        "properties": {
+          "descripcion": { "type": "string", "minLength": 1 },
+          "formula": { "$ref": "#/$defs/formula" }
+        }
+      }
+    },
+    "consecuencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descripcion"],
+      "properties": {
+        "descripcion": { "type": "string", "minLength": 1 },
+        "accion": { "type": "string", "minLength": 1 },
+        "formula": { "$ref": "#/$defs/formula" }
+      },
+      "anyOf": [
+        { "required": ["accion"] },
+        { "required": ["formula"] }
+      ]
+    },
+    "modalidad": {
+      "enum": [
+        "obligacion",
+        "prohibicion",
+        "permiso",
+        "derecho",
+        "facultad",
+        "exencion",
+        "sancion",
+        "competencia",
+        "ninguna"
+      ],
+      "description": "'ninguna' se reserva para disposiciones no deónticas (definiciones, remisiones)."
+    },
+    "excepciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "descripcion", "formula", "fuente"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "descripcion": { "type": "string", "minLength": 1 },
+          "formula": { "$ref": "#/$defs/formula" },
+          "fuente": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "relaciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tipo", "destino", "nota"],
+        "properties": {
+          "tipo": {
+            "enum": [
+              "remision",
+              "derogacion",
+              "excepcion_de",
+              "especialidad",
+              "desarrollo",
+              "habilitacion",
+              "concordancia"
+            ]
+          },
+          "destino": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+:[a-z0-9.-]+(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+          },
+          "nota": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "habilitacion": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["norma", "materia", "referencia"],
+          "properties": {
+            "norma": { "type": "string", "minLength": 1 },
+            "materia": { "type": "string", "minLength": 1 },
+            "referencia": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "hipotesis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "descripcion", "estado"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^H-[A-Z0-9-]+$" },
+          "descripcion": { "type": "string", "minLength": 1 },
+          "estado": {
+            "enum": ["propuesta", "revisada", "validada", "descartada"]
+          }
+        }
+      }
+    },
+    "estado_revision": {
+      "enum": ["borrador", "propuesta_ia", "revisada", "validada", "obsoleta"]
+    },
+    "trazabilidad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fuente", "url", "fecha_consulta", "fragmento", "hash_texto"],
+      "properties": {
+        "fuente": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "fecha_consulta": { "type": "string", "format": "date" },
+        "fragmento": { "type": "string", "minLength": 1 },
+        "hash_texto": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    }
+  },
+  "$defs": {
+    "formula": {
+      "oneOf": [
+        { "$ref": "#/$defs/predicado" },
+        { "$ref": "#/$defs/conjuncion" },
+        { "$ref": "#/$defs/disyuncion" },
+        { "$ref": "#/$defs/negacion" }
+      ]
+    },
+    "predicado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pred", "args"],
+      "properties": {
+        "pred": { "type": "string", "minLength": 1 },
+        "args": {
+          "type": "array",
+          "items": { "type": ["string", "number", "boolean"] }
+        }
+      }
+    },
+    "conjuncion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["and"],
+      "properties": {
+        "and": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/formula" }
+        }
+      }
+    },
+    "disyuncion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["or"],
+      "properties": {
+        "or": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/formula" }
+        }
+      }
+    },
+    "negacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["not"],
+      "properties": {
+        "not": { "$ref": "#/$defs/formula" }
+      }
+    }
+  }
+}

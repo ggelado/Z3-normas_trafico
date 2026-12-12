@@ -1,0 +1,138 @@
+# =====================================================================
+# EJEMPLO SINTÉTICO — NO CORRESPONDE A NINGUNA NORMA REAL
+# ---------------------------------------------------------------------
+# Ilustra cómo se representan dos disposiciones de rango distinto con
+# una relación de desarrollo y un posible conflicto de jerarquía.
+# Sirve para probar el esquema y el motor F; no para análisis jurídico.
+# =====================================================================
+
+id: "EJEMPLO-LEY:art-1"
+
+norma:
+  id: "EJEMPLO-LEY"
+  titulo: "Ley ficticia de ejemplo"
+  rango: "legal"
+  boe_ref: "BOE-A-0000-00001"
+
+unidad: "articulo"
+
+texto_original: |
+  Los ciclistas podrán circular por el arcén de las vías urbanas.
+
+version:
+  version_id: "2026-01-01"
+  valid_from: "2026-01-01"
+  valid_to: null
+
+sujeto:
+  - rol: "ciclista"
+    descripcion: "Persona que conduce una bicicleta"
+
+supuesto:
+  descripcion: "Ciclista que circula por una vía urbana"
+  formula:
+    and:
+      - pred: "Ciclista"
+        args: ["x"]
+      - pred: "ViaUrbana"
+        args: ["v"]
+      - pred: "CirculaPor"
+        args: ["x", "v"]
+
+consecuencia:
+  descripcion: "Circular por el arcén"
+  accion: "circular_por_arcen"
+  formula:
+    pred: "PermitidoCircularPorArcén"
+    args: ["x", "v"]
+
+modalidad: "permiso"
+
+excepciones: []
+
+relaciones: []
+
+habilitacion: null
+
+hipotesis:
+  - id: "H-EJ-01"
+    descripcion: "El arcén forma parte de la vía urbana a efectos de este ejemplo"
+    estado: "validada"
+
+estado_revision: "validada"
+
+trazabilidad:
+  fuente: "EJEMPLO SINTÉTICO"
+  url: "https://example.org/no-es-una-norma"
+  fecha_consulta: "2026-12-12"
+  fragmento: "art. 1"
+  hash_texto: "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+
+---
+id: "EJEMPLO-REG:art-1"
+
+norma:
+  id: "EJEMPLO-REG"
+  titulo: "Reglamento ficticio de ejemplo"
+  rango: "reglamentario"
+  boe_ref: "BOE-A-0000-00002"
+
+unidad: "articulo"
+
+texto_original: |
+  Se prohíbe a los ciclistas circular por el arcén de las vías urbanas.
+
+version:
+  version_id: "2026-01-01"
+  valid_from: "2026-01-01"
+  valid_to: null
+
+sujeto:
+  - rol: "ciclista"
+    descripcion: "Persona que conduce una bicicleta"
+
+supuesto:
+  descripcion: "Ciclista que circula por una vía urbana"
+  formula:
+    and:
+      - pred: "Ciclista"
+        args: ["x"]
+      - pred: "ViaUrbana"
+        args: ["v"]
+      - pred: "CirculaPor"
+        args: ["x", "v"]
+
+consecuencia:
+  descripcion: "No circular por el arcén"
+  accion: "circular_por_arcen"
+  formula:
+    pred: "ProhibidoCircularPorArcén"
+    args: ["x", "v"]
+
+modalidad: "prohibicion"
+
+excepciones: []
+
+relaciones:
+  - tipo: "desarrollo"
+    destino: "EJEMPLO-LEY:art-1"
+    nota: "El reglamento desarrolla la ley ficticia"
+
+habilitacion:
+  norma: "EJEMPLO-LEY:art-1"
+  materia: "circulacion_de_ciclistas"
+  referencia: "art. 1"
+
+hipotesis:
+  - id: "H-EJ-02"
+    descripcion: "El arcén forma parte de la vía urbana a efectos de este ejemplo"
+    estado: "validada"
+
+estado_revision: "validada"
+
+trazabilidad:
+  fuente: "EJEMPLO SINTÉTICO"
+  url: "https://example.org/no-es-una-norma"
+  fecha_consulta: "2026-12-12"
+  fragmento: "art. 1"
+  hash_texto: "sha256:2222222222222222222222222222222222222222222222222222222222222222"

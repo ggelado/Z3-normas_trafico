@@ -1,0 +1,88 @@
+# =====================================================================
+# PLANTILLA DE DISPOSICIÓN FORMALIZADA
+# ---------------------------------------------------------------------
+# - Sustituir los valores entre comillas.
+# - No dejar predicados sin definición en el vocabulario.
+# - Toda disposición debe poder recorrerse: texto -> fórmula -> resultado.
+# - Las fórmulas usan el AST: pred / and / or / not.
+# =====================================================================
+
+id: "ES-NORMA:art-0"
+
+norma:
+  id: "ES-NORMA"
+  titulo: "Título oficial de la norma"
+  rango: "legal" # legal | reglamentario
+  boe_ref: "BOE-A-0000-00000"
+
+unidad: "articulo" # articulo | apartado | letra | da | dt | dd | df | anexo
+
+texto_original: |
+  [Texto literal pendiente de verificación contra el BOE.
+  No sustituir por una paráfrasis.]
+
+version:
+  version_id: "2026-01-01"
+  valid_from: "2026-01-01"
+  valid_to: null
+
+sujeto:
+  - rol: "conductor"
+    descripcion: "Persona que conduce un vehículo"
+
+supuesto:
+  descripcion: "Descripción del supuesto de hecho"
+  formula:
+    and:
+      - pred: "Conductor"
+        args: ["x"]
+      - pred: "CirculaPor"
+        args: ["x", "v"]
+
+condiciones:
+  - descripcion: "Condición adicional, si existe"
+    formula:
+      pred: "ViaUrbana"
+      args: ["v"]
+
+consecuencia:
+  descripcion: "Descripción de la consecuencia jurídica"
+  accion: "accion_del_vocabulario"
+  formula:
+    pred: "EstadoRelevante"
+    args: ["x"]
+
+modalidad: "obligacion" # obligacion | prohibicion | permiso | derecho | facultad | exencion | sancion | competencia | ninguna
+
+excepciones:
+  - id: "exc-0"
+    descripcion: "Condición que desplaza la regla"
+    formula:
+      pred: "VehiculoEmergencia"
+      args: ["x"]
+    fuente: "art. 0"
+
+relaciones:
+  - tipo: "remision" # remision | derogacion | excepcion_de | especialidad | desarrollo | habilitacion | concordancia
+    destino: "ES-NORMA:art-0"
+    nota: "Motivo de la relación"
+
+habilitacion: null
+# habilitacion:
+#   norma: "ES-NORMA-LEY:art-0"
+#   materia: "materia_regulada"
+#   referencia: "art. 0"
+
+hipotesis:
+  - id: "H-00"
+    descripcion: "Interpretación asumida"
+    estado: "validada" # propuesta | revisada | validada | descartada
+
+estado_revision: "borrador" # borrador | propuesta_ia | revisada | validada | obsoleta
+
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/..."
+  fecha_consulta: "2026-12-12"
+  fragmento: "art. 0"
+  hash_texto: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
