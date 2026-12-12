@@ -8,27 +8,52 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 15. Objeto y ámbito de aplicación. 1. Esta normativa tiene por objeto establecer una regulación de las marchas ciclistas organizadas, concebidas como un ejercicio físico con fines deportivos, turísticos o culturales. 2. Se entenderá por marchas ciclistas organizadas aquellas actividades de más de 50 ciclistas."
+texto_original: Artículo 15. Objeto y ámbito de aplicación. 1. Esta normativa tiene
+  por objeto establecer una regulación de las marchas ciclistas organizadas, concebidas
+  como un ejercicio físico con fines deportivos, turísticos o culturales. 2. Se entenderá
+  por marchas ciclistas organizadas aquellas actividades de más de 50 ciclistas.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a15-2"
+  descripcion: 'Anexo II, Art. 15: Esta normativa tiene por objeto establecer una
+    regulación de las marchas ciclistas organizadas, concebidas como un ejercicio
+    físico con fines deportivos, turísticos o culturales.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: marcha_ciclista_organizada
+    args:
+    - evento
+condiciones:
+- descripcion: Esta normativa tiene por objeto establecer una regulación de las marchas
+    ciclistas organizadas, concebidas como un ejercicio físico con fines deportivos,
+    turísticos o culturales.
+  formula:
+    pred: normativa_regula_marchas_ciclistas_organizadas
+    args:
+    - evento
+- descripcion: Se entenderá por marchas ciclistas organizadas aquellas actividades
+    de más de 50 ciclistas.
+  formula:
+    pred: mas_de_50_ciclistas_participan
+    args:
+    - evento
 consecuencia:
-  descripcion: "a15-2"
-  accion: "ninguna"
-modalidad: ninguna
+  descripcion: 'Anexo II, Art. 15: Esta normativa tiene por objeto establecer una
+    regulación de las marchas ciclistas organizadas, concebidas como un ejercicio
+    físico con fines deportivos, turísticos o culturales.'
+  accion: regular_marcha_ciclista_organizada
+  formula:
+    pred: marcha_ciclista_organizada_regulada
+    args:
+    - evento
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +61,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A15-2-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a15-2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a15-2"
-  hash_texto: "sha256:a968eecc84d7a0d86a847a4c934d4b03051d66d1366190037f948c0dd4b8edbf"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a15-2.yaml
+  hash_texto: sha256:a968eecc84d7a0d86a847a4c934d4b03051d66d1366190037f948c0dd4b8edbf

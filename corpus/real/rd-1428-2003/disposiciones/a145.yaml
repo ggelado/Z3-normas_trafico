@@ -8,27 +8,81 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 145. Señales de reglamentación. Objeto, clases y normas comunes. 1. Las señales de reglamentación tienen por objeto indicar a los usuarios de la vía las obligaciones, limitaciones o prohibiciones especiales que deben observar. 2. Las señales de reglamentación se subdividen en: a) Señales de prioridad: están destinadas a poner en conocimiento de los usuarios de la vía reglas especiales de prioridad en las intersecciones o en los pasos estrechos. b) Señales de prohibición de entrada: para quienes se las encuentren de frente en el sentido de su marcha y a partir del lugar en que están situadas, prohíben el acceso a los vehículos o usuarios según el significado de cada una de las señales. c) Señales de restricción de paso: para quienes se las encuentren de frente en el sentido de su marcha y a partir del lugar en que están situadas, prohíben o limitan el acceso de los vehículos según el significado de cada una de las señales. d) Otras señales de prohibición o restricción. e) Señales de obligación: señalan una norma de circulación obligatoria. f) Señales de fin de prohibición o restricción. 3. Las señales de reglamentación colocadas al lado o en la vertical de una señal que indique el nombre del poblado significan que la reglamentación se aplica a todo el poblado, excepto si en este se indicara otra reglamentación distinta mediante otras señales en ciertos tramos de la vía. 4. Las obligaciones, limitaciones o prohibiciones especiales establecidas por las señales de reglamentación regirán a partir de la sección transversal donde estén colocadas dichas señales, salvo que mediante un panel complementario colocado debajo de ellas se indique la distancia a la sección donde empiecen a regir las citadas señales. 5. Cuando las señales sean luminosas, podrá admitirse que los símbolos aparezcan iluminados en blanco sobre fondo oscuro no luminoso. 6. La forma, color, diseño y significado de las señales, así como las dimensiones de las mismas en función de cada tipo de vía y sistemas de colocación se regulan en el apartado 5 del anexo I. Se modifica por el art. único.15 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 145. Señales de reglamentación. Objeto, clases y normas
+  comunes. 1. Las señales de reglamentación tienen por objeto indicar a los usuarios
+  de la vía las obligaciones, limitaciones o prohibiciones especiales que deben observar.
+  2. Las señales de reglamentación se subdividen en: a) Señales de prioridad: están
+  destinadas a poner en conocimiento de los usuarios de la vía reglas especiales de
+  prioridad en las intersecciones o en los pasos estrechos. b) Señales de prohibición
+  de entrada: para quienes se las encuentren de frente en el sentido de su marcha
+  y a partir del lugar en que están situadas, prohíben el acceso a los vehículos o
+  usuarios según el significado de cada una de las señales. c) Señales de restricción
+  de paso: para quienes se las encuentren de frente en el sentido de su marcha y a
+  partir del lugar en que están situadas, prohíben o limitan el acceso de los vehículos
+  según el significado de cada una de las señales. d) Otras señales de prohibición
+  o restricción. e) Señales de obligación: señalan una norma de circulación obligatoria.
+  f) Señales de fin de prohibición o restricción. 3. Las señales de reglamentación
+  colocadas al lado o en la vertical de una señal que indique el nombre del poblado
+  significan que la reglamentación se aplica a todo el poblado, excepto si en este
+  se indicara otra reglamentación distinta mediante otras señales en ciertos tramos
+  de la vía. 4. Las obligaciones, limitaciones o prohibiciones especiales establecidas
+  por las señales de reglamentación regirán a partir de la sección transversal donde
+  estén colocadas dichas señales, salvo que mediante un panel complementario colocado
+  debajo de ellas se indique la distancia a la sección donde empiecen a regir las
+  citadas señales. 5. Cuando las señales sean luminosas, podrá admitirse que los símbolos
+  aparezcan iluminados en blanco sobre fondo oscuro no luminoso. 6. La forma, color,
+  diseño y significado de las señales, así como las dimensiones de las mismas en función
+  de cada tipo de vía y sistemas de colocación se regulan en el apartado 5 del anexo
+  I. Se modifica por el art. único.15 del Real Decreto 465/2025, de 10 de junio. Ref.
+  BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025,
+  en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor
+  a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a145"
+  descripcion: 'Art. 145: Las señales de reglamentación tienen por objeto indicar
+    a los usuarios de la vía las obligaciones, limitaciones o prohibiciones especiales
+    que deben observar.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: senal_reglamentacion_presente
+    args:
+    - senal
+    - via
+condiciones:
+- descripcion: Las señales de reglamentación tienen por objeto indicar a los usuarios
+    de la vía las obligaciones, limitaciones o prohibiciones especiales que deben
+    observar.
+  formula:
+    pred: senal_indica_obligaciones_limitaciones_prohibiciones
+    args:
+    - senal
+    - via
+- descripcion: 'Las señales de reglamentación se subdividen en: señales de prioridad,
+    de prohibición de entrada, de restricción de paso, otras de prohibición o restricción,
+    de obligación, y de fin de prohibición o restricción.'
+  formula:
+    pred: senal_tipo_reglamentacion_clasificada
+    args:
+    - senal
 consecuencia:
-  descripcion: "a145"
-  accion: "ejercer_permiso"
-modalidad: permiso
+  descripcion: 'Art. 145: Las señales de reglamentación tienen por objeto indicar
+    a los usuarios de la vía las obligaciones, limitaciones o prohibiciones especiales
+    que deben observar.'
+  accion: senal_reglamentacion_indica_obligaciones_limitaciones_prohibiciones
+  formula:
+    pred: senal_reglamentacion_cumple_objeto
+    args:
+    - senal
+    - via
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +90,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A145-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a145-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a145"
-  hash_texto: "sha256:49573944b9db0b952a95a6994bf80cfd8b1ca85746dc2940c5c2f049194b2bbe"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a145.yaml
+  hash_texto: sha256:49573944b9db0b952a95a6994bf80cfd8b1ca85746dc2940c5c2f049194b2bbe
