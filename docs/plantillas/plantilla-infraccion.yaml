@@ -1,0 +1,61 @@
+# =====================================================================
+# PLANTILLA DE INFRACCIÓN Y CORRESPONDENCIA ARCI
+# ---------------------------------------------------------------------
+# - La ARCI es codificación administrativa: NO es norma ni tiene rango.
+# - Todo código debe remitir a un precepto vigente.
+# - La conducta se formaliza con el mismo AST que un supuesto.
+# - La calificación y la sanción se comparan con el precepto, no con la
+#   descripción administrativa.
+# =====================================================================
+
+id: "ARCI:0000-00:00000"
+
+naturaleza: "codificacion_administrativa"
+
+codigo_arci: "00000"
+version_arci: "0000-00"
+fecha_actualizacion: "2026-01-01"
+
+conducta:
+  descripcion: "Descripción de la conducta codificada"
+  formula:
+    and:
+      - pred: "Conductor"
+        args: ["x"]
+      - pred: "ConductaTipificada"
+        args: ["x"]
+
+precepto_legal: "ES-NORMA:art-0"
+precepto_reglamentario: null
+
+calificacion: "leve" # leve | grave | muy_grave
+
+sancion:
+  tipo: "multa" # multa | privacion | suspension | retirada | otra
+  cuantia: 0
+  moneda: "EUR"
+  graduacion: null
+  precepto: "ES-NORMA:art-0"
+
+perdida_puntos: null
+fundamento_puntos: null
+
+correspondencia:
+  G1: { estado: "pendiente", evidencia: "Tipificación legal" }
+  G2: { estado: "pendiente", evidencia: "Correspondencia de conducta" }
+  G3: { estado: "pendiente", evidencia: "Correspondencia de condiciones" }
+  G4: { estado: "pendiente", evidencia: "Correspondencia de calificación" }
+  G5: { estado: "pendiente", evidencia: "Sanción prevista" }
+  G6: { estado: "no_aplicable", evidencia: "Sin pérdida de puntos" }
+  G7: { estado: "no_aplicable", evidencia: "Sin desarrollo reglamentario" }
+  G8: { estado: "pendiente", evidencia: "Correspondencia del código" }
+  G9: { estado: "pendiente", evidencia: "Duplicidades" }
+  G10: { estado: "pendiente", evidencia: "Versión aplicable a la fecha de hechos" }
+
+estado: "revisar" # valida | discrepancia | sin_precepto | revisar
+
+trazabilidad:
+  fuente: "ARCI"
+  url: "https://www.boe.es/..."
+  fecha_consulta: "2026-12-12"
+  hash_texto: "sha256:0000000000000000000000000000000000000000000000000000000000000000"

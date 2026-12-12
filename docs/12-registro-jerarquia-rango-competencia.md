@@ -257,6 +257,14 @@ habilitaciones: []
 
 El rango `no_normativo` se usa solo para documentos auxiliares como la ARCI, que no son disposiciones.
 
+### 8.5. Esquemas y plantillas
+
+- [norma.schema.json](./esquema/norma.schema.json) y [plantilla-norma.yaml](./plantillas/plantilla-norma.yaml).
+- [disposicion.schema.json](./esquema/disposicion.schema.json) y [plantilla-disposicion.yaml](./plantillas/plantilla-disposicion.yaml).
+- [infraccion.schema.json](./esquema/infraccion.schema.json) y [plantilla-infraccion.yaml](./plantillas/plantilla-infraccion.yaml).
+
+Los ejemplos sintéticos validan contra esos esquemas y se usan como fixtures.
+
 ## 9. Reglas de oro
 
 1. La naturaleza jurídica se fundamenta, no se presume por el título.

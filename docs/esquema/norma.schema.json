@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://z3-rgc.local/schemas/norma.schema.json",
+  "title": "Ficha de norma",
+  "description": "Ficha jurídica del Módulo R: rango, naturaleza, competencia, reservas, habilitaciones y vigencia. Se distingue el rango de la competencia del órgano.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "denominacion",
+    "tipo_disposicion",
+    "naturaleza_juridica",
+    "rango",
+    "ambito_territorial",
+    "organo_emisor",
+    "competencia",
+    "publicacion",
+    "entrada_vigor",
+    "vigencia",
+    "fuente_oficial",
+    "articulos_justificacion",
+    "estado_revision",
+    "trazabilidad"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$",
+      "description": "Identificador estable de la norma. Ejemplo: ES-RDL-6-2015"
+    },
+    "denominacion": { "type": "string", "minLength": 1 },
+    "numero": { "type": ["string", "null"] },
+    "fecha": { "type": ["string", "null"], "format": "date" },
+    "tipo_disposicion": {
+      "enum": [
+        "constitucion",
+        "ley_organica",
+        "ley_ordinaria",
+        "real_decreto_legislativo",
+        "texto_articulado",
+        "texto_refundido",
+        "real_decreto_ley",
+        "ley_autonomica",
+        "estatuto_autonomia",
+        "decreto_legislativo_autonomico",
+        "decreto_ley_autonomico",
+        "real_decreto",
+        "orden_ministerial",
+        "orden_conjunta",
+        "resolucion_normativa",
+        "decreto_autonomico",
+        "orden_consejeria",
+        "ordenanza_local",
+        "reglamento_organico_local",
+        "bando",
+        "reglamento_ue",
+        "directiva_ue",
+        "decision_ue",
+        "tratado",
+        "otro"
+      ]
+    },
+    "naturaleza_juridica": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Carácter real de la disposición, fundamentado y no deducido del título."
+    },
+    "rango": {
+      "enum": [
+        "constitucional",
+        "ley",
+        "reglamento",
+        "ley_autonomica",
+        "reglamento_autonomico",
+        "local",
+        "ue_originario",
+        "ue_derivado",
+        "internacional"
+      ]
+    },
+    "fundamento": {
+      "type": ["string", "null"],
+      "description": "Precepto constitucional o legal que fundamenta su aprobación."
+    },
+    "ambito_territorial": {
+      "enum": ["estado", "autonomico", "local", "ue", "internacional"]
+    },
+    "ambito_material": { "type": "string", "minLength": 1 },
+    "organo_emisor": { "type": "string", "minLength": 1 },
+    "competencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ambito", "organo", "fundamento", "estado"],
+      "properties": {
+        "ambito": { "enum": ["estado", "autonomico", "local", "ue", "internacional"] },
+        "organo": { "type": "string", "minLength": 1 },
+        "materia": { "type": ["string", "null"] },
+        "fundamento": { "type": "string", "minLength": 1 },
+        "estado": { "enum": ["declarada", "pendiente", "revisada", "validada", "descartada"] }
+      }
+    },
+    "reservas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tipo", "materia", "precepto", "estado"],
+        "properties": {
+          "tipo": { "enum": ["ley", "ley_organica"] },
+          "materia": { "type": "string", "minLength": 1 },
+          "precepto": { "type": "string", "minLength": 1 },
+          "estado": { "enum": ["declarada", "pendiente", "revisada", "validada", "descartada"] }
+        }
+      }
+    },
+    "habilitaciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["norma_habilitante", "materia", "estado"],
+        "properties": {
+          "norma_habilitante": { "type": "string", "minLength": 1 },
+          "norma_habilitada": { "type": ["string", "null"] },
+          "materia": { "type": "string", "minLength": 1 },
+          "limites": { "type": ["string", "null"] },
+          "estado": { "enum": ["declarada", "pendiente", "revisada", "validada", "descartada"] }
+        }
+      }
+    },
+    "publicacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fecha", "boletin"],
+      "properties": {
+        "fecha": { "type": "string", "format": "date" },
+        "boletin": { "type": "string", "minLength": 1 },
+        "referencia": { "type": ["string", "null"] }
+      }
+    },
+    "entrada_vigor": { "type": "string", "format": "date" },
+    "modificacion": { "type": ["string", "null"], "format": "date" },
+    "derogacion": { "type": ["string", "null"], "format": "date" },
+    "vigencia": {
+      "enum": ["vigente", "derogada", "parcialmente_derogada", "suspendida", "no_vigente"]
+    },
+    "desarrolla": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "modifica": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "deroga": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "relacionadas": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "fuente_oficial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "fecha_consulta"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "fecha_consulta": { "type": "string", "format": "date" }
+      }
+    },
+    "articulos_justificacion": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Preceptos exactos que justifican la clasificación."
+    },
+    "estado_revision": {
+      "enum": ["borrador", "propuesta_ia", "revisada", "validada", "obsoleta"]
+    },
+    "trazabilidad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fuente", "url", "fecha_consulta", "hash_texto"],
+      "properties": {
+        "fuente": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "fecha_consulta": { "type": "string", "format": "date" },
+        "hash_texto": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

@@ -2,11 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://z3-rgc.local/schemas/disposicion.schema.json",
   "title": "Disposición normativa formalizada",
-  "description": "BORRADOR. Esquema de una disposición formalizada del sistema de auditoría lógica legislativa. Los campos y enums pueden cambiar mediante ADR.",
+  "description": "Esquema de una disposición formalizada del sistema de auditoría lógica legislativa. Una disposición siempre es norma: la ARCI se representa con infraccion.schema.json.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "id",
+    "naturaleza",
     "norma",
     "unidad",
     "texto_original",
@@ -25,6 +26,10 @@
       "pattern": "^[A-Z0-9-]+:[a-z0-9.-]+(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$",
       "description": "Identificador estable. Ejemplo: ES-RDL-6-2015:art-13.1"
     },
+    "naturaleza": {
+      "const": "norma",
+      "description": "Una disposición es siempre norma. La codificación administrativa usa otro esquema."
+    },
     "norma": {
       "type": "object",
       "additionalProperties": false,
@@ -32,7 +37,15 @@
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "titulo": { "type": "string", "minLength": 1 },
-        "rango": { "enum": ["legal", "reglamentario"] },
+        "rango": { "$ref": "#/$defs/rango" },
+        "naturaleza_juridica": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Naturaleza real (texto refundido, ley ordinaria, real decreto...). No se deduce del título."
+        },
+        "ambito": {
+          "enum": ["estado", "autonomico", "local", "ue", "internacional"]
+        },
         "boe_ref": { "type": "string", "minLength": 1 }
       }
     },
@@ -50,8 +63,16 @@
       "required": ["version_id", "valid_from", "valid_to"],
       "properties": {
         "version_id": { "type": "string", "minLength": 1 },
+        "publicacion": { "type": ["string", "null"], "format": "date" },
+        "entrada_vigor": { "type": ["string", "null"], "format": "date" },
+        "modificacion": { "type": ["string", "null"], "format": "date" },
+        "derogacion": { "type": ["string", "null"], "format": "date" },
         "valid_from": { "type": "string", "format": "date" },
-        "valid_to": { "type": ["string", "null"], "format": "date" }
+        "valid_to": { "type": ["string", "null"], "format": "date" },
+        "modificada_por": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
       }
     },
     "sujeto": {
@@ -132,29 +153,7 @@
     },
     "relaciones": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["tipo", "destino", "nota"],
-        "properties": {
-          "tipo": {
-            "enum": [
-              "remision",
-              "derogacion",
-              "excepcion_de",
-              "especialidad",
-              "desarrollo",
-              "habilitacion",
-              "concordancia"
-            ]
-          },
-          "destino": {
-            "type": "string",
-            "pattern": "^[A-Z0-9-]+:[a-z0-9.-]+(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
-          },
-          "nota": { "type": "string", "minLength": 1 }
-        }
-      }
+      "items": { "$ref": "#/$defs/relacion" }
     },
     "habilitacion": {
       "oneOf": [
@@ -203,6 +202,55 @@
     }
   },
   "$defs": {
+    "rango": {
+      "enum": [
+        "constitucional",
+        "ley",
+        "reglamento",
+        "ley_autonomica",
+        "reglamento_autonomico",
+        "local",
+        "ue_originario",
+        "ue_derivado",
+        "internacional"
+      ]
+    },
+    "relacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "destino", "nota"],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "remision",
+            "derogacion",
+            "excepcion_de",
+            "especialidad",
+            "desarrollo",
+            "complemento",
+            "supletoriedad",
+            "habilitacion",
+            "modificacion",
+            "desplazamiento",
+            "aplicacion_temporal",
+            "correspondencia_codificacion",
+            "concordancia"
+          ]
+        },
+        "destino": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]+:[a-z0-9.-]+(@[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+        },
+        "nota": { "type": "string", "minLength": 1 },
+        "fundamento": { "type": ["string", "null"] },
+        "materia": { "type": ["string", "null"] },
+        "fase": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] },
+        "estado": {
+          "enum": ["declarada", "pendiente", "revisada", "validada", "descartada"]
+        }
+      }
+    },
     "formula": {
       "oneOf": [
         { "$ref": "#/$defs/predicado" },

@@ -8,10 +8,14 @@
 
 id: "EJEMPLO-LEY:art-1"
 
+naturaleza: "norma"
+
 norma:
   id: "EJEMPLO-LEY"
   titulo: "Ley ficticia de ejemplo"
-  rango: "legal"
+  rango: "ley"
+  naturaleza_juridica: "ley_ordinaria"
+  ambito: "estado"
   boe_ref: "BOE-A-0000-00001"
 
 unidad: "articulo"
@@ -21,8 +25,13 @@ texto_original: |
 
 version:
   version_id: "2026-01-01"
+  publicacion: "2025-12-20"
+  entrada_vigor: "2026-01-01"
+  modificacion: null
+  derogacion: null
   valid_from: "2026-01-01"
   valid_to: null
+  modificada_por: []
 
 sujeto:
   - rol: "ciclista"
@@ -71,10 +80,14 @@ trazabilidad:
 ---
 id: "EJEMPLO-REG:art-1"
 
+naturaleza: "norma"
+
 norma:
   id: "EJEMPLO-REG"
   titulo: "Reglamento ficticio de ejemplo"
-  rango: "reglamentario"
+  rango: "reglamento"
+  naturaleza_juridica: "real_decreto"
+  ambito: "estado"
   boe_ref: "BOE-A-0000-00002"
 
 unidad: "articulo"
@@ -84,8 +97,13 @@ texto_original: |
 
 version:
   version_id: "2026-01-01"
+  publicacion: "2025-12-20"
+  entrada_vigor: "2026-01-01"
+  modificacion: null
+  derogacion: null
   valid_from: "2026-01-01"
   valid_to: null
+  modificada_por: []
 
 sujeto:
   - rol: "ciclista"
@@ -117,6 +135,10 @@ relaciones:
   - tipo: "desarrollo"
     destino: "EJEMPLO-LEY:art-1"
     nota: "El reglamento desarrolla la ley ficticia"
+    fundamento: "Habilitación ficticia del art. 1"
+    materia: "circulacion_de_ciclistas"
+    fase: null
+    estado: "declarada"
 
 habilitacion:
   norma: "EJEMPLO-LEY:art-1"

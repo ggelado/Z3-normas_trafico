@@ -1,0 +1,76 @@
+# =====================================================================
+# PLANTILLA DE FICHA DE NORMA (MÓDULO R)
+# ---------------------------------------------------------------------
+# - Una ficha por norma y versión.
+# - El rango y la competencia son dimensiones distintas: se registran por
+#   separado y con fundamento.
+# - No se atribuye rango a documentos no normativos (ARCI, guías, etc.).
+# =====================================================================
+
+id: "ES-NORMA"
+
+denominacion: "Denominación oficial completa"
+numero: "0/0000"
+fecha: "2026-01-01"
+
+tipo_disposicion: "ley_ordinaria" # ver norma.schema.json
+naturaleza_juridica: "ley_ordinaria"
+rango: "ley" # constitucional | ley | reglamento | ley_autonomica | reglamento_autonomico | local | ue_originario | ue_derivado | internacional
+fundamento: "CE art. 0"
+
+ambito_territorial: "estado" # estado | autonomico | local | ue | internacional
+ambito_material: "Materia regulada"
+
+organo_emisor: "Órgano que la aprueba"
+
+competencia:
+  ambito: "estado"
+  organo: "Órgano competente"
+  materia: "Materia"
+  fundamento: "CE art. 0 / ley habilitante"
+  estado: "declarada" # declarada | pendiente | revisada | validada | descartada
+
+reservas: []
+# reservas:
+#   - tipo: "ley_organica"
+#     materia: "Materia reservada"
+#     precepto: "CE art. 0"
+#     estado: "declarada"
+
+habilitaciones: []
+# habilitaciones:
+#   - norma_habilitante: "ES-NORMA:art-0"
+#     norma_habilitada: "ES-REGLAMENTO"
+#     materia: "Materia habilitada"
+#     limites: "Límites fijados por la ley"
+#     estado: "declarada"
+
+publicacion:
+  fecha: "2026-01-01"
+  boletin: "BOE"
+  referencia: "BOE-A-0000-00000"
+
+entrada_vigor: "2026-01-01"
+modificacion: null
+derogacion: null
+vigencia: "vigente" # vigente | derogada | parcialmente_derogada | suspendida | no_vigente
+
+desarrolla: []
+modifica: []
+deroga: []
+relacionadas: []
+
+fuente_oficial:
+  url: "https://www.boe.es/..."
+  fecha_consulta: "2026-12-12"
+
+articulos_justificacion:
+  - "CE art. 0"
+
+estado_revision: "borrador" # borrador | propuesta_ia | revisada | validada | obsoleta
+
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/..."
+  fecha_consulta: "2026-12-12"
+  hash_texto: "sha256:0000000000000000000000000000000000000000000000000000000000000000"

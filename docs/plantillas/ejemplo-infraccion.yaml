@@ -1,0 +1,60 @@
+# =====================================================================
+# EJEMPLO SINTÉTICO — NO CORRESPONDE A NINGUNA NORMA REAL
+# ---------------------------------------------------------------------
+# Ilustra cómo se registra un código ARCI, se vincula a un precepto y se
+# documentan las comprobaciones G1–G10. La ARCI no es norma y no prevalece.
+# =====================================================================
+
+id: "ARCI:2026-01:12345"
+
+naturaleza: "codificacion_administrativa"
+
+codigo_arci: "12345"
+version_arci: "2026-01"
+fecha_actualizacion: "2026-01-15"
+
+conducta:
+  descripcion: "No respetar la prioridad de paso en una rotonda"
+  formula:
+    and:
+      - pred: "Conductor"
+        args: ["x"]
+      - pred: "NoRespetaPrioridad"
+        args: ["x", "v"]
+      - pred: "Rotonda"
+        args: ["v"]
+
+precepto_legal: "EJEMPLO-LEY:art-2"
+precepto_reglamentario: "EJEMPLO-REG:art-2"
+
+calificacion: "grave"
+
+sancion:
+  tipo: "multa"
+  cuantia: 200
+  moneda: "EUR"
+  graduacion: null
+  precepto: "EJEMPLO-LEY:art-2"
+
+perdida_puntos: null
+fundamento_puntos: null
+
+correspondencia:
+  G1: { estado: "conforme", evidencia: "El precepto tipifica la conducta" }
+  G2: { estado: "discrepancia", evidencia: "La codificación añade «rotonda»; el precepto dice «prioridad de paso»" }
+  G3: { estado: "conforme", evidencia: "Las condiciones coinciden" }
+  G4: { estado: "conforme", evidencia: "Ambas calificaciones son graves" }
+  G5: { estado: "conforme", evidencia: "La sanción coincide con la prevista" }
+  G6: { estado: "no_aplicable", evidencia: "La infracción no lleva pérdida de puntos" }
+  G7: { estado: "conforme", evidencia: "El reglamento desarrolla la ley en la materia" }
+  G8: { estado: "discrepancia", evidencia: "El código corresponde a una descripción más estricta" }
+  G9: { estado: "conforme", evidencia: "No se detecta duplicidad" }
+  G10: { estado: "conforme", evidencia: "Versión vigente en la fecha de hechos" }
+
+estado: "discrepancia"
+
+trazabilidad:
+  fuente: "ARCI (ejemplo sintético)"
+  url: "https://example.org/no-es-una-norma"
+  fecha_consulta: "2026-12-12"
+  hash_texto: "sha256:3333333333333333333333333333333333333333333333333333333333333333"

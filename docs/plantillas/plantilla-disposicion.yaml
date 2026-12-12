@@ -5,14 +5,19 @@
 # - No dejar predicados sin definición en el vocabulario.
 # - Toda disposición debe poder recorrerse: texto -> fórmula -> resultado.
 # - Las fórmulas usan el AST: pred / and / or / not.
+# - Una disposición es siempre norma. La ARCI usa infraccion.schema.json.
 # =====================================================================
 
 id: "ES-NORMA:art-0"
 
+naturaleza: "norma"
+
 norma:
   id: "ES-NORMA"
   titulo: "Título oficial de la norma"
-  rango: "legal" # legal | reglamentario
+  rango: "ley" # constitucional | ley | reglamento | ley_autonomica | reglamento_autonomico | local | ue_originario | ue_derivado | internacional
+  naturaleza_juridica: "ley_ordinaria"
+  ambito: "estado" # estado | autonomico | local | ue | internacional
   boe_ref: "BOE-A-0000-00000"
 
 unidad: "articulo" # articulo | apartado | letra | da | dt | dd | df | anexo
@@ -23,8 +28,13 @@ texto_original: |
 
 version:
   version_id: "2026-01-01"
+  publicacion: "2025-12-20"
+  entrada_vigor: "2026-01-01"
+  modificacion: null
+  derogacion: null
   valid_from: "2026-01-01"
   valid_to: null
+  modificada_por: []
 
 sujeto:
   - rol: "conductor"
@@ -63,9 +73,13 @@ excepciones:
     fuente: "art. 0"
 
 relaciones:
-  - tipo: "remision" # remision | derogacion | excepcion_de | especialidad | desarrollo | habilitacion | concordancia
+  - tipo: "remision" # remision | derogacion | excepcion_de | especialidad | desarrollo | complemento | supletoriedad | habilitacion | modificacion | desplazamiento | aplicacion_temporal | correspondencia_codificacion | concordancia
     destino: "ES-NORMA:art-0"
     nota: "Motivo de la relación"
+    fundamento: null
+    materia: null
+    fase: null
+    estado: "declarada" # declarada | pendiente | revisada | validada | descartada
 
 habilitacion: null
 # habilitacion:

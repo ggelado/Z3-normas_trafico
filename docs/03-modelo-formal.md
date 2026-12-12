@@ -419,7 +419,9 @@ Las transiciones tienen condiciones y consecuencias administrativas. El modelo c
 
 ## 11. Ejemplo
 
-Ver [plantilla de disposición](./plantillas/plantilla-disposicion.yaml), [ejemplo de disposición](./plantillas/ejemplo-disposicion.yaml), [plantilla de infracción](./plantillas/plantilla-infraccion.yaml) y [ejemplo de infracción](./plantillas/ejemplo-infraccion.yaml). Los ejemplos son sintéticos y no reproducen normas reales.
+Ver [plantilla de norma](./plantillas/plantilla-norma.yaml), [ejemplo de norma](./plantillas/ejemplo-norma.yaml), [plantilla de disposición](./plantillas/plantilla-disposicion.yaml), [ejemplo de disposición](./plantillas/ejemplo-disposicion.yaml), [plantilla de infracción](./plantillas/plantilla-infraccion.yaml) y [ejemplo de infracción](./plantillas/ejemplo-infraccion.yaml). Los ejemplos son sintéticos y no reproducen normas reales.
+
+Los esquemas ejecutables son [norma.schema.json](./esquema/norma.schema.json), [disposicion.schema.json](./esquema/disposicion.schema.json) e [infraccion.schema.json](./esquema/infraccion.schema.json).
 
 ## 12. Supuestos del modelo (resumen)
 

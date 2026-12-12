@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://z3-rgc.local/schemas/infraccion.schema.json",
+  "title": "Infracción y correspondencia ARCI",
+  "description": "Registro de una infracción codificada en la ARCI, vinculada a preceptos vigentes. La ARCI es codificación administrativa: no tiene rango ni fundamenta por sí misma.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "naturaleza",
+    "codigo_arci",
+    "version_arci",
+    "fecha_actualizacion",
+    "conducta",
+    "precepto_legal",
+    "calificacion",
+    "sancion",
+    "correspondencia",
+    "estado",
+    "trazabilidad"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ARCI:[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$",
+      "description": "Identificador estable. Ejemplo: ARCI:2026-01:12345"
+    },
+    "naturaleza": {
+      "const": "codificacion_administrativa",
+      "description": "La ARCI nunca se modela como norma."
+    },
+    "codigo_arci": { "type": "string", "minLength": 1 },
+    "version_arci": { "type": "string", "minLength": 1 },
+    "fecha_actualizacion": { "type": "string", "format": "date" },
+    "conducta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descripcion", "formula"],
+      "properties": {
+        "descripcion": { "type": "string", "minLength": 1 },
+        "formula": { "$ref": "#/$defs/formula" }
+      }
+    },
+    "precepto_legal": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Disposición legal que tipifica. Obligatoria: sin precepto, el código no es válido."
+    },
+    "precepto_reglamentario": {
+      "type": ["string", "null"],
+      "description": "Desarrollo reglamentario, si existe."
+    },
+    "calificacion": {
+      "enum": ["leve", "grave", "muy_grave"],
+      "description": "Calificación según el precepto, no según la denominación administrativa."
+    },
+    "sancion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "precepto"],
+      "properties": {
+        "tipo": { "enum": ["multa", "privacion", "suspension", "retirada", "otra"] },
+        "cuantia": { "type": ["number", "null"], "minimum": 0 },
+        "moneda": { "type": ["string", "null"], "minLength": 1 },
+        "graduacion": { "type": ["string", "null"] },
+        "precepto": { "type": "string", "minLength": 1 }
+      }
+    },
+    "perdida_puntos": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "fundamento_puntos": {
+      "type": ["string", "null"],
+      "description": "Precepto que prevé la pérdida de puntos, si procede."
+    },
+    "correspondencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10"],
+      "description": "Resultado de las comprobaciones G1–G10 del motor G.",
+      "properties": {
+        "G1": { "$ref": "#/$defs/resultado" },
+        "G2": { "$ref": "#/$defs/resultado" },
+        "G3": { "$ref": "#/$defs/resultado" },
+        "G4": { "$ref": "#/$defs/resultado" },
+        "G5": { "$ref": "#/$defs/resultado" },
+        "G6": { "$ref": "#/$defs/resultado" },
+        "G7": { "$ref": "#/$defs/resultado" },
+        "G8": { "$ref": "#/$defs/resultado" },
+        "G9": { "$ref": "#/$defs/resultado" },
+        "G10": { "$ref": "#/$defs/resultado" }
+      }
+    },
+    "estado": {
+      "enum": ["valida", "discrepancia", "sin_precepto", "revisar"]
+    },
+    "trazabilidad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fuente", "url", "fecha_consulta", "hash_texto"],
+      "properties": {
+        "fuente": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "fecha_consulta": { "type": "string", "format": "date" },
+        "hash_texto": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    }
+  },
+  "$defs": {
+    "resultado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["estado", "evidencia"],
+      "properties": {
+        "estado": { "enum": ["conforme", "discrepancia", "no_aplicable", "pendiente"] },
+        "evidencia": { "type": "string", "minLength": 1 }
+      }
+    },
+    "formula": {
+      "oneOf": [
+        { "$ref": "#/$defs/predicado" },
+        { "$ref": "#/$defs/conjuncion" },
+        { "$ref": "#/$defs/disyuncion" },
+        { "$ref": "#/$defs/negacion" }
+      ]
+    },
+    "predicado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pred", "args"],
+      "properties": {
+        "pred": { "type": "string", "minLength": 1 },
+        "args": {
+          "type": "array",
+          "items": { "type": ["string", "number", "boolean"] }
+        }
+      }
+    },
+    "conjuncion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["and"],
+      "properties": {
+        "and": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/formula" }
+        }
+      }
+    },
+    "disyuncion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["or"],
+      "properties": {
+        "or": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/formula" }
+        }
+      }
+    },
+    "negacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["not"],
+      "properties": {
+        "not": { "$ref": "#/$defs/formula" }
+      }
+    }
+  }
+}

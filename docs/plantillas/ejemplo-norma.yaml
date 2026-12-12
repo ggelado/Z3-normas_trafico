@@ -1,0 +1,131 @@
+# =====================================================================
+# EJEMPLO SINTÉTICO — NO CORRESPONDE A NINGUNA NORMA REAL
+# ---------------------------------------------------------------------
+# Ilustra la ficha de norma del Módulo R y la distinción entre rango y
+# competencia. La ley y el reglamento se corresponden con los ejemplos
+# de disposición del mismo directorio.
+# =====================================================================
+
+id: "EJEMPLO-LEY"
+
+denominacion: "Ley ficticia de ejemplo"
+numero: "0/2026"
+fecha: "2025-12-20"
+
+tipo_disposicion: "ley_ordinaria"
+naturaleza_juridica: "ley_ordinaria"
+rango: "ley"
+fundamento: "CE art. 0 (ejemplo)"
+
+ambito_territorial: "estado"
+ambito_material: "Circulación de ciclistas"
+
+organo_emisor: "Cortes Generales ficticias"
+
+competencia:
+  ambito: "estado"
+  organo: "Cortes Generales ficticias"
+  materia: "Circulación de ciclistas"
+  fundamento: "CE art. 0 (ejemplo)"
+  estado: "validada"
+
+reservas: []
+
+habilitaciones:
+  - norma_habilitante: "EJEMPLO-LEY:art-1"
+    norma_habilitada: "EJEMPLO-REG"
+    materia: "Desarrollo de la circulación de ciclistas"
+    limites: "No restringir el permiso reconocido en el art. 1"
+    estado: "validada"
+
+publicacion:
+  fecha: "2025-12-20"
+  boletin: "BOE ficticio"
+  referencia: "BOE-A-0000-00001"
+
+entrada_vigor: "2026-01-01"
+modificacion: null
+derogacion: null
+vigencia: "vigente"
+
+desarrolla: []
+modifica: []
+deroga: []
+relacionadas:
+  - "EJEMPLO-REG"
+
+fuente_oficial:
+  url: "https://example.org/no-es-una-norma"
+  fecha_consulta: "2026-12-12"
+
+articulos_justificacion:
+  - "art. 1"
+
+estado_revision: "validada"
+
+trazabilidad:
+  fuente: "EJEMPLO SINTÉTICO"
+  url: "https://example.org/no-es-una-norma"
+  fecha_consulta: "2026-12-12"
+  hash_texto: "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+
+---
+
+id: "EJEMPLO-REG"
+
+denominacion: "Reglamento ficticio de ejemplo"
+numero: "0/2026"
+fecha: "2025-12-21"
+
+tipo_disposicion: "real_decreto"
+naturaleza_juridica: "real_decreto"
+rango: "reglamento"
+fundamento: "Habilitación del art. 1 de la ley ficticia"
+
+ambito_territorial: "estado"
+ambito_material: "Circulación de ciclistas"
+
+organo_emisor: "Consejo de Ministros ficticio"
+
+competencia:
+  ambito: "estado"
+  organo: "Consejo de Ministros ficticio"
+  materia: "Circulación de ciclistas"
+  fundamento: "Habilitación del art. 1 de la ley ficticia"
+  estado: "revisada"
+
+reservas: []
+
+habilitaciones: []
+
+publicacion:
+  fecha: "2025-12-21"
+  boletin: "BOE ficticio"
+  referencia: "BOE-A-0000-00002"
+
+entrada_vigor: "2026-01-01"
+modificacion: null
+derogacion: null
+vigencia: "vigente"
+
+desarrolla:
+  - "EJEMPLO-LEY"
+modifica: []
+deroga: []
+relacionadas:
+  - "EJEMPLO-LEY:art-1"
+
+fuente_oficial:
+  url: "https://example.org/no-es-una-norma"
+  fecha_consulta: "2026-12-12"
+
+articulos_justificacion:
+  - "art. 1"
+
+estado_revision: "revisada"
+
+trazabilidad:
+  fuente: "EJEMPLO SINTÉTICO"
+  url: "https://example.org/no-es-una-norma"
+  fecha_consulta: "2026-12-12"
+  hash_texto: "sha256:2222222222222222222222222222222222222222222222222222222222222222"
