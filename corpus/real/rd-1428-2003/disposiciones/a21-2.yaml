@@ -8,27 +8,57 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 21. Vehículos piloto de apoyo. La organización dispondrá de vehículos piloto de apoyo suficiente, banderines y medios adecuados para la señalización del recorrido, tanto por lo que respecta a los participantes como al resto de usuarios de la vía, así como de los servicios necesarios para retirar la señalización al término de la actividad, y desperdicios que ocasionen los avituallamientos, dejando la carretera y sus alrededores en el mismo estado que antes de su celebración."
+texto_original: Artículo 21. Vehículos piloto de apoyo. La organización dispondrá
+  de vehículos piloto de apoyo suficiente, banderines y medios adecuados para la señalización
+  del recorrido, tanto por lo que respecta a los participantes como al resto de usuarios
+  de la vía, así como de los servicios necesarios para retirar la señalización al
+  término de la actividad, y desperdicios que ocasionen los avituallamientos, dejando
+  la carretera y sus alrededores en el mismo estado que antes de su celebración.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a21-2"
+  descripcion: 'Anexo II, Art. 21: La organización dispondrá de vehículos piloto de
+    apoyo suficiente, banderines y medios adecuados para la señalización del recorrido.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: organizacion_dispone_vehiculos_piloto_apoyo
+    args:
+    - organizacion
+    - evento
+condiciones:
+- descripcion: La organización dispondrá de vehículos piloto de apoyo suficiente,
+    banderines y medios adecuados para la señalización del recorrido, tanto por lo
+    que respecta a los participantes como al resto de usuarios de la vía.
+  formula:
+    pred: vehiculos_piloto_apoyo_suficientes_y_medidos_senalizacion
+    args:
+    - organizacion
+    - evento
+- descripcion: Servicios necesarios para retirar la señalización al término de la
+    actividad, y desperdicios que ocasionen los avituallamientos, dejando la carretera
+    y sus alrededores en el mismo estado que antes de su celebración.
+  formula:
+    pred: retirar_senalizacion_y_desperdicios_al_terminar
+    args:
+    - organizacion
+    - evento
 consecuencia:
-  descripcion: "a21-2"
-  accion: "ninguna"
-modalidad: ninguna
+  descripcion: 'Anexo II, Art. 21: La organización dispondrá de vehículos piloto de
+    apoyo suficiente, banderines y medios adecuados para la señalización del recorrido.'
+  accion: disponer_vehiculos_piloto_apoyo_y_retirar_senalizacion
+  formula:
+    pred: vehiculos_piloto_y_medios_apoyo_dispuestos
+    args:
+    - organizacion
+    - evento
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +66,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A21-2-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a21-2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a21-2"
-  hash_texto: "sha256:ad1685fa2fde32d6b4bbe6b17aff90f9b2e10844ff233fbe1f0c8c18e5b66721"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a21-2.yaml
+  hash_texto: sha256:ad1685fa2fde32d6b4bbe6b17aff90f9b2e10844ff233fbe1f0c8c18e5b66721
