@@ -23,3 +23,8 @@ corpus/raw/*
 # Sistema operativo
 Thumbs.db
 .DS_Store
+
+# CodeQL
+.codeql/
+codeql-db/
+codeql-results.sarif

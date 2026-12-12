@@ -1,0 +1,15 @@
+id: Q-PILOTO
+descripcion: "Universo piloto de escenarios sintéticos"
+escenarios:
+  - id: "S-001"
+    descripcion: "vehículo circula por encima del límite"
+    hechos:
+      - "exceso_velocidad(vehiculo,v,limite)"
+    constantes: {}
+    origen: "curado"
+  - id: "S-002"
+    descripcion: "vehículo circula dentro del límite"
+    hechos:
+      - "velocidad_ok(coche2,100,120)"
+    constantes: {}
+    origen: "curado"

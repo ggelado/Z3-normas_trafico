@@ -72,6 +72,7 @@ El conjunto permite estudiar desarrollo reglamentario, habilitación legal, supl
 | [09 · Instrucciones al agente](./docs/09-instrucciones-agente.md) | Reglas operativas para la IA desarrolladora |
 | [10 · Objetivo principal](./docs/10-objetivo-principal-y-prioridades.md) | **Documento rector:** finalidad, prioridades y jerarquía desde el inicio |
 | [11 · Adenda 1](./docs/11-adenda-1-corpus-ampliado.md) | Corpus ampliado, módulos G–I, ARCI y temporalidad |
+| [99 · Registro unificado de leyes futuras y pendientes](./docs/99-leyes-futuras-pendientes.md) | Índice único de leyes futuras/pendientes para etapas posteriores; textos pendientes de aportación |
 | [12 · Registro normativo](./docs/12-registro-jerarquia-rango-competencia.md) | Módulo R: rango, competencia, reservas y habilitaciones |
 | [13 · Jerarquía normativa](./docs/13-jerarquia-normativa-espanola.md) | Fundamentos, categorías y advertencias |
 | [14 · Flujo Git Flow](./docs/14-flujo-git-flow.md) | Ramas, versionado y publicación (desde la Etapa 1) |

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://z3-rgc.local/schemas/infraccion.schema.json",
-  "title": "Infracción y correspondencia ARCI",
-  "description": "Registro de una infracción codificada en la ARCI, vinculada a preceptos vigentes. La ARCI es codificación administrativa: no tiene rango ni fundamenta por sí misma.",
+  "title": "Infraccion y correspondencia ARCI",
+  "description": "Registro de una infraccion codificada en la ARCI, vinculada a preceptos vigentes. La ARCI es codificacion administrativa: no tiene rango ni fundamenta por si misma.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,6 @@
     "precepto_legal",
     "calificacion",
     "sancion",
-    "correspondencia",
     "estado",
     "trazabilidad"
   ],
@@ -44,7 +43,7 @@
     "precepto_legal": {
       "type": "string",
       "minLength": 1,
-      "description": "Disposición legal que tipifica. Obligatoria: sin precepto, el código no es válido."
+      "description": "Disposicion legal que tipifica. Obligatoria: sin precepto, el codigo no es valido."
     },
     "precepto_reglamentario": {
       "type": ["string", "null"],
@@ -52,7 +51,7 @@
     },
     "calificacion": {
       "enum": ["leve", "grave", "muy_grave"],
-      "description": "Calificación según el precepto, no según la denominación administrativa."
+      "description": "Calificacion segun el precepto, no segun la denominacion administrativa."
     },
     "sancion": {
       "type": "object",
@@ -72,25 +71,31 @@
     },
     "fundamento_puntos": {
       "type": ["string", "null"],
-      "description": "Precepto que prevé la pérdida de puntos, si procede."
+      "description": "Precepto que prevee la perdida de puntos, si procede."
     },
     "correspondencia": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10"],
-      "description": "Resultado de las comprobaciones G1–G10 del motor G.",
-      "properties": {
-        "G1": { "$ref": "#/$defs/resultado" },
-        "G2": { "$ref": "#/$defs/resultado" },
-        "G3": { "$ref": "#/$defs/resultado" },
-        "G4": { "$ref": "#/$defs/resultado" },
-        "G5": { "$ref": "#/$defs/resultado" },
-        "G6": { "$ref": "#/$defs/resultado" },
-        "G7": { "$ref": "#/$defs/resultado" },
-        "G8": { "$ref": "#/$defs/resultado" },
-        "G9": { "$ref": "#/$defs/resultado" },
-        "G10": { "$ref": "#/$defs/resultado" }
-      }
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10"],
+          "description": "Resultado de las comprobaciones G1-G10 del motor G.",
+          "properties": {
+            "G1": { "$ref": "#/$defs/resultado" },
+            "G2": { "$ref": "#/$defs/resultado" },
+            "G3": { "$ref": "#/$defs/resultado" },
+            "G4": { "$ref": "#/$defs/resultado" },
+            "G5": { "$ref": "#/$defs/resultado" },
+            "G6": { "$ref": "#/$defs/resultado" },
+            "G7": { "$ref": "#/$defs/resultado" },
+            "G8": { "$ref": "#/$defs/resultado" },
+            "G9": { "$ref": "#/$defs/resultado" },
+            "G10": { "$ref": "#/$defs/resultado" }
+          }
+        }
+      ],
+      "description": "Resultado de las comprobaciones G1-G10 del motor G. Puede ser nulo hasta que el motor G se ejecute."
     },
     "estado": {
       "enum": ["valida", "discrepancia", "sin_precepto", "revisar"]
@@ -98,11 +103,12 @@
     "trazabilidad": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fuente", "url", "fecha_consulta", "hash_texto"],
+      "required": ["fuente", "url", "fecha_consulta", "fragmento", "hash_texto"],
       "properties": {
         "fuente": { "type": "string", "minLength": 1 },
         "url": { "type": "string", "format": "uri" },
         "fecha_consulta": { "type": "string", "format": "date" },
+        "fragmento": { "type": "string", "minLength": 1 },
         "hash_texto": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
       }
     }

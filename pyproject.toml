@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auditoria-normativa"
+version = "0.1.0"
+description = "Auditoría lógica y jurídica de normativa con Z3"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Propietaria - pendiente de decisión" }
+dependencies = [
+    "z3-solver>=4.13",
+    "pydantic>=2.9",
+    "PyYAML>=6.0",
+    "jsonschema>=4.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+auditoria = "auditoria.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["SIM108", "UP047", "SIM102"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_return_any = true
+no_implicit_optional = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["z3.*", "yaml.*", "jsonschema.*"]
+ignore_missing_imports = true
