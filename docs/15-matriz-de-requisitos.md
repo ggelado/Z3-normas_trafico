@@ -10,7 +10,7 @@ Este documento cierra la fase de definición: conecta cada requisito con el luga
 | RF-02 | Formalizar disposiciones con vínculo literal al texto y versión | [03](./03-modelo-formal.md) §3, [esquema/disposicion.schema.json](./esquema/disposicion.schema.json) | Toda disposición valida contra el esquema y tiene trazabilidad completa | Definido |
 | RF-03 | Detectar contradicciones e incompatibilidades con taxonomía `C1`–`C5` | [04](./04-motores-de-verificacion.md) §1 | Cada hallazgo tiene categoría, contraejemplo y fórmula | Definido |
 | RF-04 | Detectar redundancia y medir el aporte de cada disposición | [04](./04-motores-de-verificacion.md) §2 | Prueba de eliminación con diferencia de perfiles en `Q` | Definido |
-| RF-05 | Detectar inoperancia y condiciones imposibles | [04](./04-motores-de-verificacion.md) §3 | Clasificación C1–C6 con prueba de activabilidad | Definido |
+| RF-05 | Detectar inoperancia y condiciones imposibles | [04](./04-motores-de-verificacion.md) §3 | Clasificación IN1–IN6 con prueba de activabilidad | Definido |
 | RF-06 | Analizar implicaciones individuales y colectivas | [04](./04-motores-de-verificacion.md) §4 | Grafo de soporte con núcleo mínimo cuando se determine | Definido |
 | RF-07 | Analizar cobertura y lagunas del universo | [04](./04-motores-de-verificacion.md) §5 | Clasificación de lagunas y métrica de cobertura de `Q` | Definido |
 | RF-08 | Registrar rango, naturaleza, competencia, reservas y habilitaciones | [12](./12-registro-jerarquia-rango-competencia.md) §3–§4, [13](./13-jerarquia-normativa-espanola.md), [esquema/norma.schema.json](./esquema/norma.schema.json) | Ficha completa por norma, con fundamento y fuente | Definido |
@@ -22,7 +22,7 @@ Este documento cierra la fase de definición: conecta cada requisito con el luga
 | RF-14 | Producir informes integrales, legibles y reproducibles | [05](./05-informes.md) | Todo hallazgo tiene evidencia; bundle con hashes | Definido |
 | RF-15 | Permitir validación humana de toda formalización | [06](./06-rigor-y-trazabilidad.md) §3, [09](./09-instrucciones-agente.md) | Ninguna propuesta de IA entra sin estado `validada` | Definido |
 | RF-16 | Distinguir fecha de corte y fecha de hechos | [03](./03-modelo-formal.md) §9, [ADR-0008](./adr/0008-doble-fecha.md) | Auditoría histórica reproducible | Definido |
-| RF-17 | Análisis global sin comparación por parejas | [04](./04-motores-de-verificacion.md) §12, [ADR-0006](./adr/0006-analisis-global.md) | Complejidad `O(n · |Q|)` y pipeline incremental | Definido |
+| RF-17 | Análisis global sin comparación por parejas | [04](./04-motores-de-verificacion.md) §12, [ADR-0006](./adr/0006-analisis-global.md) | Complejidad `O(n · \|Q\|)` y pipeline incremental | Definido |
 | RF-18 | Interfaz para cargar, revisar, validar y analizar | [02](./02-fases.md) Fase VII | Flujo completo sin editar ficheros a mano | Definido; implementación futura |
 
 ## 2. Requisitos no funcionales

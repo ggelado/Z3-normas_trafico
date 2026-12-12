@@ -15,7 +15,7 @@ El informe es el producto visible del sistema. Debe ser **riguroso, trazable y c
 | `fecha_corte` | Fecha del ordenamiento auditado |
 | `fecha_hechos` | Fecha de comisión, cuando proceda |
 | `tipo_defecto` | Motor (A–I, R, T) y subcódigo |
-| `categoria` | `C1`–`C5`, `S1`–`S5`, `J1`–`J6`, `G1`–`G10`, `H1`–`H12`, `I1`–`I10`, `T1`–`T10` |
+| `categoria` | `C1`–`C5`, `IN1`–`IN6`, `S1`–`S5`, `J1`–`J6`, `G1`–`G10`, `H1`–`H12`, `I1`–`I10`, `T1`–`T10` |
 | `articulos_relacionados` | Disposiciones, normas o códigos implicados |
 | `formula` | Fórmula lógica, en texto y en SMT-LIB |
 | `hipotesis` | Interpretaciones asumidas, con identificador |
@@ -44,6 +44,7 @@ El informe es el producto visible del sistema. Debe ser **riguroso, trazable y c
 | Grupo | Códigos | Uso |
 |---|---|---|
 | Contradicciones | `C1`–`C5` | Directa, condicionada, posible, diferencia, prevalencia |
+| Inoperancia | `IN1`–`IN6` | Imposibilidad, bloqueo, absorción, sin escenario, desplazamiento, consecuencia vacía |
 | Resultados inesperados | `S1`–`S5` | Imposibilidad, resultado extraño, redundancia, incoherencia, revisión |
 | Jerarquía y competencia | `J1`–`J6` | Lógica, conflicto aparente, jerarquía, competencia, exceso, interpretación |
 | Sanciones y ARCI | `G1`–`G10` | Tipificación, conducta, condiciones, calificación, sanción, puntos, desarrollo, código, duplicidad, versión |

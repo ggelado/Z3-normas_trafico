@@ -119,18 +119,18 @@ Una disposición lógicamente implicada puede cumplir una función jurídica ins
 
 | Código | Prueba | Interpretación |
 |---|---|---|
-| C1 | `UNSAT(A_r)` | Supuesto y excepciones se contradicen |
-| C2 | `UNSAT(F ∧ A_r)` | El resto del modelo impide su activación |
-| C3 | `UNSAT(supuesto_r ∧ ¬excepcion_r)` | Las excepciones absorben la regla |
-| C4 | `¬∃ s ∈ Q : A_r(s)` | Sin escenario de activación en `Q` |
-| C5 | Siempre desplazada por prevalencia | Regla sistemáticamente vencida |
-| C6 | `A_r` activable pero `K_r = ∅` | Consecuencia vacía |
+| IN1 | `UNSAT(A_r)` | Supuesto y excepciones se contradicen |
+| IN2 | `UNSAT(F ∧ A_r)` | El resto del modelo impide su activación |
+| IN3 | `UNSAT(supuesto_r ∧ ¬excepcion_r)` | Las excepciones absorben la regla |
+| IN4 | `¬∃ s ∈ Q : A_r(s)` | Sin escenario de activación en `Q` |
+| IN5 | Siempre desplazada por prevalencia | Regla sistemáticamente vencida |
+| IN6 | `A_r` activable pero `K_r = ∅` | Consecuencia vacía |
 
 **Distinciones**
 
-- **Imposibilidad formal:** C1–C3, C6.
-- **Carencia de escenario:** C4; puede ser defecto del modelo o del catálogo.
-- **Desplazamiento sistemático:** C5; no es inoperancia lógica.
+- **Imposibilidad formal:** IN1–IN3, IN6.
+- **Carencia de escenario:** IN4; puede ser defecto del modelo o del catálogo.
+- **Desplazamiento sistemático:** IN5; no es inoperancia lógica.
 
 **Resultado inesperado**
 

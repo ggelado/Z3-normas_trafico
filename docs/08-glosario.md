@@ -86,6 +86,8 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 **Inoperancia.** Propiedad de una disposición que no puede activarse o cuya consecuencia nunca se observa en el modelo.
 
+**`IN1`–`IN6`.** Códigos del motor C: supuesto imposible, bloqueo por el resto del modelo, absorción por excepciones, ausencia de escenario en `Q`, desplazamiento sistemático y consecuencia vacía.
+
 ## J
 
 **Jerarquía normativa.** Ordenación de normas por rango. Se usa para prevalencia y análisis, no para declarar invalidez automática.
