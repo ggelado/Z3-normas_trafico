@@ -42,7 +42,7 @@ flowchart LR
     C --> M["Capa de modelo<br/>disposiciones, infracciones, relaciones"]
     REG --> M
     M --> F["Capa formal<br/>traducción a Z3 + validaciones"]
-    F --> E["Capa de motores<br/>A–F · G–I · T"]
+    F --> E["Capa de motores<br/>A–F · G–I · R · T"]
     E --> O["Orquestación<br/>análisis global"]
     O --> R["Capa de informes<br/>JSON, Markdown, evidencia"]
     R --> U["Interfaz de usuario"]
@@ -56,7 +56,7 @@ flowchart LR
 | `registro` | Catalogar rango, competencia, reservas, habilitaciones y relaciones | Declarar nulidad ni sustituir la interpretación |
 | `modelo` | Validar disposiciones, infracciones, vocabulario y relaciones | Invocar Z3 |
 | `formal` | Traducir disposiciones a fórmulas, declarar axiomas y restricciones temporales | Decidir validez jurídica |
-| `motores` | Formular consultas y clasificar resultados (A–F, G–I, T) | Redactar conclusiones jurídicas |
+| `motores` | Formular consultas y clasificar resultados (A–F, G–I, R, T) | Redactar conclusiones jurídicas |
 | `orquestacion` | Ejecutar pipeline, cachear, ordenar evidencia | Duplicar lógica de motores |
 | `informes` | Renderizar, enlazar evidencia, calcular hashes | Introducir hechos nuevos |
 | `ui` | Presentar y recoger validación humana | Alterar el modelo sin registro |
@@ -75,7 +75,7 @@ sequenceDiagram
     C->>M: disposiciones, infracciones y relaciones
     M->>M: validar esquema, vocabulario y naturaleza
     M->>Z: base formal + axiomas + universo Q + fecha
-    Z->>Z: consultas incrementales (A–F, G–I, T)
+    Z->>Z: consultas incrementales (A–F, G–I, R, T)
     Z->>R: modelos, cores, perfiles, correspondencias
     R->>U: informe integral + evidencia reproducible
     U->>M: validar/corregir formalización

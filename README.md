@@ -15,8 +15,9 @@ Aplicación para **formalizar, analizar y verificar automáticamente la coherenc
 >
 > La jerarquía normativa se incorpora **desde el principio**, pero no se usa para ocultar un conflicto ni para declarar invalidez. Ver [10 · Objetivo principal](./docs/10-objetivo-principal-y-prioridades.md).
 
-> **Estado del proyecto:** documentación inicial y ampliaciones incorporadas. Implementación no iniciada.
+> **Estado del proyecto:** definición documental completa. Implementación no iniciada.
 > **Próximo hito:** Etapa 1 — entorno Python + Z3 y prototipo de verificación.
+> **Flujo de trabajo:** Git Flow documentado para la fase de implementación; durante la Etapa 0 se commitea sobre la rama principal.
 > **Textos legales:** los aportará el usuario más adelante. El sistema no los descarga ni los sustituye por paráfrasis; cuando lleguen, se verificarán contra el BOE y se formalizarán con modelos de IA bajo revisión humana.
 
 ## Corpus

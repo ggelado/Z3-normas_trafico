@@ -80,7 +80,7 @@ Cada hallazgo debe poder recorrerse en los cinco sentidos: del resultado a la f�
 - Referencias cruzadas entre disposiciones y entre normas.
 - Relaciones explícitas de desarrollo, complemento, supletoriedad, especialidad, temporalidad y correspondencia ARCI.
 - Formalización de disposiciones e infracciones; bloques piloto antes de extender al corpus completo.
-- Motores globales A–F, módulos de dominio G–I y módulo transversal T.
+- Motores globales A–F, módulos de dominio G–I, registro R y módulo transversal T.
 - Dos modalidades de auditoría: ordenamiento vigente en una fecha y auditoría histórica a la fecha de comisión.
 - Informes integrales, legibles por máquina y por personas.
 - Interfaz para cargar, revisar, validar y analizar.

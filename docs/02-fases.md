@@ -6,7 +6,7 @@ Las fases describen **qué** se construye. El orden de ejecución, las prioridad
 flowchart LR
     F1["I · Corpus<br/>5 normas + ARCI"] --> F2["II · Formalización<br/>disposiciones + infracciones"]
     F2 --> F3["III · Modelo global<br/>relaciones + jerarquía + tiempo"]
-    F3 --> F4["IV · Motores<br/>A–F · G–I · T"]
+    F3 --> F4["IV · Motores<br/>A–F · G–I · R · T"]
     F4 --> F5["V · Análisis global"]
     F5 --> F6["VI · Informe integral"]
     F6 --> F7["VII · Interfaz"]
