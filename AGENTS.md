@@ -149,5 +149,6 @@ No inventes que existen: si no están implementados, dilo.
 - [Adenda 1](docs/11-adenda-1-corpus-ampliado.md)
 - [Plan de ejecución](docs/07-plan-de-ejecucion.md)
 - [Flujo Git Flow](docs/14-flujo-git-flow.md)
+- [Matriz de requisitos](docs/15-matriz-de-requisitos.md)
 - [Instrucciones detalladas](docs/09-instrucciones-agente.md)
 - [ADR](docs/adr/README.md)

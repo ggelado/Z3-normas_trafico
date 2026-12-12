@@ -376,3 +376,5 @@ Una tarea está hecha cuando:
 La Etapa 1 puede iniciarse sin los textos legales, usando disposiciones sintéticas. La Etapa 2 queda bloqueada hasta que el usuario aporte las fuentes.
 
 Durante la Etapa 0 se commitea directamente sobre la rama principal. Git Flow se activa al inicio de la Etapa 1 ([14 · Flujo de trabajo](./14-flujo-git-flow.md)).
+
+La comprobación de que la definición está cerrada se mantiene en [15 · Matriz de requisitos](./15-matriz-de-requisitos.md).

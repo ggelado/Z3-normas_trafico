@@ -15,6 +15,7 @@ Si un documento de `00`–`09` contradice `10` u `11`, se corrige el primero y s
 
 Antes de terminar un cambio, comprueba:
 
+- La [matriz de requisitos](./15-matriz-de-requisitos.md) sigue siendo cierta.
 - El número y nombre de los motores coincide en `00`, `02`, `04`, `05`, `07` y `11`.
 - Las referencias a «seis motores» o «A–F» no han quedado obsoletas.
 - La jerarquía se describe siempre como análisis desde el inicio, sin silenciar conflictos.
