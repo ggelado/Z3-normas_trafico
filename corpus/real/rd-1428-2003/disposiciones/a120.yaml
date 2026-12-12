@@ -8,26 +8,50 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 120. Normas generales. 1. Se considerará que afecta a la seguridad vial el exceso en más del 50 por ciento en los tiempos de conducción o la minoración en más del 50 por ciento en los tiempos de descanso establecidos en la legislación sobre transportes terrestres. 2. Las infracciones a lo dispuesto en este precepto se calificarán de muy graves, conforme se prevé en el artículo 65.5.h) del texto articulado."
+texto_original: Artículo 120. Normas generales. 1. Se considerará que afecta a la
+  seguridad vial el exceso en más del 50 por ciento en los tiempos de conducción o
+  la minoración en más del 50 por ciento en los tiempos de descanso establecidos en
+  la legislación sobre transportes terrestres. 2. Las infracciones a lo dispuesto
+  en este precepto se calificarán de muy graves, conforme se prevé en el artículo
+  65.5.h) del texto articulado.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a120"
+  descripcion: El artículo define cuándo se considera que afecta a la seguridad vial
+    el exceso en tiempos de conducción o la minoración en tiempos de descanso (más
+    del 50 por ciento), y califica las infracciones a este precepto como muy graves,
+    conforme al artículo 65.5.h) del texto articulado.
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: conductor_de_vehiculo_de_transporte_terrestre_circula
+    args:
+    - conductor
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: exceso_en_mas_de_50_por_ciento_tiempos_conduccion
+    args:
+    - conductor
+- descripcion: Condición 2
+  formula:
+    pred: minoracion_en_mas_de_50_por_ciento_tiempos_descanso
+    args:
+    - conductor
 consecuencia:
-  descripcion: "a120"
-  accion: "ninguna"
+  descripcion: El artículo define cuándo se considera que afecta a la seguridad vial
+    el exceso en tiempos de conducción o la minoración en tiempos de descanso (más
+    del 50 por ciento), y califica las infracciones a este precepto como muy graves,
+    conforme al artículo 65.5.h) del texto articulado.
+  accion: cualificacion_infraccion_muy_grave
+  formula: null
 modalidad: ninguna
 excepciones: []
 relaciones: []
@@ -36,13 +60,14 @@ calificacion: muy_grave
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A120-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A120-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a120"
-  hash_texto: "sha256:917efef2566147391bb38ea8fac295ac15c8502fda0603a37722b1bd33ce1e36"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a120
+  hash_texto: sha256:917efef2566147391bb38ea8fac295ac15c8502fda0603a37722b1bd33ce1e36

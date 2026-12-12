@@ -24,6 +24,7 @@ Este documento cierra la fase de definición: conecta cada requisito con el luga
 | RF-16 | Distinguir fecha de corte y fecha de hechos | [03](./03-modelo-formal.md) §9, [ADR-0008](./adr/0008-doble-fecha.md) | Auditoría histórica reproducible | Definido |
 | RF-17 | Análisis global sin comparación por parejas | [04](./04-motores-de-verificacion.md) §12, [ADR-0006](./adr/0006-analisis-global.md) | Complejidad `O(n · \|Q\|)` y pipeline incremental | Definido |
 | RF-18 | Interfaz para cargar, revisar, validar y analizar | [02](./02-fases.md) Fase VII | Flujo completo sin editar ficheros a mano | Definido; implementación futura |
+| RF-19 | Base común de predicados para formalizaciones Z3 | [16](./16-reglas-formalizacion-logica-z3.md) §7-8, [predicados-comunes](./predicados-comunes.yaml) | Todo predicado usado en una formalización Z3 debe estar registrado en la base común; los valores numéricos van como argumentos independientes | Definido |
 
 ## 2. Requisitos no funcionales
 
@@ -41,6 +42,7 @@ Este documento cierra la fase de definición: conecta cada requisito con el luga
 | RNF-10 | Git Flow desde la Etapa 1 | [14](./14-flujo-git-flow.md) | `main`, `develop`, `feature/*`, `release/*`, `hotfix/*` | Definido; no aplicado en Etapa 0 |
 | RNF-11 | Sin estado global mutable del solver | [09](./09-instrucciones-agente.md) §7 | Revisión de código | Definido |
 | RNF-12 | Tests deterministas y sin red en unitarios | [09](./09-instrucciones-agente.md) §7 | Ejecución repetible sin red | Definido |
+| RNF-13 | Predicados únicos y numéricos comparables | [16](./16-reglas-formalizacion-logica-z3.md) §6-7, [predicados-comunes](./predicados-comunes.yaml) | Ningún predicado duplicado con significado distinto; los atributos numéricos son argumentos independientes | Definido |
 
 ## 3. Invariantes del proyecto
 

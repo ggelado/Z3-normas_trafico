@@ -8,26 +8,75 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "2. Señalización circunstancial. Grupo 1. Vialidades 1. Abierto. 2. Animal(es) en la vía. 3. Cerrado. 4. Ciclistas en la vía. 5. Circulación alterna. 6. Circulación lenta. 7. Condiciones difíciles de circulación. 8. Corte intermitente. 9. Corte móvil. 10. Despeje de carril. 11. Desvío obligatorio. 12. Desvío trazado de carriles. 13. Embolsamiento. 14. Estrechamiento. 15. Firme en malas condiciones. 16. Grande(s) dimensiones en la vía. 17. Itinerario alternativo. 18. Obligatorio el uso de cadenas o neumáticos de invierno. 19. Obligatorio neumáticos de invierno. 20. Ocupación parking (%). 21. Ocupación parking (n.º vehículos). 22. Pavimento deslizante. 23. Peatón(es) en la vía. 24. Pérdida de prioridad de paso. 25. Prohibido adelantar. 26. Prohibido cambio a carril derecho. 27. Prohibido cambio a carril izquierdo. 28. Quitanieves/sal en la vía. 29. Restricción temporal de altura. 30. Restricción temporal de anchura. 31. Restricción temporal de longitud. 32. Restricción temporal de masa por eje. 33. Restricción temporal de velocidad. 34. Restricción temporal por masa total. 35. Restringido. 36. Tiempo espera embarque. 37. Transitable con precaución. 38. Vehículo(s) circulando en sentido contrario. 39. Vehículo(s) lento(s) en la vía. 40. Vehículo(s) prioritario(s) en la vía. 41. Vehículos bloqueados. 42. Velocidad recomendada. 43. Visibilidad reducida. 44. Limitación de velocidad máxima por episodio de contaminación. 45. Prohibición de estacionamiento por episodio de contaminación. 46. Prohibición de circulación de vehículos con clasificación ambiental determinada por episodio de contaminación. 47. Otras ordenaciones temporales de tráfico por razones de interés general. Grupo 2. Otros mensajes 1. Tiempos de recorrido. 2. Campañas de seguridad vial. 3. Ocupación parking (%). 4. Ocupación parking (n.º vehículos). 5. Tiempo espera embarque. 6. Preaviso de episodios de contaminación. 7. Previsión de lluvia. Recomendación transporte colectivo. 8. Zona de Bajas Emisiones. 9. Medidas limitativas de la circulación y/o el estacionamiento. 10. Eventos de afluencia masiva. Instrucciones complementarias: 1.º Cualquier mensaje diferente de los establecidos deberá ser expresamente aprobado por el organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica de la regulación de tráfico. 2.º En los paneles de mensaje variable nunca se utilizarán más de dos mensajes alternados. 3.º En el caso de utilizarse paneles de mensajes variables que dispongan de dos áreas gráficas, se podrá complementar el mensaje incluyendo en la segunda otro de los pictogramas del tipo. Se modifica por el art. único.17 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: '2. Señalización circunstancial. Grupo 1. Vialidades 1. Abierto. 2.
+  Animal(es) en la vía. 3. Cerrado. 4. Ciclistas en la vía. 5. Circulación alterna.
+  6. Circulación lenta. 7. Condiciones difíciles de circulación. 8. Corte intermitente.
+  9. Corte móvil. 10. Despeje de carril. 11. Desvío obligatorio. 12. Desvío trazado
+  de carriles. 13. Embolsamiento. 14. Estrechamiento. 15. Firme en malas condiciones.
+  16. Grande(s) dimensiones en la vía. 17. Itinerario alternativo. 18. Obligatorio
+  el uso de cadenas o neumáticos de invierno. 19. Obligatorio neumáticos de invierno.
+  20. Ocupación parking (%). 21. Ocupación parking (n.º vehículos). 22. Pavimento
+  deslizante. 23. Peatón(es) en la vía. 24. Pérdida de prioridad de paso. 25. Prohibido
+  adelantar. 26. Prohibido cambio a carril derecho. 27. Prohibido cambio a carril
+  izquierdo. 28. Quitanieves/sal en la vía. 29. Restricción temporal de altura. 30.
+  Restricción temporal de anchura. 31. Restricción temporal de longitud. 32. Restricción
+  temporal de masa por eje. 33. Restricción temporal de velocidad. 34. Restricción
+  temporal por masa total. 35. Restringido. 36. Tiempo espera embarque. 37. Transitable
+  con precaución. 38. Vehículo(s) circulando en sentido contrario. 39. Vehículo(s)
+  lento(s) en la vía. 40. Vehículo(s) prioritario(s) en la vía. 41. Vehículos bloqueados.
+  42. Velocidad recomendada. 43. Visibilidad reducida. 44. Limitación de velocidad
+  máxima por episodio de contaminación. 45. Prohibición de estacionamiento por episodio
+  de contaminación. 46. Prohibición de circulación de vehículos con clasificación
+  ambiental determinada por episodio de contaminación. 47. Otras ordenaciones temporales
+  de tráfico por razones de interés general. Grupo 2. Otros mensajes 1. Tiempos de
+  recorrido. 2. Campañas de seguridad vial. 3. Ocupación parking (%). 4. Ocupación
+  parking (n.º vehículos). 5. Tiempo espera embarque. 6. Preaviso de episodios de
+  contaminación. 7. Previsión de lluvia. Recomendación transporte colectivo. 8. Zona
+  de Bajas Emisiones. 9. Medidas limitativas de la circulación y/o el estacionamiento.
+  10. Eventos de afluencia masiva. Instrucciones complementarias: 1.º Cualquier mensaje
+  diferente de los establecidos deberá ser expresamente aprobado por el organismo
+  autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica de la
+  regulación de tráfico. 2.º En los paneles de mensaje variable nunca se utilizarán
+  más de dos mensajes alternados. 3.º En el caso de utilizarse paneles de mensajes
+  variables que dispongan de dos áreas gráficas, se podrá complementar el mensaje
+  incluyendo en la segunda otro de los pictogramas del tipo. Se modifica por el art.
+  único.17 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar
+  redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del
+  01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "A2"
+  descripcion: 'ArtÃ­culo 2: enumera seÃ±alizaciÃ³n circunstancial (abierto, animales
+    en la vÃ­a, corte, prohibido adelantar, restricciÃ³n de velocidad) que regula
+    la circulaciÃ³n.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: existe_senal_circunstancial
+    args:
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: vehiculo_circula_por_via
+    args:
+    - vehiculo
+    - via
 consecuencia:
-  descripcion: "A2"
-  accion: "cumplir_obligacion"
+  descripcion: 'ArtÃ­culo 2: enumera seÃ±alizaciÃ³n circunstancial (abierto, animales
+    en la vÃ­a, corte, prohibido adelantar, restricciÃ³n de velocidad) que regula
+    la circulaciÃ³n.'
+  accion: atender_senalizacion_circunstancial
+  formula:
+    pred: respetar_senal_circunstancial
+    args:
+    - vehiculo
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +85,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A2-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A2-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "A2"
-  hash_texto: "sha256:166d7b90900def48a433690e188f84d41acb4018501a2989287efff34142aee1"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: A2
+  hash_texto: sha256:166d7b90900def48a433690e188f84d41acb4018501a2989287efff34142aee1

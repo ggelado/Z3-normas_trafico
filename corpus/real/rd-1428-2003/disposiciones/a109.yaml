@@ -8,26 +8,96 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 109. Advertencias ópticas. 1. El conductor debe advertir mediante señales ópticas toda maniobra que implique un desplazamiento lateral o hacia atrás de su vehículo, así como su propósito de inmovilizarlo o de frenar su marcha de modo considerable. Tales advertencias ópticas se efectuarán con antelación suficiente a la iniciación de la maniobra, y, si son luminosas, permanecerán en funcionamiento hasta que termine aquélla. 2. A los efectos del apartado anterior, deberá tenerse en cuenta, además, lo siguiente: a) El desplazamiento lateral será advertido utilizando la luz indicadora de dirección correspondiente al lado hacia el que se va a realizar, o el brazo, en posición horizontal con la palma de la mano extendida hacia abajo, si el desplazamiento va a ser hacia el lado que la mano indica, o doblado hacia arriba, también con la palma de la mano extendida, si va a ser hacia el contrario. En las maniobras que impliquen un desplazamiento lateral, es éste el que exclusivamente se avisa, por lo que la advertencia deberá concluir tan pronto como el vehículo haya adoptado su nueva trayectoria. b) La marcha hacia atrás será advertida con la correspondiente luz de marcha atrás, si dispone de ella, o, en caso contrario, extendiendo el brazo horizontalmente con la palma de la mano hacia atrás. c) La intención de inmovilizar el vehículo o de frenar su marcha de modo considerable, aun cuando tales hechos vengan impuestos por las circunstancias del tráfico, deberá advertirse, siempre que sea posible, mediante el empleo reiterado de las luces de frenado o bien moviendo el brazo alternativamente de arriba abajo con movimientos cortos y rápidos. Cuando la inmovilización tenga lugar en una autopista o autovía, o en lugares o circunstancias que disminuyan sensiblemente la visibilidad, se deberá señalizar la presencia del vehículo mediante la utilización de la luz de emergencia, si se dispone de ella, y, en su caso, con las luces de posición. Si la inmovilización se realiza para parar o estacionar deberá utilizarse, además, el indicador luminoso de dirección correspondiente al lado hacia el que vaya a efectuarse aquélla, si el vehículo dispone de dicho dispositivo. 3. Con la misma finalidad que para las acústicas se señala en el artículo siguiente y para sustituirlas podrán efectuarse advertencias luminosas, incluso en poblado, utilizando en forma intermitente los alumbrados de corto o de largo alcance, o ambos alternativamente, a intervalos muy cortos y de modo que se evite el deslumbramiento."
+texto_original: 'Artículo 109. Advertencias ópticas. 1. El conductor debe advertir
+  mediante señales ópticas toda maniobra que implique un desplazamiento lateral o
+  hacia atrás de su vehículo, así como su propósito de inmovilizarlo o de frenar su
+  marcha de modo considerable. Tales advertencias ópticas se efectuarán con antelación
+  suficiente a la iniciación de la maniobra, y, si son luminosas, permanecerán en
+  funcionamiento hasta que termine aquélla. 2. A los efectos del apartado anterior,
+  deberá tenerse en cuenta, además, lo siguiente: a) El desplazamiento lateral será
+  advertido utilizando la luz indicadora de dirección correspondiente al lado hacia
+  el que se va a realizar, o el brazo, en posición horizontal con la palma de la mano
+  extendida hacia abajo, si el desplazamiento va a ser hacia el lado que la mano indica,
+  o doblado hacia arriba, también con la palma de la mano extendida, si va a ser hacia
+  el contrario. En las maniobras que impliquen un desplazamiento lateral, es éste
+  el que exclusivamente se avisa, por lo que la advertencia deberá concluir tan pronto
+  como el vehículo haya adoptado su nueva trayectoria. b) La marcha hacia atrás será
+  advertida con la correspondiente luz de marcha atrás, si dispone de ella, o, en
+  caso contrario, extendiendo el brazo horizontalmente con la palma de la mano hacia
+  atrás. c) La intención de inmovilizar el vehículo o de frenar su marcha de modo
+  considerable, aun cuando tales hechos vengan impuestos por las circunstancias del
+  tráfico, deberá advertirse, siempre que sea posible, mediante el empleo reiterado
+  de las luces de frenado o bien moviendo el brazo alternativamente de arriba abajo
+  con movimientos cortos y rápidos. Cuando la inmovilización tenga lugar en una autopista
+  o autovía, o en lugares o circunstancias que disminuyan sensiblemente la visibilidad,
+  se deberá señalizar la presencia del vehículo mediante la utilización de la luz
+  de emergencia, si se dispone de ella, y, en su caso, con las luces de posición.
+  Si la inmovilización se realiza para parar o estacionar deberá utilizarse, además,
+  el indicador luminoso de dirección correspondiente al lado hacia el que vaya a efectuarse
+  aquélla, si el vehículo dispone de dicho dispositivo. 3. Con la misma finalidad
+  que para las acústicas se señala en el artículo siguiente y para sustituirlas podrán
+  efectuarse advertencias luminosas, incluso en poblado, utilizando en forma intermitente
+  los alumbrados de corto o de largo alcance, o ambos alternativamente, a intervalos
+  muy cortos y de modo que se evite el deslumbramiento.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a109"
+  descripcion: El artículo establece la obligación de advertir mediante señales ópticas
+    toda maniobra que implique desplazamiento lateral o hacia atrás, inmovilización
+    o frenado considerable, con antelación suficiente y manteniéndolas hasta que termine
+    la maniobra.
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: conductor_va_a_realizar_maniobra_desplazamiento_lateral_o_hacia_atras
+    args:
+    - conductor
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: maniobra_implica_desplazamiento_lateral
+    args:
+    - vehiculo
+- descripcion: Condición 2
+  formula:
+    pred: maniobra_implica_marcha_hacia_atras
+    args:
+    - vehiculo
+- descripcion: Condición 3
+  formula:
+    pred: intencion_de_inmovilizar_o_frenar_modo_considerable
+    args:
+    - vehiculo
+- descripcion: Condición 4
+  formula:
+    pred: inmovilizacion_en_autopista_o_autovia
+    args:
+    - vehiculo
+    - via
+- descripcion: Condición 5
+  formula:
+    pred: lugar_o_circunstancias_que_disminuyen_visibilidad
+    args:
+    - vehiculo
+    - via
 consecuencia:
-  descripcion: "a109"
-  accion: "cumplir_obligacion"
+  descripcion: El artículo establece la obligación de advertir mediante señales ópticas
+    toda maniobra que implique desplazamiento lateral o hacia atrás, inmovilización
+    o frenado considerable, con antelación suficiente y manteniéndolas hasta que termine
+    la maniobra.
+  accion: advertir_opticamente_maniobra_con_antelación_suficiente
+  formula:
+    pred: advertir_opticamente_maniobra_con_antelación_suficiente
+    args:
+    - conductor
+    - vehiculo
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +106,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A109-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A109-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a109"
-  hash_texto: "sha256:87d2c76b98bf1eb3bf4d819297f5a3838d162a3b6b4cdc66ca9f6432ae511e54"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a109
+  hash_texto: sha256:87d2c76b98bf1eb3bf4d819297f5a3838d162a3b6b4cdc66ca9f6432ae511e54

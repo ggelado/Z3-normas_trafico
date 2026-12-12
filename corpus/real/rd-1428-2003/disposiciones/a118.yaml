@@ -8,41 +8,154 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 118. Cascos y otros elementos de protección. 1. Los conductores y pasajeros de motocicletas o motocicletas con sidecar, de vehículos de tres ruedas y cuadriciclos, de ciclomotores y de vehículos especiales tipo «quad», deberán utilizar los siguientes elementos de protección: a) Cascos de protección homologados conforme al Reglamento UNECE R22, adecuadamente abrochados, cuando circulen en todo tipo de vías. b) Guantes de protección cuando circulen por vías interurbanas. La persona titular del Ministerio del Interior podrá, por orden, establecer las especificaciones técnicas que habrán de cumplir dichos guantes de protección. c) Calzado cerrado, que cubra todo el pie, cuando circulen en todo tipo de vías. Cuando los vehículos citados en el párrafo anterior cuenten con estructuras de autoprotección y estén dotados de cinturones de seguridad y así conste en la correspondiente tarjeta de inspección técnica o en el certificado de características del ciclomotor, sus conductores y pasajeros quedarán exentos de utilizar el casco de protección, los guantes de protección y el calzado cerrado, viniendo obligados a usar el referido cinturón de seguridad cuando circulen en todo tipo de vías. 2. El conductor y, en su caso, los ocupantes de bicicletas y ciclos en general estarán obligados a utilizar adecuadamente abrochado casco de protección homologado o certificado según la legislación vigente en las vías interurbanas, siendo obligatorio su uso por los menores de dieciséis años en todo tipo de vías. Los conductores que desarrollen su actividad profesional circulando en bicicletas y demás ciclos, están obligados a utilizar adecuadamente abrochado casco de protección homologado o certificado en vías urbanas y travesías. Los conductores de bicicletas que circulen entre el ocaso y la salida del sol, o en condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, deberán hacer uso al menos de un elemento luminoso o reflectante conforme a la normativa de los equipos de protección individual, que sea visible a una distancia mínima de 150 metros, si circulan en vía interurbana. 3. Los conductores de vehículos de movilidad personal están obligados a utilizar adecuadamente abrochado casco de protección homologado o certificado. Asimismo, todos los conductores de estos vehículos que circulen entre el ocaso y la salida del sol, o en condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, deberán hacer uso al menos de un elemento luminoso o reflectante conforme a la normativa de los equipos de protección individual, que sea visible a una distancia mínima de 150 metros. 4. Los conductores de motocicletas, turismos, autobuses, automóviles destinados al transporte de mercancías, vehículos mixtos, conjuntos de vehículos no agrícolas, así como los conductores y personal auxiliar de los vehículos piloto de protección y acompañamiento deberán utilizar un chaleco reflectante de alta visibilidad, de acuerdo con los requisitos de los equipos de protección individual, que figura entre la dotación obligatoria del vehículo, cuando salgan de éste y ocupen la calzada o el arcén de las vías interurbanas. Los conductores que desarrollen su actividad profesional circulando en los vehículos mencionados en los apartados 1, 2 y 3, deberán utilizar un chaleco reflectante de alta visibilidad de acuerdo con los requisitos de los equipos de protección individual, cuando circulen en todo tipo de vías. Se modifica, con efectos de 1 de octubre de 2026, por el art. único.18 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Se modifica el párrafo primero del apartado 1 por el art. único.6 del Real Decreto 965/2006, de 1 de septiembre. Ref. BOE-A-2006-15406. Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Modificación publicada el 05/09/2006, en vigor a partir del 06/09/2006. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 118. Cascos y otros elementos de protección. 1. Los conductores
+  y pasajeros de motocicletas o motocicletas con sidecar, de vehículos de tres ruedas
+  y cuadriciclos, de ciclomotores y de vehículos especiales tipo «quad», deberán utilizar
+  los siguientes elementos de protección: a) Cascos de protección homologados conforme
+  al Reglamento UNECE R22, adecuadamente abrochados, cuando circulen en todo tipo
+  de vías. b) Guantes de protección cuando circulen por vías interurbanas. La persona
+  titular del Ministerio del Interior podrá, por orden, establecer las especificaciones
+  técnicas que habrán de cumplir dichos guantes de protección. c) Calzado cerrado,
+  que cubra todo el pie, cuando circulen en todo tipo de vías. Cuando los vehículos
+  citados en el párrafo anterior cuenten con estructuras de autoprotección y estén
+  dotados de cinturones de seguridad y así conste en la correspondiente tarjeta de
+  inspección técnica o en el certificado de características del ciclomotor, sus conductores
+  y pasajeros quedarán exentos de utilizar el casco de protección, los guantes de
+  protección y el calzado cerrado, viniendo obligados a usar el referido cinturón
+  de seguridad cuando circulen en todo tipo de vías. 2. El conductor y, en su caso,
+  los ocupantes de bicicletas y ciclos en general estarán obligados a utilizar adecuadamente
+  abrochado casco de protección homologado o certificado según la legislación vigente
+  en las vías interurbanas, siendo obligatorio su uso por los menores de dieciséis
+  años en todo tipo de vías. Los conductores que desarrollen su actividad profesional
+  circulando en bicicletas y demás ciclos, están obligados a utilizar adecuadamente
+  abrochado casco de protección homologado o certificado en vías urbanas y travesías.
+  Los conductores de bicicletas que circulen entre el ocaso y la salida del sol, o
+  en condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad,
+  deberán hacer uso al menos de un elemento luminoso o reflectante conforme a la normativa
+  de los equipos de protección individual, que sea visible a una distancia mínima
+  de 150 metros, si circulan en vía interurbana. 3. Los conductores de vehículos de
+  movilidad personal están obligados a utilizar adecuadamente abrochado casco de protección
+  homologado o certificado. Asimismo, todos los conductores de estos vehículos que
+  circulen entre el ocaso y la salida del sol, o en condiciones meteorológicas o ambientales
+  que disminuyan sensiblemente la visibilidad, deberán hacer uso al menos de un elemento
+  luminoso o reflectante conforme a la normativa de los equipos de protección individual,
+  que sea visible a una distancia mínima de 150 metros. 4. Los conductores de motocicletas,
+  turismos, autobuses, automóviles destinados al transporte de mercancías, vehículos
+  mixtos, conjuntos de vehículos no agrícolas, así como los conductores y personal
+  auxiliar de los vehículos piloto de protección y acompañamiento deberán utilizar
+  un chaleco reflectante de alta visibilidad, de acuerdo con los requisitos de los
+  equipos de protección individual, que figura entre la dotación obligatoria del vehículo,
+  cuando salgan de éste y ocupen la calzada o el arcén de las vías interurbanas. Los
+  conductores que desarrollen su actividad profesional circulando en los vehículos
+  mencionados en los apartados 1, 2 y 3, deberán utilizar un chaleco reflectante de
+  alta visibilidad de acuerdo con los requisitos de los equipos de protección individual,
+  cuando circulen en todo tipo de vías. Se modifica, con efectos de 1 de octubre de
+  2026, por el art. único.18 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889
+  Se modifica el párrafo primero del apartado 1 por el art. único.6 del Real Decreto
+  965/2006, de 1 de septiembre. Ref. BOE-A-2006-15406. Seleccionar redacción: Última
+  actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Modificación
+  publicada el 05/09/2006, en vigor a partir del 06/09/2006. Texto original, publicado
+  el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a118"
+  descripcion: El artículo establece la obligación de utilizar cascos de protección
+    homologados, guantes de protección en vías interurbanas, calzado cerrado, y chalecos
+    reflectantes de alta visibilidad para conductores y pasajeros de motocicletas,
+    vehículos de tres ruedas, cuadriciclos, ciclomotores, quads, bicicletas, ciclos
+    y vehículos de movilidad personal, con exención cuando el vehículo tenga estructuras
+    de autoprotección y cinturones de seguridad.
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: conductor_o_pasajero_de_vehiculo_de_dos_tres_ruedas_o_ciclomotor_o_quad_o_bicicleta_o_vmp_circula
+    args:
+    - persona
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: vehiculo_es_motocicleta_o_tres_ruedas_o_cuadriciclo_o_ciclomotor_o_quad
+    args:
+    - vehiculo
+- descripcion: Condición 2
+  formula:
+    pred: circula_por_via_interurbana
+    args:
+    - vehiculo
+    - via
+- descripcion: Condición 3
+  formula:
+    pred: circula_entre_ocaso_y_salida_del_sol_o_visibilidad_reducida
+    args:
+    - vehiculo
+    - via
+- descripcion: Condición 4
+  formula:
+    pred: conductor_desarrolla_actividad_profesional_en_bicicleta_o_ciclo
+    args:
+    - conductor
+- descripcion: Condición 5
+  formula:
+    pred: conductor_de_vehiculo_de_movilidad_personal
+    args:
+    - conductor
+- descripcion: Condición 6
+  formula:
+    pred: conductor_sale_de_vehiculo_y_ocupa_calzada_o_arcen_via_interurbana
+    args:
+    - conductor
+    - vehiculo
+    - via
+- descripcion: Condición 7
+  formula:
+    pred: vehiculo_tiene_estructuras_autoproteccion_y_cinturones_seguridad
+    args:
+    - vehiculo
 consecuencia:
-  descripcion: "a118"
-  accion: "cumplir_obligacion"
+  descripcion: El artículo establece la obligación de utilizar cascos de protección
+    homologados, guantes de protección en vías interurbanas, calzado cerrado, y chalecos
+    reflectantes de alta visibilidad para conductores y pasajeros de motocicletas,
+    vehículos de tres ruedas, cuadriciclos, ciclomotores, quads, bicicletas, ciclos
+    y vehículos de movilidad personal, con exención cuando el vehículo tenga estructuras
+    de autoprotección y cinturones de seguridad.
+  accion: utilizar_casco_guantes_calzado_cerrado_o_chaleco_reflectante_o_elemento_luminoso_reflectante
+  formula:
+    pred: utilizar_casco_guantes_calzado_cerrado_o_chaleco_reflectante_o_elemento_luminoso_reflectante
+    args:
+    - persona
+    - vehiculo
 modalidad: obligacion
-excepciones: []
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: vehiculo_con_estructuras_autoproteccion_y_cinturones_exenta_casco_guantes_calzado
+    args:
+    - vehiculo
+    - persona
+  fuente: texto_original
 relaciones: []
 habilitacion: null
 calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A118-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A118-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a118"
-  hash_texto: "sha256:d361dcc1dc367d09c0537b67a0a9a41cf48fb5b1e40bcf7e2329ec495485b12e"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a118
+  hash_texto: sha256:d361dcc1dc367d09c0537b67a0a9a41cf48fb5b1e40bcf7e2329ec495485b12e

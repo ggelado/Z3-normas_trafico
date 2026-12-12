@@ -54,6 +54,8 @@ Antes de terminar un cambio, comprueba:
 - Está terminantemente prohibido usar scripts con palabras clave para formalizar disposiciones (detección de "prohíbe" → `prohibicion`, "velocidad" → `pred: velocidad_maxima`, etc.).
 - Cada disposición debe formalizarse leyendo su `texto_original` completo y analizando su significado jurídico real.
 - Se deben crear predicados específicos del dominio de tráfico y fórmulas lógicas compuestas (`and`, `or`, `not`) que representen condiciones, excepciones y consecuencias.
+- **Atributos numéricos:** los valores numéricos (tasas de alcohol 0.50/0.25/0.30/0.15 g/l, velocidades 120/90/100/80/60/45/30 km/h, edades 12/14/16/18 años, distancias 50 m/1,5 m/100 m, masas 3.500 kg/750 kg) deben ir como argumentos numéricos independientes del predicado, NO como texto dentro de un string. Ejemplo: `{"pred": "tasa_alcohol_sangre", "args": ["conductor_1", 0.60]}` en lugar de `{"pred": "tasa_alcohol", "args": ["0.60 g/l"]}`. Esto permite que Z3 detecte contradicciones cuantitativas.
+- **Matrices del lenguaje castellano:** conservar los matices del español jurídico sin simplificarlos. Cada apartado es una formalización separada; las excepciones ("salvo que", "excepto cuando") se modelan con `not`; las alternativas ("o bien... o bien...") con `or`; las condiciones temporales/espaciales ("cuando exista señalización", "fuera de poblado") como predicados independientes.
 - Toda formalización queda en `estado_revision: "propuesta_ia"` pendiente de validación humana.
 - Ver detalles completos en [16 · Reglas de formalización lógica Z3](./16-reglas-formalizacion-logica-z3.md).
 

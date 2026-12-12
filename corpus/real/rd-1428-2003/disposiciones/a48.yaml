@@ -8,27 +8,99 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 48. Velocidades máximas en vías fuera de poblado. 1. Las velocidades máximas que no deberán ser rebasadas, salvo en los supuestos previstos en el artículo 51, son las siguientes: a) Turismos, motocicletas, autocaravanas de masa máxima autorizada igual o inferior a 3.500 kg, Pick-up Camiones, tractocamiones, furgonetas, autocaravanas de masa máxima autorizada superior a 3.500 kg, vehículos articulados, automóviles con remolque y resto de vehículos Autobuses, vehículos derivados de turismo y vehículos mixtos adaptables Autopista y autovía 120 90 100 Convencional 90 80 90 1.º En carreteras convencionales con separación física de los dos sentidos de circulación, el titular de la vía podrá fijar un límite máximo de 100 km/h para turismos, motocicletas y autocaravanas con masa máxima autorizada igual o inferior a 3.500 kg. 2.º A los vehículos de tres ruedas asimilados a las motocicletas, se aplican los mismos límites de velocidad que se establecen para las motocicletas de dos ruedas. b) Para los vehículos que realicen transporte escolar y de menores o que transporten mercancías peligrosas, se reducirá en 10 kilómetros por hora la velocidad máxima fijada en el párrafo a) en función del tipo de vehículo y de la vía por la que circula. En el supuesto de que en un autobús viajen pasajeros de pie porque así esté autorizado o en caso de que el autobús no esté dotado de cinturón de seguridad, la velocidad máxima, cualquiera que sea el tipo de vía fuera de poblado, será de 80 kilómetros por hora. c) Para vehículos especiales y conjuntos de vehículos, también especiales, aunque sólo tenga tal naturaleza uno de los que integran el conjunto: 1.º Si carecen de señalización de frenado, llevan remolque o son motocultores: 25 kilómetros por hora. 2.º Los restantes vehículos especiales: 40 kilómetros por hora, salvo cuando puedan desarrollar una velocidad superior a los 60 kilómetros por hora en llano con arreglo a sus características, y cumplan las condiciones que se señalan en las normas reguladoras de los vehículos; en tal caso, la velocidad máxima será de 70 kilómetros por hora. d) Para vehículos en régimen de transporte especial, la señalada en el anexo III de este reglamento. e) Para ciclos, ciclomotores de dos y tres ruedas y cuadriciclos ligeros: 45 kilómetros por hora. No obstante, los conductores de bicicletas podrán superar dicha velocidad máxima en aquellos tramos en los que las circunstancias de la vía permitan desarrollar una velocidad superior. f) En las vías sin pavimentar el límite de velocidad máximo será de 30 km/h. g) Los vehículos a los que, por razones de ensayo o experimentación, les haya sido concedido un permiso especial para ensayos podrán rebasar las velocidades establecidas como máximas en 30 kilómetros por hora, pero sólo dentro del itinerario fijado y en ningún caso cuando circulen por vías urbanas, travesías o por tramos en los que exista señalización específica que limite la velocidad. h) A los vehículos de tres ruedas y cuadriciclos en cualquier tipo de vía donde esté permitida su circulación se aplica el límite de 70 kilómetros por hora. 2. Las infracciones a las normas de este precepto tendrán la consideración de graves o muy graves, según corresponda por el exceso de velocidad, conforme se prevé en los artículos 76.a) y 77.a), ambos del texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial. Se modifica la letra b) del apartado 1, con efectos de 1 de octubre de 2026, por el art. único.8 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Se modifica por el art. único. 1 del Real Decreto 1514/2018, de 28 de diciembre. Ref. BOE-A-2018-18002 Se modifican los apartados 1.a) y 2 por el art. único.3 del Real Decreto 965/2006, de 1 de septiembre. Ref. BOE-A-2006-15406. Téngase en cuenta que el límite máximo de velocidad para turismos y motocicletas en autopistas y autovías se fijó en 110 kilómetros por hora con vigencia desde el 7 de marzo hasta el 30 de junio de 2011, por el art. 1 del Real Decreto 303/2011, de 4 de marzo. Ref. BOE-A-2011-4120. Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Modificación publicada el 29/12/2018, en vigor a partir del 29/01/2019. Modificación publicada el 05/09/2006, en vigor a partir del 06/09/2006. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 48. Velocidades máximas en vías fuera de poblado. 1. Las
+  velocidades máximas que no deberán ser rebasadas, salvo en los supuestos previstos
+  en el artículo 51, son las siguientes: a) Turismos, motocicletas, autocaravanas
+  de masa máxima autorizada igual o inferior a 3.500 kg, Pick-up Camiones, tractocamiones,
+  furgonetas, autocaravanas de masa máxima autorizada superior a 3.500 kg, vehículos
+  articulados, automóviles con remolque y resto de vehículos Autobuses, vehículos
+  derivados de turismo y vehículos mixtos adaptables Autopista y autovía 120 90 100
+  Convencional 90 80 90 1.º En carreteras convencionales con separación física de
+  los dos sentidos de circulación, el titular de la vía podrá fijar un límite máximo
+  de 100 km/h para turismos, motocicletas y autocaravanas con masa máxima autorizada
+  igual o inferior a 3.500 kg. 2.º A los vehículos de tres ruedas asimilados a las
+  motocicletas, se aplican los mismos límites de velocidad que se establecen para
+  las motocicletas de dos ruedas. b) Para los vehículos que realicen transporte escolar
+  y de menores o que transporten mercancías peligrosas, se reducirá en 10 kilómetros
+  por hora la velocidad máxima fijada en el párrafo a) en función del tipo de vehículo
+  y de la vía por la que circula. En el supuesto de que en un autobús viajen pasajeros
+  de pie porque así esté autorizado o en caso de que el autobús no esté dotado de
+  cinturón de seguridad, la velocidad máxima, cualquiera que sea el tipo de vía fuera
+  de poblado, será de 80 kilómetros por hora. c) Para vehículos especiales y conjuntos
+  de vehículos, también especiales, aunque sólo tenga tal naturaleza uno de los que
+  integran el conjunto: 1.º Si carecen de señalización de frenado, llevan remolque
+  o son motocultores: 25 kilómetros por hora. 2.º Los restantes vehículos especiales:
+  40 kilómetros por hora, salvo cuando puedan desarrollar una velocidad superior a
+  los 60 kilómetros por hora en llano con arreglo a sus características, y cumplan
+  las condiciones que se señalan en las normas reguladoras de los vehículos; en tal
+  caso, la velocidad máxima será de 70 kilómetros por hora. d) Para vehículos en régimen
+  de transporte especial, la señalada en el anexo III de este reglamento. e) Para
+  ciclos, ciclomotores de dos y tres ruedas y cuadriciclos ligeros: 45 kilómetros
+  por hora. No obstante, los conductores de bicicletas podrán superar dicha velocidad
+  máxima en aquellos tramos en los que las circunstancias de la vía permitan desarrollar
+  una velocidad superior. f) En las vías sin pavimentar el límite de velocidad máximo
+  será de 30 km/h. g) Los vehículos a los que, por razones de ensayo o experimentación,
+  les haya sido concedido un permiso especial para ensayos podrán rebasar las velocidades
+  establecidas como máximas en 30 kilómetros por hora, pero sólo dentro del itinerario
+  fijado y en ningún caso cuando circulen por vías urbanas, travesías o por tramos
+  en los que exista señalización específica que limite la velocidad. h) A los vehículos
+  de tres ruedas y cuadriciclos en cualquier tipo de vía donde esté permitida su circulación
+  se aplica el límite de 70 kilómetros por hora. 2. Las infracciones a las normas
+  de este precepto tendrán la consideración de graves o muy graves, según corresponda
+  por el exceso de velocidad, conforme se prevé en los artículos 76.a) y 77.a), ambos
+  del texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y
+  Seguridad Vial. Se modifica la letra b) del apartado 1, con efectos de 1 de octubre
+  de 2026, por el art. único.8 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889
+  Se modifica por el art. único. 1 del Real Decreto 1514/2018, de 28 de diciembre.
+  Ref. BOE-A-2018-18002 Se modifican los apartados 1.a) y 2 por el art. único.3 del
+  Real Decreto 965/2006, de 1 de septiembre. Ref. BOE-A-2006-15406. Téngase en cuenta
+  que el límite máximo de velocidad para turismos y motocicletas en autopistas y autovías
+  se fijó en 110 kilómetros por hora con vigencia desde el 7 de marzo hasta el 30
+  de junio de 2011, por el art. 1 del Real Decreto 303/2011, de 4 de marzo. Ref. BOE-A-2011-4120.
+  Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a
+  partir del 01/10/2026. Modificación publicada el 29/12/2018, en vigor a partir del
+  29/01/2019. Modificación publicada el 05/09/2006, en vigor a partir del 06/09/2006.
+  Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a48"
+  descripcion: 'ArtÃ­culo 48.1.f: en las vÃ­as sin pavimentar el lÃ­mite de velocidad
+    mÃ¡ximo serÃ¡ de 30 km/h.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: vehiculo_circula_por_via_sin_pavimentar
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: via_sin_pavimentar
+    args:
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: velocidad_maxima_permitida
+    args:
+    - via_sin_pavimentar
+    - vehiculo
+    - 30
 consecuencia:
-  descripcion: "a48"
-  accion: "cumplir_obligacion"
-modalidad: obligacion
+  descripcion: 'ArtÃ­culo 48.1.f: en las vÃ­as sin pavimentar el lÃ­mite de velocidad
+    mÃ¡ximo serÃ¡ de 30 km/h.'
+  accion: no_exceder_30_kmh_via_sin_pavimentar
+  formula:
+    pred: no_rebasar_30_kmh_via_sin_pavimentar
+    args:
+    - vehiculo
+modalidad: prohibicion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +108,14 @@ calificacion: muy_grave
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A48-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A48-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a48"
-  hash_texto: "sha256:4c79a7207714ddf4b4fa9095b8b03f0f71abf655c16eaf813e5e31a70f0d5645"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a48
+  hash_texto: sha256:4c79a7207714ddf4b4fa9095b8b03f0f71abf655c16eaf813e5e31a70f0d5645

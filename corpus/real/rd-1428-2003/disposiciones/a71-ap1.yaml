@@ -1,0 +1,99 @@
+id: ES-RD-1428-2003:art-a71-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 71. Normas de circulación y señalización. 1. Las normas de
+  circulación serán las establecidas en el anexo III de este reglamento, además de
+  las generales que les sean de aplicación. Los vehículos especiales sólo pueden utilizar
+  las vías objeto de la legislación de tráfico para desplazarse, no pudiendo realizar
+  las tareas para las que estén destinados en función de sus características técnicas,
+  con excepción de los que realicen trabajo de construcción, reparación o conservación
+  de las vías exclusivamente en las zonas donde se lleven a cabo dichos trabajos y
+  de los específicamente destinados a remolcar vehículos accidentados, averiados o
+  mal estacionados. Tampoco podrán circular los vehículos especiales transportando
+  carga alguna, salvo los específicamente destinados a prestar servicios de transporte
+  especial, para lo cual deberán proveerse de la oportuna autorización.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: vehículos especiales solo pueden usar vías para desplazarse,
+    no para tareas de destino (excepción: trabajos de construcción/reparación/conservación
+    en zona de trabajos, remolcar vehículos accidentados/averíados/mal estacionados,
+    o transporte especial con autorización). Tampoco pueden circular transportando
+    carga salvo transporte especial con autorización.'
+  formula:
+    pred: vehiculo_especial_circula_por_via_objeto_legislacion_trafico
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: es_vehiculo_especial
+    args:
+    - vehiculo
+consecuencia:
+  descripcion: 'Apartado 1: vehículos especiales solo pueden usar vías para desplazarse,
+    no para tareas de destino (excepción: trabajos de construcción/reparación/conservación
+    en zona de trabajos, remolcar vehículos accidentados/averíados/mal estacionados,
+    o transporte especial con autorización). Tampoco pueden circular transportando
+    carga salvo transporte especial con autorización.'
+  accion: usar_vehiculo_especial_solo_para_desplazarse
+  formula:
+    pred: solo_puede_utilizar_via_para_desplazarse_no_para_tareas_de_destino
+    args:
+    - vehiculo
+    - via
+modalidad: obligacion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: realiza_trabajo_construccion_reparacion_conservacion_vias_en_zona_de_trabajos
+    args:
+    - vehiculo
+    - via
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
+  formula:
+    pred: esta_especificamente_destinado_a_remolcar_vehiculos_accidentados_averiados_mal_estacionados
+    args:
+    - vehiculo
+  fuente: texto_original
+- id: EXC-003
+  descripcion: Excepción 3
+  formula:
+    pred: específicamente_destinado_a_prestar_servicios_transporte_especial_con_autorizacion
+    args:
+    - vehiculo
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a71-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 71
+  hash_texto: sha256:pendiente

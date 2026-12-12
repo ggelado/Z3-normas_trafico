@@ -8,26 +8,77 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 106. Condiciones que disminuyen la visibilidad. 1. También será obligatorio utilizar el alumbrado cuando existan condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, como en caso de niebla, lluvia intensa, nevada, nubes de humo o de polvo o cualquier otra circunstancia análoga. 2. En los casos a que se refiere el apartado anterior deberá utilizarse la luz antiniebla delantera o la luz de corto o largo alcance. La luz antiniebla delantera puede utilizarse aislada o simultáneamente con la de corto alcance o, incluso, con la de largo alcance. La luz antiniebla delantera solo podrá utilizarse en dichos casos o en tramos de vías estrechas con muchas curvas, entendiéndose por tales las que, teniendo una calzada de 6,50 metros de anchura o inferior, estén señalizadas con señales que indiquen una sucesión de curvas próximas entre sí, reguladas en el artículo 144. La luz antiniebla trasera solamente deberá llevarse encendida cuando las condiciones meteorológicas o ambientales sean especialmente desfavorables, como en caso de niebla espesa, lluvia muy intensa, fuerte nevada o nubes densas de polvo o humo. 3. El hecho de circular sin alumbrado en situaciones de falta o disminución de la visibilidad tendrá la consideración de infracción grave, conforme se prevé en el artículo 76.e) del texto refundido. Se modifica por el art. único.11 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 106. Condiciones que disminuyen la visibilidad. 1. También
+  será obligatorio utilizar el alumbrado cuando existan condiciones meteorológicas
+  o ambientales que disminuyan sensiblemente la visibilidad, como en caso de niebla,
+  lluvia intensa, nevada, nubes de humo o de polvo o cualquier otra circunstancia
+  análoga. 2. En los casos a que se refiere el apartado anterior deberá utilizarse
+  la luz antiniebla delantera o la luz de corto o largo alcance. La luz antiniebla
+  delantera puede utilizarse aislada o simultáneamente con la de corto alcance o,
+  incluso, con la de largo alcance. La luz antiniebla delantera solo podrá utilizarse
+  en dichos casos o en tramos de vías estrechas con muchas curvas, entendiéndose por
+  tales las que, teniendo una calzada de 6,50 metros de anchura o inferior, estén
+  señalizadas con señales que indiquen una sucesión de curvas próximas entre sí, reguladas
+  en el artículo 144. La luz antiniebla trasera solamente deberá llevarse encendida
+  cuando las condiciones meteorológicas o ambientales sean especialmente desfavorables,
+  como en caso de niebla espesa, lluvia muy intensa, fuerte nevada o nubes densas
+  de polvo o humo. 3. El hecho de circular sin alumbrado en situaciones de falta o
+  disminución de la visibilidad tendrá la consideración de infracción grave, conforme
+  se prevé en el artículo 76.e) del texto refundido. Se modifica por el art. único.11
+  del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción:
+  Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025.
+  Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a106"
+  descripcion: El artículo establece la obligación de utilizar el alumbrado (antiniebla
+    delantera, luz de corto o largo alcance) cuando existan condiciones meteorológicas
+    o ambientales que disminuyan sensiblemente la visibilidad, y la luz antiniebla
+    trasera solo en condiciones especialmente desfavorables.
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: circula_en_condiciones_visibilidad_reducida
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: condiciones_meteorologicas_disminuyen_visibilidad
+    args:
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: niebla_lluvia_intensa_nevada_nubes_humo_o_polvo
+    args:
+    - via
+- descripcion: Condición 3
+  formula:
+    pred: via_estrecha_con_muchas_curvas
+    args:
+    - via
+- descripcion: Condición 4
+  formula:
+    pred: condiciones_especialmente_desfavorables
+    args:
+    - via
 consecuencia:
-  descripcion: "a106"
-  accion: "cumplir_obligacion"
+  descripcion: El artículo establece la obligación de utilizar el alumbrado (antiniebla
+    delantera, luz de corto o largo alcance) cuando existan condiciones meteorológicas
+    o ambientales que disminuyan sensiblemente la visibilidad, y la luz antiniebla
+    trasera solo en condiciones especialmente desfavorables.
+  accion: utilizar_alumbrado_antiniebla_o_corto_o_largo_alcance
+  formula:
+    pred: utilizar_alumbrado_antiniebla_o_corto_o_largo_alcance
+    args:
+    - vehiculo
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +87,14 @@ calificacion: grave
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A106-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A106-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a106"
-  hash_texto: "sha256:24f52da23f1283677c08ca7f6e0f96e2d77afd68ca36a23545f09ff1181c3412"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a106
+  hash_texto: sha256:24f52da23f1283677c08ca7f6e0f96e2d77afd68ca36a23545f09ff1181c3412

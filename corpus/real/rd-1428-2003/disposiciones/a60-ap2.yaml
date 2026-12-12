@@ -1,0 +1,63 @@
+id: ES-RD-1428-2003:art-a60-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 60. 2. Cuando en una vía se estén efectuando obras de reparación,
+  los vehículos, caballerías y toda especie de ganado marcharán por el sitio señalado
+  al efecto.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2: en vías con obras de reparación, vehículos, caballerías
+    y ganado marcharán por el sitio señalado al efecto.'
+  formula:
+    pred: circula_por_via_con_obras_de_reparacion
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: estan_efectuandose_obras_de_reparacion
+    args:
+    - via
+consecuencia:
+  descripcion: 'Apartado 2: en vías con obras de reparación, vehículos, caballerías
+    y ganado marcharán por el sitio señalado al efecto.'
+  accion: marchar_por_sitio_senalizado_obras
+  formula:
+    pred: marchar_por_sitio_senalizado_al_efecto
+    args:
+    - vehiculo
+    - via
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a60-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 60
+  hash_texto: sha256:pendiente

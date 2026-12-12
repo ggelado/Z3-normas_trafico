@@ -8,41 +8,128 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 124. Pasos para peatones y cruce de calzadas. 1. En zonas donde existen pasos para peatones, los que se dispongan a atravesar la calzada deberán hacerlo precisamente por ellos, sin que puedan efectuarlo por las proximidades, y cuando tales pasos sean a nivel, se observarán, además, las reglas siguientes: a) Si el paso dispone de semáforos para peatones, obedecerán sus indicaciones. b) Si no existiera semáforo para peatones pero la circulación de vehículos estuviera regulada por agente o semáforo, no penetrarán en la calzada mientras la señal del agente o del semáforo permita la circulación de vehículos por ella. c) En los restantes pasos para peatones señalizados mediante la correspondiente marca vial, aunque tienen preferencia, sólo deben penetrar en la calzada cuando la distancia y la velocidad de los vehículos que se aproximen permitan hacerlo con seguridad. 2. Para atravesar la calzada fuera de un paso para peatones, deberán cerciorarse de que pueden hacerlo sin riesgo ni entorpecimiento indebido. 3. Al atravesar la calzada, deben caminar perpendicularmente al eje de ésta, no demorarse ni detenerse en ella sin necesidad y no entorpecer el paso a los demás. 4. Los peatones no podrán atravesar las plazas y glorietas por su calzada, debiendo rodearlas, a no ser que exista un paso para peatones habilitado. Se modifica el apartado 4, con efectos de 1 de octubre de 2026, por el art. único.23 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 124. Pasos para peatones y cruce de calzadas. 1. En zonas
+  donde existen pasos para peatones, los que se dispongan a atravesar la calzada deberán
+  hacerlo precisamente por ellos, sin que puedan efectuarlo por las proximidades,
+  y cuando tales pasos sean a nivel, se observarán, además, las reglas siguientes:
+  a) Si el paso dispone de semáforos para peatones, obedecerán sus indicaciones. b)
+  Si no existiera semáforo para peatones pero la circulación de vehículos estuviera
+  regulada por agente o semáforo, no penetrarán en la calzada mientras la señal del
+  agente o del semáforo permita la circulación de vehículos por ella. c) En los restantes
+  pasos para peatones señalizados mediante la correspondiente marca vial, aunque tienen
+  preferencia, sólo deben penetrar en la calzada cuando la distancia y la velocidad
+  de los vehículos que se aproximen permitan hacerlo con seguridad. 2. Para atravesar
+  la calzada fuera de un paso para peatones, deberán cerciorarse de que pueden hacerlo
+  sin riesgo ni entorpecimiento indebido. 3. Al atravesar la calzada, deben caminar
+  perpendicularmente al eje de ésta, no demorarse ni detenerse en ella sin necesidad
+  y no entorpecer el paso a los demás. 4. Los peatones no podrán atravesar las plazas
+  y glorietas por su calzada, debiendo rodearlas, a no ser que exista un paso para
+  peatones habilitado. Se modifica el apartado 4, con efectos de 1 de octubre de 2026,
+  por el art. único.23 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889
+  Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a
+  partir del 01/10/2026. Texto original, publicado el 23/12/2003, en vigor a partir
+  del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a124"
+  descripcion: 'Apartado 1: deben atravesar por el paso para peatones; si hay semáforos
+    para peatones, obedecer sus indicaciones; si no hay semáforo pero hay agente o
+    semáforo regulando vehículos, no penetrar mientras permita circulación de vehículos;
+    en pasos señalizados con marca vial, solo penetrar cuando distancia y velocidad
+    de vehículos aproximándose lo permitan con seguridad. Apartado 2: fuera de paso,
+    cerciorarse de que puede hacerlo sin riesgo ni entorpecimiento indebido. Apartado
+    3: caminar perpendicularmente al eje, no demorarse ni detenerse sin necesidad,
+    no entorpecer. Apartado 4: no atravesar plazas y glorietas por su calzada, debiendo
+    rodearlas, salvo que exista paso para peatones habilitado.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    and:
+    - pred: peaton_va_a_atravesar_calzada
+      args:
+      - peaton
+      - via
+    - pred: existe_paso_para_peatones_en_zona
+      args:
+      - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: paso_para_peatones_dispone_de_semaforos_para_peatones
+    args:
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: circulacion_vehiculos_regulada_por_agente_o_semaforo
+    args:
+    - via
+- descripcion: Condición 3
+  formula:
+    pred: senal_agente_o_semaforo_permite_circulacion_vehiculos
+    args:
+    - via
+- descripcion: Condición 4
+  formula:
+    pred: distancia_y_velocidad_vehiculos_aproximan_permiten_cruce_seguro
+    args:
+    - via
+- descripcion: Condición 5
+  formula:
+    pred: atravesar_calzada_fuera_de_paso_para_peatones
+    args:
+    - peaton
+    - via
+- descripcion: Condición 6
+  formula:
+    pred: atravesar_plazas_o_glorietas_por_su_calzada
+    args:
+    - peaton
+    - via
 consecuencia:
-  descripcion: "a124"
-  accion: "cumplir_prohibicion"
-modalidad: prohibicion
-excepciones: []
+  descripcion: 'Apartado 1: deben atravesar por el paso para peatones; si hay semáforos
+    para peatones, obedecer sus indicaciones; si no hay semáforo pero hay agente o
+    semáforo regulando vehículos, no penetrar mientras permita circulación de vehículos;
+    en pasos señalizados con marca vial, solo penetrar cuando distancia y velocidad
+    de vehículos aproximándose lo permitan con seguridad. Apartado 2: fuera de paso,
+    cerciorarse de que puede hacerlo sin riesgo ni entorpecimiento indebido. Apartado
+    3: caminar perpendicularmente al eje, no demorarse ni detenerse sin necesidad,
+    no entorpecer. Apartado 4: no atravesar plazas y glorietas por su calzada, debiendo
+    rodearlas, salvo que exista paso para peatones habilitado.'
+  accion: atraviesar_calzada_por_paso_para_peatones
+  formula:
+    pred: atraviesar_por_paso_para_peatones_obedeciendo_senales_o_sin_riesgo_nor_entorpecimiento
+    args:
+    - peaton
+    - via
+modalidad: obligacion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: existe_paso_para_peatones_habilitado_en_plaza_o_glorieta
+    args:
+    - via
+  fuente: texto_original
 relaciones: []
 habilitacion: null
 calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A124-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A124-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a124"
-  hash_texto: "sha256:488845f353cc0fb220db804ba6794faafa822c6ba154c4242d1107f21eda5d42"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a124
+  hash_texto: sha256:488845f353cc0fb220db804ba6794faafa822c6ba154c4242d1107f21eda5d42

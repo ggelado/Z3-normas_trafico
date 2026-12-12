@@ -8,27 +8,97 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 15. Dimensiones de la carga. 1. La carga no sobresaldrá de la proyección en planta del vehículo, salvo en los casos y condiciones previstos en los apartados siguientes. En los de tracción animal, se entiende por proyección la del vehículo propiamente dicho prolongada hacia adelante, con su misma anchura, sin sobrepasar la cabeza del animal de tiro más próximo a aquél. 2. En los vehículos destinados exclusivamente al transporte de mercancías, tratándose de cargas indivisibles y siempre que se cumplan las condiciones establecidas para su estiba y acondicionamiento, podrán sobresalir: a) En el caso de vigas, postes, tubos u otras cargas de longitud indivisible: 1.º En vehículos de longitud superior a cinco metros, dos metros por la parte anterior y tres metros por la posterior. 2.º En vehículos de longitud igual o inferior a cinco metros, el tercio de la longitud del vehículo por cada extremo anterior y posterior. b) En el caso de que la dimensión menor de la carga indivisible sea superior al ancho del vehículo, podrá sobresalir hasta 0,40 metros por cada lateral, siempre que el ancho total no sea superior a 2,55 metros. 3. En el resto de los vehículos no destinados exclusivamente al transporte de mercancías la carga podrá sobresalir por la parte posterior hasta un 10 por ciento de su longitud, y si fuera indivisible, un 15 por ciento. 4. En los vehículos de anchura inferior a un metro la carga no deberá sobresalir lateralmente más de 0,50 metros a cada lado de su eje longitudinal. No podrá sobresalir por la extremidad anterior, ni más de 0,25 metros por la posterior. 5. Cuando la carga sobresalga de la proyección en planta del vehículo, siempre dentro de los límites de los apartados anteriores, se deberán adoptar todas las precauciones convenientes para evitar daños o peligros a los demás usuarios de la vía pública, y deberá ir resguardada en la extremidad saliente para aminorar los efectos de un roce o choque posibles. 6. En todo caso, la carga que sobresalga por detrás de los vehículos a que se refieren los apartados 2 y 3 deberá ser señalizada por medio de la señal V-20 a que se refiere el anexo XI del Reglamento General de Vehículos. Esta señal se deberá colocar en el extremo posterior de la carga de manera que quede constantemente perpendicular al eje del vehículo. Cuando la carga sobresalga longitudinalmente por toda la anchura de la parte posterior del vehículo, se colocarán transversalmente dos paneles de señalización, cada uno en un extremo de la carga o de la anchura del material que sobresalga. Ambos paneles deberán colocarse de tal manera que formen una geometría de “v” invertida. Cuando el vehículo circule entre la puesta y la salida del sol o bajo condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, la carga deberá ir señalizada, además, con una luz roja. Cuando la carga sobresalga por delante, la señalización deberá hacerse por medio de una luz blanca. 7. Las cargas que sobresalgan lateralmente del gálibo del vehículo, de tal manera que su extremidad lateral se encuentre a más de 0,40 metros del borde exterior de la luz delantera o trasera de posición del vehículo, deberán estar entre la puesta y la salida del sol, así como cuando existan condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, respectivamente, señalizadas, en cada una de sus extremidades laterales, hacia adelante, por medio de una luz blanca y un dispositivo reflectante de color blanco, y hacia atrás, por medio de una luz roja y de un dispositivo reflectante de color rojo. 8. En el caso de circulación de vehículos en régimen de transporte especial, se estará a lo dispuesto en su autorización. Se modifica el apartado 6 por el art. único.2 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 15. Dimensiones de la carga. 1. La carga no sobresaldrá
+  de la proyección en planta del vehículo, salvo en los casos y condiciones previstos
+  en los apartados siguientes. En los de tracción animal, se entiende por proyección
+  la del vehículo propiamente dicho prolongada hacia adelante, con su misma anchura,
+  sin sobrepasar la cabeza del animal de tiro más próximo a aquél. 2. En los vehículos
+  destinados exclusivamente al transporte de mercancías, tratándose de cargas indivisibles
+  y siempre que se cumplan las condiciones establecidas para su estiba y acondicionamiento,
+  podrán sobresalir: a) En el caso de vigas, postes, tubos u otras cargas de longitud
+  indivisible: 1.º En vehículos de longitud superior a cinco metros, dos metros por
+  la parte anterior y tres metros por la posterior. 2.º En vehículos de longitud igual
+  o inferior a cinco metros, el tercio de la longitud del vehículo por cada extremo
+  anterior y posterior. b) En el caso de que la dimensión menor de la carga indivisible
+  sea superior al ancho del vehículo, podrá sobresalir hasta 0,40 metros por cada
+  lateral, siempre que el ancho total no sea superior a 2,55 metros. 3. En el resto
+  de los vehículos no destinados exclusivamente al transporte de mercancías la carga
+  podrá sobresalir por la parte posterior hasta un 10 por ciento de su longitud, y
+  si fuera indivisible, un 15 por ciento. 4. En los vehículos de anchura inferior
+  a un metro la carga no deberá sobresalir lateralmente más de 0,50 metros a cada
+  lado de su eje longitudinal. No podrá sobresalir por la extremidad anterior, ni
+  más de 0,25 metros por la posterior. 5. Cuando la carga sobresalga de la proyección
+  en planta del vehículo, siempre dentro de los límites de los apartados anteriores,
+  se deberán adoptar todas las precauciones convenientes para evitar daños o peligros
+  a los demás usuarios de la vía pública, y deberá ir resguardada en la extremidad
+  saliente para aminorar los efectos de un roce o choque posibles. 6. En todo caso,
+  la carga que sobresalga por detrás de los vehículos a que se refieren los apartados
+  2 y 3 deberá ser señalizada por medio de la señal V-20 a que se refiere el anexo
+  XI del Reglamento General de Vehículos. Esta señal se deberá colocar en el extremo
+  posterior de la carga de manera que quede constantemente perpendicular al eje del
+  vehículo. Cuando la carga sobresalga longitudinalmente por toda la anchura de la
+  parte posterior del vehículo, se colocarán transversalmente dos paneles de señalización,
+  cada uno en un extremo de la carga o de la anchura del material que sobresalga.
+  Ambos paneles deberán colocarse de tal manera que formen una geometría de “v” invertida.
+  Cuando el vehículo circule entre la puesta y la salida del sol o bajo condiciones
+  meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, la carga
+  deberá ir señalizada, además, con una luz roja. Cuando la carga sobresalga por delante,
+  la señalización deberá hacerse por medio de una luz blanca. 7. Las cargas que sobresalgan
+  lateralmente del gálibo del vehículo, de tal manera que su extremidad lateral se
+  encuentre a más de 0,40 metros del borde exterior de la luz delantera o trasera
+  de posición del vehículo, deberán estar entre la puesta y la salida del sol, así
+  como cuando existan condiciones meteorológicas o ambientales que disminuyan sensiblemente
+  la visibilidad, respectivamente, señalizadas, en cada una de sus extremidades laterales,
+  hacia adelante, por medio de una luz blanca y un dispositivo reflectante de color
+  blanco, y hacia atrás, por medio de una luz roja y de un dispositivo reflectante
+  de color rojo. 8. En el caso de circulación de vehículos en régimen de transporte
+  especial, se estará a lo dispuesto en su autorización. Se modifica el apartado 6
+  por el art. único.2 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199
+  Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a
+  partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir
+  del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a15"
+  descripcion: 'ArtÃ­culo 15.3: en el resto de los vehÃ­culos no destinados exclusivamente
+    al transporte de mercancÃ­as la carga podrÃ¡ sobresalir por la parte posterior
+    hasta un 10 por ciento de su longitud, y si fuera indivisible, un 15 por ciento.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: vehiculo_no_destinado_exclusivamente_transporte_mercancias
+    args:
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: sobresalgo_posterior_porcentaje
+    args:
+    - carga
+    - 10
+- descripcion: Condición 2
+  formula:
+    pred: carga_indivisible_sobresalgo_posterior_porcentaje
+    args:
+    - carga
+    - 15
 consecuencia:
-  descripcion: "a15"
-  accion: "cumplir_prohibicion"
-modalidad: prohibicion
+  descripcion: 'ArtÃ­culo 15.3: en el resto de los vehÃ­culos no destinados exclusivamente
+    al transporte de mercancÃ­as la carga podrÃ¡ sobresalir por la parte posterior
+    hasta un 10 por ciento de su longitud, y si fuera indivisible, un 15 por ciento.'
+  accion: sobresalgo_carga_posterior_porcentaje
+  formula:
+    pred: puede_sobresalgar_carga_posterior
+    args:
+    - vehiculo
+    - carga
+modalidad: permiso
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +106,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A15-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A15-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a15"
-  hash_texto: "sha256:f8a5af8ebd8c58519ec08aac41e204b94713d4b28298810732b8995a10486731"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a15
+  hash_texto: sha256:f8a5af8ebd8c58519ec08aac41e204b94713d4b28298810732b8995a10486731

@@ -1,0 +1,72 @@
+id: ES-RD-1428-2003:art-a61-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 61. 3. Los vehículos que necesitan autorización especial
+  para circular no podrán cruzarse en los puentes si el ancho de la calzada es inferior
+  a seis metros, de suerte que para cada vehículo pueda contarse con un ancho de vía
+  no inferior a tres metros.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 3: vehículos que necesitan autorización especial no podrán
+    cruzarse en puentes si el ancho de calzada es inferior a 6 metros (de modo que
+    cada vehículo disponga de al menos 3 metros de ancho de vía).'
+  formula:
+    pred: vehiculo_requiere_autorizacion_especial
+    args:
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: ancho_calzada_inferior_a_seis_metros
+    args:
+    - puente
+    - valor_metros
+- descripcion: Condición 2
+  formula:
+    pred: ancho_via_por_vehiculo_inferior_a_tres_metros
+    args:
+    - vehiculo
+    - valor_metros
+consecuencia:
+  descripcion: 'Apartado 3: vehículos que necesitan autorización especial no podrán
+    cruzarse en puentes si el ancho de calzada es inferior a 6 metros (de modo que
+    cada vehículo disponga de al menos 3 metros de ancho de vía).'
+  accion: no_cruzarse_vehiculos_especiales_puente_estrecho
+  formula:
+    pred: no_pueden_cruzarse_en_puente
+    args:
+    - vehiculo
+    - otro_vehiculo
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a61-ap3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 61
+  hash_texto: sha256:pendiente

@@ -1,0 +1,70 @@
+id: ES-RD-1428-2003:art-a76-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 76. Supuestos especiales. 1. Por excepción, si, por las dimensiones
+  del vehículo o por otras circunstancias que lo justificaran, no fuera posible realizar
+  el cambio de dirección con estricta sujeción a lo dispuesto en el artículo anterior,
+  el conductor deberá adoptar las precauciones necesarias para evitar todo peligro
+  al llevarlo a cabo.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: por excepción, si por dimensiones del vehículo u otras
+    circunstancias no es posible realizar el cambio de dirección con estricta sujeción
+    al art. 75, el conductor deberá adoptar precauciones necesarias para evitar todo
+    peligro.'
+  formula:
+    pred: no_es_posible_realizar_cambio_de_direccion_con_estricta_sujecion_al_articulo_75
+    args:
+    - conductor
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: dimensiones_del_vehiculo_o_otras_circunstancias_lo_justifican
+    args:
+    - vehiculo
+consecuencia:
+  descripcion: 'Apartado 1: por excepción, si por dimensiones del vehículo u otras
+    circunstancias no es posible realizar el cambio de dirección con estricta sujeción
+    al art. 75, el conductor deberá adoptar precauciones necesarias para evitar todo
+    peligro.'
+  accion: adoptar_precauciones_cambio_direccion_excepcional
+  formula:
+    pred: adoptar_precauciones_necesarias_para_evitar_todo_peligro
+    args:
+    - conductor
+    - vehiculo
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a76-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 76
+  hash_texto: sha256:pendiente

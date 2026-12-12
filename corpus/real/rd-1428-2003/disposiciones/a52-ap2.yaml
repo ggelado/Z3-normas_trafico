@@ -1,0 +1,75 @@
+id: ES-RD-1428-2003:art-a52-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 52. 2. En los supuestos comprendidos en el párrafo b) del
+  apartado anterior y en el artículo 48.1.c) y d), será obligatorio llevar en la parte
+  posterior del vehículo, visible en todo momento, la señal de limitación de velocidad
+  a que se refiere el anexo XI del Reglamento General de Vehículos.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2: obligatorio llevar en la parte posterior, visible en todo
+    momento, la señal de limitación de velocidad (anexo XI RGV) para conductores con
+    circunstancias personales (párrafo b) y supuestos del art. 48.1.c) y d).'
+  formula:
+    pred: circula
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: conductor_con_circunstancias_personales_especiales
+    args:
+    - conductor
+- descripcion: Condición 2
+  formula:
+    pred: aplica_articulo_48_1_c
+    args:
+    - conductor
+- descripcion: Condición 3
+  formula:
+    pred: aplica_articulo_48_1_d
+    args:
+    - conductor
+consecuencia:
+  descripcion: 'Apartado 2: obligatorio llevar en la parte posterior, visible en todo
+    momento, la señal de limitación de velocidad (anexo XI RGV) para conductores con
+    circunstancias personales (párrafo b) y supuestos del art. 48.1.c) y d).'
+  accion: portar_senal_limitacion_velocidad_visible
+  formula:
+    pred: lleva_senal_limitacion_velocidad_visible_parte_posterior
+    args:
+    - vehiculo
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a52-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 52
+  hash_texto: sha256:pendiente

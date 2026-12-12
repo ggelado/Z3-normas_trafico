@@ -8,26 +8,51 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 17. Control del vehículo o de animales. 1. Los conductores deberán estar en todo momento en condiciones de controlar sus vehículos o animales. Al aproximarse a otros usuarios de la vía, deberán adoptar las precauciones necesarias para su seguridad, especialmente cuando se trate de niños, ancianos, invidentes u otras personas manifiestamente impedidas (artículo 11.1 del texto articulado). 2. A los conductores de caballerías, ganados y vehículos de carga de tracción animal les está prohibido llevarlos corriendo por la vía en las inmediaciones de otros de la misma especie o de las personas que van a pie, así como abandonar su conducción, dejándoles marchar libremente por el camino o detenerse en él."
+texto_original: Artículo 17. Control del vehículo o de animales. 1. Los conductores
+  deberán estar en todo momento en condiciones de controlar sus vehículos o animales.
+  Al aproximarse a otros usuarios de la vía, deberán adoptar las precauciones necesarias
+  para su seguridad, especialmente cuando se trate de niños, ancianos, invidentes
+  u otras personas manifiestamente impedidas (artículo 11.1 del texto articulado).
+  2. A los conductores de caballerías, ganados y vehículos de carga de tracción animal
+  les está prohibido llevarlos corriendo por la vía en las inmediaciones de otros
+  de la misma especie o de las personas que van a pie, así como abandonar su conducción,
+  dejándoles marchar libremente por el camino o detenerse en él.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a17"
+  descripcion: 'ArtÃ­culo 17.1: los conductores deberÃ¡n estar en todo momento en
+    condiciones de controlar sus vehÃ­culos o animales y adoptar las precauciones
+    necesarias para su seguridad, especialmente cuando se trate de niÃ±os, ancianos,
+    invidentes u otras personas manifiestamente impedidas.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: conductor_controla_vehiculo_o_animal
+    args:
+    - conductor
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: se_aproxima_a_otros_usuarios
+    args:
+    - conductor
+    - via
 consecuencia:
-  descripcion: "a17"
-  accion: "cumplir_obligacion"
+  descripcion: 'ArtÃ­culo 17.1: los conductores deberÃ¡n estar en todo momento en
+    condiciones de controlar sus vehÃ­culos o animales y adoptar las precauciones
+    necesarias para su seguridad, especialmente cuando se trate de niÃ±os, ancianos,
+    invidentes u otras personas manifiestamente impedidas.'
+  accion: controlar_vehiculo_y_precauciones
+  formula:
+    pred: adoptar_precauciones_seguridad
+    args:
+    - conductor
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +61,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A17-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A17-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a17"
-  hash_texto: "sha256:f90c33fca38035356c8e878b39f5b6da581ad9bc0e635dc24ffefb2212e05988"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a17
+  hash_texto: sha256:f90c33fca38035356c8e878b39f5b6da581ad9bc0e635dc24ffefb2212e05988

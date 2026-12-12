@@ -8,41 +8,111 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 38. Circulación en autopistas, autovías y otras vías. 1. Se prohíbe circular por autopistas y autovías con vehículos de tracción animal, bicicletas, ciclomotores y vehículos para personas de movilidad reducida (artículo 18.1 del texto articulado). No obstante lo dispuesto en el párrafo anterior, los conductores de bicicletas mayores de 14 años podrán circular por los arcenes de las autovías, salvo que por razones justificadas de seguridad vial se prohíba mediante la señalización correspondiente. Dicha prohibición se complementará con un panel que informe del itinerario alternativo. 2. Todo conductor que, por razones de emergencia, se vea obligado a circular con su vehículo por una autopista o autovía a velocidad anormalmente reducida, regulada en el artículo 49.1, deberá abandonarla por la primera salida. 3. Los vehículos especiales o en régimen de transporte especial que excedan de las masas o dimensiones establecidas en el Reglamento General de Vehículos podrán circular, excepcionalmente, por autopistas y autovías cuando así se indique en la autorización complementaria de la que deben ir provistos, y los que no excedan de dichas masas o dimensiones, cuando, con arreglo a sus características, puedan desarrollar una velocidad superior a 60 km/h en llano y cumplan las condiciones que se señalan en el anexo III de este reglamento. 4. Se prohíbe circular con vehículos de movilidad personal: a) Por autopistas y autovías. b) Por travesías. c) Por vías interurbanas y por túneles urbanos, salvo que se trate de vías ciclistas, carriles bici, carriles bici protegidos, pistas bici, sendas ciclables y vías en las que esté prohibida la circulación de vehículos de motor, siempre que no esté prohibido por la señalización. Se modifica el apartado 4, con efectos de 1 de octubre de 2026, por el art. único.7 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Se modifica la denominación y se añade el apartado 4 por el art. 1.1 del Real Decreto 970/2020, de 10 de noviembre. Ref. BOE-A-2020-13969. Téngase en cuenta que la nueva denominación del artículo y el apartado 4 entran en vigor el 2 de enero de 2021, según establece la disposición final única del citado real decreto. Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Modificación publicada el 11/11/2020, en vigor a partir del 02/01/2021. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 38. Circulación en autopistas, autovías y otras vías. 1.
+  Se prohíbe circular por autopistas y autovías con vehículos de tracción animal,
+  bicicletas, ciclomotores y vehículos para personas de movilidad reducida (artículo
+  18.1 del texto articulado). No obstante lo dispuesto en el párrafo anterior, los
+  conductores de bicicletas mayores de 14 años podrán circular por los arcenes de
+  las autovías, salvo que por razones justificadas de seguridad vial se prohíba mediante
+  la señalización correspondiente. Dicha prohibición se complementará con un panel
+  que informe del itinerario alternativo. 2. Todo conductor que, por razones de emergencia,
+  se vea obligado a circular con su vehículo por una autopista o autovía a velocidad
+  anormalmente reducida, regulada en el artículo 49.1, deberá abandonarla por la primera
+  salida. 3. Los vehículos especiales o en régimen de transporte especial que excedan
+  de las masas o dimensiones establecidas en el Reglamento General de Vehículos podrán
+  circular, excepcionalmente, por autopistas y autovías cuando así se indique en la
+  autorización complementaria de la que deben ir provistos, y los que no excedan de
+  dichas masas o dimensiones, cuando, con arreglo a sus características, puedan desarrollar
+  una velocidad superior a 60 km/h en llano y cumplan las condiciones que se señalan
+  en el anexo III de este reglamento. 4. Se prohíbe circular con vehículos de movilidad
+  personal: a) Por autopistas y autovías. b) Por travesías. c) Por vías interurbanas
+  y por túneles urbanos, salvo que se trate de vías ciclistas, carriles bici, carriles
+  bici protegidos, pistas bici, sendas ciclables y vías en las que esté prohibida
+  la circulación de vehículos de motor, siempre que no esté prohibido por la señalización.
+  Se modifica el apartado 4, con efectos de 1 de octubre de 2026, por el art. único.7
+  del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Se modifica la
+  denominación y se añade el apartado 4 por el art. 1.1 del Real Decreto 970/2020,
+  de 10 de noviembre. Ref. BOE-A-2020-13969. Téngase en cuenta que la nueva denominación
+  del artículo y el apartado 4 entran en vigor el 2 de enero de 2021, según establece
+  la disposición final única del citado real decreto. Seleccionar redacción: Última
+  actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Modificación
+  publicada el 11/11/2020, en vigor a partir del 02/01/2021. Texto original, publicado
+  el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a38"
+  descripcion: 'ArtÃ­culo 38.1: se prohÃ­be circular por autopistas y autovÃ­as con
+    vehÃ­culos de tracciÃ³n animal, bicicletas, ciclomotores y vehÃ­culos para personas
+    de movilidad reducida; excepciÃ³n: conductores de bicicletas mayores de 14 aÃ±os
+    podrÃ¡n circular por los arcenes de las autovÃ­as, salvo que por razones justificadas
+    de seguridad vial se prohÃ­ba mediante seÃ±alizaciÃ³n.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: vehiculo_traccion_animal_bicicleta_ciclomotor_movilidad_reducida
+    args:
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: autopista_o_autovia
+    args:
+    - via
 consecuencia:
-  descripcion: "a38"
-  accion: "cumplir_prohibicion"
+  descripcion: 'ArtÃ­culo 38.1: se prohÃ­be circular por autopistas y autovÃ­as con
+    vehÃ­culos de tracciÃ³n animal, bicicletas, ciclomotores y vehÃ­culos para personas
+    de movilidad reducida; excepciÃ³n: conductores de bicicletas mayores de 14 aÃ±os
+    podrÃ¡n circular por los arcenes de las autovÃ­as, salvo que por razones justificadas
+    de seguridad vial se prohÃ­ba mediante seÃ±alizaciÃ³n.'
+  accion: no_circular_vehiculos_prohibidos_autopista
+  formula:
+    pred: no_circular_autopista_autovia
+    args:
+    - vehiculo
 modalidad: prohibicion
-excepciones: []
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: edad_conductor_bicicleta_mayor_igual_14_anos
+    args:
+    - conductor
+    - 14
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
+  formula:
+    pred: circula_por_arcen_autovia
+    args:
+    - vehiculo
+  fuente: texto_original
+- id: EXC-003
+  descripcion: Excepción 3
+  formula:
+    pred: no_prohibicion_senalizada_razones_seguridad
+    args:
+    - via
+  fuente: texto_original
 relaciones: []
 habilitacion: null
 calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A38-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A38-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a38"
-  hash_texto: "sha256:1e5054df3977be80a451e4ee2e217017701ae4766527f638e6570464ade73beb"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a38
+  hash_texto: sha256:1e5054df3977be80a451e4ee2e217017701ae4766527f638e6570464ade73beb

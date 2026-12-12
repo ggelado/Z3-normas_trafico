@@ -1,0 +1,75 @@
+id: ES-RD-1428-2003:art-a82-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 82. 3. Dentro de los poblados, en las calzadas que tengan,
+  por lo menos, dos carriles reservados a la circulación en el mismo sentido de marcha,
+  delimitados por marcas longitudinales, se permite el adelantamiento por la derecha
+  a condición de que el conductor del vehículo que lo efectúe se cerciore previamente
+  de que puede hacerlo sin peligro para los demás usuarios.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 3: dentro de poblados, en calzadas con al menos dos carriles
+    mismo sentido delimitados por marcas longitudinales, se permite el adelantamiento
+    por la derecha a condición de que el conductor se cerciore previamente de que
+    puede hacerlo sin peligro para los demás usuarios.'
+  formula:
+    pred: adelantamiento_por_derecha_dentro_de_poblados
+    args:
+    - vehiculo
+    - otro_vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: dentro_de_poblados
+    args:
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: calzada_con_al_menos_dos_carriles_mismo_sentido_marcha_delimitados_por_marcas_longitudinales
+    args:
+    - via
+consecuencia:
+  descripcion: 'Apartado 3: dentro de poblados, en calzadas con al menos dos carriles
+    mismo sentido delimitados por marcas longitudinales, se permite el adelantamiento
+    por la derecha a condición de que el conductor se cerciore previamente de que
+    puede hacerlo sin peligro para los demás usuarios.'
+  accion: adelantar_por_derecha_en_poblado
+  formula:
+    pred: se_permite_adelantamiento_por_derecha
+    args:
+    - vehiculo
+    - otro_vehiculo
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a82-ap3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 82
+  hash_texto: sha256:pendiente

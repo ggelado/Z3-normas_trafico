@@ -8,27 +8,87 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 35. Utilización de los carriles en función de la velocidad señalizada y de los reservados a determinados vehículos y a ciertas maniobras. 1. La utilización de los carriles en función de la velocidad y de los reservados a determinados vehículos y a ciertas maniobras se ajustará a lo que indiquen las señales correspondientes reguladas en este reglamento. 2. Se entenderá por vehículos con alta ocupación aquellos automóviles destinados exclusivamente al transporte de personas, cuya masa máxima autorizada no exceda de 3.500 kilogramos, que estén ocupados por el número de personas que para cada tramo de la red viaria se fije de acuerdo con lo dispuesto en el párrafo d) de este apartado. La utilización de los carriles para vehículos con alta ocupación (VAO) se atendrá a lo siguiente: a) La utilización del carril habilitado para VAO queda limitada a motocicletas, turismos y vehículos mixtos adaptables, y está prohibida, por tanto, al resto de los vehículos y conjuntos de vehículos, incluidos los turismos con remolque, así como a peatones, ciclos, ciclomotores, vehículos de movilidad personal, vehículos de tracción animal y animales. Los carriles para VAO podrán ser utilizados por los vehículos autorizados de acuerdo con el párrafo anterior, aun cuando sólo lo ocupe su conductor, si el vehículo ostenta la señal V-15 o la tarjeta de estacionamiento de vehículos automóviles para personas con discapacidad que presenten movilidad reducida, por autobuses con masa máxima autorizada superior a 3.500 kilogramos y autobuses articulados, con independencia de su número de ocupantes, en las mismas condiciones de circulación establecidas para los VAO, de forma simultánea si así se indica en la relación de tramos a que se refiere el párrafo d). b) La habilitación o reserva de uno o varios carriles para la circulación de VAO podrá ser permanente o temporal, con horario fijo o en función del estado de la circulación, según lo establezca el organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica o local responsable de la regulación del tráfico, quien, en circunstancias no habituales y por razones de seguridad vial o fluidez de la circulación, podrá permitir, recomendar u ordenar a otros vehículos la utilización del carril reservado para aquellos, todo ello sin perjuicio de las competencias de los organismos titulares de las carreteras y, en su caso, de las sociedades concesionarias de aquéllas. c) Los vehículos de policía, extinción de incendios, protección civil y salvamento y asistencia sanitaria en servicio de urgencia, así como los equipos de mantenimiento de las instalaciones y de la infraestructura de la vía, podrán utilizar los carriles reservados. d) El organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica o local responsable de la regulación del tráfico, previo informe vinculante del organismo titular de la carretera, determinará los tramos de la red viaria en los que funcionarán carriles reservados para VAO, fijará las condiciones de utilización y publicará, en la forma prevista en el artículo 39.4, la relación de tramos de la red viaria en los que se habiliten dichos carriles. 3. Las infracciones a las normas establecidas en el apartado 2 relativas a la utilización de carriles tendrán la consideración de graves, conforme se prevé en el artículo 76.c) del texto refundido. Se modifican los apartados 2.a) y 3, con efectos de 1 de octubre de 2026, por el art. único.5 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 35. Utilización de los carriles en función de la velocidad
+  señalizada y de los reservados a determinados vehículos y a ciertas maniobras. 1.
+  La utilización de los carriles en función de la velocidad y de los reservados a
+  determinados vehículos y a ciertas maniobras se ajustará a lo que indiquen las señales
+  correspondientes reguladas en este reglamento. 2. Se entenderá por vehículos con
+  alta ocupación aquellos automóviles destinados exclusivamente al transporte de personas,
+  cuya masa máxima autorizada no exceda de 3.500 kilogramos, que estén ocupados por
+  el número de personas que para cada tramo de la red viaria se fije de acuerdo con
+  lo dispuesto en el párrafo d) de este apartado. La utilización de los carriles para
+  vehículos con alta ocupación (VAO) se atendrá a lo siguiente: a) La utilización
+  del carril habilitado para VAO queda limitada a motocicletas, turismos y vehículos
+  mixtos adaptables, y está prohibida, por tanto, al resto de los vehículos y conjuntos
+  de vehículos, incluidos los turismos con remolque, así como a peatones, ciclos,
+  ciclomotores, vehículos de movilidad personal, vehículos de tracción animal y animales.
+  Los carriles para VAO podrán ser utilizados por los vehículos autorizados de acuerdo
+  con el párrafo anterior, aun cuando sólo lo ocupe su conductor, si el vehículo ostenta
+  la señal V-15 o la tarjeta de estacionamiento de vehículos automóviles para personas
+  con discapacidad que presenten movilidad reducida, por autobuses con masa máxima
+  autorizada superior a 3.500 kilogramos y autobuses articulados, con independencia
+  de su número de ocupantes, en las mismas condiciones de circulación establecidas
+  para los VAO, de forma simultánea si así se indica en la relación de tramos a que
+  se refiere el párrafo d). b) La habilitación o reserva de uno o varios carriles
+  para la circulación de VAO podrá ser permanente o temporal, con horario fijo o en
+  función del estado de la circulación, según lo establezca el organismo autónomo
+  Jefatura Central de Tráfico o, en su caso, la autoridad autonómica o local responsable
+  de la regulación del tráfico, quien, en circunstancias no habituales y por razones
+  de seguridad vial o fluidez de la circulación, podrá permitir, recomendar u ordenar
+  a otros vehículos la utilización del carril reservado para aquellos, todo ello sin
+  perjuicio de las competencias de los organismos titulares de las carreteras y, en
+  su caso, de las sociedades concesionarias de aquéllas. c) Los vehículos de policía,
+  extinción de incendios, protección civil y salvamento y asistencia sanitaria en
+  servicio de urgencia, así como los equipos de mantenimiento de las instalaciones
+  y de la infraestructura de la vía, podrán utilizar los carriles reservados. d) El
+  organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica
+  o local responsable de la regulación del tráfico, previo informe vinculante del
+  organismo titular de la carretera, determinará los tramos de la red viaria en los
+  que funcionarán carriles reservados para VAO, fijará las condiciones de utilización
+  y publicará, en la forma prevista en el artículo 39.4, la relación de tramos de
+  la red viaria en los que se habiliten dichos carriles. 3. Las infracciones a las
+  normas establecidas en el apartado 2 relativas a la utilización de carriles tendrán
+  la consideración de graves, conforme se prevé en el artículo 76.c) del texto refundido.
+  Se modifican los apartados 2.a) y 3, con efectos de 1 de octubre de 2026, por el
+  art. único.5 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Seleccionar
+  redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del
+  01/10/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a35"
+  descripcion: 'ArtÃ­culo 35.1: la utilizaciÃ³n de los carriles en funciÃ³n de la
+    velocidad y de los reservados a determinados vehÃ­culos y a ciertas maniobras
+    se ajustarÃ¡ a lo que indiquen las seÃ±ales correspondientes reguladas en este
+    reglamento.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: vehiculo_utiliza_carril_reservado_o_maniobra
+    args:
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: existen_senales_velocidad_o_carriles_reservados
+    args:
+    - via
 consecuencia:
-  descripcion: "a35"
-  accion: "cumplir_prohibicion"
-modalidad: prohibicion
+  descripcion: 'ArtÃ­culo 35.1: la utilizaciÃ³n de los carriles en funciÃ³n de la
+    velocidad y de los reservados a determinados vehÃ­culos y a ciertas maniobras
+    se ajustarÃ¡ a lo que indiquen las seÃ±ales correspondientes reguladas en este
+    reglamento.'
+  accion: ajustar_carril_a_senales
+  formula:
+    pred: ajustar_utilizacion_carril_a_senales
+    args:
+    - vehiculo
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +96,14 @@ calificacion: grave
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A35-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A35-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a35"
-  hash_texto: "sha256:cd171d96ac6b6ab16a62dbea6a6973a155ca3045ae60dc2fa063e339353bfa1e"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a35
+  hash_texto: sha256:cd171d96ac6b6ab16a62dbea6a6973a155ca3045ae60dc2fa063e339353bfa1e

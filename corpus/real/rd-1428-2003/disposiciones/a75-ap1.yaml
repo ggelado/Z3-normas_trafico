@@ -1,0 +1,127 @@
+id: ES-RD-1428-2003:art-a75-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Artículo 75. Ejecución de la maniobra de cambio de dirección. 1.
+  Para efectuar la maniobra, el conductor: a) Advertirá su propósito en la forma prevista
+  en el artículo 109. b) Salvo que la vía esté acondicionada o señalizada para realizarla
+  de otra manera, se ceñirá todo lo posible al borde derecho de la calzada, si el
+  cambio de dirección es a la derecha, y al borde izquierdo, si es a la izquierda
+  y la calzada es de un solo sentido. Si es a la izquierda, pero la calzada por la
+  que circula es de doble sentido de la circulación, se ceñirá a la marca longitudinal
+  de separación entre sentidos o, si ésta no existiera, al eje de la calzada, sin
+  invadir la zona destinada al sentido contrario; cuando la calzada sea de doble sentido
+  de circulación y tres carriles, separados por líneas longitudinales discontinuas,
+  deberá colocarse en el carril central. En cualquier caso, la colocación del vehículo
+  en el lugar adecuado se efectuará con la necesaria antelación y la maniobra en el
+  menor espacio y tiempo posibles. c) Si el cambio de dirección es a la izquierda,
+  dejará a la izquierda el centro de la intersección, a no ser que ésta esté acondicionada
+  o señalizada para dejarlo a su derecha.'
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: para efectuar cambio de dirección: a) advertir propósito
+    (art. 109); b) ceñirse al borde derecho (giro derecha) o izquierdo (giro izquierda,
+    calzada un sentido) o a marca longitudinal/eje (giro izquierda, calzada doble
+    sentido) o carril central (calzada doble sentido 3 carriles líneas discontinuas),
+    con antelación y menor espacio/tiempo; c) giro izquierda deja a la izquierda el
+    centro de la intersección salvo que esté acondicionado para dejarlo a la derecha.'
+  formula:
+    pred: efectuar_maniobra_cambio_de_direccion
+    args:
+    - conductor
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: cambio_de_direccion_a_derecha
+    args:
+    - conductor
+    - vehiculo
+- descripcion: Condición 2
+  formula:
+    pred: cambio_de_direccion_a_izquierda_calzada_un_sentido
+    args:
+    - conductor
+    - vehiculo
+    - via
+- descripcion: Condición 3
+  formula:
+    pred: cambio_de_direccion_a_izquierda_calzada_doble_sentido
+    args:
+    - conductor
+    - vehiculo
+    - via
+- descripcion: Condición 4
+  formula:
+    pred: calzada_doble_sentido_tres_carriles_lineas_discontinuas
+    args:
+    - via
+- descripcion: Condición 5
+  formula:
+    pred: cambio_de_direccion_a_izquierda_en_interseccion
+    args:
+    - conductor
+    - vehiculo
+    - via
+consecuencia:
+  descripcion: 'Apartado 1: para efectuar cambio de dirección: a) advertir propósito
+    (art. 109); b) ceñirse al borde derecho (giro derecha) o izquierdo (giro izquierda,
+    calzada un sentido) o a marca longitudinal/eje (giro izquierda, calzada doble
+    sentido) o carril central (calzada doble sentido 3 carriles líneas discontinuas),
+    con antelación y menor espacio/tiempo; c) giro izquierda deja a la izquierda el
+    centro de la intersección salvo que esté acondicionado para dejarlo a la derecha.'
+  accion: ejecutar_cambio_de_direccion
+  formula:
+    pred: colocar_vehiculo_en_lugar_adecuado_con_antelacion_y_maniobra_en_menor_espacio_tiempo
+    args:
+    - conductor
+    - vehiculo
+    - via
+modalidad: obligacion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: via_esta_acondicionada_o_senalizada_para_realizarlo_de_otra_manera
+    args:
+    - via
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
+  formula:
+    pred: interseccion_esta_acondicionada_o_senalizada_para_dejarlo_a_la_derecha
+    args:
+    - via
+    - interseccion
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a75-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 75
+  hash_texto: sha256:pendiente

@@ -1,0 +1,81 @@
+id: ES-RD-1428-2003:art-a59-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 59. Intersecciones. 1. Aun cuando goce de prioridad de paso,
+  ningún conductor deberá penetrar con su vehículo en una intersección o en un paso
+  para peatones o para ciclistas si la situación de la circulación es tal que, previsiblemente,
+  pueda quedar detenido de forma que impida u obstruya la circulación transversal.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: aunque goce de prioridad, ningún conductor debe penetrar
+    en intersección o paso para peatones/ciclistas si previsiblemente quedará detenido
+    impidiendo u obstruyendo la circulación transversal.'
+  formula:
+    pred: penetra_en_interseccion_o_paso_peatones_ciclistas
+    args:
+    - vehiculo
+    - via
+    - interseccion
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: goce_de_prioridad_de_paso
+    args:
+    - conductor
+    - vehiculo
+- descripcion: Condición 2
+  formula:
+    pred: situacion_circulacion_tal_que_quedara_detenido
+    args:
+    - vehiculo
+    - via
+    - interseccion
+- descripcion: Condición 3
+  formula:
+    pred: impide_o_obstruye_circulacion_transversal
+    args:
+    - vehiculo
+    - via
+consecuencia:
+  descripcion: 'Apartado 1: aunque goce de prioridad, ningún conductor debe penetrar
+    en intersección o paso para peatones/ciclistas si previsiblemente quedará detenido
+    impidiendo u obstruyendo la circulación transversal.'
+  accion: no_bloquear_interseccion_o_paso
+  formula:
+    pred: no_penetrar_en_interseccion_o_paso
+    args:
+    - vehiculo
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a59-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 59
+  hash_texto: sha256:pendiente

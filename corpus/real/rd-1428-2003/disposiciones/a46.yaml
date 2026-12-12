@@ -8,26 +8,77 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 46. Moderación de la velocidad. Casos. 1. Se circulará a velocidad moderada y, si fuera preciso, se detendrá el vehículo cuando las circunstancias lo exijan, especialmente en los casos siguientes: a) Cuando haya peatones en la parte de la vía que se esté utilizando o pueda preverse racionalmente su irrupción en ella, principalmente si se trata de niños, ancianos, invidentes u otras personas manifiestamente impedidas. b) Al aproximarse a ciclos circulando, así como en las intersecciones y en las proximidades de vías de uso exclusivo de ciclos y de los pasos de peatones no regulados por semáforo o agentes de la circulación, así como al acercarse a mercados, centros docentes o a lugares en que sea previsible la presencia de niños. c) Cuando haya animales en la parte de la vía que se esté utilizando o pueda preverse racionalmente su irrupción en ella. d) En los tramos con edificios de inmediato acceso a la parte de la vía que se esté utilizando. e) Al aproximarse a un autobús en situación de parada, principalmente si se trata de un autobús de transporte escolar. f) Fuera de poblado al acercarse a vehículos inmovilizados en la calzada, a vehículos de auxilio prestando servicio y a ciclos que circulan por ella o por su arcén. g) Al circular por pavimento deslizante o cuando pueda salpicarse o proyectarse agua, gravilla u otras materias a los demás usuarios de la vía. h) Al aproximarse a pasos a nivel, a glorietas e intersecciones en que no se goce de prioridad, a lugares de reducida visibilidad o a estrechamientos. Si las intersecciones están debidamente señalizadas y la visibilidad de la vía es prácticamente nula, la velocidad de los vehículos no deberá exceder de 50 kilómetros por hora. i) En el cruce con otro vehículo, cuando las circunstancias de la vía, de los vehículos o las meteorológicas o ambientales no permitan realizarlo con seguridad. j) En caso de deslumbramiento, de conformidad con lo dispuesto en el artículo 102.3. k) En los casos de niebla densa, lluvia intensa, nevada o nubes de polvo o humo. 2. Las infracciones a las normas de este precepto tendrán la consideración de graves o muy graves, según corresponda por el exceso de velocidad, conforme se prevé en los artículos 65.4.c) y 65.5.e), ambos del texto articulado. Se modifica la letra f) del apartado 1, con efectos de 1 de julio de 2021, por la disposición final 1.1 del Real Decreto 159/2021, de 16 de marzo. Ref. BOE-A-2021-4194 Seleccionar redacción: Última actualización, publicada el 17/03/2021, en vigor a partir del 01/07/2021. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 46. Moderación de la velocidad. Casos. 1. Se circulará a
+  velocidad moderada y, si fuera preciso, se detendrá el vehículo cuando las circunstancias
+  lo exijan, especialmente en los casos siguientes: a) Cuando haya peatones en la
+  parte de la vía que se esté utilizando o pueda preverse racionalmente su irrupción
+  en ella, principalmente si se trata de niños, ancianos, invidentes u otras personas
+  manifiestamente impedidas. b) Al aproximarse a ciclos circulando, así como en las
+  intersecciones y en las proximidades de vías de uso exclusivo de ciclos y de los
+  pasos de peatones no regulados por semáforo o agentes de la circulación, así como
+  al acercarse a mercados, centros docentes o a lugares en que sea previsible la presencia
+  de niños. c) Cuando haya animales en la parte de la vía que se esté utilizando o
+  pueda preverse racionalmente su irrupción en ella. d) En los tramos con edificios
+  de inmediato acceso a la parte de la vía que se esté utilizando. e) Al aproximarse
+  a un autobús en situación de parada, principalmente si se trata de un autobús de
+  transporte escolar. f) Fuera de poblado al acercarse a vehículos inmovilizados en
+  la calzada, a vehículos de auxilio prestando servicio y a ciclos que circulan por
+  ella o por su arcén. g) Al circular por pavimento deslizante o cuando pueda salpicarse
+  o proyectarse agua, gravilla u otras materias a los demás usuarios de la vía. h)
+  Al aproximarse a pasos a nivel, a glorietas e intersecciones en que no se goce de
+  prioridad, a lugares de reducida visibilidad o a estrechamientos. Si las intersecciones
+  están debidamente señalizadas y la visibilidad de la vía es prácticamente nula,
+  la velocidad de los vehículos no deberá exceder de 50 kilómetros por hora. i) En
+  el cruce con otro vehículo, cuando las circunstancias de la vía, de los vehículos
+  o las meteorológicas o ambientales no permitan realizarlo con seguridad. j) En caso
+  de deslumbramiento, de conformidad con lo dispuesto en el artículo 102.3. k) En
+  los casos de niebla densa, lluvia intensa, nevada o nubes de polvo o humo. 2. Las
+  infracciones a las normas de este precepto tendrán la consideración de graves o
+  muy graves, según corresponda por el exceso de velocidad, conforme se prevé en los
+  artículos 65.4.c) y 65.5.e), ambos del texto articulado. Se modifica la letra f)
+  del apartado 1, con efectos de 1 de julio de 2021, por la disposición final 1.1
+  del Real Decreto 159/2021, de 16 de marzo. Ref. BOE-A-2021-4194 Seleccionar redacción:
+  Última actualización, publicada el 17/03/2021, en vigor a partir del 01/07/2021.
+  Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a46"
+  descripcion: 'ArtÃ­culo 46.1.h: si las intersecciones estÃ¡n debidamente seÃ±alizadas
+    y la visibilidad de la vÃ­a es prÃ¡cticamente nula, la velocidad de los vehÃ­culos
+    no deberÃ¡ exceder de 50 kilÃ³metros por hora.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: vehiculo_se_aproxima_a_interseccion_o_glorieta_o_paso_a_nivel
+    args:
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: interseccion_debidamente_senalizada_visibilidad_practicamente_nula
+    args:
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: velocidad_vehiculo
+    args:
+    - vehiculo
+    - 50
 consecuencia:
-  descripcion: "a46"
-  accion: "cumplir_obligacion"
+  descripcion: 'ArtÃ­culo 46.1.h: si las intersecciones estÃ¡n debidamente seÃ±alizadas
+    y la visibilidad de la vÃ­a es prÃ¡cticamente nula, la velocidad de los vehÃ­culos
+    no deberÃ¡ exceder de 50 kilÃ³metros por hora.'
+  accion: no_exceder_50_kmh_interseccion_visibilidad_nula
+  formula:
+    pred: velocidad_no_excede_50_kmh
+    args:
+    - vehiculo
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +87,14 @@ calificacion: muy_grave
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A46-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A46-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a46"
-  hash_texto: "sha256:4eb70c8b691a8d2a5250999cdaf1a17b95d005588d67d6055031190c87f5250d"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a46
+  hash_texto: sha256:4eb70c8b691a8d2a5250999cdaf1a17b95d005588d67d6055031190c87f5250d

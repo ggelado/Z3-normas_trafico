@@ -1,0 +1,75 @@
+id: ES-RD-1428-2003:art-a71-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 71. 3. Durante la circulación, los conductores de vehículos
+  especiales o en régimen de transporte especial deberán utilizar la referida señal
+  luminosa tanto de día como de noche, siempre que circulen por vías de uso público
+  a una velocidad que no supere los 40 km/h. En caso de avería de esta señal, deberá
+  utilizarse la luz de cruce junto con las luces indicadoras de dirección con señal
+  de emergencia.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 3: durante la circulación, conductores de vehículos especiales/en
+    régimen de transporte especial usarán señal luminosa de día y de noche en vías
+    de uso público a velocidad <= 40 km/h. En caso de avería de la señal, usar luz
+    de cruce con indicadores de dirección y señal de emergencia.'
+  formula:
+    pred: circula_por_vias_uso_publico
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: es_vehiculo_especial_o_regimen_transporte_especial
+    args:
+    - vehiculo
+- descripcion: Condición 2
+  formula:
+    pred: velocidad_no_supera_40_km_h
+    args:
+    - vehiculo
+    - valor_km_h
+consecuencia:
+  descripcion: 'Apartado 3: durante la circulación, conductores de vehículos especiales/en
+    régimen de transporte especial usarán señal luminosa de día y de noche en vías
+    de uso público a velocidad <= 40 km/h. En caso de avería de la señal, usar luz
+    de cruce con indicadores de dirección y señal de emergencia.'
+  accion: usar_senal_luminosa_vehiculo_especial
+  formula:
+    pred: utiliza_senal_luminosa_de_dia_y_de_noche
+    args:
+    - vehiculo
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a71-ap3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 71
+  hash_texto: sha256:pendiente

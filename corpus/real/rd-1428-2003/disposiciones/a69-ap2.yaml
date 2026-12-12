@@ -1,0 +1,69 @@
+id: ES-RD-1428-2003:art-a69-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 69. 1. Cuando un vehículo de policía que manifiesta su presencia
+  según lo dispuesto en el artículo 68.2 se sitúa detrás de cualquier otro vehículo
+  y activa además un dispositivo de emisión de luz roja hacia adelante de forma intermitente
+  o destellante, el conductor de este deberá detenerlo con las debidas precauciones
+  en el lado derecho, delante del vehículo policial, en un lugar donde no genere mayores
+  riesgos o molestias para el resto de los usuarios, y permanecerá en su interior.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1 (segundo párrafo): cuando vehículo policial con luz roja
+    intermitente/destellante se sitúa detrás, el conductor debe detenerse con precauciones
+    en el lado derecho delante del vehículo policial y permanecer en su interior.'
+  formula:
+    pred: vehiculo_policial_manifestando_presencia_situado_detras_con_luz_roja_intermitente
+    args:
+    - vehiculo_policial
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: activa_dispositivo_emision_luz_roja_hacia_adelante_intermitente_o_destellante
+    args:
+    - vehiculo_policial
+consecuencia:
+  descripcion: 'Apartado 1 (segundo párrafo): cuando vehículo policial con luz roja
+    intermitente/destellante se sitúa detrás, el conductor debe detenerse con precauciones
+    en el lado derecho delante del vehículo policial y permanecer en su interior.'
+  accion: detenerse_delante_vehiculo_policial
+  formula:
+    pred: detener_vehiculo_en_lado_derecho_delante_de_vehiculo_policial_y_permanecer_en_interior
+    args:
+    - conductor
+    - vehiculo
+    - vehiculo_policial
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a69-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 69
+  hash_texto: sha256:pendiente

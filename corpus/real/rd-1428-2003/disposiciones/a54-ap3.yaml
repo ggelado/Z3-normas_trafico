@@ -1,0 +1,85 @@
+id: ES-RD-1428-2003:art-a54-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Artículo 54. 3. Lo dispuesto en el apartado anterior no será de aplicación:
+  a) En poblado. b) Donde estuviese prohibido el adelantamiento. c) Donde hubiese
+  más de un carril destinado a la circulación en su mismo sentido. d) Cuando la circulación
+  estuviese tan saturada que no permita el adelantamiento.'
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 3: el apartado 2 (separación mínima 50 m) no aplica en poblado,
+    donde está prohibido adelantar, con más de un carril mismo sentido, o circulación
+    saturada.'
+  formula:
+    pred: aplica_separacion_minima_50_metros
+    args:
+    - vehiculo
+    - via
+condiciones: []
+consecuencia:
+  descripcion: 'Apartado 3: el apartado 2 (separación mínima 50 m) no aplica en poblado,
+    donde está prohibido adelantar, con más de un carril mismo sentido, o circulación
+    saturada.'
+  accion: ninguna
+  formula: null
+modalidad: ninguna
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: en_poblado
+    args:
+    - via
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
+  formula:
+    pred: adelantamiento_prohibido
+    args:
+    - via
+  fuente: texto_original
+- id: EXC-003
+  descripcion: Excepción 3
+  formula:
+    pred: mas_de_un_carril_mismo_sentido
+    args:
+    - via
+  fuente: texto_original
+- id: EXC-004
+  descripcion: Excepción 4
+  formula:
+    pred: circulacion_saturada_no_permite_adelantamiento
+    args:
+    - via
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a54-ap3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 54
+  hash_texto: sha256:pendiente

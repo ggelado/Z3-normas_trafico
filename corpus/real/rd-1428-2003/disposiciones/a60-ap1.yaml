@@ -1,0 +1,69 @@
+id: ES-RD-1428-2003:art-a60-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 60. Tramos en obras y estrechamientos. 1. En los tramos de
+  la vía en los que por su estrechez sea imposible o muy difícil el paso simultáneo
+  de dos vehículos que circulen en sentido contrario, donde no haya señalización expresa
+  al efecto, tendrá derecho de preferencia de paso el que hubiese entrado primero.
+  En caso de duda sobre dicha circunstancia, tendrá la preferencia el vehículo con
+  mayores dificultades de maniobra.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: en tramos estrechos sin señalización expresa, tiene preferencia
+    el que entró primero; en caso de duda, el de mayores dificultades de maniobra.
+    Regla de prelación, no mandato deóntico directo.'
+  formula:
+    pred: circula_por_tramo_estrecho_imposible_paso_simultaneo
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: estrechamiento_imposible_o_muy_dificil_paso_simultaneo_sentido_contrario
+    args:
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: no_hay_senalizacion_expresa
+    args:
+    - via
+consecuencia:
+  descripcion: 'Apartado 1: en tramos estrechos sin señalización expresa, tiene preferencia
+    el que entró primero; en caso de duda, el de mayores dificultades de maniobra.
+    Regla de prelación, no mandato deóntico directo.'
+  accion: ninguna
+  formula: null
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a60-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 60
+  hash_texto: sha256:pendiente

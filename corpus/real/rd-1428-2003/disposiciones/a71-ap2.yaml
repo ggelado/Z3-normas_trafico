@@ -1,0 +1,101 @@
+id: ES-RD-1428-2003:art-a71-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Artículo 71. 2. Durante los trabajos, los conductores de vehículos
+  destinados a obras o servicios utilizarán la señal luminosa V-2 a que se refiere
+  el anexo XI del Reglamento General de Vehículos: a) Cuando interrumpan u obstaculicen
+  la circulación, únicamente para indicar su situación a los demás usuarios, si se
+  trata de vehículos específicamente destinados a remolcar a los accidentados, averiados
+  o mal estacionados. b) Cuando trabajen en operaciones de limpieza, conservación,
+  señalización o, en general, de reparación de las vías, únicamente para indicar su
+  situación a los demás usuarios, si ésta puede suponer un peligro para éstos; los
+  vehículos especiales destinados a estos fines, si se trata de una autopista o autovía,
+  también, desde su entrada en ella hasta llegar al lugar donde se realicen los citados
+  trabajos.'
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2: conductores de vehículos de obras/servicios usarán señal
+    luminosa V-2 (anexo XI RGV): a) al interrumpir/obstaculizar circulación (solo
+    vehículos de remolque); b) en operaciones de limpieza/conservación/señalización/reparación
+    si supone peligro (también desde entrada en autopista/autovía hasta lugar de trabajos).'
+  formula:
+    pred: conductor_de_vehiculo_destinado_a_obras_o_servicios
+    args:
+    - conductor
+    - vehiculo
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: interrumpen_u_obstaculizan_circulacion
+    args:
+    - vehiculo
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: trabajan_en_operaciones_limpieza_conservacion_senalizacion_reparacion_vias
+    args:
+    - vehiculo
+    - via
+- descripcion: Condición 3
+  formula:
+    pred: es_autopista_o_autovia
+    args:
+    - via
+consecuencia:
+  descripcion: 'Apartado 2: conductores de vehículos de obras/servicios usarán señal
+    luminosa V-2 (anexo XI RGV): a) al interrumpir/obstaculizar circulación (solo
+    vehículos de remolque); b) en operaciones de limpieza/conservación/señalización/reparación
+    si supone peligro (también desde entrada en autopista/autovía hasta lugar de trabajos).'
+  accion: utilizar_senal_luminosa_V-2
+  formula:
+    pred: utiliza_senal_luminosa_V-2
+    args:
+    - vehiculo
+modalidad: obligacion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: es_vehiculo_especificamente_destinado_a_remolcar_accidentados_averiados_mal_estacionados
+    args:
+    - vehiculo
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
+  formula:
+    pred: puede_suponer_peligro_para_usuarios
+    args:
+    - vehiculo
+    - via
+  fuente: texto_original
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a71-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 71
+  hash_texto: sha256:pendiente

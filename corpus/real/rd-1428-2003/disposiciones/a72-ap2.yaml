@@ -1,0 +1,65 @@
+id: ES-RD-1428-2003:art-a72-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 72. 2. Siempre que un conductor salga a una vía de uso público
+  por un camino exclusivamente privado, debe asegurarse previamente de que puede hacerlo
+  sin peligro para nadie y efectuarlo a una velocidad que le permita detenerse en
+  el acto, cediendo el paso a los vehículos que circulen por aquélla, cualquiera que
+  sea el sentido en que lo hagan.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2: conductor que salga a vía de uso público por camino exclusivamente
+    privado debe asegurarse previamente de poder hacerlo sin peligro para nadie, hacerlo
+    a velocidad que le permita detenerse en el acto, y ceder el paso a vehículos que
+    circulen por ella (cualquier sentido).'
+  formula:
+    pred: sale_a_via_uso_publico_por_camino_exclusivamente_privado
+    args:
+    - conductor
+    - vehiculo
+    - via
+condiciones: []
+consecuencia:
+  descripcion: 'Apartado 2: conductor que salga a vía de uso público por camino exclusivamente
+    privado debe asegurarse previamente de poder hacerlo sin peligro para nadie, hacerlo
+    a velocidad que le permita detenerse en el acto, y ceder el paso a vehículos que
+    circulen por ella (cualquier sentido).'
+  accion: salir_de_camino_privado_a_via_publica
+  formula:
+    pred: asegurarse_de_poder_hacerlo_sin_peligro_y_ceder_paso_a_vehiculos_que_circulan
+    args:
+    - conductor
+    - vehiculo
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a72-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 72
+  hash_texto: sha256:pendiente

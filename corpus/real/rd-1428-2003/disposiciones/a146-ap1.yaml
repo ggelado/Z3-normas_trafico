@@ -1,0 +1,58 @@
+id: ES-RD-1428-2003:art-a146-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Las senales de indicacion tienen por objeto facilitar al usuario
+  de las vias ciertas indicaciones que pueden serle de utilidad.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1 del texto_original: ''Las senales de indicacion tienen
+    por objeto facilitar al usuario de las vias ciertas indicaciones que pueden serle
+    de utilidad''. Declaracion de objeto/finalidad sin imposicion de conducta.'
+  formula:
+    pred: es_senal_indicacion
+    args:
+    - s
+condiciones: []
+consecuencia:
+  descripcion: 'Apartado 1 del texto_original: ''Las senales de indicacion tienen
+    por objeto facilitar al usuario de las vias ciertas indicaciones que pueden serle
+    de utilidad''. Declaracion de objeto/finalidad sin imposicion de conducta.'
+  accion: facilitar_indicaciones
+  formula:
+    pred: facilita_indicaciones_utilidad
+    args:
+    - s
+    - usuario_via
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a146-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 146
+  hash_texto: sha256:pendiente

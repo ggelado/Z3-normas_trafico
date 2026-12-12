@@ -8,27 +8,53 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 13. Dimensiones del vehículo y su carga. 1. En ningún caso, la longitud, anchura y altura de los vehículos y su carga excederá de la señalada en las normas reguladoras de los vehículos o para la vía por la que circulen. 2. El transporte de cargas indivisibles que, inevitablemente, rebasen los límites señalados en el apartado anterior deberá realizarse mediante autorizaciones complementarias de circulación, que se regulan en el Reglamento General de Vehículos, conforme a las normas y condiciones de circulación que se establecen en el anexo III del presente reglamento. 3. Las infracciones a las normas de este precepto serán sancionadas con arreglo a lo dispuesto en el artículo 67.2 del texto articulado de la Ley sobre tráfico, circulación de vehículos a motor y seguridad vial."
+texto_original: Artículo 13. Dimensiones del vehículo y su carga. 1. En ningún caso,
+  la longitud, anchura y altura de los vehículos y su carga excederá de la señalada
+  en las normas reguladoras de los vehículos o para la vía por la que circulen. 2.
+  El transporte de cargas indivisibles que, inevitablemente, rebasen los límites señalados
+  en el apartado anterior deberá realizarse mediante autorizaciones complementarias
+  de circulación, que se regulan en el Reglamento General de Vehículos, conforme a
+  las normas y condiciones de circulación que se establecen en el anexo III del presente
+  reglamento. 3. Las infracciones a las normas de este precepto serán sancionadas
+  con arreglo a lo dispuesto en el artículo 67.2 del texto articulado de la Ley sobre
+  tráfico, circulación de vehículos a motor y seguridad vial.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a13"
+  descripcion: 'ArtÃ­culo 13.1: en ningÃºn caso, la longitud, anchura y altura de
+    los vehÃ­culos y su carga excederÃ¡ de la seÃ±alada en las normas reguladoras
+    de los vehÃ­culos o para la vÃ­a por la que circulen.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: vehiculo_con_carga_en_via
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: existen_limites_dimensiones_vehiculo
+    args:
+    - vehiculo
+    - via
 consecuencia:
-  descripcion: "a13"
-  accion: "cumplir_obligacion"
-modalidad: obligacion
+  descripcion: 'ArtÃ­culo 13.1: en ningÃºn caso, la longitud, anchura y altura de
+    los vehÃ­culos y su carga excederÃ¡ de la seÃ±alada en las normas reguladoras
+    de los vehÃ­culos o para la vÃ­a por la que circulen.'
+  accion: respetar_limites_dimensiones_vehiculo
+  formula:
+    pred: dimensiones_no_exceden_limite
+    args:
+    - vehiculo
+    - carga
+modalidad: prohibicion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +62,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A13-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A13-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a13"
-  hash_texto: "sha256:348bd41f1695d03fac872cabe43d1bbe039262298a9b4cd421b774a24c03ba8c"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a13
+  hash_texto: sha256:348bd41f1695d03fac872cabe43d1bbe039262298a9b4cd421b774a24c03ba8c

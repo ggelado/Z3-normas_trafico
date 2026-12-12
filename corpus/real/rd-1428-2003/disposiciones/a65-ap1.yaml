@@ -1,0 +1,104 @@
+id: ES-RD-1428-2003:art-a65-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Artículo 65. Supuestos de prioridad de paso de los peatones sobre
+  los conductores. 1. Los peatones tienen prioridad de paso, respecto de los vehículos,
+  en los casos siguientes, con independencia de otros supuestos contemplados en el
+  presente reglamento: a) En los pasos para peatones debidamente señalizados, aceras
+  y demás zonas peatonales. b) Cuando un vehículo vaya a girar para entrar en otra
+  vía y haya peatones cruzándola, aunque no exista paso para éstos. c) Cuando el vehículo
+  cruce un arcén por el que estén circulando peatones que no dispongan de zona peatonal.
+  d) Cuando los peatones vayan a subir o hayan bajado de un vehículo de transporte
+  colectivo de viajeros, en una parada señalizada como tal, y se encuentren entre
+  dicho vehículo y la zona peatonal o refugio más próximo. e) Cuando transiten unidades
+  militares a pie, filas escolares y comitivas organizadas.'
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: peatones tienen prioridad respecto a vehículos en cinco
+    supuestos (a-e): pasos señalizados/aceras/zonas peatonales; giro con peatones
+    cruzando; cruce de arcén con peatones sin zona peatonal; peatones subiendo/bajando
+    de transporte colectivo en parada señalizada; unidades militares/filas escolares/comitivas.'
+  formula:
+    pred: peatones_cruzan_o_circulan_por_via
+    args:
+    - peaton
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: paso_para_peatones_debidamente_senalizado
+    args:
+    - via
+- descripcion: Condición 2
+  formula:
+    pred: aceras_o_zonas_peatonales
+    args:
+    - via
+- descripcion: Condición 3
+  formula:
+    pred: vehiculo_gira_para_entrar_otra_via_y_hay_peatones_cruzando
+    args:
+    - vehiculo
+    - peaton
+- descripcion: Condición 4
+  formula:
+    pred: vehiculo_cruza_arcen_con_peatones_sin_zona_peatal
+    args:
+    - vehiculo
+    - peaton
+- descripcion: Condición 5
+  formula:
+    pred: peatones_suben_o_bajan_vehiculo_transporte_colectivo_parada_senalizada
+    args:
+    - peaton
+    - vehiculo
+- descripcion: Condición 6
+  formula:
+    pred: transitan_unidades_militares_a_pie_filas_escolares_o_comitivas
+    args:
+    - peaton
+consecuencia:
+  descripcion: 'Apartado 1: peatones tienen prioridad respecto a vehículos en cinco
+    supuestos (a-e): pasos señalizados/aceras/zonas peatonales; giro con peatones
+    cruzando; cruce de arcén con peatones sin zona peatonal; peatones subiendo/bajando
+    de transporte colectivo en parada señalizada; unidades militares/filas escolares/comitivas.'
+  accion: ceder_paso_a_peatones
+  formula:
+    pred: conductor_deja_pasar_a_peatones
+    args:
+    - conductor
+    - vehiculo
+    - peaton
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a65-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 65
+  hash_texto: sha256:pendiente

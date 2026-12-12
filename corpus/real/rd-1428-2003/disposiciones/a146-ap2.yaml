@@ -1,0 +1,69 @@
+id: ES-RD-1428-2003:art-a146-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '2. Las senales de indicacion pueden ser: a) Senales de indicaciones
+  generales. b) Senales de carriles: indican una reglamentacion especial para uno
+  o mas carriles de la calzada. c) Senales de servicio: informan de un servicio de
+  posible utilidad para los usuarios de la via. d) Senales de orientacion: ... e)
+  Paneles complementarios. ... f) Otras senales.'
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2 del texto_original: ''Las senales de indicacion pueden
+    ser: a) Senales de indicaciones generales. b) Senales de carriles... c) Senales
+    de servicio... d) Senales de orientacion... e) Paneles complementarios. f) Otras
+    senales.'''
+  formula:
+    pred: es_senal_indicacion
+    args:
+    - s
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: es_tipo_senal_indicacion
+    args:
+    - s
+    - tipo
+consecuencia:
+  descripcion: 'Apartado 2 del texto_original: ''Las senales de indicacion pueden
+    ser: a) Senales de indicaciones generales. b) Senales de carriles... c) Senales
+    de servicio... d) Senales de orientacion... e) Paneles complementarios. f) Otras
+    senales.'''
+  accion: clasificar_tipo
+  formula:
+    pred: puede_ser_tipo
+    args:
+    - s
+    - tipo
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a146-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 146
+  hash_texto: sha256:pendiente

@@ -8,26 +8,61 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 32. Carriles de emergencia. 1. En autopistas y autovías, cuando con motivo de una retención los vehículos circulen a paso de peatón o se detengan, deberán orillarse de manera que dejen un espacio libre para permitir el paso ante la aproximación de vehículos prioritarios. Este espacio libre se denominará carril de emergencia. En las autopistas y autovías que tengan dos carriles en el mismo sentido, el carril de emergencia deberá formarse en el centro de la vía, entre esos dos carriles. En las autopistas y autovías que tengan tres o más carriles en el mismo sentido, el carril de emergencia deberá formarse entre el carril situado más a la izquierda y el carril contiguo a él. Los vehículos que circulen en el carril situado más a la izquierda deberán moverse lo más a la izquierda posible y los vehículos que circulen en los demás carriles deberán moverse lo más a la derecha posible. 2. En autopistas y autovías, cuando la circulación se vea dificultada por las condiciones de la calzada a causa de la nieve, estará prohibido adelantar y será obligatorio circular por el carril situado más a la derecha, pudiendo utilizar su contiguo en tramos con tres o más carriles por sentido, dejando expeditos para la circulación de vehículos de emergencia y quitanieves el resto de carriles a la izquierda. Se modifica, con efectos de 1 de octubre de 2026, por el art. único.4 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 32. Carriles de emergencia. 1. En autopistas y autovías,
+  cuando con motivo de una retención los vehículos circulen a paso de peatón o se
+  detengan, deberán orillarse de manera que dejen un espacio libre para permitir el
+  paso ante la aproximación de vehículos prioritarios. Este espacio libre se denominará
+  carril de emergencia. En las autopistas y autovías que tengan dos carriles en el
+  mismo sentido, el carril de emergencia deberá formarse en el centro de la vía, entre
+  esos dos carriles. En las autopistas y autovías que tengan tres o más carriles en
+  el mismo sentido, el carril de emergencia deberá formarse entre el carril situado
+  más a la izquierda y el carril contiguo a él. Los vehículos que circulen en el carril
+  situado más a la izquierda deberán moverse lo más a la izquierda posible y los vehículos
+  que circulen en los demás carriles deberán moverse lo más a la derecha posible.
+  2. En autopistas y autovías, cuando la circulación se vea dificultada por las condiciones
+  de la calzada a causa de la nieve, estará prohibido adelantar y será obligatorio
+  circular por el carril situado más a la derecha, pudiendo utilizar su contiguo en
+  tramos con tres o más carriles por sentido, dejando expeditos para la circulación
+  de vehículos de emergencia y quitanieves el resto de carriles a la izquierda. Se
+  modifica, con efectos de 1 de octubre de 2026, por el art. único.4 del Real Decreto
+  518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Seleccionar redacción: Última actualización,
+  publicada el 26/06/2026, en vigor a partir del 01/10/2026. Texto original, publicado
+  el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a32"
+  descripcion: 'ArtÃ­culo 32.1: en autopistas y autovÃ­as, cuando con motivo de una
+    retenciÃ³n los vehÃ­culos circulen a paso de peatÃ³n o se detengan, deberÃ¡n orillarse
+    de manera que dejen un espacio libre para permitir el paso ante la aproximaciÃ³n
+    de vehÃ­culos prioritarios.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: retencion_autopista_autovia_vehiculos_detenidos
+    args:
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: aproximacion_vehiculos_prioritarios
+    args:
+    - vehiculo
 consecuencia:
-  descripcion: "a32"
-  accion: "cumplir_obligacion"
+  descripcion: 'ArtÃ­culo 32.1: en autopistas y autovÃ­as, cuando con motivo de una
+    retenciÃ³n los vehÃ­culos circulen a paso de peatÃ³n o se detengan, deberÃ¡n orillarse
+    de manera que dejen un espacio libre para permitir el paso ante la aproximaciÃ³n
+    de vehÃ­culos prioritarios.'
+  accion: formar_carril_emergencia
+  formula:
+    pred: formar_carril_emergencia_dejando_espacio_libre
+    args:
+    - vehiculos
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +71,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A32-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A32-001
+  descripcion: Formalización automática por IA a partir del texto del BOE, pendiente
+    de validación jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a32"
-  hash_texto: "sha256:d27e2938e2d45f8b3d0628506fb27f360d19a7cccae91ea572718d279c958f05"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a32
+  hash_texto: sha256:d27e2938e2d45f8b3d0628506fb27f360d19a7cccae91ea572718d279c958f05

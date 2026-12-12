@@ -1,0 +1,281 @@
+# Base común de predicados para formalizaciones Z3 del RD 1428/2003
+
+Este documento es el vocabulario único de predicados lógicos usados en las formalizaciones
+de disposiciones del Reglamento General de Circulación. Su propósito es garantizar que un
+mismo concepto fáctico o jurídico se represente siempre con el mismo predicado y los mismos
+argumentos, de modo que el motor Z3 pueda detectar contradicciones entre disposiciones.
+
+Cada predicado tiene:
+- `pred`: nombre del predicado (úsalo exactamente así en todas las fórmulas)
+- `descripcion`: significado jurídico/fáctico
+- `args`: lista de argumentos con `nombre`, `tipo` y `descripcion`
+- `numerico`: true si al menos un argumento es un número (entero o decimal) para comparación
+- `dominio`: artículos del RD 1428/2003 donde se usa (indicativo, se amplía con cada formalización)
+
+Cuando necesites un predicado nuevo, agrégalo a este archivo y documenta su significado.
+No reutilices un predicado para un significado distinto, y no inventes un nombre nuevo si
+ya existe uno que capture el mismo concepto.
+
+predicados:
+  - pred: velocidad_vehiculo
+    descripcion: Velocidad a la que circula un vehículo en una vía concreta
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: valor_kmh, tipo: numerico, descripcion: velocidad en km/h }
+    numerico: true
+    dominio: [48, 49, 50, 51, 52, 53, 54]
+
+  - pred: velocidad_maxima_permitida
+    descripcion: Límite máximo de velocidad permitido para un tipo de vehículo en un tipo de vía
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
+      - { nombre: valor_kmh, tipo: numerico, descripcion: límite en km/h }
+    numerico: true
+    dominio: [48, 49, 50]
+
+  - pred: velocidad_minima_permitida
+    descripcion: Límite mínimo de velocidad permitido en una vía
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
+      - { nombre: valor_kmh, tipo: numerico, descripcion: mínimo en km/h }
+    numerico: true
+    dominio: [49]
+
+  - pred: tasa_alcohol_sangre
+    descripcion: Tasa de alcohol en sangre de un conductor
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: valor_g_l, tipo: numerico, descripcion: gramos por litro }
+    numerico: true
+    dominio: [20]
+
+  - pred: tasa_alcohol_aire_espirado
+    descripcion: Tasa de alcohol en aire espirado de un conductor
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: valor_mg_l, tipo: numerico, descripcion: miligramos por litro }
+    numerico: true
+    dominio: [20]
+
+  - pred: tasa_alcohol_maxima_permitida_sangre
+    descripcion: Límite máximo de alcohol en sangre permitido para un tipo de conductor
+    args:
+      - { nombre: tipo_conductor, tipo: constante, descripcion: tipo de conductor (ordinario, profesional, novel) }
+      - { nombre: valor_g_l, tipo: numerico, descripcion: límite en g/l }
+    numerico: true
+    dominio: [20]
+
+  - pred: tasa_alcohol_maxima_permitida_aire
+    descripcion: Límite máximo de alcohol en aire espirado permitido para un tipo de conductor
+    args:
+      - { nombre: tipo_conductor, tipo: constante, descripcion: tipo de conductor }
+      - { nombre: valor_mg_l, tipo: numerico, descripcion: límite en mg/l }
+    numerico: true
+    dominio: [20]
+
+  - pred: edad_conductor
+    descripcion: Edad de un conductor en años
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: valor_anos, tipo: numerico, descripcion: edad en años }
+    numerico: true
+    dominio: [32]
+
+  - pred: edad_minima_conducir
+    descripcion: Edad mínima para conducir un tipo de vehículo
+    args:
+      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
+      - { nombre: valor_anos, tipo: numerico, descripcion: edad mínima en años }
+    numerico: true
+    dominio: [32]
+
+  - pred: distancia_entre_vehiculos
+    descripcion: Distancia de seguridad entre dos vehículos
+    args:
+      - { nombre: vehiculo_1, tipo: constante, descripcion: identificador del vehículo 1 }
+      - { nombre: vehiculo_2, tipo: constante, descripcion: identificador del vehículo 2 }
+      - { nombre: valor_metros, tipo: numerico, descripcion: distancia en metros }
+    numerico: true
+    dominio: [54]
+
+  - pred: distancia_minima_entre_vehiculos
+    descripcion: Distancia mínima de seguridad obligatoria entre vehículos
+    args:
+      - { nombre: vehiculo_1, tipo: constante, descripcion: identificador del vehículo 1 }
+      - { nombre: vehiculo_2, tipo: constante, descripcion: identificador del vehículo 2 }
+      - { nombre: valor_metros, tipo: numerico, descripcion: distancia mínima en metros }
+    numerico: true
+    dominio: [54]
+
+  - pred: masa_vehiculo
+    descripcion: Masa máxima autorizada de un vehículo
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: valor_kg, tipo: numerico, descripcion: masa en kg }
+    numerico: true
+    dominio: [54]
+
+  - pred: longitud_vehiculo
+    descripcion: Longitud de un vehículo
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: valor_metros, tipo: numerico, descripcion: longitud en metros }
+    numerico: true
+    dominio: [54]
+
+  - pred: circula_por_acera
+    descripcion: Un vehículo circula por una acera
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: acera, tipo: constante, descripcion: identificador de la acera }
+    numerico: false
+    dominio: [152]
+
+  - pred: usa_casco_proteccion
+    descripcion: Un conductor usa casco de protección homologado
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: tipo_vehiculo, tipo: constante, descripcion: tipo de vehículo }
+    numerico: false
+    dominio: [32]
+
+  - pred: usa_cinto_seguridad
+    descripcion: Un ocupante usa cinturón de seguridad
+    args:
+      - { nombre: ocupante, tipo: constante, descripcion: identificador del ocupante }
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [11]
+
+  - pred: existe_senalizacion
+    descripcion: Existe señalización de tráfico en una vía
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+      - { nombre: tipo_senal, tipo: constante, descripcion: tipo de señal }
+    numerico: false
+    dominio: [52]
+
+  - pred: es_fuera_de_poblado
+    descripcion: Una vía está fuera de poblado
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [48, 49, 50]
+
+  - pred: es_dentro_de_poblado
+    descripcion: Una vía está dentro de poblado
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [50]
+
+  - pred: es_autopista
+    descripcion: Una vía es autopista o autovía
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [48, 49, 50]
+
+  - pred: es_via_convencional
+    descripcion: Una vía es vía convencional
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [48]
+
+  - pred: es_via_urbana
+    descripcion: Una vía es vía urbana
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [50]
+
+  - pred: es_travesia
+    descripcion: Una vía es travesía
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [50]
+
+  - pred: agente_senaliza
+    descripcion: Un agente de tráfico está señalizando
+    args:
+      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
+      - { nombre: tipo_senal, tipo: constante, descripcion: tipo de señal del agente }
+    numerico: false
+    dominio: [1]
+
+  - pred: ordenanza_se_opone_a_precepto
+    descripcion: Una ordenanza municipal se opone a un precepto del reglamento
+    args:
+      - { nombre: ordenanza, tipo: constante, descripcion: identificador de la ordenanza }
+      - { nombre: precepto, tipo: constante, descripcion: identificador del precepto }
+    numerico: false
+    dominio: [151]
+
+  - pred: tiene_competencia_ordenanza
+    descripcion: Un municipio tiene competencia para dictar una ordenanza
+    args:
+      - { nombre: municipio, tipo: constante, descripcion: identificador del municipio }
+    numerico: false
+    dominio: [151]
+
+  - pred: es_menor_edad
+    descripcion: Una persona es menor de la edad indicada
+    args:
+      - { nombre: persona, tipo: constante, descripcion: identificador de la persona }
+      - { nombre: valor_anos, tipo: numerico, descripcion: edad límite en años }
+    numerico: true
+    dominio: [32, 152]
+
+  - pred: va_acompanado_adulto_a_pie
+    descripcion: Un menor va acompañado de un adulto que camina
+    args:
+      - { nombre: menor, tipo: constante, descripcion: identificador del menor }
+      - { nombre: adulto, tipo: constante, descripcion: identificador del adulto }
+    numerico: false
+    dominio: [152]
+
+  - pred: no_existe_carril_bici
+    descripcion: No existe carril bici ni vía específica para bicicletas
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [153]
+
+  - pred: es_emergencia
+    descripcion: Una situación es de emergencia
+    args:
+      - { nombre: situacion, tipo: constante, descripcion: identificador de la situación }
+    numerico: false
+    dominio: [varios]
+
+  - pred: detenerse_ante_agente
+    descripcion: Un conductor debe detenerse ante un agente de tráfico
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
+    numerico: false
+    dominio: [1]
+
+  - pred: inmovilizar_vehiculo
+    descripcion: Un vehículo debe ser inmovilizado
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [25]
+
+  - pred: verdadero
+    descripcion: Predicado siempre verdadero (usado cuando no hay supuesto restrictivo)
+    args: []
+    numerico: false
+    dominio: [varios]
+
+reglas_uso:
+  - Un mismo concepto fáctico debe usar siempre el mismo predicado y los mismos argumentos.
+  - Los valores numéricos van como argumentos independientes (tipo: numerico), nunca embebidos en strings.
+  - No crear un predicado nuevo si ya existe uno con el mismo significado; amplía este archivo si falta uno.
+  - Cada formalización debe indicar en `justificacion` qué predicados usa y por qué.
