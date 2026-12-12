@@ -1,0 +1,40 @@
+id: ES-RD-1428-2003
+denominacion: "Real Decreto 1428/2003, de 21 de noviembre, por el que se aprueba el Reglamento General de Circulación"
+numero: "1428/2003"
+fecha: "2003-11-21"
+tipo_disposicion: "real_decreto"
+naturaleza_juridica: "reglamento"
+rango: "reglamento"
+fundamento: "Real Decreto Legislativo 339/1990, de 2 de marzo; Ley 19/2001, de 19 de diciembre"
+ambito_territorial: "estado"
+ambito_material: "circulación de vehículos a motor y seguridad vial"
+organo_emisor: "Gobierno de España"
+competencia:
+  ambito: "estado"
+  organo: "Gobierno de España"
+  materia: "seguridad vial y circulación"
+  fundamento: "art. 149.1.21ª CE"
+  estado: "validada"
+reservas: []
+habilitaciones: []
+publicacion:
+  fecha: "2003-12-23"
+  boletin: "BOE"
+  referencia: "BOE-A-2003-23514"
+entrada_vigor: "2004-01-23"
+vigencia: "vigente"
+desarrolla: ["ES-RDL-6-2015"]
+modifica: []
+deroga: ["ES-RD-13-1992"]
+relacionadas: []
+fuente_oficial:
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+articulos_justificacion: ["artículo único", "disposición final quinta"]
+estado_revision: "validada"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "ficha de norma RD 1428/2003 (texto consolidado 26/06/2026)"
+  hash_texto: "sha256:0000000000000000000000000000000000000000000000000000000000000000"

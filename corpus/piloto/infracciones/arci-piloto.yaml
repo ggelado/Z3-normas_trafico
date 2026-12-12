@@ -1,0 +1,29 @@
+id: ARCI:PILOTO-001:12345
+naturaleza: codificacion_administrativa
+codigo_arci: "12345"
+version_arci: "2026-01"
+fecha_actualizacion: "2026-01-01"
+conducta:
+  descripcion: "conducir a velocidad superior al límite"
+  formula:
+    pred: exceso_velocidad
+    args: ["vehiculo", "v", "limite"]
+precepto_legal: "ES-RDL-6-2015:art-3.1"
+precepto_reglamentario: null
+calificacion: "leve"
+sancion:
+  tipo: multa
+  cuantia: 100.0
+  moneda: "EUR"
+  graduacion: null
+  precepto: "ES-RDL-6-2015:art-3.1"
+perdida_puntos: null
+fundamento_puntos: null
+correspondencia: null
+estado: "revisar"
+trazabilidad:
+  fuente: "ARCI (sintético)"
+  url: "https://www.boe.es/sintetico"
+  fecha_consulta: "2026-01-01"
+  fragmento: "codificacion ARCI 12345 (sintético)"
+  hash_texto: "sha256:5b5e175b0646dbc069b3c9826a5519016d9f01696a4d1b5af164aa53df5ead1d"

@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a1-5
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 152. Normas básicas relativas a movilidad y estancia de peatones en la vía pública. 1. Las aceras son el espacio de la vía reservado para la movilidad y estancia de los peatones, estando prohibida la circulación por ellas de cualquier tipo de vehículo. En el resto de zonas peatonales, la autoridad municipal podrá autorizar, mediante ordenanza, la coexistencia de peatones con ciclistas y usuarios de vehículos de movilidad personal, respetando la prioridad de los peatones. Las ordenanzas municipales podrán permitir la circulación por las aceras de niños de hasta doce años en bicicletas, siempre que vayan a cargo de un adulto que circule a pie. 2. En caso de no existir zona peatonal transitable, los peatones podrán circular por el arcén o, si éste no existe o no es transitable, por la calzada, debiendo extremar la precaución y sin entorpecer la circulación. Los conductores de los vehículos, a su vez, adecuarán su comportamiento, especialmente la velocidad y la distancia, para no poner en peligro la integridad de los peatones. 3. Las autoridades municipales podrán establecer zonas o áreas de prioridad residencial, que podrán incluir la regulación de restricciones al acceso, circulación o estacionamiento de determinados vehículos en la zona, el régimen de carga y descarga, sistemas y requisitos para la distribución urbana de mercancías diurna o nocturna, los límites de velocidad, y otras medidas que favorezcan el uso sostenible de la zona. Se añade, con efectos de 1 de octubre de 2026, por el art. único.25 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Texto añadido, publicado el 26/06/2026, en vigor a partir del 01/10/2026."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a1-5"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a1-5"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A1-5-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a1-5"
+  hash_texto: "sha256:5d1e8c92f6aab272245aeef945189785f0a9b6df95009bf2080a72ba08e491a1"

@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a70
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 70. Vehículos no prioritarios en servicio de urgencia. 1. Si, como consecuencia de circunstancias especialmente graves, el conductor de un vehículo no prioritario se viera forzado, sin poder recurrir a otro medio, a efectuar un servicio de los normalmente reservados a los prioritarios, procurará que los demás usuarios adviertan la especial situación en que circula, utilizando para ello el avisador acústico en forma intermitente y conectando la luz de emergencia, si se dispusiera de ella, o agitando un pañuelo o procedimiento similar. 2. Los conductores a que se refiere el apartado anterior deberán respetar las normas de circulación, sobre todo en las intersecciones, y los demás usuarios de la vía darán cumplimiento a lo dispuesto en el artículo 69. 3. En cualquier momento, los agentes de la autoridad podrán exigir la justificación de las circunstancias a que se alude en el apartado 1. 4. Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme se prevé en el artículo 65.4.c) del texto articulado."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a70"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a70"
+  accion: "cumplir_obligacion"
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A70-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a70"
+  hash_texto: "sha256:742b143ad94401e05a177dc969334f9bc29a7b75a7841f8f4435abc944d3b764"

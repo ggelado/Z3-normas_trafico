@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a84
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 84. Obligaciones del que adelanta antes de iniciar la maniobra. 1. Antes de iniciar un adelantamiento que requiera desplazamiento lateral, el conductor que se proponga adelantar deberá advertirlo con suficiente antelación con las señales preceptivas y comprobar que en el carril que pretende utilizar para el adelantamiento existe espacio libre suficiente para que la maniobra no ponga en peligro ni entorpezca a quienes circulen en sentido contrario, teniendo en cuenta la velocidad propia y la de los demás usuarios afectados. En caso contrario, deberá abstenerse de efectuarla (artículo 33.1 del texto articulado). Ningún conductor deberá de adelantar a varios vehículos si no tiene la total seguridad de que, al presentarse otro en sentido contrario, puede desviarse hacia el lado derecho sin causar perjuicios o poner en situación de peligro a alguno de los vehículos adelantados. En calzadas con doble sentido de circulación y tres carriles separados por marcas longitudinales discontinuas, el adelantamiento solamente se podrá efectuar cuando los conductores que circulen en sentido contrario no hayan ocupado el carril central para efectuar un adelantamiento a su vez. 2. También deberá cerciorarse de que el conductor del vehículo que le precede en el mismo carril no ha indicado su propósito de desplazamiento hacia el mismo lado; en tal caso, deberá respetar la preferencia que le asiste. No obstante, si después de un tiempo prudencial el conductor del citado vehículo no ejerciera su derecho prioritario, se podrá iniciar la maniobra de adelantamiento, advirtiéndoselo previamente con señal acústica u óptica (artículo 33.2 del texto articulado). Se prohíbe, en todo caso, adelantar a los vehículos que ya estén adelantando a otro si el conductor del tercer vehículo, para efectuar dicha maniobra, ha de invadir la parte de la calzada reservada a la circulación en sentido contrario. 3. Asimismo, deberá asegurarse de que ningún conductor que le siga por el mismo carril ha iniciado la maniobra de adelantar a su vehículo, y de que dispone de espacio suficiente para reintegrarse a su carril cuando termine el adelantamiento (artículo 33.3 del texto articulado). 4. Las señales preceptivas que el conductor deberá utilizar antes de iniciar su desplazamiento lateral serán las prescritas en el artículo 109. 5. A los efectos de este artículo, no se consideran adelantamientos los producidos entre ciclistas que circulen en grupo (artículo 33.4 del texto articulado). 6. Las infracciones a las normas de este artículo tendrán la consideración de graves, conforme se prevé en el artículo 65.4.c) del texto articulado."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a84"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a84"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: grave
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A84-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a84"
+  hash_texto: "sha256:0fe5f3c5cbd87010cdc3b6b3504c135b328986662e5075e2c61d8684070c1239"

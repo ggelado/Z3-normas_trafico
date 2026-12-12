@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a7
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 7. Emisión de perturbaciones y contaminantes. 1. Los vehículos no podrán circular por las vías o terrenos objeto de la legislación sobre tráfico, circulación de vehículos a motor y seguridad vial si emiten perturbaciones electromagnéticas, con niveles de emisión de ruido superiores a los límites establecidos por las normas específicamente reguladoras de la materia, así como tampoco podrán emitir gases o humos en valores superiores a los límites establecidos ni en los supuestos de haber sido objeto de una reforma de importancia no autorizada, todo ello de acuerdo con lo dispuesto en el anexo I del Reglamento General de Vehículos. Todos los conductores de vehículos quedan obligados a colaborar en las pruebas de detección que permitan comprobar las posibles deficiencias indicadas. 2. Tanto en las vías públicas urbanas como en las interurbanas se prohíbe la circulación de vehículos a motor y ciclomotores con el llamado escape libre, sin el preceptivo dispositivo silenciador de las explosiones. Se prohíbe, asimismo, la circulación de los vehículos mencionados cuando los gases expulsados por los motores, en lugar de atravesar un silenciador eficaz, salgan desde el motor a través de uno incompleto, inadecuado, deteriorado o a través de tubos resonadores, y la de los de motor de combustión interna que circulen sin hallarse dotados de un dispositivo que evite la proyección descendente al exterior de combustible no quemado, o lancen humos que puedan dificultar la visibilidad a los conductores de otros vehículos o resulten nocivos. Los agentes de la autoridad podrán inmovilizar el vehículo en el caso de que supere los niveles de gases, humos y ruidos permitidos reglamentariamente, según el tipo de vehículo, conforme al artículo 70.2 del texto articulado de la Ley sobre tráfico, circulación de vehículos a motor y seguridad vial. 3. Queda prohibida la emisión de los contaminantes a que se refiere el apartado 1 producida por vehículos a motor por encima de las limitaciones previstas en las normas reguladoras de los vehículos. 4. Igualmente, queda prohibida dicha emisión por otros focos emisores de contaminantes distintos de los producidos por vehículos a motor, cualquiera que fuese su naturaleza, por encima de los niveles que el Gobierno establezca con carácter general. Quedan prohibidos, en concreto, los vertederos de basuras y residuos dentro de la zona de afección de las carreteras, en todo caso, y fuera de ella cuando exista peligro de que el humo producido por la incineración de las basuras o incendios ocasionales pueda alcanzar la carretera."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a7"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a7"
+  accion: "cumplir_prohibicion"
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A7-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a7"
+  hash_texto: "sha256:cd035fd34fee1a586162a9bdec27b10879217a2bbb3bc57c7e961cc9f2679e73"

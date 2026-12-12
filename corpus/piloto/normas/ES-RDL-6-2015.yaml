@@ -1,0 +1,40 @@
+id: ES-RDL-6-2015
+denominacion: "Texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (sintético)"
+numero: "6/2015"
+fecha: "2015-10-30"
+tipo_disposicion: "texto_refundido"
+naturaleza_juridica: "texto refundido de ley"
+rango: "ley"
+fundamento: "Constitución Española"
+ambito_territorial: "estado"
+ambito_material: "seguridad vial"
+organo_emisor: "Gobierno de España"
+competencia:
+  ambito: "estado"
+  organo: "Gobierno de España"
+  materia: "seguridad vial"
+  fundamento: "art. 149.1.21ª CE"
+  estado: "validada"
+reservas: []
+habilitaciones: []
+publicacion:
+  fecha: "2015-10-30"
+  boletin: "BOE"
+  referencia: "BOE-A-2015-12345"
+entrada_vigor: "2016-01-01"
+vigencia: "vigente"
+desarrolla: []
+modifica: []
+deroga: []
+relacionadas: []
+fuente_oficial:
+  url: "https://www.boe.es/sintetico"
+  fecha_consulta: "2026-01-01"
+articulos_justificacion: ["art. 3", "art. 13"]
+estado_revision: "validada"
+trazabilidad:
+  fuente: "BOE (sintético)"
+  url: "https://www.boe.es/sintetico"
+  fecha_consulta: "2026-01-01"
+  fragmento: "ficha de norma (sintético)"
+  hash_texto: "sha256:5b5e175b0646dbc069b3c9826a5519016d9f01696a4d1b5af164aa53df5ead1d"

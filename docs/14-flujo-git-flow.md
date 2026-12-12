@@ -183,6 +183,10 @@ La Etapa 0 no genera release ni tag: su cierre se marca con el último commit de
 - Obligatorio: tests, lint, esquemas y enlaces.
 - Prohibido el merge con historial lineal forzado; se usa `--no-ff` para conservar la trazabilidad de las ramas.
 - Los tags solo se crean desde `main`.
+- CodeQL se ejecuta en CI sobre `main`, `develop` y `feature/**` (ver
+  `.github/workflows/codeql-analysis.yml`); los resultados aparecen como
+  alertas de seguridad en la pestaña *Security → Code scanning* de GitHub.
+
 
 ## 12. Relación con el resto de la documentación
 

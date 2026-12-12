@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-a64
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "Artículo 64. Normas generales y prioridad de paso de ciclistas. 1. Como regla general, y siempre que sus trayectorias se corten, los conductores tienen prioridad de paso para sus vehículos en la calzada y en el arcén, respecto de los peatones y animales, salvo en los casos enumerados en los artículos 65 y 66 en que deberán dejarlos pasar, llegando a detenerse si fuera necesario. 2. Los conductores de bicicletas tienen prioridad de paso respecto a otros vehículos: a) Cuando circulen por un carril bici, paso para ciclistas o arcén debidamente señalizados. b) Cuando para entrar en otra vía el vehículo de motor o el ciclomotor gire a la derecha o izquierda, en los supuestos permitidos, y haya un ciclista en sus proximidades. c) Cuando circulando en grupo, el primero haya iniciado ya el cruce o haya entrado en una glorieta. En los demás casos serán aplicables las normas generales de prioridad de paso entre vehículos. Se modifica, con efectos de 1 de octubre de 2026, por el art. único.9 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "a64"
+  formula:
+    pred: circula
+    args: ["vehiculo", "via"]
+condiciones: []
+consecuencia:
+  descripcion: "a64"
+  accion: "cumplir_obligacion"
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-A64-001
+    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "a64"
+  hash_texto: "sha256:33248c2ac4b4b1ba55e98206d16819e94f443b686ef5907e2669e01f78753fc7"

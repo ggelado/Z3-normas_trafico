@@ -1,0 +1,48 @@
+id: ES-RD-1428-2003:art-49
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: "No se deberá entorpecer la marcha normal de otro vehículo circulando sin causa justificada a velocidad anormalmente reducida. A estos efectos, se prohíbe la circulación en autopistas y autovías de vehículos a motor a una velocidad inferior a 60 kilómetros por hora, y en las restantes vías, a una velocidad inferior a la mitad de la genérica señalada para cada categoría de vehículos de cada una de ellas en este capítulo, aunque no circulen otros vehículos."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "persona que conduce un vehículo a motor en autopista o autovía"
+supuesto:
+  descripcion: "circulación en autopista o autovía a velocidad inferior a 60 km/h"
+  formula:
+    pred: circula_bajo_velocidad_minima
+    args: ["vehiculo", "via", "velocidad"]
+condiciones: []
+consecuencia:
+  descripcion: "prohibición de circular a velocidad inferior a 60 km/h en autopistas y autovías"
+  accion: no_circular_bajo_velocidad_minima
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-ART49-001
+    descripcion: "Formalización por IA pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta_ia"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "Artículo 49 - Velocidades mínimas en poblado y fuera de poblado"
+  hash_texto: "sha256:7b853eb4cd5b183644adeb5fd2331f591af7f4759dd56f15bc4df276430a27da"

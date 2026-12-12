@@ -170,6 +170,35 @@
         }
       ]
     },
+    "calificacion": {
+      "oneOf": [
+        { "type": "null" },
+        { "enum": ["leve", "grave", "muy_grave"] }
+      ],
+      "description": "Calificación que el precepto atribuye a la conducta, si tipifica una infracción."
+    },
+    "sancion": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tipo", "precepto"],
+          "properties": {
+            "tipo": { "enum": ["multa", "privacion", "suspension", "retirada", "otra"] },
+            "cuantia": { "type": ["number", "null"], "minimum": 0 },
+            "moneda": { "type": ["string", "null"] },
+            "graduacion": { "type": ["string", "null"] },
+            "precepto": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "perdida_puntos": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Puntos que el precepto detrae, si procede."
+    },
     "hipotesis": {
       "type": "array",
       "items": {
