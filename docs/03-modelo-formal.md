@@ -289,7 +289,7 @@ Solo las disposiciones `validada` entran en análisis oficiales. Las demás pued
 
 ## 10. Ejemplo completo
 
-Ver [plantilla de disposición](../plantillas/plantilla-disposicion.yaml) y [ejemplo ilustrativo](../plantillas/ejemplo-disposicion.yaml). El ejemplo es sintético y no reproduce ninguna norma real: sirve para mostrar la mecánica del esquema.
+Ver [plantilla de disposición](./plantillas/plantilla-disposicion.yaml) y [ejemplo ilustrativo](./plantillas/ejemplo-disposicion.yaml). El ejemplo es sintético y no reproduce ninguna norma real: sirve para mostrar la mecánica del esquema.
 
 ## 11. Supuestos del modelo (resumen)
 
