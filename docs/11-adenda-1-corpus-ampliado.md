@@ -241,10 +241,12 @@ Comprueba:
 | H | Correspondencia ARCI–preceptos | G |
 | I | Coherencia procedimiento especial / general | H + F |
 | J | Coherencia temporal entre versiones | T |
-| K | Remisiones incorrectas o desactualizadas | T + K |
+| K | Remisiones incorrectas o desactualizadas | T |
 | L | Posibles lagunas en procedimientos y sanciones | E + G + H |
 
 La jerarquía no se limita a B: se analiza desde el inicio en el modelo y en el motor F, y se aplica a cualquier relación entre normas de distinto rango.
+
+El Módulo R no es un motor de deducción: aporta a A, F y T las fichas de rango, competencia, reservas, habilitaciones y relaciones, y genera las alertas `J1`–`J6`.
 
 ## 9. Modelo temporal
 

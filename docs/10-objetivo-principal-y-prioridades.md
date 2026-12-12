@@ -24,7 +24,7 @@ El análisis se realiza sobre el conjunto normativo, no mediante una revisión a
 | 2.º | Detectar normas absurdas, innecesarias o inoperantes | Fase de depuración |
 | 3.º | Auditar el régimen sancionador | Fase sancionadora |
 
-Solo cuando estos tres objetivos funcionen correctamente se ampliará el sistema a la jerarquía normativa, los conflictos de aplicación, la interpretación jurídica y otras cuestiones.
+Los tres objetivos se abordan en ese orden de prioridad, pero **la jerarquía normativa se modela desde la primera fase** (ver §3.2). Lo que se difiere es la calificación jurídica definitiva y la resolución interpretativa de los conflictos complejos, no el análisis de rango, competencia, desarrollo o habilitación.
 
 ## 3. Primer objetivo · Contradicciones e incompatibilidades
 
@@ -42,8 +42,10 @@ Solo cuando estos tres objetivos funcionen correctamente se ampliará el sistema
 
 La jerarquía normativa se incorpora **desde la primera fase**, no se difiere. El sistema modela desde el inicio:
 
-- rango legal y reglamentario;
+- rango constitucional, legal, reglamentario, autonómico, local, europeo e internacional;
 - relaciones de desarrollo y habilitación;
+- competencia del órgano y distribución territorial;
+- reservas de ley y de ley orgánica;
 - especialidad y temporalidad;
 - relaciones de prevalencia declaradas.
 
