@@ -68,3 +68,4 @@ Cuando exista un script de validación en el repositorio, úsalo en lugar de com
 - Un commit por bloque coherente.
 - Mensaje en imperativo.
 - No mezclar cambios de código y documentación salvo que sean inseparables.
+- En la Etapa 0 se commitea directamente sobre la rama principal; Git Flow se activa en la Etapa 1 ([14 · Git Flow](./14-flujo-git-flow.md)).

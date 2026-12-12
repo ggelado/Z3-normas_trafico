@@ -34,8 +34,9 @@ Tamaño relativo: S (días), M (semanas), L (varias semanas), XL (fase completa)
 - Fundamentos de jerarquía normativa.
 - Modelo formal, motores, informes y rigor.
 - Plan de ejecución, glosario e instrucciones.
+- Flujo Git Flow (documentado; se activa en la Etapa 1).
 - ADR iniciales.
-- Plantillas y esquemas en borrador.
+- Plantillas y esquemas de norma, disposición e infracción validados.
 - `AGENTS.md` de raíz y de documentación.
 
 **Criterio de salida**
@@ -356,8 +357,9 @@ Una tarea está hecha cuando:
 - [x] Objetivo principal y Adenda 1
 - [x] Registro de jerarquía, rango y competencia
 - [x] Fundamentos de jerarquía normativa
+- [x] Flujo Git Flow documentado
 - [x] ADR iniciales
-- [x] Plantillas y esquemas en borrador
+- [x] Plantillas y esquemas de norma, disposición e infracción
 - [x] `AGENTS.md` de raíz y documentación
 - [ ] Etapa 1 · entorno y prototipo
 - [ ] Etapa 2 · corpus y ARCI
@@ -372,3 +374,5 @@ Una tarea está hecha cuando:
 ## Preparado para comenzar
 
 La Etapa 1 puede iniciarse sin los textos legales, usando disposiciones sintéticas. La Etapa 2 queda bloqueada hasta que el usuario aporte las fuentes.
+
+Durante la Etapa 0 se commitea directamente sobre la rama principal. Git Flow se activa al inicio de la Etapa 1 ([14 · Flujo de trabajo](./14-flujo-git-flow.md)).

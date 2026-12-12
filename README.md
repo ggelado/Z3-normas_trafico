@@ -73,9 +73,10 @@ El conjunto permite estudiar desarrollo reglamentario, habilitación legal, supl
 | [11 · Adenda 1](./docs/11-adenda-1-corpus-ampliado.md) | Corpus ampliado, módulos G–I, ARCI y temporalidad |
 | [12 · Registro normativo](./docs/12-registro-jerarquia-rango-competencia.md) | Módulo R: rango, competencia, reservas y habilitaciones |
 | [13 · Jerarquía normativa](./docs/13-jerarquia-normativa-espanola.md) | Fundamentos, categorías y advertencias |
+| [14 · Flujo Git Flow](./docs/14-flujo-git-flow.md) | Ramas, versionado y publicación (desde la Etapa 1) |
 | [ADR](./docs/adr/README.md) | Decisiones de arquitectura propuestas y su motivación |
-| [Plantillas](./docs/plantillas/) | Plantilla de disposición, infracción e informe |
-| [Esquemas](./docs/esquema/) | JSON Schema en borrador de disposición e infracción |
+| [Plantillas](./docs/plantillas/) | Plantillas de norma, disposición, infracción e informe |
+| [Esquemas](./docs/esquema/) | JSON Schema de norma, disposición e infracción |
 
 ## Orden de lectura recomendado
 
@@ -86,7 +87,7 @@ El conjunto permite estudiar desarrollo reglamentario, habilitación legal, supl
 5. `01` y `03` para entender cómo se representa una norma y una infracción.
 6. `04` para entender qué se comprueba exactamente.
 7. `07` para saber en qué orden se construye.
-8. `06` y `09` antes de escribir código.
+8. `06`, `09` y `14` antes de escribir código.
 
 ## Estructura prevista del repositorio
 

@@ -119,8 +119,10 @@ No preguntar por cuestiones de estilo que ya estén resueltas por la documentaci
 - La naturaleza de la fuente se declara siempre: `norma`, `codificacion_administrativa` o `relacion`.
 - Una formalización validada no se sobrescribe: se versiona.
 
-## 9. Commits
+## 9. Commits y ramas
 
+- Durante la **Etapa 0** (documentación inicial) se commitea directamente sobre la rama principal. No se aplica Git Flow todavía.
+- **Git Flow se activa al inicio de la Etapa 1**, según [14 · Flujo de trabajo](./14-flujo-git-flow.md): `main`, `develop`, `feature/*`, `release/*` y `hotfix/*`.
 - Mensajes en imperativo y con prefijo: `docs:`, `feat:`, `fix:`, `test:`, `refactor:`, `chore:`.
 - Un commit = un cambio coherente.
 - No mezclar documentación, refactor y funcionalidad en el mismo commit salvo que sean inseparables.

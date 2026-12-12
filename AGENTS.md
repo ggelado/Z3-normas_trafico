@@ -97,8 +97,10 @@ No inventes que existen: si no están implementados, dilo.
 - Los cambios de vocabulario suben versión.
 - Una formalización validada no se sobrescribe: se versiona.
 
-## 9. Commits
+## 9. Commits y ramas
 
+- **Etapa 0 (documentación):** commits directos sobre la rama principal. No se usa Git Flow en esta fase.
+- **Desde la Etapa 1:** Git Flow (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`) según [`docs/14-flujo-git-flow.md`](docs/14-flujo-git-flow.md).
 - Prefijos: `docs:`, `feat:`, `fix:`, `test:`, `refactor:`, `chore:`.
 - Un commit = un cambio coherente.
 - Antes de commitear: tests, lint, esquemas y enlaces.
@@ -146,5 +148,6 @@ No inventes que existen: si no están implementados, dilo.
 - [Objetivo principal](docs/10-objetivo-principal-y-prioridades.md)
 - [Adenda 1](docs/11-adenda-1-corpus-ampliado.md)
 - [Plan de ejecución](docs/07-plan-de-ejecucion.md)
+- [Flujo Git Flow](docs/14-flujo-git-flow.md)
 - [Instrucciones detalladas](docs/09-instrucciones-agente.md)
 - [ADR](docs/adr/README.md)
