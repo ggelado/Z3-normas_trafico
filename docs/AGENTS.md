@@ -34,6 +34,15 @@ Antes de terminar un cambio, comprueba:
 - Las tablas resumen; el texto explica la decisión.
 - Los ejemplos legales deben ser sintéticos y estar marcados como tales.
 
+## 4. Encoding y saltos de línea
+
+Todos los archivos del repositorio (YAML, JSON, Python, Markdown) deben usar:
+
+- **UTF-8** sin BOM (sin byte order mark). Nunca usar UTF-16, Latin-1 u otros.
+- **LF** como salto de línea (`\n`), nunca CRLF (`\r\n`). Configurar `core.autocrlf false` en git.
+
+Esto evita errores de parseo en los JSON entregados por subagentes y en los YAML del corpus. Cuando un JSON traiga BOM, leerlo con `utf-8-sig` y guardarlo sin BOM.
+
 ## 4. Estructura de un documento
 
 1. Título `NN · Tema`.
