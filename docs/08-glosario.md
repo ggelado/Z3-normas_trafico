@@ -6,7 +6,11 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 **Acción (formal).** Elemento del vocabulario sobre el que recae una modalidad deóntica. Puede ser una conducta o un estado.
 
-**Aporte normativo.** Diferencia entre el perfil de consecuencias del sistema completo y el perfil sin una disposición.
+**Acto administrativo.** Decisión de una Administración en un caso concreto. No es disposición normativa y no recibe rango por su forma o por su soporte.
+
+**Aporte normativo.** Diferencia entre el perfil de consecuencias del sistema completo y el perfil sin una disposición. Se mide con diferencia simétrica porque el sistema no es monótono.
+
+**ARCI.** Codificación administrativa de infracciones. **No es una norma**, no tiene rango y no puede usarse como fundamento autónomo. Se registra como entidad `Infraccion` vinculada a preceptos.
 
 **Axioma de dominio.** Restricción sobre el mundo modelado (por ejemplo, que una vía no sea simultáneamente urbana e interurbana).
 
@@ -14,13 +18,15 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 ## B
 
-**Base formal (`F`).** Conjunción de reglas traducidas, axiomas, prevalencias y hechos del escenario.
+**Base formal (`F`).** Conjunción de reglas traducidas, axiomas, prevalencias, relaciones y hechos del escenario.
 
 **Bundle de reproducibilidad.** Conjunto de informe, evidencia, manifiestos y versiones que permite repetir una ejecución.
 
 ## C
 
-**Competencia.** Modalidad que atribuye a un órgano la capacidad jurídica de decidir o actuar sobre una materia.
+**Categoría de conflicto (`C1`–`C5`).** Clasificación obligatoria de los hallazgos de consistencia: contradicción directa, condicionada, posible, diferencia no contradictoria y prevalencia identificada.
+
+**Competencia.** Atribución a un órgano o Administración de la potestad de regular o decidir sobre una materia. Es una dimensión distinta del rango.
 
 **Condición de aplicación.** Requisito adicional que debe cumplirse para que el supuesto active la consecuencia.
 
@@ -38,6 +44,8 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 **Derrotabilidad.** Propiedad por la que una regla puede ceder ante una excepción o una regla prevalente sin dejar de ser válida.
 
+**Desarrollo reglamentario.** Relación por la que un reglamento concreta una ley. No implica que toda restricción reglamentaria esté habilitada.
+
 **Disposición.** Unidad normativa identificable: artículo, apartado, letra, disposición adicional, etc.
 
 ## E
@@ -54,9 +62,17 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 **Facultad.** Poder jurídico reconocido para realizar una conducta, con un régimen distinto del permiso simple.
 
+**Fecha de corte.** Fecha del ordenamiento que se audita. Parámetro independiente de la fecha de hechos.
+
+**Fecha de hechos.** Fecha de comisión de la conducta. Determina la versión aplicable en materia sancionadora.
+
+**Ficha de norma.** Registro estructurado de rango, naturaleza, competencia, fundamento, reservas, habilitaciones y vigencia de una norma. Alimenta al Módulo R.
+
 **Fórmula.** Representación formal de un supuesto, consecuencia o relación. Debe estar vinculada al texto.
 
 ## H
+
+**Habilitación.** Norma que autoriza a otra a regular una materia y fija sus límites. Se registra con su fundamento y no se presume.
 
 **Hipótesis interpretativa.** Decisión de lectura necesaria para formalizar una disposición ambigua. Se registra con identificador y estado.
 
@@ -66,11 +82,15 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 **Inclusión lógica.** El contenido de una disposición está contenido en lo que ya deriva del resto del sistema.
 
+**Infracción.** Conducta tipificada con calificación y consecuencia sancionadora. Se distingue de la disposición que la tipifica y del código administrativo que la cataloga.
+
 **Inoperancia.** Propiedad de una disposición que no puede activarse o cuya consecuencia nunca se observa en el modelo.
 
 ## J
 
 **Jerarquía normativa.** Ordenación de normas por rango. Se usa para prevalencia y análisis, no para declarar invalidez automática.
+
+**`J1`–`J6`.** Alertas del registro normativo: contradicción lógica, conflicto aparente, posible infracción de jerarquía, posible invasión de competencias, posible exceso de potestad reglamentaria y conflicto que exige interpretación.
 
 ## L
 
@@ -94,7 +114,9 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 ## N
 
-**Norma.** Documento normativo con rango y vigencia (ley, reglamento).
+**Naturaleza jurídica.** Carácter real de una disposición (ley orgánica, reglamento, directiva, acto administrativo…). No se deduce del título: se fundamenta.
+
+**Norma.** Documento normativo con rango y vigencia (ley, reglamento, norma autonómica, disposición europea con efecto normativo).
 
 ## O
 
@@ -104,7 +126,9 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 **Perfil de consecuencias.** Conjunto de consultas de `Q` que el sistema implica.
 
-**Permiso.** Modalidad que autoriza una conducta sin imponerla. No se reduce automáticamente a ausencia de prohibición.
+**Permiso.** Modalidad que autoriza una conducta sin imponerse. No se reduce automáticamente a ausencia de prohibición.
+
+**Potestad reglamentaria.** Facultad de dictar reglamentos dentro de los límites de la Constitución, la ley y la habilitación correspondiente.
 
 **Predicado.** Símbolo del vocabulario con aridad y tipos, definido y versionado.
 
@@ -112,17 +136,23 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 ## Q
 
-**Q (universo de consultas).** Conjunto finito y declarado de situaciones, modalidades y acciones sobre el que se mide redundancia y cobertura.
+**`Q` (universo de consultas).** Conjunto finito y declarado de situaciones, modalidades y acciones sobre el que se mide redundancia y cobertura.
 
 ## R
+
+**Rango.** Posición de una norma en la escala (constitucional, ley, reglamento, autonómico, local, UE, internacional). Es distinto de la competencia del órgano.
 
 **Redundancia lógica total.** Eliminar la disposición no cambia ninguna consecuencia en `Q`.
 
 **Redundancia parcial.** Eliminar la disposición cambia solo una parte de su contenido propio.
 
+**Registro normativo (Módulo R).** Base de fichas, competencias, reservas, habilitaciones y relaciones jerárquicas. No es un motor de deducción.
+
 **Regla.** Disposición traducida como guarda + consecuencia modal.
 
 **Remisión.** Referencia de una disposición a otra para completar su contenido.
+
+**Reserva de ley.** Materia que la Constitución sustrae al reglamento y atribuye a la ley. La reserva de ley orgánica exige, además, el procedimiento y la mayoría correspondientes.
 
 **Reiteración textual.** Similitud de redacción sin relación lógica demostrada. No es redundancia.
 
@@ -136,9 +166,13 @@ Términos usados en el proyecto, en su acepción técnica o jurídica concreta. 
 
 **Sort.** Tipo del vocabulario formal (sujeto, vehículo, vía, situación, etc.).
 
+**Supletoriedad.** Aplicación de una norma general en defecto de la especial, para una materia y una fase determinadas. No se presume.
+
 **Supuesto de hecho.** Conjunto de condiciones que activa la consecuencia de una regla.
 
 ## T
+
+**Texto articulado / texto refundido.** Resultados de una delegación legislativa. Tienen rango de ley y se documentan como tales, sin confundirlos con reglamentos.
 
 **Trazabilidad.** Cadena navegable texto → disposición → hipótesis → fórmula → consulta → resultado → hallazgo.
 

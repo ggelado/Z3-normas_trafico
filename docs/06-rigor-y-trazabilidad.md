@@ -15,18 +15,25 @@ El valor del sistema depende de que sus resultados puedan auditarse. Este docume
 | R7 | Se conservan versiones históricas | Snapshots inmutables e intervalos de vigencia | Test de que no se sobrescribe un registro validado |
 | R8 | No se declara redundancia sin función jurídica | Campo obligatorio de función + revisión | Bloqueo de cierre sin revisión |
 | R9 | No se concluye por similitud textual | Los motores solo usan `F`; similitud es observación | Revisión de código y tests |
+| R10 | La ARCI no es norma | `naturaleza: codificacion_administrativa`; sin rango | Validación de esquema + informe |
+| R11 | Se distinguen dos fechas | `fecha_corte` y `fecha_hechos` como parámetros | Test de auditoría histórica |
+| R12 | Rango y competencia son distintos | Ficha R con ambos campos | Validación cruzada del registro |
+| R13 | La jerarquía no oculta incompatibilidades | Taxonomía `C1`–`C5`; `C5` conserva evidencia | Test de conflicto con prevalencia |
+| R14 | No se declara absurdidad jurídica | Solo `S1`–`S5`; proporcionalidad fuera del motor | Revisión de lenguaje y clasificación |
+| R15 | Las relaciones jurídicas son explícitas | Grafo tipado y validado | Test de integridad del grafo |
 
 ## 2. Cadena de trazabilidad
 
 ```mermaid
 flowchart LR
-    T["Texto BOE<br/>snapshot + hash"] --> D["Disposición<br/>id + versión"]
-    D --> I["Interpretación<br/>hipótesis H-xx"]
+    T["Texto BOE / ARCI<br/>snapshot + hash"] --> D["Norma / disposición / código<br/>id + versión"]
+    D --> R["Ficha R<br/>rango + competencia"]
+    R --> I["Interpretación<br/>hipótesis H-xx"]
     I --> F["Fórmula<br/>AST + SMT-LIB"]
-    F --> Q["Consulta<br/>Q-xxxx"]
-    Q --> R["Resultado<br/>sat/unsat/unknown"]
-    R --> H["Hallazgo<br/>H-xxxx"]
-    H --> E["Evidencia<br/>modelo/core/perfil"]
+    F --> Q["Consulta<br/>Q-xxxx + fechas"]
+    Q --> S["Resultado<br/>sat/unsat/unknown/correspondencia"]
+    S --> H["Hallazgo<br/>H-xxxx"]
+    H --> E["Evidencia<br/>modelo/core/perfil/ficha"]
 ```
 
 Cada flecha debe ser navegable en el informe. Un hallazgo sin cadena completa no se publica.
@@ -66,6 +73,12 @@ Solo `validada` se usa en análisis oficiales.
 8. Publicar un informe sin universo `Q` ni limitaciones.
 9. Usar `unknown` de Z3 como si fuera `sat` o `unsat`.
 10. Comparar disposiciones por parejas como estrategia principal.
+11. Usar la ARCI como norma o fundamento autónomo.
+12. Ocultar una incompatibilidad invocando jerarquía.
+13. Declarar que una norma es jurídicamente absurda por un resultado extraño.
+14. Ignorar la fecha de comisión de los hechos en materia sancionadora.
+15. Atribuir rango normativo a instrucciones, circulares, guías o catálogos sin fundamento.
+16. Aplicar jerarquía o competencia sin identificar el presupuesto jurídico.
 
 ## 5. Registro de hipótesis
 
@@ -116,6 +129,10 @@ El registro es append-only.
 | Acuerdo entre revisores | Concordancia en formalizaciones | Calidad interpretativa |
 | Cobertura de `Q` | Escenarios cubiertos / universo definido | Solidez del análisis |
 | Reproducibilidad | Ejecuciones idénticas / total | Confianza en el pipeline |
+| Correspondencia ARCI | Códigos con precepto, calificación y versión / total | Calidad de la codificación |
+| Cobertura del registro | Normas con ficha completa / total | Calidad de la capa jurídica |
+| Trazabilidad temporal | Hallazgos con versión y fecha / total | Auditoría histórica |
+| Conflictos con prevalencia documentada | `C5` con mecanismo y fundamento / total | Calidad del análisis jerárquico |
 
 Los umbrales se fijan en la Etapa 7 con datos reales.
 
@@ -130,6 +147,9 @@ El sistema debe declarar siempre:
 5. **Dependencia de axiomas:** los axiomas de puente y de dominio condicionan los resultados.
 6. **Ausencia de calificación jurídica:** el sistema no sustituye al jurista.
 7. **Errores de extracción:** el corpus puede contener errores de parsing; se mitiga con verificación literal.
+8. **Versión de la ARCI:** una codificación desactualizada produce discrepancias que deben atribuirse a la versión.
+9. **Registro incompleto:** una ficha sin competencia o fundamento limita las alertas `J1`–`J6`.
+10. **Pluralidad de fuentes:** la relación entre norma estatal, autonómica y europea exige análisis competencial, no una regla automática.
 
 ## 9. Advertencia de uso
 

@@ -1,6 +1,6 @@
 # 07 · Plan de ejecución
 
-El plan fundacional ordena el trabajo en nueve etapas. Aquí se concretan objetivos, entregables, criterios de salida y puertas de decisión.
+El plan ordena el trabajo en etapas con entregables, criterios de salida y puertas de decisión. La prioridad funcional es: **coherencia → depuración → sanción**, con la jerarquía analizada desde el inicio.
 
 > **Regla maestra:** no se construye toda la aplicación de una vez. Primero arquitectura, representación formal y prototipo; después cada motor por separado; solo entonces se amplía el corpus.
 
@@ -10,10 +10,10 @@ El plan fundacional ordena el trabajo en nueve etapas. Aquí se concretan objeti
 |---|---|---|---|---|
 | 0 | Documentación y decisiones iniciales | S | — | — |
 | 1 | Entorno Python + Z3 y prototipo | M | 0 | G1 |
-| 2 | Corpus BOE de las dos normas | L | 1 | G1 |
-| 3 | Esquema y vocabulario | M | 1 | G2 |
-| 4 | Bloque piloto formalizado | L | 2, 3 | G2 |
-| 5 | Seis motores | L | 4 | G3 |
+| 2 | Corpus: 5 normas + ARCI | L | 1 | G1 |
+| 3 | Esquema, vocabulario y registro R | L | 1 | G2 |
+| 4 | Bloque piloto integrado | L | 2, 3 | G2 |
+| 5 | Motores A–I, R y T | XL | 4 | G3 |
 | 6 | Análisis global del piloto | M | 5 | G3 |
 | 7 | Evaluación y corrección | M | 6 | G4 |
 | 8 | Extensión al corpus completo | XL | 7 | G5 |
@@ -27,11 +27,16 @@ Tamaño relativo: S (días), M (semanas), L (varias semanas), XL (fase completa)
 
 **Entregables**
 
-- Visión, alcance y arquitectura.
-- Modelo formal y motores definidos.
-- Plan de ejecución y criterios de rigor.
+- Visión, alcance, arquitectura y fases.
+- Objetivo principal y prioridades.
+- Adenda 1: corpus y módulos sancionadores.
+- Registro de jerarquía, rango y competencia.
+- Fundamentos de jerarquía normativa.
+- Modelo formal, motores, informes y rigor.
+- Plan de ejecución, glosario e instrucciones.
 - ADR iniciales.
-- Plantillas y esquema en borrador.
+- Plantillas y esquemas en borrador.
+- `AGENTS.md` de raíz y de documentación.
 
 **Criterio de salida**
 
@@ -39,51 +44,52 @@ Tamaño relativo: S (días), M (semanas), L (varias semanas), XL (fase completa)
 
 ## Etapa 1 · Entorno Python + Z3 y prototipo
 
-**Objetivo:** demostrar que la representación elegida funciona en Z3 con un conjunto mínimo.
+**Objetivo:** demostrar que la representación funciona en Z3 con un conjunto mínimo.
 
 **Tareas**
 
-1. Crear el esqueleto del repositorio y el entorno (Python, `z3-solver`, `pytest`, `ruff`, `mypy`).
-2. Implementar el modelo de disposición mínimo y su validación.
-3. Traducir 5–10 disposiciones **sintéticas** a Z3.
+1. Crear el esqueleto del repositorio y el entorno (Python, `z3-solver`, `pydantic`, `pytest`, `ruff`, `mypy`).
+2. Implementar el modelo mínimo de disposición, infracción y ficha R.
+3. Traducir 5–10 disposiciones sintéticas a Z3.
 4. Implementar un comando `check` que detecte:
-   - una contradicción sembrada;
-   - una redundancia sembrada;
-   - una implicación sembrada.
+   - una contradicción directa y una con prevalencia (`C1`/`C5`);
+   - una redundancia por eliminación;
+   - una implicación;
+   - una discrepancia ARCI simple;
+   - una referencia temporal inválida.
 5. Medir tiempos y documentar la codificación.
-6. Validar o corregir el ADR de representación deóntica.
+6. Validar o corregir el ADR de representación deóntica y el de jerarquía.
 
 **Entregables**
 
 - Repositorio ejecutable.
 - Prototipo con tests verdes.
-- Informe breve de la codificación y sus límites.
+- Informe breve de codificación y límites.
 
 **Criterio de salida (G1)**
 
-- Los tres defectos sembrados se detectan con evidencia.
+- Los defectos sembrados se detectan con evidencia.
 - El modelo es determinista y reproducible.
 - No hay decisiones de representación sin documentar.
 
-## Etapa 2 · Corpus de las dos normas
+## Etapa 2 · Corpus: cinco normas y ARCI
 
-**Objetivo:** disponer de los textos oficiales estructurados y versionados.
+**Objetivo:** disponer de las fuentes estructuradas y versionadas.
 
 **Tareas**
 
-1. Recibir y almacenar los textos que aporte el usuario, con hash y manifiesto de origen.
-2. Verificar que la transcripción coincide con el BOE antes de procesarla.
-3. Parsear la estructura completa de ambas normas.
-4. Normalizar a un esquema común.
-5. Extraer y resolver referencias cruzadas (o marcarlas como no resueltas).
+1. Recibir y almacenar los textos que aporte el usuario, con hash y manifiesto.
+2. Verificar literalidad contra el BOE antes de procesar.
+3. Parsear la estructura completa de las cinco normas.
+4. Normalizar la ARCI con versión, fecha y código.
+5. Extraer y resolver referencias cruzadas.
 6. Registrar versiones y fechas de vigencia.
 7. Verificar una muestra contra el BOE.
-
-> Los textos no se descargan ni se generan por iniciativa del agente. La Etapa 2 no se inicia hasta que el usuario los aporte.
 
 **Entregables**
 
 - Corpus normalizado.
+- ARCI normalizada.
 - Parser con fixtures.
 - Manifiesto de fuentes.
 - Informe de cobertura estructural.
@@ -92,56 +98,64 @@ Tamaño relativo: S (días), M (semanas), L (varias semanas), XL (fase completa)
 
 - Estructura completa detectada.
 - Muestra literal validada.
-- Referencias no resueltas cuantificadas y justificadas.
+- Referencias no resueltas cuantificadas.
+- La ARCI conserva versión y fecha.
 
-## Etapa 3 · Esquema y vocabulario
+> Los textos no se descargan ni se generan por iniciativa del agente. La Etapa 2 no se inicia hasta que el usuario los aporte.
 
-**Objetivo:** fijar el lenguaje con el que se formaliza el piloto.
+## Etapa 3 · Esquema, vocabulario y registro R
+
+**Objetivo:** fijar el lenguaje y la capa jurídica con la que se formaliza el piloto.
 
 **Tareas**
 
-1. Implementar el JSON Schema y los modelos `pydantic`.
-2. Definir sorts, predicados, acciones y constantes del bloque piloto.
-3. Definir axiomas de dominio y de puente iniciales.
-4. Diseñar el registro de hipótesis y el flujo de revisión.
-5. Seleccionar el bloque piloto.
+1. Implementar los JSON Schemas y modelos `pydantic` de disposición, infracción y norma.
+2. Definir sorts, predicados, acciones y constantes.
+3. Definir axiomas de dominio y de puente.
+4. Construir las fichas R de las cinco normas y de la ARCI.
+5. Registrar competencias, reservas, habilitaciones y relaciones.
+6. Diseñar el registro de hipótesis y el flujo de revisión.
+7. Seleccionar el bloque piloto integrado.
 
 **Entregables**
 
-- Esquema validado.
+- Esquemas validados.
 - Vocabulario 0.1.
+- Registro R 0.1.
 - Guía de formalización.
 
 **Criterio de salida (G2, parte 1)**
 
 - Toda fórmula del piloto puede expresarse con el vocabulario.
 - No hay predicados sin definición ni tipos.
+- Cada norma tiene ficha R con rango, competencia y fundamento.
 
-## Etapa 4 · Formalización del bloque piloto
+## Etapa 4 · Bloque piloto integrado
 
-**Objetivo:** producir un conjunto pequeño, validado por un jurista, que permita probar los motores.
+**Objetivo:** producir un conjunto pequeño, validado por un jurista, que permita probar todos los motores.
 
-**Selección del bloque**
+**Bloque propuesto: exceso de velocidad**
 
-Candidato principal: **velocidad** (límites, supuestos, excepciones y desarrollo reglamentario). Alternativas: prioridad de paso, señales, alcohol y drogas.
+El bloque atraviesa todo el sistema:
 
-Criterios de selección:
-
-1. Presencia clara en ley y reglamento.
-2. Predicados cuantificables y comparables.
-3. Excepciones y condiciones relevantes.
-4. Relación de desarrollo reglamentario identificable.
-5. Volumen abordable (20–40 disposiciones).
-
-La elección definitiva se valida con criterio jurídico en esta etapa.
+| Fuente | Aporte |
+|---|---|
+| RDL 6/2015 | Tipificación y sanción |
+| RD 1428/2003 | Límites y condiciones de circulación |
+| RD 320/1994 | Procedimiento sancionador |
+| Ley 39/2015 | Garantías generales y supletoriedad |
+| RD 818/2009 | Puntos y efectos sobre la autorización |
+| ARCI | Código administrativo correspondiente |
 
 **Tareas**
 
-1. Formalizar las disposiciones con asistencia de IA.
-2. Revisar cada una y registrar hipótesis.
-3. Validar el conjunto.
-4. Construir la base Z3 y comprobar satisfacibilidad.
-5. Documentar ambigüedades y decisiones.
+1. Formalizar 30–50 disposiciones con asistencia de IA.
+2. Formalizar 1–3 códigos ARCI y vincularlos a preceptos.
+3. Declarar relaciones de desarrollo, supletoriedad y especialidad.
+4. Revisar y validar cada formalización.
+5. Registrar hipótesis y ambigüedades.
+6. Construir la base Z3 y comprobar satisfacibilidad.
+7. Ejecutar un expediente sintético completo.
 
 **Entregables**
 
@@ -149,28 +163,50 @@ La elección definitiva se valida con criterio jurídico en esta etapa.
 - Registro de hipótesis.
 - Base Z3 del piloto.
 - Informe de formalización.
+- Expediente sintético de referencia.
 
 **Criterio de salida (G2)**
 
-- 100 % de las disposiciones del bloque con texto, fórmula y revisor.
+- 100 % de las disposiciones e infracciones con texto, fórmula y revisor.
 - Modelo satisfacible o insatisfacibilidad explicada.
+- Correspondencia ARCI validada.
 - Aprobación jurídica explícita.
 
-## Etapa 5 · Seis motores
+## Etapa 5 · Motores A–I, R y T
 
-**Objetivo:** implementar y probar cada motor por separado.
+**Objetivo:** implementar y probar cada motor por separado, en orden de prioridad.
+
+### 5A · Coherencia (prioridad 1)
+
+- A · Consistencia: `C1`–`C5`, contraejemplos, prevalencia documentada.
+- F · Jerarquía: desarrollo, habilitación, especialidad, supletoriedad.
+- R · Registro: fichas, competencia, reservas, alertas `J1`–`J6`.
+- T · Temporalidad: versiones, remisiones, dos fechas.
+
+### 5B · Depuración (prioridad 2)
+
+- B · Redundancia y prueba de eliminación.
+- C · Inoperancia, condiciones imposibles, consecuencias vacías.
+- D · Implicaciones individuales y colectivas.
+- E · Cobertura y lagunas.
+
+### 5C · Sanción (prioridad 3)
+
+- G · Infracciones, sanciones, puntos y ARCI.
+- H · Procedimiento sancionador.
+- I · Conductores y autorizaciones.
 
 **Tareas**
 
-1. Desarrollar A–F con API común y salida estructurada.
-2. Crear fixtures con defectos sembrados por motor.
+1. Implementar cada motor con API común y salida estructurada.
+2. Crear fixtures con defectos sembrados.
 3. Probar casos positivos, negativos y límite.
-4. Medir falsos positivos y falsos negativos.
+4. Medir falsos positivos y negativos.
 5. Documentar limitaciones.
 
 **Entregables**
 
-- Seis motores.
+- Motores A–I, R y T.
 - Batería de tests.
 - Informe de evaluación por motor.
 
@@ -178,7 +214,8 @@ La elección definitiva se valida con criterio jurídico en esta etapa.
 
 - Cada motor detecta sus defectos y no falla en el corpus de control.
 - Los resultados incluyen evidencia reconstruible.
-- Los seis motores pueden ejecutarse sobre la misma base sin interferencias.
+- La jerarquía no elimina hallazgos.
+- La ARCI no se usa como norma.
 
 ## Etapa 6 · Análisis global del piloto
 
@@ -187,14 +224,14 @@ La elección definitiva se valida con criterio jurídico en esta etapa.
 **Tareas**
 
 1. Orquestar el pipeline y el bundle de reproducibilidad.
-2. Ejecutar sobre el piloto.
+2. Ejecutar sobre el piloto con `fecha_corte` y `fecha_hechos`.
 3. Triar hallazgos con revisión jurídica.
 4. Ajustar hipótesis y formalizaciones.
 5. Medir tiempos y consultas.
 
 **Entregables**
 
-- Primer informe global del piloto.
+- Primer informe integral del piloto.
 - Lista triada de hallazgos.
 - Métricas de ejecución.
 
@@ -203,19 +240,20 @@ La elección definitiva se valida con criterio jurídico en esta etapa.
 - Informe reproducible.
 - Hallazgos clasificados correctamente.
 - Ningún lenguaje de invalidez.
+- Ambas fechas documentadas.
 
 ## Etapa 7 · Evaluación de calidad
 
-**Objetivo:** medir de verdad la capacidad del sistema antes de escalar.
+**Objetivo:** medir la capacidad del sistema antes de escalar.
 
 **Tareas**
 
-1. Sembrar un conjunto ciego de defectos en el piloto.
+1. Sembrar un conjunto ciego de defectos: contradicciones, redundancias, inoperancias, discrepancias ARCI, errores temporales y de procedimiento.
 2. Medir precisión y exhaustividad.
-3. Analizar falsos positivos y falsos negativos.
-4. Revisar la calidad de las formalizaciones con un jurista independiente.
-5. Corregir el modelo, el vocabulario y los motores.
-6. Fijar umbrales de aceptación.
+3. Analizar falsos positivos y negativos.
+4. Revisar formalizaciones con un jurista independiente.
+5. Corregir modelo, vocabulario, registro y motores.
+6. Fijar umbrales definitivos.
 
 **Entregables**
 
@@ -231,20 +269,20 @@ La elección definitiva se valida con criterio jurídico en esta etapa.
 
 ## Etapa 8 · Extensión al corpus completo
 
-**Objetivo:** formalizar y analizar el conjunto de las dos normas.
+**Objetivo:** formalizar y analizar el conjunto de las cinco normas y la ARCI.
 
 **Tareas**
 
-1. Ampliar el vocabulario por bloques temáticos.
+1. Ampliar el vocabulario y el registro por bloques.
 2. Formalizar progresivamente con revisión.
 3. Ejecutar análisis por bloque y global.
 4. Optimizar rendimiento y tamaño de `Q`.
-5. Mantener la cobertura y la trazabilidad.
+5. Mantener cobertura y trazabilidad.
 
 **Entregables**
 
-- Corpus completo formalizado (o cobertura declarada).
-- Informes globales.
+- Corpus completo formalizado o cobertura declarada.
+- Informes integrales.
 - Métricas de escalado.
 
 **Criterio de salida (G5)**
@@ -279,7 +317,7 @@ La elección definitiva se valida con criterio jurídico en esta etapa.
 | Puerta | Después de | Pregunta | Si falla |
 |---|---|---|---|
 | G1 | Etapa 1 | ¿La representación funciona y detecta defectos? | Rediseñar codificación antes de seguir |
-| G2 | Etapa 4 | ¿El piloto está validado jurídicamente? | No implementar motores |
+| G2 | Etapa 4 | ¿El piloto está validado jurídicamente y la ARCI corresponde? | No implementar motores |
 | G3 | Etapa 6 | ¿Los motores funcionan juntos y el informe es útil? | Corregir motores, no ampliar corpus |
 | G4 | Etapa 7 | ¿La calidad es suficiente? | Iterar; no escalar |
 | G5 | Etapa 8 | ¿El corpus completo es viable? | Limitar alcance declarado |
@@ -296,6 +334,10 @@ La elección definitiva se valida con criterio jurídico en esta etapa.
 | Exceso de falsos positivos | Media | Alto | Evaluación en Etapa 7; triaje jurídico |
 | Deriva de alcance | Media | Medio | Puertas G1–G5; etapas cerradas |
 | Pérdida de trazabilidad al escalar | Media | Alto | Esquema obligatorio; tests de integridad |
+| ARCI desactualizada | Alta | Alto | Manifiesto de versión; G10; revisión |
+| Relaciones de competencia mal declaradas | Media | Alto | Registro R; fundamento y revisión |
+| Complejidad del procedimiento | Alta | Alto | Modelo por fases; piloto acotado |
+| Corpus histórico incompleto | Media | Medio | Declarar cobertura; no suplir con suposiciones |
 
 ## Definición de «hecho» (Definition of Done)
 
@@ -311,14 +353,22 @@ Una tarea está hecha cuando:
 ## Estado actual
 
 - [x] Documentación inicial (Etapa 0)
+- [x] Objetivo principal y Adenda 1
+- [x] Registro de jerarquía, rango y competencia
+- [x] Fundamentos de jerarquía normativa
 - [x] ADR iniciales
-- [x] Plantillas y esquema en borrador
+- [x] Plantillas y esquemas en borrador
+- [x] `AGENTS.md` de raíz y documentación
 - [ ] Etapa 1 · entorno y prototipo
-- [ ] Etapa 2 · corpus
-- [ ] Etapa 3 · esquema y vocabulario definitivos
+- [ ] Etapa 2 · corpus y ARCI
+- [ ] Etapa 3 · esquema, vocabulario y registro
 - [ ] Etapa 4 · bloque piloto
 - [ ] Etapa 5 · motores
 - [ ] Etapa 6 · análisis global
 - [ ] Etapa 7 · evaluación
 - [ ] Etapa 8 · corpus completo
 - [ ] Etapa 9 · Prolog y Lean
+
+## Preparado para comenzar
+
+La Etapa 1 puede iniciarse sin los textos legales, usando disposiciones sintéticas. La Etapa 2 queda bloqueada hasta que el usuario aporte las fuentes.

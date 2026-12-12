@@ -12,6 +12,10 @@ Registro de decisiones estructurales del proyecto. Cada ADR explica el contexto,
 | [0004](./0004-ia-asistida-validacion-humana.md) | IA asistida con validación humana obligatoria | Propuesto |
 | [0005](./0005-versionado-historico.md) | Versionado histórico inmutable del corpus y las formalizaciones | Propuesto |
 | [0006](./0006-analisis-global.md) | Análisis global incremental, sin comparación por parejas | Propuesto |
+| [0007](./0007-arci-no-normativa.md) | La ARCI es codificación administrativa, no norma | Aceptado |
+| [0008](./0008-doble-fecha.md) | Doble fecha: ordenamiento vigente y fecha de hechos | Aceptado |
+| [0009](./0009-jerarquia-desde-el-inicio.md) | Jerarquía desde el inicio con resolución controlada | Aceptado |
+| [0010](./0010-relaciones-juridicas-explicitas.md) | Relaciones jurídicas explícitas y supletoriedad declarada | Aceptado |
 
 ## Cuándo crear un ADR
 
