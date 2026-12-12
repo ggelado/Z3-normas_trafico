@@ -531,6 +531,163 @@ predicados:
     numerico: false
     dominio: [52]
 
+
+  - pred: prueba_deportiva_requiere_autorizacion_previa
+    descripcion: Prueba deportiva requiere autorización previa expedida conforme al anexo II
+    args:
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+    numerico: false
+    dominio: [55]
+
+  - pred: prohibido_entablar_competiciones_velocidad_vias_publicas
+    descripcion: Prohibido entablar competiciones de velocidad en vías públicas o de uso público
+    args:
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [55]
+
+  - pred: infraccion_muy_grave_prueba_deportiva_no_autorizada
+    descripcion: Infracción muy grave por celebración de prueba deportiva no autorizada (artículo 65.5.g))
+    args:
+      - { nombre: evento, tipo: constante, descripcion: identificador del evento }
+    numerico: false
+    dominio: [55]
+
+  - pred: preferencia_paso_ajusta_senializacion
+    descripcion: Preferencia de paso en intersección se ajusta a la señalización que la regula
+    args:
+      - { nombre: interseccion, tipo: constante, descripcion: identificador de la intersección }
+    numerico: false
+    dominio: [56]
+
+  - pred: conductor_detiene_vehiculo_orden_agente
+    descripcion: Conductor detiene vehículo cuando agente de circulación lo ordena mediante señales del artículo 141
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: agente, tipo: constante, descripcion: identificador del agente }
+    numerico: false
+    dominio: [56]
+
+  - pred: conductor_actua_segun_semaforos
+    descripcion: Conductor actúa conforme al apartado 4 del anexo I respecto a semáforos circulares para vehículos
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    numerico: false
+    dominio: [56]
+
+  - pred: conductor_tiene_prioridad_paso_señal_prioridad
+    descripcion: Conductor tiene prioridad de paso sobre vehículos de otra vía por señal de intersección con prioridad o calzada con prioridad
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [56]
+
+  - pred: conductor_cede_paso_señal_cede_el_paso_o_stop
+    descripcion: Conductor cede siempre el paso a vehículos que transiten por vía preferente en intersección con señal de ceda el paso o detención obligatoria
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [56]
+
+  - pred: infraccion_grave_preferencia_paso
+    descripcion: Infracción grave por normas de preferencia de paso (artículo 76.c))
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    numerico: false
+    dominio: [56]
+
+  - pred: conductor_cede_paso_vehiculos_derecha
+    descripcion: Conductor cede el paso a vehículos que se aproximen por su derecha en intersección sin señal
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [57]
+
+  - pred: vehiculo_pavimentado_tiene_prioridad_sin_pavimentar
+    descripcion: Vehículo que circula por vía pavimentada tiene derecho de preferencia sobre los procedentes de vía sin pavimentar
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [57]
+
+  - pred: vehiculo_railes_tiene_prioridad_sobre_demas
+    descripcion: Vehículo que circula por raíles tiene derecho de prioridad de paso sobre los demás usuarios
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [57]
+
+  - pred: en_glorieta_dentro_tiene_prioridad_sobre_acceder
+    descripcion: En glorietas, los que se hallen dentro de la vía circular tienen preferencia de paso sobre los que pretendan acceder
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [57]
+
+  - pred: vehiculo_autopista_tiene_prioridad_sobre_acceder
+    descripcion: Vehículos que circulan por autopista o autovía tienen preferencia de paso sobre los que pretenden acceder a ella
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [57]
+
+  - pred: infraccion_grave_normas_prioridad_paso
+    descripcion: Infracción grave por normas de este precepto de prioridad de paso (artículo 65.4.c))
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    numerico: false
+    dominio: [57]
+
+  - pred: conductor_ceder_paso_no_forzar_modificar_trayectoria
+    descripcion: Conductor que cede el paso no inicia ni continúa marcha hasta asegurarse de no forzar al conductor con prioridad a modificar bruscamente trayectoria o velocidad
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [58]
+
+  - pred: normas_capitulo_prioridad_considerar_apartado_anterior
+    descripcion: En todos los preceptos de este capítulo que regulan prioridad de paso se tendrán en cuenta las normas del apartado anterior
+    args:
+      - { nombre: capitulo, tipo: constante, descripcion: identificador del capítulo }
+    numerico: false
+    dominio: [58]
+
+  - pred: infraccion_grave_normas_capitulo_prioridad
+    descripcion: Infracción grave por normas de este precepto de prioridad de paso (artículo 65.4.c))
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    numerico: false
+    dominio: [58]
+
+  - pred: conductor_no_penetrar_interseccion_si_quedar_detenido_obstruir
+    descripcion: Conductor que goza de prioridad de paso no penetra en intersección o paso para peatones/ciclistas si previsiblemente quedará detenido impidiendo u obstruyendo circulación transversal
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: interseccion, tipo: constante, descripcion: identificador de la intersección }
+    numerico: false
+    dominio: [59]
+
+  - pred: conductor_salir_interseccion_semaforo_si_obstaculo_circulacion
+    descripcion: Conductor detenido en intersección regulada por semáforo que constituye obstáculo sale de ella sin esperar permiso de circulación en dirección que propone tomar, si no entorpece marcha de demás usuarios
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+      - { nombre: interseccion, tipo: constante, descripcion: identificador de la intersección }
+    numerico: false
+    dominio: [59]
+
+  - pred: infraccion_grave_normas_intersecciones
+    descripcion: Infracción grave por normas de este precepto de intersecciones (artículo 65.4.c))
+    args:
+      - { nombre: conductor, tipo: constante, descripcion: identificador del conductor }
+    numerico: false
+    dominio: [59]
+
+reglas_uso:
 reglas_uso:
   - Un mismo concepto fáctico debe usar siempre el mismo predicado y los mismos argumentos.
   - Los valores numéricos van como argumentos independientes (tipo: numerico), nunca embebidos en strings.
