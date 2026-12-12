@@ -8,26 +8,106 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 2. Tramitación de las solicitudes de autorización. La tramitación para solicitar la autorización de las pruebas deportivas por parte de la autoridad gubernativa correspondiente será la siguiente: 1. Competencias. La competencia para expedir la autorización para celebrar una prueba deportiva corresponderá: a) Al organismo autónomo Jefatura Central de Tráfico, cuando el recorrido de la prueba se desarrolle por vías de más de una comunidad autónoma. b) A la comunidad autónoma correspondiente y a las Ciudades de Ceuta y Melilla, cuando la prueba se desarrolle íntegramente por vías situadas dentro de su ámbito territorial. c) Al ayuntamiento, cuando la prueba se desarrolle íntegramente dentro del casco urbano, con exclusión de las travesías. 2. Informes. a) Del titular de la vía: los organismos titulares de las vías por las que vayan a discurrir las pruebas deportivas emitirán informe sobre su viabilidad. b) Del organismo autónomo Jefatura Central de Tráfico: cuando la competencia para autorizar las pruebas esté atribuida a una comunidad autónoma, ésta solicitará informe de las Jefaturas de Tráfico de las provincias por cuyo territorio discurran, y, en el caso de que la competencia esté atribuida a las Ciudades de Ceuta o de Melilla, éstas solicitarán informe de la Jefatura Local de Tráfico, siempre que la vigilancia y regulación del tráfico esté atribuida a la Administración General del Estado. En las comunidades autónomas que tengan transferida la competencia de ejecución en materia de vigilancia de la circulación, el informe se solicitará al órgano que la ejerza. Los informes fijarán los servicios de vigilancia. c) Los informes previstos en los párrafos a) y b) tendrán carácter vinculante cuando se opongan a la realización de la prueba deportiva o la condicionen al cumplimiento de determinadas prescripciones técnicas. 3. Documentación. La solicitud de autorización especial para celebrar pruebas deportivas se presentará dirigida al órgano competente con, al menos, 30 días de antelación, acompañada de los siguientes documentos: a) Permiso de organización expedido por la federación deportiva correspondiente, cuando así lo exija la legislación deportiva. b) Memoria de la prueba en el que se hará constar: 1.º Nombre de la actividad y, en su caso, número cronológico de la edición. 2.º Reglamento de la prueba. 3.º Croquis preciso del recorrido, fecha de celebración, itinerario, perfil, horario probable de paso por los distintos puntos determinantes del recorrido y promedio previsto tanto de la cabeza de la prueba como del cierre de ésta. 4.º Identificación de los responsables de la organización, y concretamente del director ejecutivo, y del responsable de seguridad vial, que dirigirá la actividad del personal auxiliar habilitado. 5.º Número aproximado de participantes previstos. 6.º Proposición de medidas de señalización de la prueba y del resto de los dispositivos de seguridad previstos en los posibles lugares peligrosos, así como la función que deba desempeñar el personal auxiliar habilitado, todo ello mediante informe detallado y que será comunicado en su momento por el responsable de la seguridad vial de la prueba o las fuerzas del orden al personal responsable de la vigilancia de estos puntos conflictivos. El responsable de seguridad vial de la prueba deberá conocer las normas de circulación, para lo cual deberá poseer permiso de conducción en vigencia. Las autoridades competentes redactarán una instrucción específica que contendrá nociones básicas sobres regulación de tráfico, y cuyo contenido será de obligado conocimiento para el responsable de seguridad vial de la prueba. 7.º Justificante de la contratación de los seguros de responsabilidad civil y de accidentes a los que se refiere el artículo 14 de este anexo. 4. Resolución. La autoridad competente dictará y notificará la resolución en el plazo de 10 días hábiles desde la presentación de la solicitud. Transcurrido este plazo sin que se haya dictado la resolución, se entenderá concedido el permiso para la organización de la prueba. Contra la resolución podrán interponerse los recursos que procedan. La resolución que se dicte fijará los servicios de vigilancia, cuyo coste correrá a cargo de los organizadores de la prueba."
+texto_original: 'Artículo 2. Tramitación de las solicitudes de autorización. La tramitación
+  para solicitar la autorización de las pruebas deportivas por parte de la autoridad
+  gubernativa correspondiente será la siguiente: 1. Competencias. La competencia para
+  expedir la autorización para celebrar una prueba deportiva corresponderá: a) Al
+  organismo autónomo Jefatura Central de Tráfico, cuando el recorrido de la prueba
+  se desarrolle por vías de más de una comunidad autónoma. b) A la comunidad autónoma
+  correspondiente y a las Ciudades de Ceuta y Melilla, cuando la prueba se desarrolle
+  íntegramente por vías situadas dentro de su ámbito territorial. c) Al ayuntamiento,
+  cuando la prueba se desarrolle íntegramente dentro del casco urbano, con exclusión
+  de las travesías. 2. Informes. a) Del titular de la vía: los organismos titulares
+  de las vías por las que vayan a discurrir las pruebas deportivas emitirán informe
+  sobre su viabilidad. b) Del organismo autónomo Jefatura Central de Tráfico: cuando
+  la competencia para autorizar las pruebas esté atribuida a una comunidad autónoma,
+  ésta solicitará informe de las Jefaturas de Tráfico de las provincias por cuyo territorio
+  discurran, y, en el caso de que la competencia esté atribuida a las Ciudades de
+  Ceuta o de Melilla, éstas solicitarán informe de la Jefatura Local de Tráfico, siempre
+  que la vigilancia y regulación del tráfico esté atribuida a la Administración General
+  del Estado. En las comunidades autónomas que tengan transferida la competencia de
+  ejecución en materia de vigilancia de la circulación, el informe se solicitará al
+  órgano que la ejerza. Los informes fijarán los servicios de vigilancia. c) Los informes
+  previstos en los párrafos a) y b) tendrán carácter vinculante cuando se opongan
+  a la realización de la prueba deportiva o la condicionen al cumplimiento de determinadas
+  prescripciones técnicas. 3. Documentación. La solicitud de autorización especial
+  para celebrar pruebas deportivas se presentará dirigida al órgano competente con,
+  al menos, 30 días de antelación, acompañada de los siguientes documentos: a) Permiso
+  de organización expedido por la federación deportiva correspondiente, cuando así
+  lo exija la legislación deportiva. b) Memoria de la prueba en el que se hará constar:
+  1.º Nombre de la actividad y, en su caso, número cronológico de la edición. 2.º
+  Reglamento de la prueba. 3.º Croquis preciso del recorrido, fecha de celebración,
+  itinerario, perfil, horario probable de paso por los distintos puntos determinantes
+  del recorrido y promedio previsto tanto de la cabeza de la prueba como del cierre
+  de ésta. 4.º Identificación de los responsables de la organización, y concretamente
+  del director ejecutivo, y del responsable de seguridad vial, que dirigirá la actividad
+  del personal auxiliar habilitado. 5.º Número aproximado de participantes previstos.
+  6.º Proposición de medidas de señalización de la prueba y del resto de los dispositivos
+  de seguridad previstos en los posibles lugares peligrosos, así como la función que
+  deba desempeñar el personal auxiliar habilitado, todo ello mediante informe detallado
+  y que será comunicado en su momento por el responsable de la seguridad vial de la
+  prueba o las fuerzas del orden al personal responsable de la vigilancia de estos
+  puntos conflictivos. El responsable de seguridad vial de la prueba deberá conocer
+  las normas de circulación, para lo cual deberá poseer permiso de conducción en vigencia.
+  Las autoridades competentes redactarán una instrucción específica que contendrá
+  nociones básicas sobres regulación de tráfico, y cuyo contenido será de obligado
+  conocimiento para el responsable de seguridad vial de la prueba. 7.º Justificante
+  de la contratación de los seguros de responsabilidad civil y de accidentes a los
+  que se refiere el artículo 14 de este anexo. 4. Resolución. La autoridad competente
+  dictará y notificará la resolución en el plazo de 10 días hábiles desde la presentación
+  de la solicitud. Transcurrido este plazo sin que se haya dictado la resolución,
+  se entenderá concedido el permiso para la organización de la prueba. Contra la resolución
+  podrán interponerse los recursos que procedan. La resolución que se dicte fijará
+  los servicios de vigilancia, cuyo coste correrá a cargo de los organizadores de
+  la prueba.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a2-2"
+  descripcion: 'Anexo II, Art. 2: Tramitación de las solicitudes de autorización de
+    pruebas deportivas.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: solicitud_autorizacion_prueba_deportiva
+    args:
+    - solicitante
+    - autoridad_competente
+condiciones:
+- descripcion: 'La competencia para expedir la autorización para celebrar una prueba
+    deportiva corresponderá: a) Al organismo autónomo Jefatura Central de Tráfico,
+    cuando el recorrido de la prueba se desarrolle por vías de más de una comunidad
+    autónoma. b) A la comunidad autónoma correspondiente y a las Ciudades de Ceuta
+    y Melilla, cuando la prueba se desarrolle íntegramente por vías situadas dentro
+    de su ámbito territorial. c) Al ayuntamiento, cuando la prueba se desarrolle íntegramente
+    dentro del casco urbano, con exclusión de las travesías.'
+  formula:
+    pred: autoridad_competente_expede_autorizacion_prueba
+    args:
+    - solicitante
+    - autoridad_competente
+- descripcion: La solicitud de autorización especial para celebrar pruebas deportivas
+    se presentará dirigida al órgano competente con, al menos, 30 días de antelación,
+    acompañada de los siguientes documentos...
+  formula:
+    pred: solicitud_con_30_dias_antelacion_y_documentos
+    args:
+    - solicitante
+    - autoridad_competente
 consecuencia:
-  descripcion: "a2-2"
-  accion: "cumplir_obligacion"
+  descripcion: 'Anexo II, Art. 2: Tramitación de las solicitudes de autorización de
+    pruebas deportivas.'
+  accion: solicitar_autorizacion_prueba_deportiva_con_documentacion
+  formula:
+    pred: autorizacion_prueba_deportiva_concedida_o_denegada
+    args:
+    - solicitante
+    - autoridad_competente
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +116,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A2-2-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a2-2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a2-2"
-  hash_texto: "sha256:d91761f596320afc153d2fc87bd87b97aeac4c2c3d08d5a282b18fb2fc144a8d"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a2-2.yaml
+  hash_texto: sha256:d91761f596320afc153d2fc87bd87b97aeac4c2c3d08d5a282b18fb2fc144a8d

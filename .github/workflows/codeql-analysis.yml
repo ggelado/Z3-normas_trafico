@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main", "develop", "feature/**"]
   pull_request:
-    branches: ["main", "develop", "feature/**"]
+    branches: ["main", "develop"]
   schedule:
     - cron: "25 7 * * 1"
 
@@ -19,30 +19,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: ["python"]
+        language: ["actions", "python"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
+        if: matrix.language == 'python'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+      - name: Install Python dependencies
+        if: matrix.language == 'python'
+        run: python -m pip install -e .
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-
-      - name: Build project
-        run: |
-          python -m pip install --upgrade pip setuptools wheel
-          pip install -e "."
+          queries: security-and-quality
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4

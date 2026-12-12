@@ -6,13 +6,13 @@ escrito en Python con Z3).
 
 ## 1. Qué lenguajes cubre
 
-El workflow de CI (`codeql-analysis.yml`) está configurado para analizar
-únicamente el lenguaje **Python**, que es el único lenguaje de implementación
-del proyecto. No se analizan otros lenguajes porque no forman parte del stack
-técnico.
+El workflow analiza:
 
-Matriz del workflow:
-- `python` — código bajo `src/auditoria/` y pruebas bajo `tests/`.
+- `python` — código de la aplicación y sus pruebas.
+- `actions` — workflows de GitHub Actions, incluida esta configuración de CI.
+
+La matriz separa los lenguajes para que cada análisis use su propia categoría y
+evita preparar Python cuando se analiza únicamente un workflow.
 
 ## 2. Cómo se ejecuta en CI
 
@@ -20,21 +20,25 @@ El archivo `.github/workflows/codeql-analysis.yml` define un job `analyze`
 que se dispara en:
 
 - `push` a `main`, `develop` y `feature/**`
-- `pull_request` a `main`, `develop` y `feature/**`
+- `pull_request` cuyo destino sea `main` o `develop`
 - `schedule` semanal (lunes 07:25 UTC)
 
 Pasos del job:
 
 1. **Checkout** del repositorio (`actions/checkout@v4`).
-2. **Setup Python** 3.12 (`actions/setup-python@v5`).
-3. **Instalación de dependencias**: `pip install -e ".[dev]"` (incluye
-   `z3-solver`, `pydantic`, `PyYAML`, `jsonschema`, `pytest`, `ruff`, `mypy`).
-4. **Inicialización de CodeQL** (`github/codeql-action/init@v4`) con el
-   lenguaje `python`.
-5. **Build del proyecto**: `pip install -e "."` (instalación editable, suficiente
-   para que CodeQL resuelva los imports de `src/auditoria`).
-6. **Análisis y subida de resultados** (`github/codeql-action/analyze@v4`),
-   que publica las alertas en la pestaña **Security** del repositorio GitHub.
+2. Para Python, **setup de Python 3.12** (`actions/setup-python@v5`) e
+   instalación de dependencias de ejecución (`python -m pip install -e .`).
+   No se instalan extras de desarrollo, que CodeQL no necesita.
+3. **Inicialización** (`github/codeql-action/init@v4`) para el lenguaje de la
+   matriz, seleccionando `security-and-quality`.
+4. **Análisis y subida de resultados** (`github/codeql-action/analyze@v4`).
+   Python y GitHub Actions son lenguajes interpretados/de configuración y no
+   requieren un paso de compilación.
+
+El permiso del job se limita a lectura del código/Actions y escritura de
+resultados de seguridad. La suite `security-and-quality` incluye las consultas
+de `security-extended` y añade comprobaciones de mantenibilidad y fiabilidad;
+puede producir más alertas de menor confianza, que deben revisarse y triagearse.
 
 Los resultados se suben como alertas de seguridad (SARIF) y se pueden revisar
 desde la interfaz de GitHub en *Security → Code scanning*.
@@ -44,29 +48,27 @@ desde la interfaz de GitHub en *Security → Code scanning*.
 Si tienes instalada la CLI de CodeQL, puedes reproducir el análisis localmente:
 
 ```bash
-# 1. Crear la base de datos de CodeQL para Python
-codeql database create codeql-db \
-  --language=python \
-  --source-root=. \
-  --command="pip install -e ."
+# 1. Preparar las dependencias de Python y crear las bases sin comando de build.
+python -m pip install -e .
+codeql database create codeql-python-db --language=python --source-root=.
+codeql database create codeql-actions-db --language=actions --source-root=.
 
-# 2. Ejecutar el análisis
-codeql database analyze codeql-db \
-  python:codeql-suites/python-code-scanning.qls \
+# 2. Ejecutar las mismas suites seleccionadas en el workflow.
+codeql database analyze codeql-python-db \
+  codeql/python-queries:codeql-suites/python-security-and-quality.qls \
   --format=sarif-latest \
-  --output=codeql-results.sarif
-
-# 3. (Opcional) Subir los resultados a GitHub Security
-gh api \
-  -X PUT \
-  -H "Accept: application/vnd.github+json" \
-  /repos/{owner}/{repo}/code-scanning/sarifs \
-  -f sarif=@codeql-results.sarif
+  --output=codeql-python-results.sarif \
+  --download
+codeql database analyze codeql-actions-db \
+  codeql/actions-queries:codeql-suites/actions-security-and-quality.qls \
+  --format=sarif-latest \
+  --output=codeql-actions-results.sarif \
+  --download
 ```
 
 Carpetas generadas localmente (ignoradas por `.gitignore`):
-- `codeql-db/` — base de datos de CodeQL.
-- `codeql-results.sarif` — resultados del análisis en formato SARIF.
+- `codeql-python-db/` y `codeql-actions-db/` — bases de datos.
+- `codeql-python-results.sarif` y `codeql-actions-results.sarif` — resultados.
 
 > **Nota:** Este repositorio no descarga ni ejecuta la CLI de CodeQL en el
 > entorno de desarrollo. El análisis se realiza exclusivamente en GitHub
@@ -93,12 +95,17 @@ de decidir si requieren corrección.
 El archivo `.gitignore` ignora las carpetas generadas por CodeQL:
 
 - `.codeql/`
-- `codeql-db/`
+- `codeql-db/`, `codeql-python-db/` y `codeql-actions-db/`
+- Los ficheros `codeql-*-results.sarif`
 
 Estas carpetas nunca se commitean; son artefactos de CI o de ejecución local.
 
 ## 6. Referencias
 
-- [GitHub CodeQL docs — Python](https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#configuring-codeql-analysis-for-a-compiled-language)
+- [GitHub CodeQL docs — preparar código para análisis](https://docs.github.com/en/code-security/tutorials/customize-code-scanning/prepare-code-for-analysis)
+- [GitHub CodeQL docs — opciones del workflow](https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options)
+- [GitHub CodeQL docs — query suites](https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-query-suites)
+- [GitHub CodeQL docs — Actions queries](https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-queries/actions-built-in-queries)
 - [github/codeql-action](https://github.com/github/codeql-action)
 - [CodeQL queries para Python](https://github.com/github/codeql/tree/main/python/ql/src)
+- [CodeQL queries para GitHub Actions](https://github.com/github/codeql/tree/main/actions/ql/src)
