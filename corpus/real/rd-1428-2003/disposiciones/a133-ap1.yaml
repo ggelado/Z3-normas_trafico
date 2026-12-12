@@ -24,55 +24,51 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: establece orden de preferencia jerárquico a) agentes de
-    la autoridad, b) señalización y balizamiento circunstancial/dispositivos delimitadores/señales
-    de balizamiento, c) semáforos, d) señales verticales de circulación, e) marcas
-    viales. Texto_original: ''El orden de preferencia entre los distintos tipos de
-    señales de circulación es el siguiente: a)... b)... c)... d)... e)...''.'
+  descripcion: 'Art. 133.1: El orden de preferencia entre los distintos tipos de señales
+    de circulación es: (a) señales y órdenes de los agentes, (b) señalización y balizamiento
+    circunstancial, (c) semáforos, (d) señales verticales, (e) marcas viales.'
   formula:
-    pred: circula
+    pred: senales_de_distintos_tipos_en_via
     args:
-    - vehiculo
     - via
 condiciones:
-- descripcion: Condición 1
+- descripcion: Señales y órdenes de los agentes de la autoridad encargados de la vigilancia
+    del tráfico en el ejercicio de las funciones que tengan encomendadas.
   formula:
-    pred: senal_es_tipo_agentes_autoridad
+    pred: senales_ordenes_agentes_autoridad
     args:
-    - senal
-- descripcion: Condición 2
+    - via
+- descripcion: Señalización y balizamiento circunstancial que modifique el régimen
+    normal de utilización de la vía, dispositivos delimitadores y señales de balizamiento.
   formula:
-    pred: senal_es_tipo_senalizacion_circunstancial
+    pred: senalizacion_circunstancial_modifica_regimen
     args:
-    - senal
-- descripcion: Condición 3
+    - via
+- descripcion: Semáforos.
   formula:
-    pred: senal_es_tipo_semaforo
+    pred: semaforos_presentes
     args:
-    - senal
-- descripcion: Condición 4
+    - via
+- descripcion: Señales verticales de circulación.
   formula:
-    pred: senal_es_tipo_senal_vertical
+    pred: senales_verticales_presentes
     args:
-    - senal
-- descripcion: Condición 5
+    - via
+- descripcion: Marcas viales.
   formula:
-    pred: senal_es_tipo_marca_vial
+    pred: marcas_viales_presentes
     args:
-    - senal
+    - via
 consecuencia:
-  descripcion: 'Apartado 1: establece orden de preferencia jerárquico a) agentes de
-    la autoridad, b) señalización y balizamiento circunstancial/dispositivos delimitadores/señales
-    de balizamiento, c) semáforos, d) señales verticales de circulación, e) marcas
-    viales. Texto_original: ''El orden de preferencia entre los distintos tipos de
-    señales de circulación es el siguiente: a)... b)... c)... d)... e)...''.'
-  accion: ninguna
+  descripcion: 'Art. 133.1: El orden de preferencia entre los distintos tipos de señales
+    de circulación es: (a) señales y órdenes de los agentes, (b) señalización y balizamiento
+    circunstancial, (c) semáforos, (d) señales verticales, (e) marcas viales.'
+  accion: aplicar_orden_preferencia_senales
   formula:
-    pred: senal_tiene_preferencia_sobre
+    pred: orden_preferencia_senales
     args:
-    - senal_preferente
-    - senal_no_preferente
-modalidad: ninguna
+    - via
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -80,14 +76,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-- id: H-RD1428-art-a133-ap1-001
+- id: H-RD1428-a133-ap1-001
   descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
-    jurídica humana
+    jurídica humana.
   estado: propuesta
 estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
   fecha_consulta: '2026-12-12'
-  fragmento: artículo 133
-  hash_texto: sha256:pendiente
+  fragmento: a133-ap1.yaml
+  hash_texto: sha256:4430feccd4a2badcae9f1cfae996ca3c522a00d3175110e478f3edd7683768db
