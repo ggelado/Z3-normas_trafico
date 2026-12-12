@@ -8,41 +8,113 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 132. Obediencia de las señales. 1. Todos los usuarios de las vías objeto de la ley están obligados a obedecer las señales de la circulación que establezcan una obligación o una prohibición y a adaptar su comportamiento al mensaje del resto de las señales reglamentarias que se encuentran en las vías por las que circulan. A estos efectos, cuando la señal imponga una obligación de detención, no podrá reanudar su marcha el conductor del vehículo así detenido hasta haber cumplido la prescripción que la señal establece. En los peajes dinámicos o telepeajes, los vehículos que los utilicen deberán estar provistos del medio técnico que posibilite su uso en condiciones operativas. 2. Salvo circunstancias especiales que lo justifiquen, los usuarios deben obedecer las prescripciones indicadas por las señales, aun cuando parezcan estar en contradicción con las normas de comportamiento en la circulación. 3. Los usuarios deben obedecer las indicaciones de los semáforos y de las señales verticales de circulación situadas inmediatamente a su derecha, encima de la calzada o encima de su carril, y si no existen en los citados emplazamientos y pretendan girar a la izquierda o seguir de frente, las de los situados inmediatamente a su izquierda. Si existen semáforos o señales verticales de circulación con indicaciones distintas a la derecha y a la izquierda, quienes pretendan girar a la izquierda o seguir de frente solo deben obedecer las de los situados inmediatamente a su izquierda. Se modifica por el art. único.15 del Real Decreto 465/2025, de 10 de junio. Ref. BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025, en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 132. Obediencia de las señales. 1. Todos los usuarios de
+  las vías objeto de la ley están obligados a obedecer las señales de la circulación
+  que establezcan una obligación o una prohibición y a adaptar su comportamiento al
+  mensaje del resto de las señales reglamentarias que se encuentran en las vías por
+  las que circulan. A estos efectos, cuando la señal imponga una obligación de detención,
+  no podrá reanudar su marcha el conductor del vehículo así detenido hasta haber cumplido
+  la prescripción que la señal establece. En los peajes dinámicos o telepeajes, los
+  vehículos que los utilicen deberán estar provistos del medio técnico que posibilite
+  su uso en condiciones operativas. 2. Salvo circunstancias especiales que lo justifiquen,
+  los usuarios deben obedecer las prescripciones indicadas por las señales, aun cuando
+  parezcan estar en contradicción con las normas de comportamiento en la circulación.
+  3. Los usuarios deben obedecer las indicaciones de los semáforos y de las señales
+  verticales de circulación situadas inmediatamente a su derecha, encima de la calzada
+  o encima de su carril, y si no existen en los citados emplazamientos y pretendan
+  girar a la izquierda o seguir de frente, las de los situados inmediatamente a su
+  izquierda. Si existen semáforos o señales verticales de circulación con indicaciones
+  distintas a la derecha y a la izquierda, quienes pretendan girar a la izquierda
+  o seguir de frente solo deben obedecer las de los situados inmediatamente a su izquierda.
+  Se modifica por el art. único.15 del Real Decreto 465/2025, de 10 de junio. Ref.
+  BOE-A-2025-12199 Seleccionar redacción: Última actualización, publicada el 17/06/2025,
+  en vigor a partir del 01/07/2025. Texto original, publicado el 23/12/2003, en vigor
+  a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a132"
+  descripcion: 'Art. 132: Obediencia de las señales de circulación.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: usuario_circula_por_via_con_senales
+    args:
+    - usuario
+    - via
+condiciones:
+- descripcion: Obedecer las señales de circulación que establezcan una obligación
+    o prohibición.
+  formula:
+    pred: senal_establece_obligacion_o_prohibicion
+    args:
+    - senal
+    - via
+- descripcion: Adaptar el comportamiento al mensaje del resto de las señales reglamentarias.
+  formula:
+    pred: conductor_adapta_comportamiento_a_senales
+    args:
+    - conductor
+    - via
+- descripcion: Si la señal impone obligación de detención, no reanudar la marcha hasta
+    cumplir la prescripción.
+  formula:
+    pred: senal_impone_detencion
+    args:
+    - senal
+- descripcion: Salvo circunstancias especiales que lo justifiquen, obedecer las prescripciones
+    indicadas por las señales.
+  formula:
+    pred: no_hay_circunstancias_especiales_justificativas
+    args:
+    - usuario
+    - via
+- descripcion: Obedecer las indicaciones de los semáforos y señales verticales situadas
+    inmediatamente a su derecha, encima de la calzada o encima de su carril.
+  formula:
+    pred: senal_situada_derecha_o_sobre_calzada_o_carril
+    args:
+    - senal
+    - via
 consecuencia:
-  descripcion: "a132"
-  accion: "cumplir_prohibicion"
-modalidad: prohibicion
-excepciones: []
+  descripcion: 'Art. 132: Obediencia de las señales de circulación.'
+  accion: obedecer_todas_las_senales_de_circulacion
+  formula:
+    pred: usuario_obedece_todas_las_senales_aplicables
+    args:
+    - usuario
+    - via
+modalidad: obligacion
+excepciones:
+- id: EXC-A132-002
+  descripcion: Salvo circunstancias especiales que lo justifiquen, los usuarios deben
+    obedecer las prescripciones indicadas por las señales, aun cuando parezcan estar
+    en contradicción con las normas de comportamiento en la circulación.
+  formula:
+    pred: circunstancias_especiales_justifican_no_obedecer
+    args:
+    - usuario
+    - via
+  fuente: Art. 132.2
 relaciones: []
 habilitacion: null
 calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A132-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a132-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a132"
-  hash_texto: "sha256:22d28d8dddc54945e654bf6f9c94b7b664639e43e3f551ff5806d2df62cbeb3f"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a132.yaml
+  hash_texto: sha256:22d28d8dddc54945e654bf6f9c94b7b664639e43e3f551ff5806d2df62cbeb3f

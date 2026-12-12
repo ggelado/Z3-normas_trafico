@@ -24,63 +24,47 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: ''Los usuarios deben obedecer las indicaciones de los
-    semáforos y de las señales verticales de circulación situadas inmediatamente a
-    su derecha, encima de la calzada o encima de su carril'' (condición senal_situada_derecha_o_encima_calzada_o_carril;
-    consecuencia obedecer_senal). ''y si no existen en los citados emplazamientos
-    y pretenden girar a la izquierda o seguir de frente, las de los situados inmediatamente
-    a su izquierda'' (condiciones no_existen_senales_en_emplazamientos_derecha y usuario_pretende_girar_izquierda_o_seguir_frente;
-    objeto = señales de la izquierda). ''Si existen semáforos o señales verticales
-    de circulación con indicaciones distintas a la derecha y a la izquierda, quienes
-    pretendan girar a la izquierda o seguir de frente solo deben obedecer las de los
-    situados inmediatamente a su izquierda'' (condición existen_senales_indicaciones_distintas_derecha_e_izquierda;
-    obediencia exclusiva a señales de izquierda).'
+  descripcion: 'Art. 132.3: Los usuarios deben obedecer las indicaciones de los semáforos
+    y señales verticales de circulación situadas inmediatamente a su derecha, encima
+    de la calzada o encima de su carril.'
   formula:
-    pred: circula
+    pred: usuario_circula_por_via_con_semaforos_o_senales_verticales
     args:
-    - vehiculo
+    - usuario
     - via
 condiciones:
-- descripcion: Condición 1
+- descripcion: Los usuarios deben obedecer las indicaciones de los semáforos y señales
+    verticales situadas inmediatamente a su derecha, encima de la calzada o encima
+    de su carril.
   formula:
-    pred: senal_situada_derecha_o_encima_calzada_o_carril
+    pred: senal_situada_derecha_o_sobre_calzada_o_carril
     args:
     - senal
-    - usuario
-- descripcion: Condición 2
+    - via
+- descripcion: Si no existen en los citados emplazamientos y pretenden girar a la
+    izquierda o seguir de frente, obedecen las de los situados inmediatamente a su
+    izquierda.
   formula:
-    pred: no_existen_senales_en_emplazamientos_derecha
+    pred: usuario_gira_a_izquierda_o_sigue_de_frente
     args:
     - usuario
-- descripcion: Condición 3
+- descripcion: Si existen semáforos o señales verticales con indicaciones distintas
+    a la derecha y a la izquierda, quienes pretendan girar a la izquierda o seguir
+    de frente solo deben obedecer las de los situados inmediatamente a su izquierda.
   formula:
-    pred: usuario_pretende_girar_izquierda_o_seguir_frente
+    pred: senales_con_indicaciones_distintas_izquierda_derecha
     args:
-    - usuario
-- descripcion: Condición 4
-  formula:
-    pred: existen_senales_indicaciones_distintas_derecha_e_izquierda
-    args:
-    - senal_derecha
-    - senal_izquierda
+    - via
 consecuencia:
-  descripcion: 'Apartado 3: ''Los usuarios deben obedecer las indicaciones de los
-    semáforos y de las señales verticales de circulación situadas inmediatamente a
-    su derecha, encima de la calzada o encima de su carril'' (condición senal_situada_derecha_o_encima_calzada_o_carril;
-    consecuencia obedecer_senal). ''y si no existen en los citados emplazamientos
-    y pretenden girar a la izquierda o seguir de frente, las de los situados inmediatamente
-    a su izquierda'' (condiciones no_existen_senales_en_emplazamientos_derecha y usuario_pretende_girar_izquierda_o_seguir_frente;
-    objeto = señales de la izquierda). ''Si existen semáforos o señales verticales
-    de circulación con indicaciones distintas a la derecha y a la izquierda, quienes
-    pretendan girar a la izquierda o seguir de frente solo deben obedecer las de los
-    situados inmediatamente a su izquierda'' (condición existen_senales_indicaciones_distintas_derecha_e_izquierda;
-    obediencia exclusiva a señales de izquierda).'
-  accion: cumplir_obligacion
+  descripcion: 'Art. 132.3: Los usuarios deben obedecer las indicaciones de los semáforos
+    y señales verticales de circulación situadas inmediatamente a su derecha, encima
+    de la calzada o encima de su carril.'
+  accion: obedecer_semaforos_y_senales_verticales_segun_ubicacion
   formula:
-    pred: usuario_obedece_senal
+    pred: usuario_obedece_semaforos_y_senales_verticales
     args:
     - usuario
-    - senal
+    - via
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -89,14 +73,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-- id: H-RD1428-art-a132-ap3-001
+- id: H-RD1428-a132-ap3-001
   descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
-    jurídica humana
+    jurídica humana.
   estado: propuesta
 estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
   fecha_consulta: '2026-12-12'
-  fragmento: artículo 132
-  hash_texto: sha256:pendiente
+  fragmento: a132-ap3.yaml
+  hash_texto: sha256:5fe08369aa43245c7736d177eb77d3d81b40bdd14e4a45f80ce8ba46a777de7d
