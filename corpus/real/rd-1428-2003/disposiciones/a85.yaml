@@ -8,41 +8,117 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 85. Obligaciones del que adelanta durante la ejecución de la maniobra. 1. Durante la ejecución del adelantamiento, el conductor que lo efectúe deberá llevar su vehículo a una velocidad notoriamente superior a la del que pretende adelantar y dejar entre ambos una separación lateral suficiente para realizarlo con seguridad (artículo 34.1 del texto articulado). 2. Si después de iniciar la maniobra de adelantamiento advirtiera que se producen circunstancias que puedan hacer difícil su finalización sin provocar riesgos, reducirá rápidamente su marcha, regresará de nuevo a su carril y lo advertirá a los que le siguen con las señales preceptivas (artículo 34.2 del texto articulado). 3. El conductor del vehículo que ha efectuado el adelantamiento deberá reintegrarse a su carril tan pronto como le sea posible y de modo gradual, sin obligar a otros usuarios a modificar su trayectoria o velocidad, y advertirlo a través de las señales preceptivas (artículo 34.3 del texto articulado). 4. Cuando se adelante a peatones, animales, vehículos de tracción animal, ciclomotores, vehículos de movilidad personal, ciclistas o conjunto de ciclistas, el conductor que adelanta deberá tener especial cuidado con la maniobra, con objeto de evitar crear cualquier situación de peligro para éstos. El conductor de un vehículo que pretenda realizar un adelantamiento en los casos previstos en el párrafo anterior, debe efectuarlo ocupando parte o la totalidad del carril contiguo o contrario, en su caso, de la calzada y guardando una anchura de seguridad de, al menos, 1,5 metros, salvo cuando la calzada cuente con más de un carril por sentido, en cuyo caso será obligatorio el cambio completo de carril. Queda prohibido adelantar poniendo en peligro o entorpeciendo a quienes circulen en sentido contrario, incluso si circulan por el arcén. Además, si el adelantamiento se efectúa fuera de poblado, antes de iniciar la maniobra, y durante toda su ejecución, el conductor que adelanta deberá reducir la velocidad respecto al límite existente en la vía en al menos 20 km/h, a fin de garantizar que los usuarios adelantados no vean comprometida su estabilidad y seguridad. Cuando los conductores de bicicletas circulen en grupo, se considerarán como una única unidad móvil. 5. El conductor de un vehículo de dos ruedas que pretenda adelantar fuera de poblado a otro cualquiera lo hará de forma que entre aquél y las partes más salientes del vehículo que adelanta quede un espacio no inferior a 1,50 metros. 6. Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme se prevé en el artículo 65.4.c) del texto articulado. Se modifica el apartado 4, con efectos de 1 de octubre de 2026, por el art. único.12 del Real Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Se modifica el primer párrafo del apartado 4, con efectos de 1 de julio de 2021, por la disposición final 1.2 del Real Decreto 159/2021, de 16 de marzo. Ref. BOE-A-2021-4194 Seleccionar redacción: Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026. Modificación publicada el 17/03/2021, en vigor a partir del 01/07/2021. Texto original, publicado el 23/12/2003, en vigor a partir del 23/01/2004."
+texto_original: 'Artículo 85. Obligaciones del que adelanta durante la ejecución de
+  la maniobra. 1. Durante la ejecución del adelantamiento, el conductor que lo efectúe
+  deberá llevar su vehículo a una velocidad notoriamente superior a la del que pretende
+  adelantar y dejar entre ambos una separación lateral suficiente para realizarlo
+  con seguridad (artículo 34.1 del texto articulado). 2. Si después de iniciar la
+  maniobra de adelantamiento advirtiera que se producen circunstancias que puedan
+  hacer difícil su finalización sin provocar riesgos, reducirá rápidamente su marcha,
+  regresará de nuevo a su carril y lo advertirá a los que le siguen con las señales
+  preceptivas (artículo 34.2 del texto articulado). 3. El conductor del vehículo que
+  ha efectuado el adelantamiento deberá reintegrarse a su carril tan pronto como le
+  sea posible y de modo gradual, sin obligar a otros usuarios a modificar su trayectoria
+  o velocidad, y advertirlo a través de las señales preceptivas (artículo 34.3 del
+  texto articulado). 4. Cuando se adelante a peatones, animales, vehículos de tracción
+  animal, ciclomotores, vehículos de movilidad personal, ciclistas o conjunto de ciclistas,
+  el conductor que adelanta deberá tener especial cuidado con la maniobra, con objeto
+  de evitar crear cualquier situación de peligro para éstos. El conductor de un vehículo
+  que pretenda realizar un adelantamiento en los casos previstos en el párrafo anterior,
+  debe efectuarlo ocupando parte o la totalidad del carril contiguo o contrario, en
+  su caso, de la calzada y guardando una anchura de seguridad de, al menos, 1,5 metros,
+  salvo cuando la calzada cuente con más de un carril por sentido, en cuyo caso será
+  obligatorio el cambio completo de carril. Queda prohibido adelantar poniendo en
+  peligro o entorpeciendo a quienes circulen en sentido contrario, incluso si circulan
+  por el arcén. Además, si el adelantamiento se efectúa fuera de poblado, antes de
+  iniciar la maniobra, y durante toda su ejecución, el conductor que adelanta deberá
+  reducir la velocidad respecto al límite existente en la vía en al menos 20 km/h,
+  a fin de garantizar que los usuarios adelantados no vean comprometida su estabilidad
+  y seguridad. Cuando los conductores de bicicletas circulen en grupo, se considerarán
+  como una única unidad móvil. 5. El conductor de un vehículo de dos ruedas que pretenda
+  adelantar fuera de poblado a otro cualquiera lo hará de forma que entre aquél y
+  las partes más salientes del vehículo que adelanta quede un espacio no inferior
+  a 1,50 metros. 6. Las infracciones a las normas de este precepto tendrán la consideración
+  de graves, conforme se prevé en el artículo 65.4.c) del texto articulado. Se modifica
+  el apartado 4, con efectos de 1 de octubre de 2026, por el art. único.12 del Real
+  Decreto 518/2026, de 24 de junio. Ref. BOE-A-2026-13889 Se modifica el primer párrafo
+  del apartado 4, con efectos de 1 de julio de 2021, por la disposición final 1.2
+  del Real Decreto 159/2021, de 16 de marzo. Ref. BOE-A-2021-4194 Seleccionar redacción:
+  Última actualización, publicada el 26/06/2026, en vigor a partir del 01/10/2026.
+  Modificación publicada el 17/03/2021, en vigor a partir del 01/07/2021. Texto original,
+  publicado el 23/12/2003, en vigor a partir del 23/01/2004.'
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a85"
+  descripcion: 'Artículo 85.1: Durante la ejecución del adelantamiento, el conductor
+    debe llevar su vehículo a una velocidad notoriamente superior y dejar separación
+    lateral suficiente.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: vehiculo_esta_adelantando
+    args:
+    - vehiculo_adelantante
+    - vehiculo_adelantado
+    - via
+condiciones:
+- descripcion: Debe llevar su vehículo a una velocidad notoriamente superior a la
+    del que pretende adelantar.
+  formula:
+    pred: velocidad_notoriamente_superior
+    args:
+    - vehiculo_adelantante
+    - vehiculo_adelantado
+- descripcion: Debe dejar entre ambos una separación lateral suficiente para realizarlo
+    con seguridad.
+  formula:
+    pred: separacion_lateral_suficiente
+    args:
+    - vehiculo_adelantante
+    - vehiculo_adelantado
 consecuencia:
-  descripcion: "a85"
-  accion: "cumplir_prohibicion"
-modalidad: prohibicion
-excepciones: []
+  descripcion: 'Artículo 85.1: Durante la ejecución del adelantamiento, el conductor
+    debe llevar su vehículo a una velocidad notoriamente superior y dejar separación
+    lateral suficiente.'
+  accion: mantener_velocidad_superior_y_separacion_lateral
+  formula:
+    pred: adelantamiento_seguro_completado
+    args:
+    - vehiculo_adelantante
+    - vehiculo_adelantado
+modalidad: obligacion
+excepciones:
+- id: EXC-A85-001
+  descripcion: Si después de iniciar la maniobra advierte circunstancias que pueden
+    hacer difícil su finalización sin provocar riesgos, reducirá rápidamente su marcha,
+    regresará a su carril y lo advertirá a los que le siguen.
+  formula:
+    pred: circunstancias_hacen_dificil_la_finalizacion
+    args:
+    - vehiculo_adelantante
+    - vehiculo_adelantado
+    - via
+  fuente: Artículo 85.2
 relaciones: []
 habilitacion: null
 calificacion: grave
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A85-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A85-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a85"
-  hash_texto: "sha256:f1a9eb1a666b8fa72aae502c900bad2027a19d8767b56f73055a2b8e44e13cf4"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 85
+  hash_texto: sha256:f1a9eb1a666b8fa72aae502c900bad2027a19d8767b56f73055a2b8e44e13cf4

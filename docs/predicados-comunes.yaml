@@ -274,6 +274,168 @@ predicados:
     numerico: false
     dominio: [varios]
 
+  - pred: vehiculo_va_a_adelantar
+    descripcion: Un vehículo va a adelantar a otro en una vía
+    args:
+      - { nombre: vehiculo_adelantante, tipo: constante, descripcion: identificador del vehículo que adelanta }
+      - { nombre: vehiculo_adelantado, tipo: constante, descripcion: identificador del vehículo que es adelantado }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [82, 83, 84, 85, 86]
+
+  - pred: adelantar_por_izquierda
+    descripcion: Un vehículo adelanta a otro por su izquierda
+    args:
+      - { nombre: vehiculo_adelantante, tipo: constante, descripcion: identificador del vehículo que adelanta }
+      - { nombre: vehiculo_adelantado, tipo: constante, descripcion: identificador del vehículo que es adelantado }
+    numerico: false
+    dominio: [82, 83, 84, 85, 86]
+
+  - pred: adelantar_por_derecha
+    descripcion: Un vehículo adelanta a otro por su derecha
+    args:
+      - { nombre: vehiculo_adelantante, tipo: constante, descripcion: identificador del vehículo que adelanta }
+      - { nombre: vehiculo_adelantado, tipo: constante, descripcion: identificador del vehículo que es adelantado }
+    numerico: false
+    dominio: [82, 83]
+
+  - pred: vehiculo_avisa_giro_izquierda_o_parada
+    descripcion: Un vehículo indica claramente su propósito de cambiar de dirección a la izquierda o parar en ese lado
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [82]
+
+  - pred: via_doble_sentido_con_tranvia_zona_central
+    descripcion: Vía con circulación en ambos sentidos y tranvías que marchan por la zona central
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [82]
+
+  - pred: calzada_con_dos_o_mas_carriles_mismo_sentido
+    descripcion: Calzada con al menos dos carriles reservados a la circulación en el mismo sentido de marcha
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [82]
+
+  - pred: carriles_delimitados_por_marcas_longitudinales
+    descripcion: Los carriles están delimitados por marcas longitudinales
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [82]
+
+  - pred: vehiculo_estacionado
+    descripcion: Un vehículo está estacionado o parado en una vía
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [90, 91, 92]
+
+  - pred: via_urbana
+    descripcion: Una vía es urbana
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [90, 91, 92, 94]
+
+  - pred: via_interurbana
+    descripcion: Una vía es interurbana (fuera de poblado)
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [90]
+
+  - pred: borde_derecho_calzada
+    descripcion: Un vehículo está situado en el borde derecho de la calzada
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [90, 91, 92]
+
+  - pred: parte_transitable_arcen_libre
+    descripcion: La parte transitable del arcén está dejada libre
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [90]
+
+  - pred: vehiculo_no_obstaculiza_circulacion
+    descripcion: Un vehículo estacionado no obstaculiza la circulación ni constituye riesgo para los usuarios
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [91]
+
+  - pred: vehiculo_paralelo_borde_calzada
+    descripcion: Un vehículo está situado paralelamente al borde de la calzada
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [92]
+
+  - pred: vehiculo_velocidad_superior_40_kmh
+    descripcion: Un vehículo circula a más de 40 km/h
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [100]
+
+  - pred: alumbrado_largo_alcance_encendido
+    descripcion: Un vehículo lleva encendido el alumbrado de largo alcance o carretera
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [100]
+
+  - pred: alumbrado_corto_alcance_encendido
+    descripcion: Un vehículo lleva encendido el alumbrado de corto alcance o de cruce
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [100]
+
+  - pred: via_insuficientemente_iluminada
+    descripcion: Una vía está insuficientemente iluminada
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [100]
+
+  - pred: alumbrado_posicion_encendido
+    descripcion: Un vehículo lleva encendidas las luces de posición
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [99]
+
+  - pred: alumbrado_grupo_encendido
+    descripcion: Un vehículo lleva encendida la luz de grupo
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [99]
+
+  - pred: anchura_vehiculo_superior_2_10_m
+    descripcion: La anchura del vehículo excede de 2,10 metros
+    args:
+      - { nombre: vehiculo, tipo: constante, descripcion: identificador del vehículo }
+    numerico: false
+    dominio: [99]
+
+  - pred: via_sujeta_a_legislacion_trafico
+    descripcion: Una vía es objeto de la legislación sobre tráfico, circulación de vehículos a motor y seguridad vial
+    args:
+      - { nombre: via, tipo: constante, descripcion: identificador de la vía }
+    numerico: false
+    dominio: [82]
+
 reglas_uso:
   - Un mismo concepto fáctico debe usar siempre el mismo predicado y los mismos argumentos.
   - Los valores numéricos van como argumentos independientes (tipo: numerico), nunca embebidos en strings.

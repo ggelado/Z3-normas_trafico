@@ -19,28 +19,28 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: ''Las infracciones a las normas de este precepto tendrán
-    la consideración de graves'' -> supuesto de infracción, condición grave, consecuencia
-    tipificación grave, remitido al artículo 65.4.c) del texto articulado.'
+  descripcion: 'Apartado 3 artículo 66: ''tendrán la consideración de graves, conforme
+    se prevé en el artículo 65.4.c) del texto articulado''.'
   formula:
-    pred: infraccion_norma_articulo_66
-    args:
-    - conducto
+    pred: infraccion_normas_art66
+    args: []
 condiciones:
 - descripcion: Condición 1
+  formula:
+    id: cond-a66-ap3-infraccion
+    formula:
+      pred: infraccion_normas_art66
+      args: []
+    justificacion: 'Apartado 3 artículo 66: ''Las infracciones a las normas de este
+      precepto''.'
+consecuencia:
+  descripcion: 'Apartado 3 artículo 66: ''tendrán la consideración de graves, conforme
+    se prevé en el artículo 65.4.c) del texto articulado''.'
+  accion: calificacion_grave_conforme_art65_4_c
   formula:
     pred: calificacion_infraccion
     args:
     - grave
-consecuencia:
-  descripcion: 'Apartado 3: ''Las infracciones a las normas de este precepto tendrán
-    la consideración de graves'' -> supuesto de infracción, condición grave, consecuencia
-    tipificación grave, remitido al artículo 65.4.c) del texto articulado.'
-  accion: tipificacion_como_infraccion_grave
-  formula:
-    pred: consideracion_infraccion_grave
-    args:
-    - conducto
 modalidad: ninguna
 excepciones: []
 relaciones: []

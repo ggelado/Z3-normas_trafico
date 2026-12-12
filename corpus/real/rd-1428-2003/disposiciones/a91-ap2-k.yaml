@@ -28,11 +28,11 @@ condiciones:
   - descripcion: "la vía pública esté calificada de atención preferente"
     formula:
       pred: via_publica_calificada_atencion_preferente
-        args: [via]
+      args: [via]
   - descripcion: "los espacios estén específicamente señalizados como prohibidos"
     formula:
       pred: espacios_especificamente_senalizados_como_prohibidos
-        args: [via]
+      args: [via]
 consecuencia:
   descripcion: "Apartado 2 letra k): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

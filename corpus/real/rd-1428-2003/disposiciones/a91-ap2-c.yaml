@@ -28,11 +28,11 @@ condiciones:
   - descripcion: "se obstaculice la utilización normal del paso de salida o acceso a un inmueble de personas o animales"
     formula:
       pred: obstaculiza_paso_salida_acceso_inmueble_personas_animales
-        args: [vehiculo, via]
+      args: [vehiculo, via]
   - descripcion: "o se obstaculice la utilización normal de vehículos en un vado señalizado correctamente"
     formula:
       pred: obstaculiza_paso_vehiculos_vado_senalizado_correctamente
-        args: [vehiculo, via]
+      args: [vehiculo, via]
 consecuencia:
   descripcion: "Apartado 2 letra c): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

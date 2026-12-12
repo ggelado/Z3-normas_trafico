@@ -28,7 +28,7 @@ condiciones:
   - descripcion: "se impida el giro autorizado por la señal correspondiente"
     formula:
       pred: impide_giro_autorizado_por_senal_correspondiente
-        args: [vehiculo, via]
+      args: [vehiculo, via]
 consecuencia:
   descripcion: "Apartado 2 letra f): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

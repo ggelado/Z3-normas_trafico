@@ -28,7 +28,7 @@ condiciones:
   - descripcion: "el estacionamiento se efectúe en medio de la calzada"
     formula:
       pred: en_medio_de_la_calzada
-        args: [vehiculo, via]
+      args: [vehiculo, via]
 consecuencia:
   descripcion: "Apartado 2 letra l): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

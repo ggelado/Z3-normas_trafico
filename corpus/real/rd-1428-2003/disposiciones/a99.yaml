@@ -8,26 +8,66 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 99. Alumbrados de posición y de gálibo. 1. Todo vehículo que circule entre el ocaso y la salida del sol o bajo las condiciones a las que se refiere el artículo 106 y en el paso por túneles, pasos inferiores o tramos de vías afectados por la señal «Túnel» (S-5) deberá llevar encendidas las luces de posición y, si la anchura del vehículo excede de 2,10 metros, también la de gálibo. 2. La circulación sin alumbrado en situaciones de falta o disminución de visibilidad tendrá la consideración de infracción grave, conforme se prevé en el artículo 65.4.e) del texto articulado."
+texto_original: Artículo 99. Alumbrados de posición y de gálibo. 1. Todo vehículo
+  que circule entre el ocaso y la salida del sol o bajo las condiciones a las que
+  se refiere el artículo 106 y en el paso por túneles, pasos inferiores o tramos de
+  vías afectados por la señal «Túnel» (S-5) deberá llevar encendidas las luces de
+  posición y, si la anchura del vehículo excede de 2,10 metros, también la de gálibo.
+  2. La circulación sin alumbrado en situaciones de falta o disminución de visibilidad
+  tendrá la consideración de infracción grave, conforme se prevé en el artículo 65.4.e)
+  del texto articulado.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a99"
+  descripcion: 'Artículo 99.1: Un vehículo circula entre el ocaso y la salida del
+    sol o bajo condiciones de falta/disminución de visibilidad, o por túneles/pasos
+    inferiores/señal Túnel.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    and:
+    - pred: vehiculo_circula
+      args:
+      - vehiculo
+      - via
+    - or:
+      - pred: entre_ocaso_y_salida_del_sol
+        args: []
+      - pred: condiciones_falta_o_disminucion_visibilidad
+        args:
+        - via
+      - pred: paso_por_tunel_o_paso_inferior_o_signal_tunel
+        args:
+        - via
+condiciones:
+- descripcion: El vehículo debe llevar encendidas las luces de posición.
+  formula:
+    pred: alumbrado_posicion_encendido
+    args:
+    - vehiculo
+- descripcion: Si la anchura del vehículo excede de 2,10 metros, también la de grupo.
+  formula:
+    and:
+    - pred: anchura_vehiculo_superior_2_10_m
+      args:
+      - vehiculo
+    - pred: alumbrado_grupo_encendido
+      args:
+      - vehiculo
 consecuencia:
-  descripcion: "a99"
-  accion: "cumplir_obligacion"
+  descripcion: 'Artículo 99.1: El vehículo debe llevar encendidas las luces de posición
+    y, si excede 2,10 m de anchura, también la de grupo.'
+  accion: llevar_encendidas_luces_posicion_y_grupo_si_anchura_mayor_2_10
+  formula:
+    pred: alumbrado_posicion_y_grupo_encendido
+    args:
+    - vehiculo
 modalidad: obligacion
 excepciones: []
 relaciones: []
@@ -36,13 +76,14 @@ calificacion: grave
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A99-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-A99-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a99"
-  hash_texto: "sha256:74e89063915f887fcf0f6ccc7ae6888de02bfc1bbd1c97115def041d9f81f1e9"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a99
+  hash_texto: sha256:74e89063915f887fcf0f6ccc7ae6888de02bfc1bbd1c97115def041d9f81f1e9

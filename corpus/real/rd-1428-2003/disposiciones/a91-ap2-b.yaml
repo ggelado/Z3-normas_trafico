@@ -28,7 +28,7 @@ condiciones:
   - descripcion: "se impida incorporarse a la circulación a otro vehículo debidamente parado o estacionado"
     formula:
       pred: impide_incorporarse_a_la_circulacion_a_otro_vehiculo_parado_estacionado
-        args: [vehiculo, via]
+      args: [vehiculo, via]
 consecuencia:
   descripcion: "Apartado 2 letra b): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

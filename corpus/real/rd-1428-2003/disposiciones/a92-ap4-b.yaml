@@ -1,0 +1,61 @@
+id: ES-RD-1428-2003:art-a92-ap4-b
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: reglamento
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: letra
+texto_original: "Artículo 92. 4. b) Descansando sólo sobre neumáticos, con posibilidad de calzos o cuñas de seguridad."
+version:
+  version_id: "v1-20260626"
+  publicacion: "2003-12-23"
+  entrada_vigor: "2004-01-23"
+  valid_from: "2004-01-23"
+  valid_to: null
+  modificada_por: []
+sujeto:
+  - rol: conductor
+    descripcion: "usuario de vía sometido a la legislación de tráfico"
+supuesto:
+  descripcion: "Apartado 4 letra b): estacionamiento de autocaravanas y otros vehículos acondicionados como vivienda"
+  formula:
+    pred: estacionamiento_autocaravana_vehiculo_vivienda
+    args: [vehiculo, via]
+condiciones:
+  - descripcion: "se trata de una autocaravana u otro vehículo acondicionado como vivienda"
+    formula:
+      or:
+        - pred: es_autocaravana
+          args: [vehiculo]
+        - pred: es_vehiculo_acondicionado_como_vivienda
+          args: [vehiculo]
+consecuencia:
+  descripcion: "Apartado 4 letra b): descansando sólo sobre neumáticos, con posibilidad de calzos o cuñas de seguridad"
+  accion: descansar_sobre_neumaticos_con_calzos_o_cunas
+  formula:
+    and:
+      - pred: descansando_sobre_neumaticos
+        args: [vehiculo]
+      - pred: posibilidad_de_calzos_o_cunas_de_seguridad
+        args: [vehiculo]
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+  - id: H-RD1428-art-a92-ap4-b-001
+    descripcion: "Formalización por IA a partir del texto del BOE, pendiente de validación jurídica humana"
+    estado: "propuesta"
+estado_revision: "propuesta"
+trazabilidad:
+  fuente: "BOE"
+  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
+  fecha_consulta: "2026-12-12"
+  fragmento: "artículo 92, apartado 4, letra b)"
+  hash_texto: "pendiente"

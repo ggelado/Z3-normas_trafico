@@ -28,11 +28,11 @@ condiciones:
   - descripcion: "la parada de transporte público esté señalizada"
     formula:
       pred: parada_transporte_publico_senalizada
-        args: [via]
+      args: [via]
   - descripcion: "la parada de transporte público esté delimitada"
     formula:
       pred: parada_transporte_publico_delimitada
-        args: [via]
+      args: [via]
 consecuencia:
   descripcion: "Apartado 2 letra i): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

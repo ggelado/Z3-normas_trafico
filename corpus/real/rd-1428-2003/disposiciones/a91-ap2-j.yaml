@@ -28,7 +28,7 @@ condiciones:
   - descripcion: "los espacios están expresamente reservados a servicios de urgencia y seguridad"
     formula:
       pred: espacios_expresamente_reservados_a_servicios_urgencia_y_seguridad
-        args: [via]
+      args: [via]
 consecuencia:
   descripcion: "Apartado 2 letra j): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

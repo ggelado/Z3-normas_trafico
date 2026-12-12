@@ -28,19 +28,19 @@ condiciones:
   - descripcion: "el vehículo no obstaculice la circulación"
     formula:
       pred: no_obstaculiza_la_circulacion
-        args: [vehiculo, via]
+      args: [vehiculo, via]
   - descripcion: "el vehículo no constituya un riesgo para el resto de los usuarios de la vía"
     formula:
       pred: no_constituye_riesgo_para_usuarios_de_la_via
-        args: [vehiculo, via]
+      args: [vehiculo, via]
   - descripcion: "cuidando especialmente la colocación del vehículo"
     formula:
       pred: colocacion_del_vehiculo_cuidada
-        args: [vehiculo]
+      args: [vehiculo]
   - descripcion: "evitar que el vehículo pueda ponerse en movimiento en ausencia del conductor"
     formula:
       pred: evitar_que_se_ponga_en_movimiento_en_ausencia_del_conductor
-        args: [vehiculo]
+      args: [vehiculo]
 consecuencia:
   descripcion: "Apartado 1: la parada y el estacionamiento se efectúan de modo que no obstaculicen la circulación, no constituyan riesgo, tengan colocación cuidadosa y no se pongan en movimiento sin conductor"
   accion: ejecutar_parada_estacionamiento_sin_obstaculizar_ni_riesgo

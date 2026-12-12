@@ -8,27 +8,48 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 14 bis. Comunicación. La organización del evento será responsable de comunicar, por los medios electrónicos que el órgano competente en materia de tráfico y seguridad vial haga constar en la autorización, el inicio y fin efectivo del uso excepcional de la vía, a la autoridad responsable de la gestión del Punto de Acceso Nacional en materia de tráfico y movilidad. Se añade por la disposición final 2.4 del Real Decreto 450/2026, de 3 de junio. Ref. BOE-A-2026-12035 Texto añadido, publicado el 05/06/2026, en vigor a partir del 06/06/2026."
+texto_original: Artículo 14 bis. Comunicación. La organización del evento será responsable
+  de comunicar, por los medios electrónicos que el órgano competente en materia de
+  tráfico y seguridad vial haga constar en la autorización, el inicio y fin efectivo
+  del uso excepcional de la vía, a la autoridad responsable de la gestión del Punto
+  de Acceso Nacional en materia de tráfico y movilidad. Se añade por la disposición
+  final 2.4 del Real Decreto 450/2026, de 3 de junio. Ref. BOE-A-2026-12035 Texto
+  añadido, publicado el 05/06/2026, en vigor a partir del 06/06/2026.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a1-3"
+  descripcion: 'Art. 14 bis: La organización del evento comunicará el inicio y fin
+    efectivo del uso excepcional de la vía.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: organizacion_evento_comunica_inicio_fin
+    args:
+    - organizacion
+    - autoridad_traffic
+    - via
+condiciones:
+- descripcion: La organización es responsable de comunicar por medios electrónicos.
+  formula:
+    pred: organizacion_responsable_comunicacion
+    args:
+    - organizacion
 consecuencia:
-  descripcion: "a1-3"
-  accion: "ninguna"
-modalidad: ninguna
+  descripcion: 'Art. 14 bis: La organización del evento comunicará el inicio y fin
+    efectivo del uso excepcional de la vía.'
+  accion: enviar_comunicacion_inicio_fin_uso_excepcional_via
+  formula:
+    pred: comunicacion_enviada_a_autoridad_punto_acceso
+    args:
+    - organizacion
+    - autoridad_traffic
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +57,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A1-3-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a1-3-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a1-3"
-  hash_texto: "sha256:a9be8ac33556ed4a857863081f107968c715541a4cf2adba1f225628ab94e31f"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a1-3.yaml
+  hash_texto: sha256:a9be8ac33556ed4a857863081f107968c715541a4cf2adba1f225628ab94e31f

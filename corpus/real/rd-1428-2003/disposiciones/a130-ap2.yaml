@@ -1,7 +1,5 @@
 id: ES-RD-1428-2003:art-a130-ap2
-
 naturaleza: norma
-
 norma:
   id: ES-RD-1428-2003
   titulo: Reglamento General de Circulación (RD 1428/2003)
@@ -9,92 +7,112 @@ norma:
   naturaleza_juridica: reglamento
   ambito: estado
   boe_ref: BOE-A-2003-23514
-
 unidad: apartado
+texto_original: 'Los vehículos que habiendo sufrido un accidente o avería puedan continuar
+  su marcha, lo harán de forma inmediata, asegurándose de circular con seguridad.
+  Si precisaran de un servicio de auxilio, deberán abandonar lo antes posible los
+  carriles de circulación y dirigirse hacia la primera salida disponible utilizando
+  para ello el arcén derecho. Si ello no fuera posible, deberán detenerse en el arcén
+  derecho de la vía o en el lugar donde cause menor obstáculo a la circulación.
 
-texto_original: |
-  Los vehículos que habiendo sufrido un accidente o avería puedan continuar su marcha, lo harán de forma inmediata, asegurándose de circular con seguridad. Si precisaran de un servicio de auxilio, deberán abandonar lo antes posible los carriles de circulación y dirigirse hacia la primera salida disponible utilizando para ello el arcén derecho. Si ello no fuera posible, deberán detenerse en el arcén derecho de la vía o en el lugar donde cause menor obstáculo a la circulación.
-
+  '
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
   modificacion: null
   derogacion: null
-  valid_from: "2004-01-23"
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
-
 sujeto:
-  - rol: "conductor"
-    descripcion: "usuario de la vía que conduce un vehículo sometido a la legislación de tráfico"
-
+- rol: conductor
+  descripcion: usuario de la vía que conduce un vehículo sometido a la legislación
+    de tráfico
 supuesto:
-  descripcion: "Vehículo que tras accidente o avería puede continuar su marcha"
+  descripcion: 'Supuesto: ''Los vehículos que habiendo sufrido un accidente o avería
+    puedan continuar su marcha'' (Vehiculo ∧ AccidenteOAveria ∧ VehiculoPuedeContinuarMarcha).
+    Consecuencia: ''lo harán de forma inmediata, asegurándose de circular con seguridad''
+    (MarchaInmediata ∧ CircularConSeguridad) y alternativa con or: (1) si precisa
+    auxilio → abandonar carriles, primera salida, arcén derecho; (2) si no fuera posible
+    → detenerse en arcén derecho o lugar de menor obstáculo. ''Si ello no fuera posible''
+    se modela como negación de poder usar el arcén derecho/primera salida. No hay
+    excepciones en este apartado.'
   formula:
     and:
-      - pred: Vehiculo
-        args: ["v"]
-      - pred: AccidenteOAveria
-        args: ["a"]
-      - pred: VehiculoPuedeContinuarMarcha
-        args: ["v"]
-
+    - pred: Vehiculo
+      args:
+      - v
+    - pred: AccidenteOAveria
+      args:
+      - a
+    - pred: VehiculoPuedeContinuarMarcha
+      args:
+      - v
 condiciones: []
-
 consecuencia:
-  descripcion: "Continuar la marcha de forma inmediata con seguridad; si precisa auxilio, abandonar carriles y dirigirse a primera salida por arcén derecho, y si no fuera posible, detenerse en arcén derecho o lugar de menor obstáculo"
-  accion: "continuar_marcha_tras_accidente_avería"
+  descripcion: 'Supuesto: ''Los vehículos que habiendo sufrido un accidente o avería
+    puedan continuar su marcha'' (Vehiculo ∧ AccidenteOAveria ∧ VehiculoPuedeContinuarMarcha).
+    Consecuencia: ''lo harán de forma inmediata, asegurándose de circular con seguridad''
+    (MarchaInmediata ∧ CircularConSeguridad) y alternativa con or: (1) si precisa
+    auxilio → abandonar carriles, primera salida, arcén derecho; (2) si no fuera posible
+    → detenerse en arcén derecho o lugar de menor obstáculo. ''Si ello no fuera posible''
+    se modela como negación de poder usar el arcén derecho/primera salida. No hay
+    excepciones en este apartado.'
+  accion: continuar_marcha_tras_accidente_avería
   formula:
     and:
-      - pred: MarchaInmediata
-        args: ["v"]
-      - pred: CircularConSeguridad
-        args: ["v"]
-      - or:
-          - and:
-              - pred: PrecisaAuxilio
-                args: ["v"]
-              - pred: AbandonarCarriles
-                args: ["v"]
-              - pred: PrimeraSalidaDisponible
-                args: ["v"]
-              - pred: UsarArcenDerecho
-                args: ["v"]
-          - and:
-              - not:
-                  pred: UsarArcenDerecho
-                  args: ["v"]
-              - or:
-                  - pred: DetenerseArcenDerecho
-                    args: ["v"]
-                  - pred: LugarMenorObstaculo
-                    args: ["v"]
-
+    - pred: MarchaInmediata
+      args:
+      - v
+    - pred: CircularConSeguridad
+      args:
+      - v
+    - or:
+      - and:
+        - pred: PrecisaAuxilio
+          args:
+          - v
+        - pred: AbandonarCarriles
+          args:
+          - v
+        - pred: PrimeraSalidaDisponible
+          args:
+          - v
+        - pred: UsarArcenDerecho
+          args:
+          - v
+      - and:
+        - not:
+            pred: UsarArcenDerecho
+            args:
+            - v
+        - or:
+          - pred: DetenerseArcenDerecho
+            args:
+            - v
+          - pred: LugarMenorObstaculo
+            args:
+            - v
 modalidad: obligacion
-
 excepciones: []
-
 relaciones: []
-
 habilitacion: null
-
 calificacion: null
-
 sancion: null
-
 perdida_puntos: null
-
 hipotesis:
-  - id: H-RD1428-A130-AP2-001
-    descripcion: "Se modelan dos sub-scenarios alternativos con 'or': (1) si precisa servicio de auxilio, abandonar carriles, primera salida y arcén derecho; (2) si no fuera posible, detenerse en arcén derecho o lugar de menor obstáculo. 'Si ello no fuera posible' se modela como negación de poder usar el arcén derecho/primera salida."
-    estado: "propuesta"
-
-estado_revision: "propuesta_ia"
-
+- id: H-RD1428-A130-AP2-001
+  descripcion: 'Se modelan dos sub-scenarios alternativos con ''or'': (1) si precisa
+    servicio de auxilio, abandonar carriles, primera salida y arcén derecho; (2) si
+    no fuera posible, detenerse en arcén derecho o lugar de menor obstáculo. ''Si
+    ello no fuera posible'' se modela como negación de poder usar el arcén derecho/primera
+    salida.'
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "art. 130, apartado 2"
-  hash_texto: "sha256:200EC623463D8B449F74CABCDF7116E8326454C626C6AC9B219D560205513635"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: art. 130, apartado 2
+  hash_texto: sha256:200ec623463d8b449f74cabcdf7116e8326454c626c6ac9b219d560205513635

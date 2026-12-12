@@ -28,11 +28,11 @@ condiciones:
   - descripcion: "la zona está reservada a carga y descarga"
     formula:
       pred: zona_reservada_a_carga_y_descarga
-        args: [via]
+      args: [via]
   - descripcion: "durante las horas de utilización"
     formula:
       pred: durante_horas_de_utilizacion_carga_descarga
-        args: []
+      args: []
 consecuencia:
   descripcion: "Apartado 2 letra g): se considera parada o estacionamiento en lugar peligroso u obstaculiza gravemente la circulación"
   accion: considerar_parada_estacionamiento_peligroso_obstaculiza_gravemente

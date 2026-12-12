@@ -28,11 +28,11 @@ condiciones:
   - descripcion: "el estacionamiento se efectúe en doble fila"
     formula:
       pred: en_doble_fila
-        args: [vehiculo, via]
+      args: [vehiculo, via]
   - descripcion: "sin conductor"
     formula:
       pred: not
-        args:
+      args:
           - pred: conductor_presente_en_vehiculo
             args: [vehiculo]
 consecuencia:

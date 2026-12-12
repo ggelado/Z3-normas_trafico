@@ -8,27 +8,45 @@ norma:
   ambito: estado
   boe_ref: BOE-A-2003-23514
 unidad: articulo
-texto_original: "Artículo 11. Condición de los participantes. Los participantes que circulen fuera del espacio delimitado por los vehículos de señalización de inicio y fin de la prueba serán considerados usuarios normales de la vía, y no les será de aplicación esta normativa especial."
+texto_original: Artículo 11. Condición de los participantes. Los participantes que
+  circulen fuera del espacio delimitado por los vehículos de señalización de inicio
+  y fin de la prueba serán considerados usuarios normales de la vía, y no les será
+  de aplicación esta normativa especial.
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
-  valid_from: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
 sujeto:
-  - rol: conductor
-    descripcion: "usuario de vía sometido a la legislación de tráfico"
+- rol: conductor
+  descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: "a11-2"
+  descripcion: 'Anexo II, Art. 11: Los participantes que circulen fuera del espacio
+    delimitado serán considerados usuarios normales de la vía.'
   formula:
-    pred: circula
-    args: ["vehiculo", "via"]
-condiciones: []
+    pred: participante_circula_fuera_espacio_delimitado
+    args:
+    - participante
+    - evento
+condiciones:
+- descripcion: El participante circula fuera del espacio delimitado por los vehículos
+    de señalización de inicio y fin de la prueba.
+  formula:
+    pred: fuera_espacio_delimitado_prueba
+    args:
+    - participante
+    - evento
 consecuencia:
-  descripcion: "a11-2"
-  accion: "ninguna"
-modalidad: ninguna
+  descripcion: 'Anexo II, Art. 11: Los participantes que circulen fuera del espacio
+    delimitado serán considerados usuarios normales de la vía.'
+  accion: considerar_participante_usuario_normal_via
+  formula:
+    pred: participante_es_usuario_normal_de_via
+    args:
+    - participante
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null
@@ -36,13 +54,14 @@ calificacion: null
 sancion: null
 perdida_puntos: null
 hipotesis:
-  - id: H-RD1428-A11-2-001
-    descripcion: "Formalización automática por IA a partir del texto del BOE, pendiente de validación jurídica humana"
-    estado: "propuesta"
-estado_revision: "propuesta_ia"
+- id: H-RD1428-a11-2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "a11-2"
-  hash_texto: "sha256:be0f1dcdea9dba89b6c584f2e5ba3ca238367ab3bae2fe2a1567b40c4f9ad51f"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: a11-2.yaml
+  hash_texto: sha256:be0f1dcdea9dba89b6c584f2e5ba3ca238367ab3bae2fe2a1567b40c4f9ad51f

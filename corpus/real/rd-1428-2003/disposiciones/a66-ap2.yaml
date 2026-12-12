@@ -24,51 +24,39 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: ''Las cañadas o pasos de ganado de carácter general se
-    señalizarán por medio de paneles complementarios con la inscripción cañada'' ->
-    supuesto y condición de señalización. ''que se colocarán debajo de la señal paso
-    de animales domésticos... con su plano perpendicular a la dirección de la circulación
-    y al lado derecho... fácilmente visible'' -> condiciones de colocación y visibilidad.
-    ''Dicha señalización deberá ser complementada con las correspondientes señales
-    de limitación de velocidad'' -> condición de complemento con límites de velocidad.'
+  descripcion: 'Apartado 2 artículo 66: señalización de cañadas y señales de limitación
+    de velocidad. Modificado por RD 465/2025 efectos 01/07/2025.'
   formula:
-    pred: canada_o_paso_de_ganado_de_caracter_general
+    pred: canada_o_paso_ganado_caracter_general
     args:
-    - canada
+    - tramo
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: senalizar_por_paneles_complementarios_inscripcion_canada
-    args:
-    - canada
+    id: cond-a66-ap2-senalizacion-canada
+    formula:
+      pred: senalizacion_canada_con_panel_inscripcion_canada_debajo_senal_paso_animales_domesticos
+      args:
+      - tramo
+    justificacion: '''Las cañadas o pasos de ganado de carácter general se señalizarán
+      por medio de paneles complementarios con la inscripción ''cañada'', que se colocarán
+      debajo de la señal ''paso de animales domésticos'''' (apartado 2).'
 - descripcion: Condición 2
   formula:
-    pred: colocar_debajo_de_senal_paso_animales_domesticos
-    args:
-    - canada
-- descripcion: Condición 3
-  formula:
-    pred: plano_perpendicular_a_direccion_circulacion_y_lado_derecho_facilmente_visible
-    args:
-    - canada
-- descripcion: Condición 4
-  formula:
-    pred: complementar_con_senales_limitacion_velocidad
-    args:
-    - canada
+    id: cond-a66-ap2-senal-limitacion-velocidad
+    formula:
+      pred: senalizacion_complementada_con_senales_limitacion_velocidad
+      args:
+      - tramo
+    justificacion: '''Dicha señalización deberá ser complementada con las correspondientes
+      señales de limitación de velocidad'' (apartado 2).'
 consecuencia:
-  descripcion: 'Apartado 2: ''Las cañadas o pasos de ganado de carácter general se
-    señalizarán por medio de paneles complementarios con la inscripción cañada'' ->
-    supuesto y condición de señalización. ''que se colocarán debajo de la señal paso
-    de animales domésticos... con su plano perpendicular a la dirección de la circulación
-    y al lado derecho... fácilmente visible'' -> condiciones de colocación y visibilidad.
-    ''Dicha señalización deberá ser complementada con las correspondientes señales
-    de limitación de velocidad'' -> condición de complemento con límites de velocidad.'
-  accion: senalizar_canada_con_panel_complementario_y_limite_velocidad
+  descripcion: 'Apartado 2 artículo 66: señalización de cañadas y señales de limitación
+    de velocidad. Modificado por RD 465/2025 efectos 01/07/2025.'
+  accion: senalizar_canada_y_limitacion_velocidad
   formula:
-    pred: senalizacion_de_canada_correcta
-    args:
-    - canada
+    pred: obligacion_senalizar_canada
+    args: []
 modalidad: obligacion
 excepciones: []
 relaciones: []

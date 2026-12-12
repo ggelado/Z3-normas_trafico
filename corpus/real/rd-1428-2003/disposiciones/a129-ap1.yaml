@@ -1,7 +1,5 @@
 id: ES-RD-1428-2003:art-a129-ap1
-
 naturaleza: norma
-
 norma:
   id: ES-RD-1428-2003
   titulo: Reglamento General de Circulación (RD 1428/2003)
@@ -9,87 +7,109 @@ norma:
   naturaleza_juridica: reglamento
   ambito: estado
   boe_ref: BOE-A-2003-23514
-
 unidad: apartado
+texto_original: 'Los usuarios de las vías que se vean implicados en un accidente de
+  tráfico, lo presencien o tengan conocimiento de él estarán obligados a auxiliar
+  o solicitar auxilio para atender a las víctimas, si las hubiera, prestar su colaboración
+  para evitar mayores peligros o daños, restablecer, en la medida de lo posible, la
+  seguridad de la circulación y esclarecer los hechos (artículo 51.1 del texto articulado).
 
-texto_original: |
-  Los usuarios de las vías que se vean implicados en un accidente de tráfico, lo presencien o tengan conocimiento de él estarán obligados a auxiliar o solicitar auxilio para atender a las víctimas, si las hubiera, prestar su colaboración para evitar mayores peligros o daños, restablecer, en la medida de lo posible, la seguridad de la circulación y esclarecer los hechos (artículo 51.1 del texto articulado).
-
+  '
 version:
-  version_id: "v1-20260626"
-  publicacion: "2003-12-23"
-  entrada_vigor: "2004-01-23"
+  version_id: v1-20260626
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
   modificacion: null
   derogacion: null
-  valid_from: "2004-01-23"
+  valid_from: '2004-01-23'
   valid_to: null
   modificada_por: []
-
 sujeto:
-  - rol: "usuario de la vía"
-    descripcion: "persona que usa las vías públicas y está sometida a la legislación de tráfico"
-  - rol: "conductor"
-    descripcion: "usuario de la vía que conduce un vehículo"
-
+- rol: usuario de la vía
+  descripcion: persona que usa las vías públicas y está sometida a la legislación
+    de tráfico
+- rol: conductor
+  descripcion: usuario de la vía que conduce un vehículo
 supuesto:
-  descripcion: "Usuario de la vía implicado, que presencia o que tiene conocimiento de un accidente de tráfico"
+  descripcion: 'Supuesto: ''Los usuarios de las vías que se vean implicados en un
+    accidente de tráfico, lo presencien o tengan conocimiento de él'' (UsuarioVia
+    ∧ AccidenteTrafico ∧ (Implicado o PresencioAccidente o ConocimientoAccidente)).
+    Consecuencia: ''estarán obligados a auxiliar o solicitar auxilio para atender
+    a las víctimas, si las hubiera, prestar su colaboración para evitar mayores peligros
+    o daños, restablecer, en la medida de lo posible, la seguridad de la circulación
+    y esclarecer los hechos'' (Auxiliar o SolicitarAuxilio ∧ ColaborarEvitarPeligros
+    ∧ RestablecerSeguridad ∧ EsclarecerHechos). La alternativa ''auxiliar o solicitar
+    auxilio'' se modela con or. No hay excepciones en este apartado.'
   formula:
     and:
-      - pred: UsuarioVia
-        args: ["x"]
-      - pred: AccidenteTrafico
-        args: ["a"]
-      - or:
-          - pred: Implicado
-            args: ["x", "a"]
-          - pred: PresencioAccidente
-            args: ["x", "a"]
-          - pred: ConocimientoAccidente
-            args: ["x", "a"]
-
+    - pred: UsuarioVia
+      args:
+      - x
+    - pred: AccidenteTrafico
+      args:
+      - a
+    - or:
+      - pred: Implicado
+        args:
+        - x
+        - a
+      - pred: PresencioAccidente
+        args:
+        - x
+        - a
+      - pred: ConocimientoAccidente
+        args:
+        - x
+        - a
 condiciones: []
-
 consecuencia:
-  descripcion: "Auxiliar o solicitar auxilio a las víctimas, colaborar para evitar mayores peligros o daños, restablecer la seguridad de la circulación y esclarecer los hechos"
-  accion: "auxiliar_y_colaborar_accidente"
+  descripcion: 'Supuesto: ''Los usuarios de las vías que se vean implicados en un
+    accidente de tráfico, lo presencien o tengan conocimiento de él'' (UsuarioVia
+    ∧ AccidenteTrafico ∧ (Implicado o PresencioAccidente o ConocimientoAccidente)).
+    Consecuencia: ''estarán obligados a auxiliar o solicitar auxilio para atender
+    a las víctimas, si las hubiera, prestar su colaboración para evitar mayores peligros
+    o daños, restablecer, en la medida de lo posible, la seguridad de la circulación
+    y esclarecer los hechos'' (Auxiliar o SolicitarAuxilio ∧ ColaborarEvitarPeligros
+    ∧ RestablecerSeguridad ∧ EsclarecerHechos). La alternativa ''auxiliar o solicitar
+    auxilio'' se modela con or. No hay excepciones en este apartado.'
+  accion: auxiliar_y_colaborar_accidente
   formula:
     and:
-      - or:
-          - pred: Auxiliar
-            args: ["x", "v"]
-          - pred: SolicitarAuxilio
-            args: ["x"]
-      - pred: ColaborarEvitarPeligros
-        args: ["x"]
-      - pred: RestablecerSeguridad
-        args: ["x"]
-      - pred: EsclarecerHechos
-        args: ["x"]
-
+    - or:
+      - pred: Auxiliar
+        args:
+        - x
+        - v
+      - pred: SolicitarAuxilio
+        args:
+        - x
+    - pred: ColaborarEvitarPeligros
+      args:
+      - x
+    - pred: RestablecerSeguridad
+      args:
+      - x
+    - pred: EsclarecerHechos
+      args:
+      - x
 modalidad: obligacion
-
 excepciones: []
-
 relaciones: []
-
 habilitacion: null
-
 calificacion: null
-
 sancion: null
-
 perdida_puntos: null
-
 hipotesis:
-  - id: H-RD1428-A129-AP1-001
-    descripcion: "Se modela 'auxiliar o solicitar auxilio' como disyunción (or) de dos acciones de auxilio; 'si las hubiera' (víctimas) se entiende como condición implícita de existencia de víctimas y no se formula como predicado separado por falta de dato numérico o de entidad en el texto."
-    estado: "propuesta"
-
-estado_revision: "propuesta_ia"
-
+- id: H-RD1428-A129-AP1-001
+  descripcion: Se modela 'auxiliar o solicitar auxilio' como disyunción (or) de dos
+    acciones de auxilio; 'si las hubiera' (víctimas) se entiende como condición implícita
+    de existencia de víctimas y no se formula como predicado separado por falta de
+    dato numérico o de entidad en el texto.
+  estado: propuesta
+estado_revision: propuesta_ia
 trazabilidad:
-  fuente: "BOE"
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1"
-  fecha_consulta: "2026-12-12"
-  fragmento: "art. 129, apartado 1"
-  hash_texto: "sha256:750E9E1FCE182A178D73A6653BDE3EABABA9676DD66981261B6FBE8864A29039"
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: art. 129, apartado 1
+  hash_texto: sha256:750e9e1fce182a178d73a6653bde3eababa9676dd66981261b6fbe8864a29039

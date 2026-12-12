@@ -28,7 +28,7 @@ condiciones:
   - descripcion: "no esté incluido en los párrafos anteriores (a a l)"
     formula:
       pred: not
-        args:
+      args:
           - pred: incluido_en_supuestos_anteriores_apartado_2
             args: [vehiculo, via]
   - descripcion: "constituyan un peligro u obstaculicen gravemente el tráfico de peatones, vehículos o animales"
