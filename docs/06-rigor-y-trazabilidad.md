@@ -6,21 +6,21 @@ El valor del sistema depende de que sus resultados puedan auditarse. Este docume
 
 | # | Principio | Mecanismo | Cómo se verifica |
 |---|---|---|---|
-| R1 | Toda formalización está vinculada al texto original | `trazabilidad` obligatoria en el esquema | Validación de esquema + test de integridad |
-| R2 | Toda conclusión es reproducible | Bundle con versiones, hashes, `Q` y consultas | Reejecución y comparación de hashes |
-| R3 | Los contraejemplos se reconstruyen | Modelo Z3 serializado + escenario legible | Test que reconstruye el escenario y lo reevalúa |
-| R4 | Las hipótesis son explícitas | Registro `hipotesis` con ID y estado | Validación de que toda fórmula las referencia |
-| R5 | Consistencia lógica ≠ validez jurídica | Clasificación y lenguaje del informe | Revisión de textos + lint de lenguaje prohibido |
-| R6 | Se separan demostración e IA | Estados `propuesta_ia` vs `validada`; incertidumbre | Consulta de estado y trazabilidad del proveedor |
-| R7 | Se conservan versiones históricas | Snapshots inmutables e intervalos de vigencia | Test de que no se sobrescribe un registro validado |
-| R8 | No se declara redundancia sin función jurídica | Campo obligatorio de función + revisión | Bloqueo de cierre sin revisión |
-| R9 | No se concluye por similitud textual | Los motores solo usan `F`; similitud es observación | Revisión de código y tests |
-| R10 | La ARCI no es norma | `naturaleza: codificacion_administrativa`; sin rango | Validación de esquema + informe |
-| R11 | Se distinguen dos fechas | `fecha_corte` y `fecha_hechos` como parámetros | Test de auditoría histórica |
-| R12 | Rango y competencia son distintos | Ficha R con ambos campos | Validación cruzada del registro |
-| R13 | La jerarquía no oculta incompatibilidades | Taxonomía `C1`–`C5`; `C5` conserva evidencia | Test de conflicto con prevalencia |
-| R14 | No se declara absurdidad jurídica | Solo `S1`–`S5`; proporcionalidad fuera del motor | Revisión de lenguaje y clasificación |
-| R15 | Las relaciones jurídicas son explícitas | Grafo tipado y validado | Test de integridad del grafo |
+| RG1 | Toda formalización está vinculada al texto original | `trazabilidad` obligatoria en el esquema | Validación de esquema + test de integridad |
+| RG2 | Toda conclusión es reproducible | Bundle con versiones, hashes, `Q` y consultas | Reejecución y comparación de hashes |
+| RG3 | Los contraejemplos se reconstruyen | Modelo Z3 serializado + escenario legible | Test que reconstruye el escenario y lo reevalúa |
+| RG4 | Las hipótesis son explícitas | Registro `hipotesis` con ID y estado | Validación de que toda fórmula las referencia |
+| RG5 | Consistencia lógica ≠ validez jurídica | Clasificación y lenguaje del informe | Revisión de textos + lint de lenguaje prohibido |
+| RG6 | Se separan demostración e IA | Estados `propuesta_ia` vs `validada`; incertidumbre | Consulta de estado y trazabilidad del proveedor |
+| RG7 | Se conservan versiones históricas | Snapshots inmutables e intervalos de vigencia | Test de que no se sobrescribe un registro validado |
+| RG8 | No se declara redundancia sin función jurídica | Campo obligatorio de función + revisión | Bloqueo de cierre sin revisión |
+| RG9 | No se concluye por similitud textual | Los motores solo usan `F`; similitud es observación | Revisión de código y tests |
+| RG10 | La ARCI no es norma | `naturaleza: codificacion_administrativa`; sin rango | Validación de esquema + informe |
+| RG11 | Se distinguen dos fechas | `fecha_corte` y `fecha_hechos` como parámetros | Test de auditoría histórica |
+| RG12 | Rango y competencia son distintos | Ficha R con ambos campos | Validación cruzada del registro |
+| RG13 | La jerarquía no oculta incompatibilidades | Taxonomía `C1`–`C5`; `C5` conserva evidencia | Test de conflicto con prevalencia |
+| RG14 | No se declara absurdidad jurídica | Solo `S1`–`S5`; proporcionalidad fuera del motor | Revisión de lenguaje y clasificación |
+| RG15 | Las relaciones jurídicas son explícitas | Grafo tipado y validado | Test de integridad del grafo |
 
 ## 2. Cadena de trazabilidad
 
