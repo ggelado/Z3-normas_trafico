@@ -67,26 +67,44 @@ sujeto:
 - rol: conductor
   descripcion: usuario de vía sometido a la legislación de tráfico
 supuesto:
-  descripcion: 'ArtÃ­culo 1.2.b: bandera verde indica que la calzada queda de nuevo
-    abierta al trÃ¡fico.'
+  descripcion: El apartado 1 del artículo 158 otorga a Ayuntamientos (o titulares
+    de vías competentes) permiso para establecer caminos o zonas escolares seguros
+    en entornos escolares, con medidas de reducción de velocidad, calmado del tráfico
+    o restricciones a vehículos a motor y ciclomotores. El apartado 2 extiende esta
+    potestad a proximidades de centros escolares, hospitalarios, de personas mayores
+    o con discapacidad, con medidas específicas de limitación de velocidad, estacionamiento
+    y calmado del tráfico. La formalización captura el permiso principal del apartado
+    1.
   formula:
-    pred: vehiculo_por_vehiculo_con_bandera_verde
+    pred: es_ayuntamiento_o_titular_via_competente
     args:
-    - vehiculo
+    - sujeto
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: calzada_abierta_al_trafico
+    pred: es_entorno_escolar
     args:
-    - via
-consecuencia:
-  descripcion: 'ArtÃ­culo 1.2.b: bandera verde indica que la calzada queda de nuevo
-    abierta al trÃ¡fico.'
-  accion: circular_calzada_abierta_bandera_verde
+    - zona
+- descripcion: Condición 2
   formula:
-    pred: puede_circular_por_calzada
+    pred: es_proximidad_centro_vulnerable
     args:
-    - vehiculo
+    - zona
+consecuencia:
+  descripcion: El apartado 1 del artículo 158 otorga a Ayuntamientos (o titulares
+    de vías competentes) permiso para establecer caminos o zonas escolares seguros
+    en entornos escolares, con medidas de reducción de velocidad, calmado del tráfico
+    o restricciones a vehículos a motor y ciclomotores. El apartado 2 extiende esta
+    potestad a proximidades de centros escolares, hospitalarios, de personas mayores
+    o con discapacidad, con medidas específicas de limitación de velocidad, estacionamiento
+    y calmado del tráfico. La formalización captura el permiso principal del apartado
+    1.
+  accion: establecer_camino_zona_escolar_seguro
+  formula:
+    pred: puede_establecer
+    args:
+    - sujeto
+    - camino_zona_escolar_seguro
 modalidad: permiso
 excepciones: []
 relaciones: []

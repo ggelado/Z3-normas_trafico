@@ -20,25 +20,30 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: los conductores del apartado anterior deberán respetar
-    las normas de circulación, sobre todo en las intersecciones, y los demás usuarios
-    darán cumplimiento al artículo 69.'
+  descripcion: 'ap2: ''Los conductores a que se refiere el apartado anterior deberán
+    respetar las normas de circulación, sobre todo en las intersecciones, y los demás
+    usuarios de la vía darán cumplimiento a lo dispuesto en el artículo 69.'' Sujeto:
+    conductores del ap1 y demás usuarios.'
   formula:
-    pred: conductor_vehiculo_no_prioritario_forzado_a_servicio_urgente
+    pred: conductor_referido_en_apartado_anterior
     args:
     - conductor
-    - vehiculo
-condiciones: []
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: respetar_las_normas_de_circulacion_sobre_todo_en_las_intersecciones
+    args:
+    - conductor
 consecuencia:
-  descripcion: 'Apartado 2: los conductores del apartado anterior deberán respetar
-    las normas de circulación, sobre todo en las intersecciones, y los demás usuarios
-    darán cumplimiento al artículo 69.'
-  accion: respetar_normas_circulacion
+  descripcion: 'ap2: ''Los conductores a que se refiere el apartado anterior deberán
+    respetar las normas de circulación, sobre todo en las intersecciones, y los demás
+    usuarios de la vía darán cumplimiento a lo dispuesto en el artículo 69.'' Sujeto:
+    conductores del ap1 y demás usuarios.'
+  accion: cumplir_obligacion_respetar_normas_y_aplicar_articulo_69
   formula:
-    pred: respetar_normas_de_circulacion_sobre_todo_en_intersecciones
+    pred: dar_cumplimiento_a_lo_dispuesto_en_el_articulo_69
     args:
-    - conductor
-    - vehiculo
+    - demas_usuarios_de_la_via
 modalidad: obligacion
 excepciones: []
 relaciones: []

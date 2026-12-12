@@ -28,57 +28,95 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: vehículos especiales solo pueden usar vías para desplazarse,
-    no para tareas de destino (excepción: trabajos de construcción/reparación/conservación
-    en zona de trabajos, remolcar vehículos accidentados/averíados/mal estacionados,
-    o transporte especial con autorización). Tampoco pueden circular transportando
-    carga salvo transporte especial con autorización.'
-  formula:
-    pred: vehiculo_especial_circula_por_via_objeto_legislacion_trafico
-    args:
-    - vehiculo
-    - via
-condiciones:
-- descripcion: Condición 1
+  descripcion: 'ap1 frase 1: ''Las normas de circulación serán las establecidas en
+    el anexo III de este reglamento, además de las generales que les sean de aplicación.''
+    ap1 frase 2: ''Los vehículos especiales sólo pueden utilizar las vías objeto de
+    la legislación de tráfico para desplazarse, no pudiendo realizar las tareas para
+    las que estén destinados en función de sus características técnicas, con excepción
+    de los que realicen trabajo de construcción, reparación o conservación de las
+    vías exclusivamente en las zonas donde se lleven a cabo dichos trabajos y de los
+    específicamente destinados a remolcar vehículos accidentados, averiados o mal
+    estacionados.'' Excepciones: trabajos construcción/reparación/conservación en
+    zona de trabajos; remolque de accidentados/averiados/mal estacionados. ap1 frase
+    3: ''Tampoco podrán circular los vehículos especiales transportando carga alguna,
+    salvo los específicamente destinados a prestar servicios de transporte especial,
+    para lo cual deberán proveerse de la oportuna autorización.'' Excepción: transporte
+    especial con autorización. ap1 frase 4: conductores no obligados a observar normas
+    de circulación siempre que realicen trabajos en la zona, tomen precauciones y
+    circulación regulada.'
   formula:
     pred: es_vehiculo_especial
     args:
     - vehiculo
-consecuencia:
-  descripcion: 'Apartado 1: vehículos especiales solo pueden usar vías para desplazarse,
-    no para tareas de destino (excepción: trabajos de construcción/reparación/conservación
-    en zona de trabajos, remolcar vehículos accidentados/averíados/mal estacionados,
-    o transporte especial con autorización). Tampoco pueden circular transportando
-    carga salvo transporte especial con autorización.'
-  accion: usar_vehiculo_especial_solo_para_desplazarse
+condiciones:
+- descripcion: Condición 1
   formula:
-    pred: solo_puede_utilizar_via_para_desplazarse_no_para_tareas_de_destino
+    pred: utilizar_vias_objeto_de_legislacion_de_trafico_solo_para_desplazarse
     args:
     - vehiculo
-    - via
+- descripcion: Condición 2
+  formula:
+    pred: no_realizar_tareas_para_las_que_estan_destinados_en_funcion_de_sus_caracteristicas_tecnicas
+    args:
+    - vehiculo
+- descripcion: Condición 3
+  formula:
+    pred: no_circular_transportando_carga_alguna
+    args:
+    - vehiculo
+consecuencia:
+  descripcion: 'ap1 frase 1: ''Las normas de circulación serán las establecidas en
+    el anexo III de este reglamento, además de las generales que les sean de aplicación.''
+    ap1 frase 2: ''Los vehículos especiales sólo pueden utilizar las vías objeto de
+    la legislación de tráfico para desplazarse, no pudiendo realizar las tareas para
+    las que estén destinados en función de sus características técnicas, con excepción
+    de los que realicen trabajo de construcción, reparación o conservación de las
+    vías exclusivamente en las zonas donde se lleven a cabo dichos trabajos y de los
+    específicamente destinados a remolcar vehículos accidentados, averiados o mal
+    estacionados.'' Excepciones: trabajos construcción/reparación/conservación en
+    zona de trabajos; remolque de accidentados/averiados/mal estacionados. ap1 frase
+    3: ''Tampoco podrán circular los vehículos especiales transportando carga alguna,
+    salvo los específicamente destinados a prestar servicios de transporte especial,
+    para lo cual deberán proveerse de la oportuna autorización.'' Excepción: transporte
+    especial con autorización. ap1 frase 4: conductores no obligados a observar normas
+    de circulación siempre que realicen trabajos en la zona, tomen precauciones y
+    circulación regulada.'
+  accion: cumplir_obligacion_limitaciones_vehiculos_especiales
+  formula:
+    pred: no_estar_obligado_a_la_observancia_de_las_normas_de_circulacion
+    args:
+    - conductor
+    - vehiculo
 modalidad: obligacion
 excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    pred: realiza_trabajo_construccion_reparacion_conservacion_vias_en_zona_de_trabajos
+    pred: vehiculos_que_realicen_trabajo_de_construccion_reparacion_o_conservacion_de_las_vias_exclusivamente_en_las_zonas_donde_se_lleven_a
+      cabo_dichos_trabajos
     args:
     - vehiculo
-    - via
   fuente: texto_original
 - id: EXC-002
   descripcion: Excepción 2
   formula:
-    pred: esta_especificamente_destinado_a_remolcar_vehiculos_accidentados_averiados_mal_estacionados
+    pred: vehiculos_especificamente_destinados_a_remolcar_vehiculos_accidentados_averiados_o_mal_estacionados
     args:
     - vehiculo
   fuente: texto_original
 - id: EXC-003
   descripcion: Excepción 3
   formula:
-    pred: específicamente_destinado_a_prestar_servicios_transporte_especial_con_autorizacion
+    pred: vehiculos_especificamente_destinados_a_prestar_servicios_de_transporte_especial_que_se_provean_de_oportuna_autorizacion
     args:
     - vehiculo
+  fuente: texto_original
+- id: EXC-004
+  descripcion: Excepción 4
+  formula:
+    pred: conductores_de_vehiculos_especiales_y_excepcionalmente_de_los_que_no_lo_sean_empleados_para_trabajos_de_construccion_reparacion_o_conservacion_de_vías_no_estan_obligados_a_observar_normas_de_circulacion_siempre_que_se_encuentren_realizando_dichos_trabajos_en_la_zona_donde_se_lleven_a_cabo_tomen_precauciones_necesarias_y_la_circulacion_sea_convenientemente_regulada
+    args:
+    - conductor
   fuente: texto_original
 relaciones: []
 habilitacion: null

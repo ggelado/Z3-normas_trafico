@@ -28,59 +28,71 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: conductores de vehículos de obras/servicios usarán señal
-    luminosa V-2 (anexo XI RGV): a) al interrumpir/obstaculizar circulación (solo
-    vehículos de remolque); b) en operaciones de limpieza/conservación/señalización/reparación
-    si supone peligro (también desde entrada en autopista/autovía hasta lugar de trabajos).'
+  descripcion: 'ap2: ''Durante los trabajos, los conductores de vehículos destinados
+    a obras o servicios utilizarán la señal luminosa V-2 a que se refiere el anexo
+    XI del Reglamento General de Vehículos.'' a) ''Cuando interrumpan u obstaculicen
+    la circulación, únicamente para indicar su situación a los demás usuarios, si
+    se trata de vehículos específicamente destinados a remolcar a los accidentados,
+    averiados o mal estacionados.'' b) ''Cuando trabajen en operaciones de limpieza,
+    conservación, señalización o, en general, de reparación de las vías, únicamente
+    para indicar su situación a los demás usuarios, si ésta puede suponer un peligro
+    para éstos; los vehículos especiales destinados a estos fines, si se trata de
+    una autopista o autovía, también, desde su entrada en ella hasta llegar al lugar
+    donde se realicen los citados trabajos.'''
   formula:
-    pred: conductor_de_vehiculo_destinado_a_obras_o_servicios
+    pred: conductor_de_vehiculo_destinado_a_obras_o_servicios_durante_los_trabajos
     args:
     - conductor
     - vehiculo
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: interrumpen_u_obstaculizan_circulacion
+    pred: utilizar_senal_luminosa_V2_de_anexo_XI_del_Reglamento_General_de_Vehiculos
     args:
+    - conductor
     - vehiculo
-    - via
-- descripcion: Condición 2
-  formula:
-    pred: trabajan_en_operaciones_limpieza_conservacion_senalizacion_reparacion_vias
-    args:
-    - vehiculo
-    - via
-- descripcion: Condición 3
-  formula:
-    pred: es_autopista_o_autovia
-    args:
-    - via
 consecuencia:
-  descripcion: 'Apartado 2: conductores de vehículos de obras/servicios usarán señal
-    luminosa V-2 (anexo XI RGV): a) al interrumpir/obstaculizar circulación (solo
-    vehículos de remolque); b) en operaciones de limpieza/conservación/señalización/reparación
-    si supone peligro (también desde entrada en autopista/autovía hasta lugar de trabajos).'
-  accion: utilizar_senal_luminosa_V-2
+  descripcion: 'ap2: ''Durante los trabajos, los conductores de vehículos destinados
+    a obras o servicios utilizarán la señal luminosa V-2 a que se refiere el anexo
+    XI del Reglamento General de Vehículos.'' a) ''Cuando interrumpan u obstaculicen
+    la circulación, únicamente para indicar su situación a los demás usuarios, si
+    se trata de vehículos específicamente destinados a remolcar a los accidentados,
+    averiados o mal estacionados.'' b) ''Cuando trabajen en operaciones de limpieza,
+    conservación, señalización o, en general, de reparación de las vías, únicamente
+    para indicar su situación a los demás usuarios, si ésta puede suponer un peligro
+    para éstos; los vehículos especiales destinados a estos fines, si se trata de
+    una autopista o autovía, también, desde su entrada en ella hasta llegar al lugar
+    donde se realicen los citados trabajos.'''
+  accion: cumplir_obligacion_utilizar_senal_luminosa_V2
   formula:
-    pred: utiliza_senal_luminosa_V-2
+    pred: utilizar_senal_luminosa_V2
     args:
+    - conductor
     - vehiculo
 modalidad: obligacion
 excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    pred: es_vehiculo_especificamente_destinado_a_remolcar_accidentados_averiados_mal_estacionados
+    pred: a_cuando_interrumpan_u_obstaculicen_la_circulacion_unicamente_para_indicar_su_situacion_a_los_demás_usuarios_si_se_trata_de_vehiculos_especificamente_destinados_a_remolcar_a_los_accidentados_averiados_o_mal_estacionados
     args:
+    - conductor
     - vehiculo
   fuente: texto_original
 - id: EXC-002
   descripcion: Excepción 2
   formula:
-    pred: puede_suponer_peligro_para_usuarios
+    pred: b_cuando_trabajen_en_operaciones_de_limpieza_conservacion_senalizacion_o_en_general_de_reparacion_de_las_vías_unicamente_para_indicar_su_situacion_a_los_demás_usuarios_si_esta_puede_suponer_un_peligro_para_estos
+    args:
+    - conductor
+    - vehiculo
+  fuente: texto_original
+- id: EXC-003
+  descripcion: Excepción 3
+  formula:
+    pred: vehiculos_especiales_destinados_a_estos_fines_si_se_trata_de_una_autopista_o_autovia_tambien_desde_su_entrada_en_ella_hasta_llegar_al_lugar_donde_se_realicen_los_citados_trabajos
     args:
     - vehiculo
-    - via
   fuente: texto_original
 relaciones: []
 habilitacion: null

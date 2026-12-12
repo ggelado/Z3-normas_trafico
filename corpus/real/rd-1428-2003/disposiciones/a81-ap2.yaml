@@ -19,23 +19,25 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: el conductor que pretenda dar marcha hacia atrás deberá
-    advertir su propósito conforme al artículo 109.'
+  descripcion: 'Apartado 2 del artículo 81 del RD 1428/2003: conductor que pretenda
+    dar marcha atrás deberá advertir su propósito en la forma prevista en el artículo
+    109'
   formula:
-    pred: pretende_dar_marcha_hacia_atras
+    pred: conductor_pretende_dar_marcha_atras
     args:
     - conductor
     - vehiculo
 condiciones: []
 consecuencia:
-  descripcion: 'Apartado 2: el conductor que pretenda dar marcha hacia atrás deberá
-    advertir su propósito conforme al artículo 109.'
-  accion: advertir_marcha_hacia_atras
+  descripcion: 'Apartado 2 del artículo 81 del RD 1428/2003: conductor que pretenda
+    dar marcha atrás deberá advertir su propósito en la forma prevista en el artículo
+    109'
+  accion: obligar a advertir propósito de marcha atrás conforme al artículo 109
   formula:
-    pred: advertir_proposito_conforme_articulo_109
+    pred: advertir_purpose_articulo_109
     args:
     - conductor
-    - vehiculo
+    - señales_articulo_109
 modalidad: obligacion
 excepciones: []
 relaciones: []

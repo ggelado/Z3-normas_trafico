@@ -20,27 +20,25 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: toda maniobra de desplazamiento lateral que implique cambio
-    de carril debe respetar la prioridad del que circula por el carril que se pretende
-    ocupar.'
+  descripcion: 'Apartado 2 del artículo 74 del RD 1428/2003: desplazamiento lateral
+    con cambio de carril, respetar prioridad del que circula por el carril que se
+    pretende ocupar'
   formula:
-    pred: maniobra_desplazamiento_lateral_cambio_de_carril
+    pred: maniobra_desplazamiento_lateral_cambio_carril
     args:
-    - conductor
     - vehiculo
-    - via
 condiciones: []
 consecuencia:
-  descripcion: 'Apartado 2: toda maniobra de desplazamiento lateral que implique cambio
-    de carril debe respetar la prioridad del que circula por el carril que se pretende
-    ocupar.'
-  accion: cambiar_de_carril_respetando_prioridad
+  descripcion: 'Apartado 2 del artículo 74 del RD 1428/2003: desplazamiento lateral
+    con cambio de carril, respetar prioridad del que circula por el carril que se
+    pretende ocupar'
+  accion: obligar a respetar la prioridad del vehículo que circula por el carril que
+    se pretende ocupar en cambios de carril
   formula:
-    pred: respetar_prioridad_del_que_circula_por_carril_que_se_pretende_ocupar
+    pred: respetar_prioridad_vehiculo_carril_ocupar
     args:
-    - conductor
     - vehiculo
-    - otro_vehiculo
+    - vehiculo_que_circula_por_carril
 modalidad: obligacion
 excepciones: []
 relaciones: []

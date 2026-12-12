@@ -23,31 +23,44 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: vehículos de servicios de urgencia (públicos o privados)
-    en servicio urgente tendrán prioridad de paso sobre demás vehículos y usuarios,
-    podrán circular por encima de los límites de velocidad y estarán exentos de cumplir
-    otras normas o señales.'
+  descripcion: 'ap1 frase 1: ''Tendrán prioridad de paso sobre los demás vehículos
+    y otros usuarios de la vía los vehículos de servicios de urgencia, públicos o
+    privados, cuando se hallen en servicio de tal carácter.'' ap1 frase 2: ''Podrán
+    circular por encima de los límites de velocidad y estarán exentos de cumplir otras
+    normas o señales en los casos y con las condiciones que se determinan en esta
+    sección (artículo 25 del texto articulado).'''
   formula:
-    pred: vehiculo_de_servicios_urgencia_en_servicio
+    pred: es_vehiculo_servicios_urgencia_publico_o_privado
     args:
     - vehiculo
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: se_halla_en_servicio_de_urgencia
+    pred: se_halla_en_servicio_de_tal_caracter
     args:
     - vehiculo
 consecuencia:
-  descripcion: 'Apartado 1: vehículos de servicios de urgencia (públicos o privados)
-    en servicio urgente tendrán prioridad de paso sobre demás vehículos y usuarios,
-    podrán circular por encima de los límites de velocidad y estarán exentos de cumplir
-    otras normas o señales.'
-  accion: ejercer_prioridad_de_paso_vehiculo_prioritario
+  descripcion: 'ap1 frase 1: ''Tendrán prioridad de paso sobre los demás vehículos
+    y otros usuarios de la vía los vehículos de servicios de urgencia, públicos o
+    privados, cuando se hallen en servicio de tal carácter.'' ap1 frase 2: ''Podrán
+    circular por encima de los límites de velocidad y estarán exentos de cumplir otras
+    normas o señales en los casos y con las condiciones que se determinan en esta
+    sección (artículo 25 del texto articulado).'''
+  accion: ejercer_permiso_prioridad_paso_y_exenciones_de_velocidad_y_normas
   formula:
-    pred: tiene_prioridad_de_paso_sobre_demasiados_usuarios
+    pred: and
     args:
-    - vehiculo
-    - via
+    - pred: tiene_prioridad_paso_sobre
+      args:
+      - vehiculo
+      - demas_vehiculos_y_otros_usuarios_de_la_via
+    - pred: puede_circular_por_encima_de_limites_de_velocidad
+      args:
+      - vehiculo
+    - pred: esta_exento_de_cumplir_otras_normas_o_senales
+      args:
+      - vehiculo
+      - casos_y_condiciones_de_esta_seccion
 modalidad: permiso
 excepciones: []
 relaciones: []

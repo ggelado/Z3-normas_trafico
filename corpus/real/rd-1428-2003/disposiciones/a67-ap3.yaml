@@ -20,28 +20,37 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: la instalación de aparatos emisores de luces y señales
-    acústicas especiales en vehículos prioritarios requiere autorización de la Jefatura
-    Provincial de Tráfico.'
+  descripcion: 'ap3: ''La instalación de aparatos emisores de luces y señales acústicas
+    especiales en vehículos prioritarios requerirá autorización de la Jefatura Provincial
+    de Tráfico correspondiente, de conformidad con lo dispuesto en las normas reguladoras
+    de los vehículos.'' Sujeto: instalación de aparatos especiales en vehículos prioritarios.
+    Consecuencia: requerir autorización de la Jefatura Provincial de Tráfico.'
   formula:
-    pred: instalacion_de_aparatos_emisores_luces_senales_acusticas_especiales
+    pred: se_instalan_aparatos_emisores_de_luces_y_senales_acusticas_especiales
     args:
-    - vehiculo
+    - vehiculo_prioritario
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: vehiculo_prioritario
+    pred: se_requiere_autorizacion_de_la_jefatura_provincial_de_trafico_correspondiente
     args:
-    - vehiculo
-consecuencia:
-  descripcion: 'Apartado 3: la instalación de aparatos emisores de luces y señales
-    acústicas especiales en vehículos prioritarios requiere autorización de la Jefatura
-    Provincial de Tráfico.'
-  accion: obtener_autorizacion_instalacion_aparatos_especiales
+    - vehiculo_prioritario
+- descripcion: Condición 2
   formula:
-    pred: requiere_autorizacion_jefatura_provincial_trafico
+    pred: conformidad_con_normas_reguladoras_de_los_vehiculos
+    args: []
+consecuencia:
+  descripcion: 'ap3: ''La instalación de aparatos emisores de luces y señales acústicas
+    especiales en vehículos prioritarios requerirá autorización de la Jefatura Provincial
+    de Tráfico correspondiente, de conformidad con lo dispuesto en las normas reguladoras
+    de los vehículos.'' Sujeto: instalación de aparatos especiales en vehículos prioritarios.
+    Consecuencia: requerir autorización de la Jefatura Provincial de Tráfico.'
+  accion: cumplir_obligacion_obtener_autorizacion
+  formula:
+    pred: obtener_autorizacion_instalacion_aparatos_especiales
     args:
-    - vehiculo
+    - vehiculo_prioritario
+    - jefatura_provincial_de_trafico
 modalidad: obligacion
 excepciones: []
 relaciones: []

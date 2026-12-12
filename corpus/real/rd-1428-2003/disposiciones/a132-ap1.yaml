@@ -1,0 +1,108 @@
+id: ES-RD-1428-2003:art-a132-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 132. Obediencia de las señales. 1. Todos los usuarios de
+  las vías objeto de la ley están obligados a obedecer las señales de la circulación
+  que establezcan una obligación o una prohibición y a adaptar su comportamiento al
+  mensaje del resto de las señales reglamentarias que se encuentran en las vías por
+  las que circulan. A estos efectos, cuando la señal imponga una obligación de detención,
+  no podrá reanudar su marcha el conductor del vehículo así detenido hasta haber cumplido
+  la prescripción que la señal establece. En los peajes dinámicos o telepeajes, los
+  vehículos que los utilicen deberán estar provistos del medio técnico que posibilite
+  su uso en condiciones operativas.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: ''Todos los usuarios... están obligados a obedecer las
+    señales de la circulación que establezcan una obligación o una prohibición'' (condición
+    senal_establece_obligacion_o_prohibicion) y ''adaptar su comportamiento al mensaje
+    del resto de las señales reglamentarias que se encuentran en las vías por las
+    que circulan'' (condición senal_es_reglamentaria_en_via). ''cuando la señal imponga
+    una obligación de detención, no podrá reanudar su marcha el conductor del vehículo
+    así detenido hasta haber cumplido la prescripción que la señal establece'' (condiciones
+    senal_impone_obligacion_detencion, vehiculo_est_detenido; consecuencia no reanudar
+    marcha = obedecer_senal hasta cumplir_prescripcion). ''En los peajes dinámicos
+    o telepeajes, los vehículos que los utilicen deberán estar provistos del medio
+    técnico que posibilite su uso en condiciones operativas'' (condición vehiculo_utiliza_peaje_dinamico_o_telepeaje).'
+  formula:
+    pred: circula
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: senal_establece_obligacion_o_prohibicion
+    args:
+    - senal
+- descripcion: Condición 2
+  formula:
+    pred: senal_es_reglamentaria_en_via
+    args:
+    - senal
+    - via
+- descripcion: Condición 3
+  formula:
+    pred: senal_impone_obligacion_detencion
+    args:
+    - senal
+- descripcion: Condición 4
+  formula:
+    pred: vehiculo_est_detenido
+    args:
+    - vehiculo
+- descripcion: Condición 5
+  formula:
+    pred: vehiculo_utiliza_peaje_dinamico_o_telepeaje
+    args:
+    - vehiculo
+consecuencia:
+  descripcion: 'Apartado 1: ''Todos los usuarios... están obligados a obedecer las
+    señales de la circulación que establezcan una obligación o una prohibición'' (condición
+    senal_establece_obligacion_o_prohibicion) y ''adaptar su comportamiento al mensaje
+    del resto de las señales reglamentarias que se encuentran en las vías por las
+    que circulan'' (condición senal_es_reglamentaria_en_via). ''cuando la señal imponga
+    una obligación de detención, no podrá reanudar su marcha el conductor del vehículo
+    así detenido hasta haber cumplido la prescripción que la señal establece'' (condiciones
+    senal_impone_obligacion_detencion, vehiculo_est_detenido; consecuencia no reanudar
+    marcha = obedecer_senal hasta cumplir_prescripcion). ''En los peajes dinámicos
+    o telepeajes, los vehículos que los utilicen deberán estar provistos del medio
+    técnico que posibilite su uso en condiciones operativas'' (condición vehiculo_utiliza_peaje_dinamico_o_telepeaje).'
+  accion: cumplir_obligacion
+  formula:
+    pred: conductor_obedece_senal
+    args:
+    - conductor
+    - senal
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a132-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 132
+  hash_texto: sha256:pendiente

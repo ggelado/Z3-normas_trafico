@@ -21,35 +21,39 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: en vías interurbanas, ciclos y ciclomotores de dos ruedas
-    sin carril especialmente acondicionado para giro a la izquierda, se situarán a
-    la derecha fuera de calzada (si es posible) e iniciarán el giro desde ese lugar.'
-  formula:
-    pred: ciclo_o_ciclomotor_dos_ruedas_pretende_girar_a_izquierda
-    args:
-    - vehiculo
-    - via
-condiciones:
-- descripcion: Condición 1
+  descripcion: 'Apartado 2 del artículo 76 del RD 1428/2003: en vías interurbanas,
+    ciclos y ciclomotores de dos ruedas sin carril para giro a izquierda, situarse
+    a la derecha fuera de la calzada si es posible e iniciar desde ese lugar'
   formula:
     pred: via_interurbana
     args:
     - via
-- descripcion: Condición 2
+condiciones:
+- descripcion: Condición 1
   formula:
-    pred: no_existe_carril_especialmente_acondicionado_para_giro_izquierda
-    args:
-    - via
-consecuencia:
-  descripcion: 'Apartado 2: en vías interurbanas, ciclos y ciclomotores de dos ruedas
-    sin carril especialmente acondicionado para giro a la izquierda, se situarán a
-    la derecha fuera de calzada (si es posible) e iniciarán el giro desde ese lugar.'
-  accion: girar_izquierda_ciclo_ciclomotor_interurbano
-  formula:
-    pred: situarse_a_la_derecha_fuera_de_calzada_si_es_posible_e_iniciar_giro_desde_aquello
+    pred: vehiculo_ciclo_o_ciclomotor_dos_ruedas
     args:
     - vehiculo
+    justificacion: los ciclos y ciclomotores de dos ruedas (apartado 2)
+- descripcion: Condición 2
+  formula:
+    pred: no_existe_carril_acondicionado_giro_izquierda
+    args:
     - via
+    justificacion: si no existe un carril especialmente acondicionado para el giro
+      a la izquierda (apartado 2)
+consecuencia:
+  descripcion: 'Apartado 2 del artículo 76 del RD 1428/2003: en vías interurbanas,
+    ciclos y ciclomotores de dos ruedas sin carril para giro a izquierda, situarse
+    a la derecha fuera de la calzada si es posible e iniciar desde ese lugar'
+  accion: obligar a ciclos y ciclomotores de dos ruedas en vías interurbanas sin carril
+    para giro a izquierda a situarse a la derecha fuera de la calzada si es posible
+    e iniciar el giro desde ese lugar
+  formula:
+    pred: situarse_derecha_fuera_calzada_iniciar_giro
+    args:
+    - vehiculo
+    - calzada
 modalidad: obligacion
 excepciones: []
 relaciones: []

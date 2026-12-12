@@ -21,34 +21,57 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: deberá efectuar la maniobra con máxima precaución y detener
-    el vehículo con toda rapidez si oye avisos indicadores o se percibe de proximidad
-    de otro vehículo/persona/animal, o tan pronto lo exija la seguridad, desistiendo
-    de la maniobra si fuera preciso.'
+  descripcion: 'Apartado 3 del artículo 81 del RD 1428/2003: efectuar maniobra con
+    máxima precaución, detener vehículo con rapidez ante avisos o proximidad de vehículo/persona/animal
+    o si exige seguridad, desistir si es preciso'
   formula:
-    pred: efectuar_maniobra_marcha_hacia_atras
+    pred: conductor_efectua_maniobra_marcha_atras
     args:
     - conductor
     - vehiculo
-    - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: oye_avisos_indicadores_o_se_apercibe_de_proximidad_de_otro_vehiculo_persona_o_animal
+    pred: efectuar_maniobra_maxima_precaucion
     args:
     - conductor
     - vehiculo
-consecuencia:
-  descripcion: 'Apartado 3: deberá efectuar la maniobra con máxima precaución y detener
-    el vehículo con toda rapidez si oye avisos indicadores o se percibe de proximidad
-    de otro vehículo/persona/animal, o tan pronto lo exija la seguridad, desistiendo
-    de la maniobra si fuera preciso.'
-  accion: efectuar_marcha_atras_con_precaucion
+    justificacion: deberá efectuar la maniobra con la máxima precaución (apartado
+      3)
+- descripcion: Condición 2
   formula:
-    pred: efectuar_con_maxima_precaucion_y_detener_vehiculo_con_rapidez_si_es_necesario_desistiendo_de_la_maniobra
+    pred: detener_vehiculo_con_rapidez_si_avisos_o_proximidad
     args:
     - conductor
     - vehiculo
+    justificacion: detendrá el vehículo con toda rapidez si oyera avisos indicadores
+      o se apercibiera de la proximidad de otro vehículo o de una persona o animal
+      (apartado 3)
+- descripcion: Condición 3
+  formula:
+    pred: detener_vehiculo_si_exige_seguridad
+    args:
+    - conductor
+    - vehiculo
+    justificacion: o tan pronto lo exija la seguridad (apartado 3)
+- descripcion: Condición 4
+  formula:
+    pred: desistir_maniobra_si_fuera_preciso
+    args:
+    - conductor
+    - vehiculo
+    justificacion: desistiendo de la maniobra si fuera preciso (apartado 3)
+consecuencia:
+  descripcion: 'Apartado 3 del artículo 81 del RD 1428/2003: efectuar maniobra con
+    máxima precaución, detener vehículo con rapidez ante avisos o proximidad de vehículo/persona/animal
+    o si exige seguridad, desistir si es preciso'
+  accion: obligar a efectuar maniobra con máxima precaución, detener con rapidez ante
+    avisos/proximidad/seguridad y desistir si es preciso
+  formula:
+    pred: maniobra_marcha_atras_maxima_precaucion
+    args:
+    - vehiculo
+    - via
 modalidad: obligacion
 excepciones: []
 relaciones: []

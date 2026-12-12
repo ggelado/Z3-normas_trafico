@@ -27,42 +27,68 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: conductor de vehículo parado/estacionado o procedente
-    de vías de acceso/zonas de servicio/propiedad colindante que pretenda incorporarse
-    debe cerciorarse previamente de que puede hacerlo sin peligro (cediendo el paso
-    y considerando posición/trayectoria/velocidad de otros), advertir con señales
-    obligatorias, y si hay carril de aceleración, incorporarse con velocidad adecuada
-    a la vía.'
+  descripcion: 'Apartado 1 del artículo 72 del RD 1428/2003: vehículo parado/estacionado
+    o procedente de vías de acceso/zonas de servicio/propiedad colindante que pretende
+    incorporarse debe cerciorarse de no peligro, ceder paso, considerar posición/trayectoria/velocidad
+    de otros vehículos y advertir con señales obligatorias.'
   formula:
-    pred: vehiculo_parado_o_estacionado_o_procedente_de_via_acceso_pretende_incorporarse_a_circulacion
+    pred: vehiculo_parado_o_estacionado
     args:
     - vehiculo
     - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: viene_de_vias_acceso_zonas_servicio_o_propiedad_colindante
-    args:
-    - vehiculo
-    - via
-- descripcion: Condición 2
-  formula:
-    pred: via_dotada_de_carril_de_aceleracion
-    args:
-    - via
-consecuencia:
-  descripcion: 'Apartado 1: conductor de vehículo parado/estacionado o procedente
-    de vías de acceso/zonas de servicio/propiedad colindante que pretenda incorporarse
-    debe cerciorarse previamente de que puede hacerlo sin peligro (cediendo el paso
-    y considerando posición/trayectoria/velocidad de otros), advertir con señales
-    obligatorias, y si hay carril de aceleración, incorporarse con velocidad adecuada
-    a la vía.'
-  accion: incorporarse_a_circulacion_con_seguridad
-  formula:
-    pred: cerciorarse_previamente_sin_peligro_ceder_paso_y_advertir_con_senales_obligatorias
+    pred: conductor_pretende_incorporarse
     args:
     - conductor
     - vehiculo
+    - circulacion
+    justificacion: que pretenda incorporarse a la circulación (apartado 1)
+- descripcion: Condición 2
+  formula:
+    pred: cerciorarse_sin_peligro
+    args:
+    - conductor
+    - demas_usuarios
+    justificacion: deberá cerciorarse previamente ... de que puede hacerlo sin peligro
+      para los demás usuarios (apartado 1)
+- descripcion: Condición 3
+  formula:
+    pred: ceder_paso_a_vehiculos
+    args:
+    - conductor
+    - otros_vehiculos
+    justificacion: cediendo el paso a otros vehículos (apartado 1)
+- descripcion: Condición 4
+  formula:
+    pred: tener_en_cuenta_posicion_trayectoria_velocidad
+    args:
+    - conductor
+    - otros_vehiculos
+    justificacion: teniendo en cuenta la posición, trayectoria y velocidad de éstos
+      (apartado 1)
+- descripcion: Condición 5
+  formula:
+    pred: advertir_maniobra_senal_obligatoria
+    args:
+    - conductor
+    - señales_obligatorias
+    justificacion: y lo advertirá con las señales obligatorias para estos casos (apartado
+      1)
+consecuencia:
+  descripcion: 'Apartado 1 del artículo 72 del RD 1428/2003: vehículo parado/estacionado
+    o procedente de vías de acceso/zonas de servicio/propiedad colindante que pretende
+    incorporarse debe cerciorarse de no peligro, ceder paso, considerar posición/trayectoria/velocidad
+    de otros vehículos y advertir con señales obligatorias.'
+  accion: obligar a cerciorarse, ceder el paso, tener en cuenta posición/trayectoria/velocidad
+    y advertir con señales obligatorias
+  formula:
+    pred: obligacion_incorporacion_segura
+    args:
+    - conductor
+    - vehiculo
+    - via
 modalidad: obligacion
 excepciones: []
 relaciones: []

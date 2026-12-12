@@ -24,34 +24,66 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 4: en vías con carril de aceleración, conductor que pretenda
-    usarlo para incorporarse a calzada deberá cerciorarse al principio de que puede
-    hacerlo sin peligro (considerando posición/trayectoria/velocidad de otros, incluso
-    deteniéndose), y luego acelerar hasta alcanzar velocidad adecuada al final del
-    carril.'
+  descripcion: 'Apartado 4 del artículo 72 del RD 1428/2003: vías con carril de aceleración,
+    uso para incorporarse a la calzada, cerciorarse al principio, detenerse si es
+    necesario, acelerar hasta velocidad adecuada al final'
   formula:
-    pred: vehiculo_pretende_utilizar_carril_aceleracion_para_incorporarse_a_calzada
+    pred: via_con_carril_aceleracion
     args:
-    - vehiculo
     - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: via_dotada_de_carril_de_aceleracion
+    pred: vehiculo_pretende_usar_carril_aceleracion
     args:
-    - via
-consecuencia:
-  descripcion: 'Apartado 4: en vías con carril de aceleración, conductor que pretenda
-    usarlo para incorporarse a calzada deberá cerciorarse al principio de que puede
-    hacerlo sin peligro (considerando posición/trayectoria/velocidad de otros, incluso
-    deteniéndose), y luego acelerar hasta alcanzar velocidad adecuada al final del
-    carril.'
-  accion: utilizar_carril_aceleracion_para_incorporarse
+    - vehiculo
+    - carril_aceleracion
+    justificacion: conductor de un vehículo que pretenda utilizarlo para incorporarse
+      a la calzada (apartado 4)
+- descripcion: Condición 2
   formula:
-    pred: cerciorarse_al_principio_del_carril_sin_peligro_e_incluso_detenerse_y_acelerar_hasta_velocidad_adecuada
+    pred: cerciorarse_sin_peligro_usuarios_calzada
+    args:
+    - conductor
+    - demas_usuarios_calzada
+    justificacion: deberá cerciorarse, al principio de dicho carril, de que puede
+      hacerlo sin peligro para los demás usuarios que transiten por dicha calzada
+      (apartado 4)
+- descripcion: Condición 3
+  formula:
+    pred: tener_en_cuenta_posicion_trayectoria_velocidad_usuarios
+    args:
+    - conductor
+    - demas_usuarios_calzada
+    justificacion: teniendo en cuenta la posición, trayectoria y velocidad de éstos
+      (apartado 4)
+- descripcion: Condición 4
+  formula:
+    pred: detenerse_si_necesario_inicio_carril
     args:
     - conductor
     - vehiculo
+    justificacion: e incluso deteniéndose, en caso necesario (apartado 4)
+- descripcion: Condición 5
+  formula:
+    pred: acelerar_hasta_velocidad_adecuada_final_carril
+    args:
+    - vehiculo
+    - carril_aceleracion
+    justificacion: acelerará hasta alcanzar la velocidad adecuada al final del carril
+      de aceleración (apartado 4)
+consecuencia:
+  descripcion: 'Apartado 4 del artículo 72 del RD 1428/2003: vías con carril de aceleración,
+    uso para incorporarse a la calzada, cerciorarse al principio, detenerse si es
+    necesario, acelerar hasta velocidad adecuada al final'
+  accion: obligar a cerciorarse al principio del carril de aceleración, detenerse
+    si es necesario, acelerar hasta velocidad adecuada al final e incorporarse a la
+    circulación de la calzada
+  formula:
+    pred: incorporarse_a_circulacion_calzada
+    args:
+    - vehiculo
+    - calzada
 modalidad: obligacion
 excepciones: []
 relaciones: []

@@ -20,26 +20,40 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: el recorrido hacia atrás como maniobra complementaria
-    de parada, estacionamiento o incorporación no podrá ser superior a 15 metros ni
-    invadir un cruce de vías.'
+  descripcion: 'Apartado 2 del artículo 80 del RD 1428/2003: recorrido hacia atrás
+    como maniobra complementaria de parada, estacionamiento o incorporación, no superior
+    a 15 metros ni invadir cruce de vías'
   formula:
-    pred: recorrido_hacia_atras_maniobra_complementaria_parada_estacionamiento_o_incorporacion
+    pred: recorrido_hacia_atras_maniobra_complementaria_parada_estacionamiento_incorporacion
     args:
     - vehiculo
     - via
-condiciones: []
-consecuencia:
-  descripcion: 'Apartado 2: el recorrido hacia atrás como maniobra complementaria
-    de parada, estacionamiento o incorporación no podrá ser superior a 15 metros ni
-    invadir un cruce de vías.'
-  accion: recorrido_hacia_atras_limitado
+condiciones:
+- descripcion: Condición 1
   formula:
-    pred: recorrido_no_superior_a_15_metros_y_no_invadir_cruce_de_vias
+    pred: recorrido_hacia_atras_superior_15_metros
     args:
     - vehiculo
-    - valor_metros
-modalidad: obligacion
+    justificacion: no podrá ser superior a 15 metros (apartado 2)
+- descripcion: Condición 2
+  formula:
+    pred: recorrido_hacia_atras_invade_cruce_vias
+    args:
+    - vehiculo
+    - via
+    justificacion: ni invadir un cruce de vías (apartado 2)
+consecuencia:
+  descripcion: 'Apartado 2 del artículo 80 del RD 1428/2003: recorrido hacia atrás
+    como maniobra complementaria de parada, estacionamiento o incorporación, no superior
+    a 15 metros ni invadir cruce de vías'
+  accion: prohibir recorrido hacia atrás superior a 15 metros o que invada cruce de
+    vías como maniobra complementaria
+  formula:
+    pred: prohibicion_recorrido_hacia_atras_excesivo_o_cruce
+    args:
+    - vehiculo
+    - via
+modalidad: prohibicion
 excepciones: []
 relaciones: []
 habilitacion: null

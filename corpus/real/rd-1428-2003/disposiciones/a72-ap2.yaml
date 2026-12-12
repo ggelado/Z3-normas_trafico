@@ -22,28 +22,53 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: conductor que salga a vía de uso público por camino exclusivamente
-    privado debe asegurarse previamente de poder hacerlo sin peligro para nadie, hacerlo
-    a velocidad que le permita detenerse en el acto, y ceder el paso a vehículos que
-    circulen por ella (cualquier sentido).'
+  descripcion: 'Apartado 2 del artículo 72 del RD 1428/2003: salida de vía de uso
+    público por camino exclusivamente privado, asegurarse sin peligro para nadie,
+    velocidad para detenerse en el acto, ceder paso a vehículos que circulen por la
+    vía'
   formula:
-    pred: sale_a_via_uso_publico_por_camino_exclusivamente_privado
+    pred: conductor_sale_via_publico_por_camino_privado
+    args:
+    - conductor
+    - via_publica
+    - camino_privado
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: asegurarse_sin_peligro_para_nadie
+    args:
+    - conductor
+    justificacion: debe asegurarse previamente de que puede hacerlo sin peligro para
+      nadie (apartado 2)
+- descripcion: Condición 2
+  formula:
+    pred: velocidad_permite_detenerse_en_el_acto
     args:
     - conductor
     - vehiculo
-    - via
-condiciones: []
+    justificacion: efectuarlo a una velocidad que le permita detenerse en el acto
+      (apartado 2)
+- descripcion: Condición 3
+  formula:
+    pred: ceder_paso_a_vehiculos_que_circulan
+    args:
+    - conductor
+    - vehiculos_que_circulan_por_via
+    justificacion: cediendo el paso a los vehículos que circulen por aquélla, cualquiera
+      que sea el sentido en que lo hagan (apartado 2)
 consecuencia:
-  descripcion: 'Apartado 2: conductor que salga a vía de uso público por camino exclusivamente
-    privado debe asegurarse previamente de poder hacerlo sin peligro para nadie, hacerlo
-    a velocidad que le permita detenerse en el acto, y ceder el paso a vehículos que
-    circulen por ella (cualquier sentido).'
-  accion: salir_de_camino_privado_a_via_publica
+  descripcion: 'Apartado 2 del artículo 72 del RD 1428/2003: salida de vía de uso
+    público por camino exclusivamente privado, asegurarse sin peligro para nadie,
+    velocidad para detenerse en el acto, ceder paso a vehículos que circulen por la
+    vía'
+  accion: obligar a asegurarse de no peligro para nadie, circular a velocidad que
+    permita detenerse en el acto y ceder el paso a vehículos que circulen por la vía
   formula:
-    pred: asegurarse_de_poder_hacerlo_sin_peligro_y_ceder_paso_a_vehiculos_que_circulan
+    pred: obligacion_salida_segura_camino_privado
     args:
     - conductor
     - vehiculo
+    - via_publica
 modalidad: obligacion
 excepciones: []
 relaciones: []

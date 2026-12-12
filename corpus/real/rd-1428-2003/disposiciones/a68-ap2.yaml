@@ -22,35 +22,62 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1 (segundo párrafo): conductores de vehículos prioritarios
-    podrán, con carácter excepcional en autopista/autovía en servicio urgente y sin
-    comprometer seguridad, dar media vuelta o marcha atrás, circular en sentido contrario
-    por el arcén, o penetrar en mediana o pasos transversales.'
+  descripcion: 'ap2 frase 1: ''Tendrán el carácter de prioritarios los vehículos de
+    los servicios de policía, extinción de incendios, protección civil y salvamento,
+    y de asistencia sanitaria, pública o privada, que circulen en servicio urgente
+    y cuyos conductores adviertan de su presencia mediante la utilización simultánea
+    de la señal luminosa y del aparato emisor de señales acústicas especiales previstos
+    en el anexo XI del Reglamento General de Vehículos.'' ap2 frase 2: ''Por excepción
+    de lo dispuesto en el párrafo anterior, los conductores de los vehículos prioritarios
+    deberán utilizar la señal luminosa aisladamente cuando la omisión de las señales
+    acústicas especiales no entrañe peligro alguno para los demás usuarios.'' Excepción:
+    uso de señal luminosa aislada cuando no hay peligro al omitir acústicas.'
   formula:
-    pred: circula_por_autopista_o_autovia_en_servicio_urgente
+    pred: es_vehiculo_de_servicios_prioritarios
     args:
     - vehiculo
-    - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: no_compromete_seguridad_de_ningun_usuario
+    pred: circula_en_servicio_urgente
     args:
     - vehiculo
-    - via
-consecuencia:
-  descripcion: 'Apartado 1 (segundo párrafo): conductores de vehículos prioritarios
-    podrán, con carácter excepcional en autopista/autovía en servicio urgente y sin
-    comprometer seguridad, dar media vuelta o marcha atrás, circular en sentido contrario
-    por el arcén, o penetrar en mediana o pasos transversales.'
-  accion: maniobras_excepcionales_vehiculo_prioritario
+- descripcion: Condición 2
   formula:
-    pred: dar_media_vuelta_o_marcha_atras_o_circular_sentido_contrario_por_arcen_o_penetrar_mediana_o_pasos_transversales
+    pred: conductor_advierte_de_su_presencia_mediante_utilizacion_simultanea_de_senal_luminosa_y_aparato_emisor_de_senales_acusticas_especiales
+    args:
+    - conductor
+    - vehiculo
+- descripcion: Condición 3
+  formula:
+    pred: senal_luminosa_y_aparato_previstos_en_anexo_XI_del_Reglamento_General_de_Vehiculos
+    args: []
+consecuencia:
+  descripcion: 'ap2 frase 1: ''Tendrán el carácter de prioritarios los vehículos de
+    los servicios de policía, extinción de incendios, protección civil y salvamento,
+    y de asistencia sanitaria, pública o privada, que circulen en servicio urgente
+    y cuyos conductores adviertan de su presencia mediante la utilización simultánea
+    de la señal luminosa y del aparato emisor de señales acústicas especiales previstos
+    en el anexo XI del Reglamento General de Vehículos.'' ap2 frase 2: ''Por excepción
+    de lo dispuesto en el párrafo anterior, los conductores de los vehículos prioritarios
+    deberán utilizar la señal luminosa aisladamente cuando la omisión de las señales
+    acústicas especiales no entrañe peligro alguno para los demás usuarios.'' Excepción:
+    uso de señal luminosa aislada cuando no hay peligro al omitir acústicas.'
+  accion: atribuir_caracter_prioritario
+  formula:
+    pred: tiene_el_caracter_de_prioritario
     args:
     - vehiculo
-    - via
-modalidad: permiso
-excepciones: []
+modalidad: ninguna
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: utilizar_la_senal_luminosa_aisladamente_cuando_la_omision_de_las_senales_acusticas_especiales_no_entrana_peligro_alguno_para_los_demás_usuarios
+    args:
+    - conductor
+    - vehiculo
+  fuente: texto_original
 relaciones: []
 habilitacion: null
 calificacion: null

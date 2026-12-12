@@ -23,34 +23,24 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1 (tercer párrafo): agentes de la autoridad podrán utilizar
-    o situar sus vehículos en la parte de la vía que resulte necesaria cuando presten
-    auxilio o lo requieran necesidades del servicio/circulación, y determinarán los
-    lugares donde deben situarse los vehículos de urgencia o servicios especiales.'
+  descripcion: 'ap3: ''Las infracciones a las normas de este precepto tendrán la consideración
+    de graves, conforme se prevé en el artículo 65.4.c) del texto articulado.'' Consecuencia:
+    calificación de grave.'
   formula:
-    pred: agente_autoridad_responsable_vigilancia_regulacion_control_trafico
+    pred: infraccion_a_las_normas_de_este_precepto
     args:
-    - agente
-condiciones:
-- descripcion: Condición 1
-  formula:
-    pred: presta_auxilio_a_usuarios_de_la_via_o_lo_requieren_necesidades_servicio_o_circulacion
-    args:
-    - agente
-    - via
+    - sujeto
+condiciones: []
 consecuencia:
-  descripcion: 'Apartado 1 (tercer párrafo): agentes de la autoridad podrán utilizar
-    o situar sus vehículos en la parte de la vía que resulte necesaria cuando presten
-    auxilio o lo requieran necesidades del servicio/circulación, y determinarán los
-    lugares donde deben situarse los vehículos de urgencia o servicios especiales.'
-  accion: utilizar_o_situar_vehiculo_en_parte_necesaria_via
+  descripcion: 'ap3: ''Las infracciones a las normas de este precepto tendrán la consideración
+    de graves, conforme se prevé en el artículo 65.4.c) del texto articulado.'' Consecuencia:
+    calificación de grave.'
+  accion: calificar_infraccion_como_grave
   formula:
-    pred: puede_utilizar_o_situar_vehiculo_en_parte_de_la_via_que_resulte_necesaria
+    pred: tiene_consideracion_de_grave
     args:
-    - agente
-    - vehiculo
-    - via
-modalidad: permiso
+    - infraccion
+modalidad: ninguna
 excepciones: []
 relaciones: []
 habilitacion: null

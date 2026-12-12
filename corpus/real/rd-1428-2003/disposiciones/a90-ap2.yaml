@@ -1,0 +1,66 @@
+id: ES-RD-1428-2003:art-a90-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 90. 2. Cuando en vías urbanas tenga que realizarse en la
+  calzada o en el arcén, se situará el vehículo lo más cerca posible de su borde derecho,
+  salvo en las vías de único sentido, en las que se podrá situar también en el lado
+  izquierdo.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2: cuando en vías urbanas tenga que realizarse en la calzada
+    o arcén, se situará el vehículo lo más cerca posible del borde derecho, salvo
+    en vías de único sentido donde se podrá situar también en el lado izquierdo.'
+  formula:
+    pred: parada_o_estacionamiento_en_calzada_o_arcen_via_urbana
+    args:
+    - vehiculo
+    - via
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: via_de_unico_sentido
+    args:
+    - via
+consecuencia:
+  descripcion: 'Apartado 2: cuando en vías urbanas tenga que realizarse en la calzada
+    o arcén, se situará el vehículo lo más cerca posible del borde derecho, salvo
+    en vías de único sentido donde se podrá situar también en el lado izquierdo.'
+  accion: estacionar_cerca_borde_derecho_via_urbana
+  formula:
+    pred: situarse_lo_mas_cerca_posible_del_borde_derecho_o_lado_izquierdo_si_via_unico_sentido
+    args:
+    - vehiculo
+    - via
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a90-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 90
+  hash_texto: sha256:pendiente

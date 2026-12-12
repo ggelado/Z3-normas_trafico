@@ -21,38 +21,60 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: se prohíbe circular hacia atrás, salvo cuando no sea posible
-    marchar hacia adelante ni cambiar de dirección/sentido, y en maniobras complementarias
-    que la exijan, siempre con recorrido mínimo indispensable.'
+  descripcion: 'Apartado 1 del artículo 80 del RD 1428/2003: prohibición de circular
+    hacia atrás salvo casos de imposibilidad, maniobras complementarias y recorrido
+    mínimo indispensable'
   formula:
-    pred: circular_hacia_atras
+    pred: conductor_circula_hacia_atras
     args:
+    - conductor
     - vehiculo
     - via
-condiciones:
-- descripcion: Condición 1
+condiciones: []
+consecuencia:
+  descripcion: 'Apartado 1 del artículo 80 del RD 1428/2003: prohibición de circular
+    hacia atrás salvo casos de imposibilidad, maniobras complementarias y recorrido
+    mínimo indispensable'
+  accion: prohibir circular hacia atrás salvo imposibilidad de marchar adelante/cambiar
+    dirección o sentido, maniobras complementarias, y recorrido mínimo indispensable
   formula:
-    pred: no_es_posible_marchar_hacia_adelante_ni_cambiar_de_direccion_o_sentido_de_marcha
+    pred: prohibicion_circulacion_hacia_atras
     args:
+    - conductor
     - vehiculo
     - via
-- descripcion: Condición 2
+modalidad: prohibicion
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: no_posible_marchar_hacia_adelante_ni_cambiar_direccion_o_sentido
+    args:
+    - conductor
+    - vehiculo
+    justificacion: salvo en los casos en que no sea posible marchar hacia adelante
+      ni cambiar de dirección o sentido de marcha (apartado 1)
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
   formula:
     pred: maniobra_complementaria_de_otra_que_la_exija
     args:
+    - conductor
     - vehiculo
-    - via
-consecuencia:
-  descripcion: 'Apartado 1: se prohíbe circular hacia atrás, salvo cuando no sea posible
-    marchar hacia adelante ni cambiar de dirección/sentido, y en maniobras complementarias
-    que la exijan, siempre con recorrido mínimo indispensable.'
-  accion: no_circular_hacia_atras
+    justificacion: y en las maniobras complementarias de otra que la exija (apartado
+      1)
+  fuente: texto_original
+- id: EXC-003
+  descripcion: Excepción 3
   formula:
-    pred: no_circular_hacia_atras
+    pred: recorrido_minimo_indispensable
     args:
+    - conductor
     - vehiculo
-modalidad: prohibicion
-excepciones: []
+    justificacion: y siempre con el recorrido mínimo indispensable para efectuarla
+      (apartado 1)
+  fuente: texto_original
 relaciones: []
 habilitacion: null
 calificacion: null

@@ -1,0 +1,66 @@
+id: ES-RD-1428-2003:art-a134-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Artículo 134. Catálogo oficial de señales de la circulación y marcas
+  viales. 1. El Catálogo oficial de señales de la circulación y marcas viales debe
+  ajustarse a lo establecido en las reglamentaciones y recomendaciones internacionales
+  en la materia.
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 1: ''El Catálogo oficial de señales de la circulación y marcas
+    viales debe ajustarse a lo establecido en las reglamentaciones y recomendaciones
+    internacionales en la materia.'' (condición existen_reglamentaciones_o_recomendaciones_internacionales;
+    consecuencia catalogo_ajusta_a_reglamentaciones_internacionales).'
+  formula:
+    pred: existe
+    args:
+    - catalogo_oficial_senales_marcas_viales
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: existen_reglamentaciones_o_recomendaciones_internacionales
+    args:
+    - materia_senales
+consecuencia:
+  descripcion: 'Apartado 1: ''El Catálogo oficial de señales de la circulación y marcas
+    viales debe ajustarse a lo establecido en las reglamentaciones y recomendaciones
+    internacionales en la materia.'' (condición existen_reglamentaciones_o_recomendaciones_internacionales;
+    consecuencia catalogo_ajusta_a_reglamentaciones_internacionales).'
+  accion: cumplir_obligacion
+  formula:
+    pred: catalogo_ajusta_a_reglamentaciones_internacionales
+    args:
+    - catalogo_oficial_senales_marcas_viales
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a134-ap1-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 134
+  hash_texto: sha256:pendiente

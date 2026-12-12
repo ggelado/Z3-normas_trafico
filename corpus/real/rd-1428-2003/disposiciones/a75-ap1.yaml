@@ -32,63 +32,84 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: para efectuar cambio de dirección: a) advertir propósito
-    (art. 109); b) ceñirse al borde derecho (giro derecha) o izquierdo (giro izquierda,
-    calzada un sentido) o a marca longitudinal/eje (giro izquierda, calzada doble
-    sentido) o carril central (calzada doble sentido 3 carriles líneas discontinuas),
-    con antelación y menor espacio/tiempo; c) giro izquierda deja a la izquierda el
-    centro de la intersección salvo que esté acondicionado para dejarlo a la derecha.'
+  descripcion: 'Apartado 1 del artículo 75 del RD 1428/2003: ejecución de maniobra
+    de cambio de dirección, advertir propósito (art 109), ceñirse a bordes/marca/eje/carril
+    central según caso, antelación y menor espacio/tiempo, dejar centro intersección
+    a izquierda salvo señalización'
   formula:
-    pred: efectuar_maniobra_cambio_de_direccion
+    pred: conductor_efectua_maniobra_cambio_direccion
     args:
     - conductor
     - vehiculo
-    - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: cambio_de_direccion_a_derecha
+    pred: advertir_purpose_articulo_109
     args:
     - conductor
-    - vehiculo
+    justificacion: a) Advertirá su propósito en la forma prevista en el artículo 109
+      (apartado 1)
 - descripcion: Condición 2
   formula:
-    pred: cambio_de_direccion_a_izquierda_calzada_un_sentido
+    pred: ceñirse_borde_derecho_calzada_cambio_derecha
     args:
-    - conductor
     - vehiculo
-    - via
+    justificacion: b) ... se ceñirá todo lo posible al borde derecho de la calzada,
+      si el cambio de dirección es a la derecha (apartado 1)
 - descripcion: Condición 3
   formula:
-    pred: cambio_de_direccion_a_izquierda_calzada_doble_sentido
+    pred: ceñirse_borde_izquierdo_calzada_sentido_unico
     args:
-    - conductor
     - vehiculo
-    - via
+    - calzada
+    justificacion: y al borde izquierdo, si es a la izquierda y la calzada es de un
+      solo sentido (apartado 1)
 - descripcion: Condición 4
   formula:
-    pred: calzada_doble_sentido_tres_carriles_lineas_discontinuas
+    pred: ceñirse_marca_longitudinal_separacion_o_eje_sentido_contrario
     args:
-    - via
+    - vehiculo
+    - calzada
+    justificacion: Si es a la izquierda, pero la calzada ... es de doble sentido ...
+      se ceñirá a la marca longitudinal de separación entre sentidos o, si ésta no
+      existiera, al eje de la calzada, sin invadir la zona destinada al sentido contrario
+      (apartado 1)
 - descripcion: Condición 5
   formula:
-    pred: cambio_de_direccion_a_izquierda_en_interseccion
+    pred: colocarse_carril_central_doble_sentido_tres_carriles
     args:
-    - conductor
     - vehiculo
-    - via
-consecuencia:
-  descripcion: 'Apartado 1: para efectuar cambio de dirección: a) advertir propósito
-    (art. 109); b) ceñirse al borde derecho (giro derecha) o izquierdo (giro izquierda,
-    calzada un sentido) o a marca longitudinal/eje (giro izquierda, calzada doble
-    sentido) o carril central (calzada doble sentido 3 carriles líneas discontinuas),
-    con antelación y menor espacio/tiempo; c) giro izquierda deja a la izquierda el
-    centro de la intersección salvo que esté acondicionado para dejarlo a la derecha.'
-  accion: ejecutar_cambio_de_direccion
+    - calzada
+    justificacion: cuando la calzada sea de doble sentido de circulación y tres carriles,
+      separados por líneas longitudinales discontinuas, deberá colocarse en el carril
+      central (apartado 1)
+- descripcion: Condición 6
   formula:
-    pred: colocar_vehiculo_en_lugar_adecuado_con_antelacion_y_maniobra_en_menor_espacio_tiempo
+    pred: colocacion_antelacion_maniobra_menor_espacio_tiempo
     args:
-    - conductor
+    - vehiculo
+    justificacion: la colocación del vehículo en el lugar adecuado se efectuará con
+      la necesaria antelación y la maniobra en el menor espacio y tiempo posibles
+      (apartado 1)
+- descripcion: Condición 7
+  formula:
+    pred: dejar_izquierda_centro_interseccion_cambio_izquierda
+    args:
+    - vehiculo
+    - interseccion
+    justificacion: c) Si el cambio de dirección es a la izquierda, dejará a la izquierda
+      el centro de la intersección (apartado 1)
+consecuencia:
+  descripcion: 'Apartado 1 del artículo 75 del RD 1428/2003: ejecución de maniobra
+    de cambio de dirección, advertir propósito (art 109), ceñirse a bordes/marca/eje/carril
+    central según caso, antelación y menor espacio/tiempo, dejar centro intersección
+    a izquierda salvo señalización'
+  accion: obligar a advertir propósito, ceñirse según tipo de vía y cambio, colocar
+    con antelación, maniobra en menor espacio/tiempo, y dejar centro de intersección
+    a izquierda salvo señalización en contrario
+  formula:
+    pred: efectuar_cambio_direccion_normativo
+    args:
     - vehiculo
     - via
 modalidad: obligacion
@@ -96,17 +117,20 @@ excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    pred: via_esta_acondicionada_o_senalizada_para_realizarlo_de_otra_manera
+    pred: via_acondicionada_o_senalizada_otra_manera
     args:
     - via
+    justificacion: Salvo que la vía esté acondicionada o señalizada para realizarla
+      de otra manera (apartado 1, b)
   fuente: texto_original
 - id: EXC-002
   descripcion: Excepción 2
   formula:
-    pred: interseccion_esta_acondicionada_o_senalizada_para_dejarlo_a_la_derecha
+    pred: interseccion_acondicionada_o_senalizada_dejar_derecha
     args:
-    - via
     - interseccion
+    justificacion: a no ser que ésta esté acondicionada o señalizada para dejarlo
+      a su derecha (apartado 1, c)
   fuente: texto_original
 relaciones: []
 habilitacion: null

@@ -20,21 +20,24 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 5: los supuestos de incorporación sin ceder el paso son infracciones
-    graves conforme al artículo 65.4.c). Referencia sancionadora, no mandato deóntico
-    directo.'
+  descripcion: 'Apartado 5 del artículo 72 del RD 1428/2003: incorporación a la circulación
+    sin ceder el paso a otros vehículos = infracción grave (artículo 65.4.c).'
   formula:
-    pred: incorporacion_a_circulacion_sin_ceder_paso_a_otros_vehiculos
+    pred: incorporacion_a_circulacion_sin_ceder_paso
     args:
     - vehiculo
-    - via
+    - otros_vehiculos
 condiciones: []
 consecuencia:
-  descripcion: 'Apartado 5: los supuestos de incorporación sin ceder el paso son infracciones
-    graves conforme al artículo 65.4.c). Referencia sancionadora, no mandato deóntico
-    directo.'
-  accion: ninguna
-  formula: null
+  descripcion: 'Apartado 5 del artículo 72 del RD 1428/2003: incorporación a la circulación
+    sin ceder el paso a otros vehículos = infracción grave (artículo 65.4.c).'
+  accion: calificar como infracción grave la incorporación a la circulación sin ceder
+    el paso a otros vehículos
+  formula:
+    pred: infraccion_grave
+    args:
+    - incorporacion_a_circulacion_sin_ceder_paso
+    referencia_normativa: artículo 65.4.c) del texto articulado
 modalidad: ninguna
 excepciones: []
 relaciones: []

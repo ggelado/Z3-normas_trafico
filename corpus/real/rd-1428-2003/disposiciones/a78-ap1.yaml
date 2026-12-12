@@ -28,37 +28,70 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: conductor que pretenda invertir el sentido de marcha debe
-    elegir lugar adecuado (interceptando la vía el menor tiempo posible), advertir
-    con señales preceptivas con antelación suficiente, y cerciorarse de no poner en
-    peligro u obstaculizar a otros (absteniéndose si no). Si su permanencia impide
-    la marcha de vehículos detrás, saldrá de la calzada por su lado derecho (si es
-    posible) hasta que las condiciones lo permitan.'
+  descripcion: 'Apartado 1 del artículo 78 del RD 1428/2003: inversión de sentido,
+    elegir lugar adecuado, advertir con señales preceptivas, cerciorarse de no peligro
+    ni obstaculización, abstenerse si no, salir por derecha si impide marcha de vehículos
+    detrás'
   formula:
-    pred: pretende_invertir_sentido_de_marcha
+    pred: vehiculo_pretende_invertir_sentido_marcha
     args:
-    - conductor
     - vehiculo
+    - conductor
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: permanencia_en_calzada_impide_continuar_marcha_vehiculos_detras
-    args:
-    - vehiculo
-    - via
-consecuencia:
-  descripcion: 'Apartado 1: conductor que pretenda invertir el sentido de marcha debe
-    elegir lugar adecuado (interceptando la vía el menor tiempo posible), advertir
-    con señales preceptivas con antelación suficiente, y cerciorarse de no poner en
-    peligro u obstaculizar a otros (absteniéndose si no). Si su permanencia impide
-    la marcha de vehículos detrás, saldrá de la calzada por su lado derecho (si es
-    posible) hasta que las condiciones lo permitan.'
-  accion: invertir_sentido_de_marcha
-  formula:
-    pred: elegir_lugar_adecuado_advertir_con_senales_preceptivas_y_cerciorarse_de_no_poner_en_peligro_ni_obstaculizar
+    pred: elegir_lugar_adecuado_interceptar_via_menor_tiempo
     args:
     - conductor
     - vehiculo
+    - via
+    justificacion: deberá elegir un lugar adecuado para efectuar la maniobra, de forma
+      que se intercepte la vía el menor tiempo posible (apartado 1)
+- descripcion: Condición 2
+  formula:
+    pred: advertir_purpose_senales_preceptivas_antelacion_suficiente
+    args:
+    - conductor
+    justificacion: advertir su propósito con las señales preceptivas con la antelación
+      suficiente (apartado 1)
+- descripcion: Condición 3
+  formula:
+    pred: cerciorarse_no_peligro_ni_obstaculizar_usuarios
+    args:
+    - conductor
+    - demas_usuarios_via
+    justificacion: cerciorarse de que no va a poner en peligro u obstaculizar a otros
+      usuarios de la vía (apartado 1)
+- descripcion: Condición 4
+  formula:
+    pred: abstenerse_realizar_maniobra_si_no_circunstancias_esperar_momento_oportuno
+    args:
+    - conductor
+    justificacion: En caso contrario, deberá abstenerse de realizar dicha maniobra
+      y esperar el momento oportuno para efectuarla (apartado 1)
+- descripcion: Condición 5
+  formula:
+    pred: salir_calzada_por_lado_derecho_si_posible_si_impide_marcha_atras
+    args:
+    - conductor
+    - vehiculo
+    - calzada
+    justificacion: Cuando su permanencia en la calzada ... impida continuar la marcha
+      de los vehículos que circulan detrás del suyo, deberá salir de ella por su lado
+      derecho, si fuera posible (apartado 1)
+consecuencia:
+  descripcion: 'Apartado 1 del artículo 78 del RD 1428/2003: inversión de sentido,
+    elegir lugar adecuado, advertir con señales preceptivas, cerciorarse de no peligro
+    ni obstaculización, abstenerse si no, salir por derecha si impide marcha de vehículos
+    detrás'
+  accion: obligar a elegir lugar adecuado, advertir con señales preceptivas, cerciorarse
+    de no peligro/obstaculización, abstenerse si no hay condiciones, salir por la
+    derecha si impide marcha atrás
+  formula:
+    pred: efectuar_cambio_sentido_marcha
+    args:
+    - vehiculo
+    - via
 modalidad: obligacion
 excepciones: []
 relaciones: []

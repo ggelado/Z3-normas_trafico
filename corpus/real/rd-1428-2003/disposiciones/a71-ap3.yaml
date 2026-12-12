@@ -23,36 +23,47 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: durante la circulación, conductores de vehículos especiales/en
-    régimen de transporte especial usarán señal luminosa de día y de noche en vías
-    de uso público a velocidad <= 40 km/h. En caso de avería de la señal, usar luz
-    de cruce con indicadores de dirección y señal de emergencia.'
+  descripcion: 'ap3 frase 1: ''Durante la circulación, los conductores de vehículos
+    especiales o en régimen de transporte especial deberán utilizar la referida señal
+    luminosa tanto de día como de noche, siempre que circulen por vías de uso público
+    a una velocidad que no supere los 40 km/h.'' Valor numérico: 40 km/h (velocidad
+    como argumento numérico independiente). ap3 frase 2: ''En caso de avería de esta
+    señal, deberá utilizarse la luz de cruce junto con las luces indicadoras de dirección
+    con señal de emergencia.'' (modelada como alternativa de señal en caso de avería).'
   formula:
-    pred: circula_por_vias_uso_publico
+    pred: conductor_de_vehiculo_especial_o_en_regimen_de_transporte_especial_durante_la_circulacion
     args:
+    - conductor
     - vehiculo
-    - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: es_vehiculo_especial_o_regimen_transporte_especial
+    pred: circular_por_vias_de_uso_publico
     args:
     - vehiculo
 - descripcion: Condición 2
   formula:
-    pred: velocidad_no_supera_40_km_h
+    pred: circular_a_velocidad_que_no_supere_los
     args:
     - vehiculo
-    - valor_km_h
-consecuencia:
-  descripcion: 'Apartado 3: durante la circulación, conductores de vehículos especiales/en
-    régimen de transporte especial usarán señal luminosa de día y de noche en vías
-    de uso público a velocidad <= 40 km/h. En caso de avería de la señal, usar luz
-    de cruce con indicadores de dirección y señal de emergencia.'
-  accion: usar_senal_luminosa_vehiculo_especial
+    - 40
+- descripcion: Condición 3
   formula:
-    pred: utiliza_senal_luminosa_de_dia_y_de_noche
+    pred: de_dia_como_de_noche
+    args: []
+consecuencia:
+  descripcion: 'ap3 frase 1: ''Durante la circulación, los conductores de vehículos
+    especiales o en régimen de transporte especial deberán utilizar la referida señal
+    luminosa tanto de día como de noche, siempre que circulen por vías de uso público
+    a una velocidad que no supere los 40 km/h.'' Valor numérico: 40 km/h (velocidad
+    como argumento numérico independiente). ap3 frase 2: ''En caso de avería de esta
+    señal, deberá utilizarse la luz de cruce junto con las luces indicadoras de dirección
+    con señal de emergencia.'' (modelada como alternativa de señal en caso de avería).'
+  accion: cumplir_obligacion_utilizar_senal_luminosa_40kmh
+  formula:
+    pred: utilizar_senal_luminosa_tanto_de_dia_como_de_noche
     args:
+    - conductor
     - vehiculo
 modalidad: obligacion
 excepciones: []

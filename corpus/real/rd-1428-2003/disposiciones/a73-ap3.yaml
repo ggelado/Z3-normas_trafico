@@ -22,32 +22,33 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: no modifica la obligación de conductores de transporte
-    colectivo de adoptar precauciones necesarias para evitar riesgo de accidente tras
-    anunciar con indicadores su propósito de reanudar la marcha.'
+  descripcion: 'Apartado 3 del artículo 73 del RD 1428/2003: no modifica la obligación
+    de conductores de transporte colectivo de adoptar precauciones necesarias para
+    evitar todo riesgo de accidente después de anunciar con indicadores de dirección'
   formula:
-    pred: conductor_de_vehiculo_transporte_colectivo_de_viajeros
+    pred: vehiculo_transporte_colectivo_reanuda_marcha
     args:
-    - conductor
-    - vehiculo
+    - vehiculo_transporte_colectivo
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: ha_anunciado_por_indicadores_direccion_proposito_de_reanudar_marcha
+    pred: anunciar_purpose_reanudar_marcha_indicadores
     args:
-    - conductor
-    - vehiculo
+    - vehiculo_transporte_colectivo
+    justificacion: después de haber anunciado por medio de sus indicadores de dirección
+      su propósito de reanudar la marcha (apartado 3)
 consecuencia:
-  descripcion: 'Apartado 3: no modifica la obligación de conductores de transporte
-    colectivo de adoptar precauciones necesarias para evitar riesgo de accidente tras
-    anunciar con indicadores su propósito de reanudar la marcha.'
-  accion: adoptar_precauciones_reanudar_marcha_transporte_colectivo
+  descripcion: 'Apartado 3 del artículo 73 del RD 1428/2003: no modifica la obligación
+    de conductores de transporte colectivo de adoptar precauciones necesarias para
+    evitar todo riesgo de accidente después de anunciar con indicadores de dirección'
+  accion: obligar a conductores de transporte colectivo a adoptar precauciones necesarias
+    para evitar todo riesgo de accidente tras anunciar con indicadores
   formula:
-    pred: adoptar_precauciones_necesarias_para_evitar_riesgo_accidente
+    pred: adoptar_precauciones_evitar_riesgo_accidente
     args:
-    - conductor
-    - vehiculo
-modalidad: obligacion
+    - conductor_transporte_colectivo
+    - vehiculo_transporte_colectivo
+modalidad: ninguna
 excepciones: []
 relaciones: []
 habilitacion: null

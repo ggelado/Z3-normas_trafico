@@ -22,42 +22,90 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: regla general, conductores tienen prioridad sobre peatones
-    y animales en calzada/arcén cuando trayectorias se cortan, salvo en casos de artículos
-    65 y 66 donde deben dejarlos pasar (llegando a detenerse si es necesario).'
+  descripcion: 'Apartado 1 artículo 64: regla general prioridad vehículos sobre peatones/animales
+    salvo arts 65 y 66; prioridad de ciclistas en supuestos a), b), c); en los demás
+    casos normas generales de prioridad entre vehículos.'
   formula:
-    pred: trayectorias_se_cortan
+    pred: and
     args:
-    - vehiculo
-    - peaton_o_animal
-    - via
+    - pred: trayectorias_cortan
+      args:
+      - v1
+      - v2
+    - pred: vehiculo_en_calzada_o_arcen
+      args:
+      - v1
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: circula_en_calzada_o_arcen
-    args:
-    - vehiculo
-    - via
-consecuencia:
-  descripcion: 'Apartado 1: regla general, conductores tienen prioridad sobre peatones
-    y animales en calzada/arcén cuando trayectorias se cortan, salvo en casos de artículos
-    65 y 66 donde deben dejarlos pasar (llegando a detenerse si es necesario).'
-  accion: ceder_paso_peatones_animales
+    id: cond-a64-ap1-regla-general
+    formula:
+      pred: prioridad_paso_vehiculo_respecto_peatones_animales
+      args:
+      - v1
+    justificacion: '''Como regla general, y siempre que sus trayectorias se corten,
+      los conductores tienen prioridad de paso para sus vehículos en la calzada y
+      en el arcén, respecto de los peatones y animales'' (apartado 1).'
+- descripcion: Condición 2
   formula:
-    pred: cede_paso_a_peatones_o_animales_llegando_a_detenerse
+    id: cond-a64-ap1-ciclista-carril-bici
+    formula:
+      pred: or
+      args:
+      - pred: ciclista_por_carril_bici_paso_ciclistas_o_arcen_senalizado
+        args:
+        - v_bici
+      - pred: and
+        args:
+        - pred: vehiculo_motor_o_ciclomotor_gira_entrar_otra_via
+          args:
+          - v_motor
+        - pred: giro_derecha_o_izquierda_supuestos_permitidos
+          args:
+          - v_motor
+        - pred: ciclista_en_proximidades
+          args:
+          - v_bici
+          - v_motor
+      - pred: and
+        args:
+        - pred: ciclista_en_grupo
+          args:
+          - v_bici
+        - pred: or
+          args:
+          - pred: primero_inicio_cruce
+            args:
+            - v_bici
+          - pred: primero_entro_glorieta
+            args:
+            - v_bici
+    justificacion: '''Los conductores de bicicletas tienen prioridad de paso respecto
+      a otros vehículos: a)... b)... c)...'' (apartado 1, párrafo 2).'
+consecuencia:
+  descripcion: 'Apartado 1 artículo 64: regla general prioridad vehículos sobre peatones/animales
+    salvo arts 65 y 66; prioridad de ciclistas en supuestos a), b), c); en los demás
+    casos normas generales de prioridad entre vehículos.'
+  accion: ceder_paso_peatones_animales_o_prioridad_ciclista_segun_caso
+  formula:
+    pred: prioridad_paso
     args:
-    - conductor
-    - vehiculo
+    - v1
     - peaton_o_animal
 modalidad: obligacion
 excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    pred: casos_enumerados_articulos_65_o_66
-    args:
-    - conductor
-    - vehiculo
+    id: exc-a64-ap1-articulos-65-66
+    formula:
+      pred: not
+      args:
+      - pred: caso_enumerado_art65_o_art66
+        args: []
+    justificacion: '''salvo en los casos enumerados en los artículos 65 y 66 en que
+      deberán dejarlos pasar, llegando a detenerse si fuera necesario'' (apartado
+      1).'
   fuente: texto_original
 relaciones: []
 habilitacion: null

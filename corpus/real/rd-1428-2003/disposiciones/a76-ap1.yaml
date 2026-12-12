@@ -22,30 +22,38 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: por excepción, si por dimensiones del vehículo u otras
-    circunstancias no es posible realizar el cambio de dirección con estricta sujeción
-    al art. 75, el conductor deberá adoptar precauciones necesarias para evitar todo
-    peligro.'
+  descripcion: 'Apartado 1 del artículo 76 del RD 1428/2003: por excepción, si dimensiones
+    del vehículo u otras circunstancias impiden estricta sujeción al artículo anterior,
+    adoptar precauciones necesarias para evitar todo peligro'
   formula:
-    pred: no_es_posible_realizar_cambio_de_direccion_con_estricta_sujecion_al_articulo_75
+    pred: cambio_direccion_no_posible_estricta_sujecion_articulo_anterior
     args:
-    - conductor
     - vehiculo
-    - via
+    - conductor
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: dimensiones_del_vehiculo_o_otras_circunstancias_lo_justifican
+    pred: dimensiones_vehiculo_o_circunstancias_justifican
     args:
     - vehiculo
-consecuencia:
-  descripcion: 'Apartado 1: por excepción, si por dimensiones del vehículo u otras
-    circunstancias no es posible realizar el cambio de dirección con estricta sujeción
-    al art. 75, el conductor deberá adoptar precauciones necesarias para evitar todo
-    peligro.'
-  accion: adoptar_precauciones_cambio_direccion_excepcional
+    justificacion: por las dimensiones del vehículo o por otras circunstancias que
+      lo justificaran (apartado 1)
+- descripcion: Condición 2
   formula:
-    pred: adoptar_precauciones_necesarias_para_evitar_todo_peligro
+    pred: no_posible_cambio_direccion_estricta_sujecion_art75
+    args:
+    - conductor
+    - vehiculo
+    justificacion: no fuera posible realizar el cambio de dirección con estricta sujeción
+      a lo dispuesto en el artículo anterior (apartado 1)
+consecuencia:
+  descripcion: 'Apartado 1 del artículo 76 del RD 1428/2003: por excepción, si dimensiones
+    del vehículo u otras circunstancias impiden estricta sujeción al artículo anterior,
+    adoptar precauciones necesarias para evitar todo peligro'
+  accion: obligar a adoptar precauciones necesarias para evitar todo peligro al realizar
+    cambio de dirección sin estricta sujeción al artículo anterior
+  formula:
+    pred: adoptar_precauciones_evitar_todo_peligro_cambio_direccion
     args:
     - conductor
     - vehiculo

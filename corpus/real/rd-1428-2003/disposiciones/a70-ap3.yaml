@@ -20,22 +20,27 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: en cualquier momento, los agentes de la autoridad podrán
-    exigir la justificación de las circunstancias del apartado 1.'
+  descripcion: 'ap3: ''En cualquier momento, los agentes de la autoridad podrán exigir
+    la justificación de las circunstancias a que se alude en el apartado 1.'' Sujeto:
+    agentes de la autoridad. Acción: exigir justificación.'
   formula:
-    pred: conductor_vehiculo_no_prioritario_forzado_a_servicio_urgente
+    pred: agentes_de_la_autoridad
     args:
-    - conductor
-    - vehiculo
-condiciones: []
+    - agentes
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: en_cualquier_momento
+    args: []
 consecuencia:
-  descripcion: 'Apartado 3: en cualquier momento, los agentes de la autoridad podrán
-    exigir la justificación de las circunstancias del apartado 1.'
-  accion: exigir_justificacion_circunstancias
+  descripcion: 'ap3: ''En cualquier momento, los agentes de la autoridad podrán exigir
+    la justificación de las circunstancias a que se alude en el apartado 1.'' Sujeto:
+    agentes de la autoridad. Acción: exigir justificación.'
+  accion: ejercer_permiso_exigir_justificacion
   formula:
-    pred: agentes_pueden_exigir_justificacion_circunstancias
+    pred: exigir_justificacion_de_las_circunstancias_del_apartado_1
     args:
-    - agente
+    - agentes
     - conductor
 modalidad: permiso
 excepciones: []

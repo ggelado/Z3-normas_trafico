@@ -1,0 +1,76 @@
+id: ES-RD-1428-2003:art-a134-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación
+  rango: real_decreto
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '2. En dicho Catálogo se especificará necesariamente la forma, color,
+  diseño y significado de las señales, así como las dimensiones de las mismas en función
+  de cada tipo de vía y sistemas de colocación de las siguientes señales de circulación:
+  a) Señalización de tramos con obras o tareas de conservación. b) Señales de advertencia
+  de peligro. c) Señales de reglamentación. d) Señales de indicación. e) Marcas viales.'
+version:
+  version_id: '1.0'
+  publicacion: '2003-11-20'
+  entrada_vigor: '2004-01-30'
+  modificacion: null
+  derogacion: null
+sujeto: conductor
+sujeto_tipo: conductor
+supuesto:
+  descripcion: 'Apartado 2: ''En dicho Catálogo se especificará necesariamente la
+    forma, color, diseño y significado de las señales, así como las dimensiones de
+    las mismas en función de cada tipo de vía y sistemas de colocación'' (consecuencia
+    catalogo_especifica_atributos_senal con atributos forma, color, diseño, significado,
+    dimensiones). ''de las siguientes señales de circulación: a) Señalización de tramos
+    con obras o tareas de conservación. b) Señales de advertencia de peligro. c) Señales
+    de reglamentación. d) Señales de indicación. e) Marcas viales.'' (condición senal_es_de_tipo_catalogo
+    que enumera estos 5 tipos).'
+  formula:
+    pred: existe
+    args:
+    - catalogo_oficial_senales_marcas_viales
+condiciones:
+- descripcion: Condición 1
+  formula:
+    pred: senal_es_de_tipo_catalogo
+    args:
+    - senal
+consecuencia:
+  descripcion: 'Apartado 2: ''En dicho Catálogo se especificará necesariamente la
+    forma, color, diseño y significado de las señales, así como las dimensiones de
+    las mismas en función de cada tipo de vía y sistemas de colocación'' (consecuencia
+    catalogo_especifica_atributos_senal con atributos forma, color, diseño, significado,
+    dimensiones). ''de las siguientes señales de circulación: a) Señalización de tramos
+    con obras o tareas de conservación. b) Señales de advertencia de peligro. c) Señales
+    de reglamentación. d) Señales de indicación. e) Marcas viales.'' (condición senal_es_de_tipo_catalogo
+    que enumera estos 5 tipos).'
+  accion: cumplir_obligacion
+  formula:
+    pred: catalogo_especifica_atributos_senal
+    args:
+    - catalogo_oficial_senales_marcas_viales
+    - senal
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-RD1428-art-a134-ap2-001
+  descripcion: Formalización por IA a partir del texto del BOE, pendiente de validación
+    jurídica humana
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20260626&tn=1
+  fecha_consulta: '2026-12-12'
+  fragmento: artículo 134
+  hash_texto: sha256:pendiente

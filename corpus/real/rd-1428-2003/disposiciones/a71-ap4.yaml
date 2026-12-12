@@ -20,20 +20,26 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 4: las infracciones a las normas de este precepto sobre obligación
-    de llevar señalización luminosa instalada serán sancionadas conforme al artículo
-    67.2 del texto articulado. Referencia sancionadora, no mandato deóntico directo.'
+  descripcion: 'ap4: ''Las infracciones a las normas de este precepto en cuanto a
+    la obligación de llevar instalado en el vehículo la señalización luminosa será
+    sancionado con arreglo a lo dispuesto en el artículo 67.2 del texto articulado.''
+    Consecuencia: sanción según artículo 67.2 del texto articulado.'
   formula:
-    pred: infraccion_a_normas_articulo_71_sobre_senalizacion_luminosa
+    pred: infraccion_a_las_normas_de_este_precepto_en_cuantidad_a_la_obligacion_de_llevar_instalado_en_el_vehiculo_la_senalizacion_luminosa
     args:
+    - sujeto
     - vehiculo
 condiciones: []
 consecuencia:
-  descripcion: 'Apartado 4: las infracciones a las normas de este precepto sobre obligación
-    de llevar señalización luminosa instalada serán sancionadas conforme al artículo
-    67.2 del texto articulado. Referencia sancionadora, no mandato deóntico directo.'
-  accion: ninguna
-  formula: null
+  descripcion: 'ap4: ''Las infracciones a las normas de este precepto en cuanto a
+    la obligación de llevar instalado en el vehículo la señalización luminosa será
+    sancionado con arreglo a lo dispuesto en el artículo 67.2 del texto articulado.''
+    Consecuencia: sanción según artículo 67.2 del texto articulado.'
+  accion: aplicar_sancion_según_articulo_67_2
+  formula:
+    pred: ser_sancionado_con_arrrglo_a_lo_dispuesto_en_el_articulo_67_2_del_texto_articulado
+    args:
+    - sujeto
 modalidad: ninguna
 excepciones: []
 relaciones: []

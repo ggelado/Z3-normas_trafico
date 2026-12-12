@@ -24,32 +24,54 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: en poblados, conductores de otros vehículos deberán desplazarse
-    lateralmente (si es posible) o reducir velocidad (conforme art. 53), llegando
-    a detenerse si es preciso, para que vehículos de transporte colectivo puedan proseguir
-    marcha al salir de paradas señalizadas.'
+  descripcion: 'Apartado 2 del artículo 73 del RD 1428/2003: en poblados, facilitar
+    circulación de transporte colectivo, desplazarse lateralmente si es posible o
+    reducir velocidad, cumplir artículo 53, detenerse si fuera preciso'
   formula:
-    pred: circula_en_poblado
+    pred: via_en_poblado
     args:
-    - vehiculo
     - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: vehiculo_de_transporte_colectivo_de_viajeros_necesita_efectuar_maniobra_salida_parada_senalizada
+    pred: vehiculo_transporte_collectivo_procede_parada_senyalizada
     args:
-    - otro_vehiculo
-consecuencia:
-  descripcion: 'Apartado 2: en poblados, conductores de otros vehículos deberán desplazarse
-    lateralmente (si es posible) o reducir velocidad (conforme art. 53), llegando
-    a detenerse si es preciso, para que vehículos de transporte colectivo puedan proseguir
-    marcha al salir de paradas señalizadas.'
-  accion: facilitar_salida_transporte_colectivo_poblado
+    - vehiculo_transporte_colectivo
+    - parada_senyalizada
+    justificacion: vehículos de transporte colectivo de viajeros ... a la salida de
+      las paradas señalizadas como tales (apartado 2)
+- descripcion: Condición 2
   formula:
-    pred: desplazarse_lateralmente_o_reducir_velocidad_incluso_detenerse
+    pred: desplazarse_lateralmente_si_possible_o_reducir_velocidad
     args:
     - conductor
     - vehiculo
+    justificacion: los conductores de los demás vehículos deberán desplazarse lateralmente,
+      siempre que fuera posible, o reducir su velocidad (apartado 2)
+- descripcion: Condición 3
+  formula:
+    pred: dar_cumplimiento_articulo_53
+    args:
+    - conductor
+    justificacion: dando cumplimiento a lo dispuesto en el artículo 53 (apartado 2)
+- descripcion: Condición 4
+  formula:
+    pred: detenerse_si_fuera_preciso
+    args:
+    - conductor
+    - vehiculo
+    justificacion: llegando a detenerse, si fuera preciso (apartado 2)
+consecuencia:
+  descripcion: 'Apartado 2 del artículo 73 del RD 1428/2003: en poblados, facilitar
+    circulación de transporte colectivo, desplazarse lateralmente si es posible o
+    reducir velocidad, cumplir artículo 53, detenerse si fuera preciso'
+  accion: obligar a desplazarse lateralmente si es posible o reducir velocidad, cumplir
+    artículo 53 y detenerse si es preciso para permitir maniobra de transporte colectivo
+  formula:
+    pred: permitir_maniobra_transporte_colectivo_salida_parada
+    args:
+    - vehiculo_transporte_colectivo
+    - parada_senyalizada
 modalidad: obligacion
 excepciones: []
 relaciones: []

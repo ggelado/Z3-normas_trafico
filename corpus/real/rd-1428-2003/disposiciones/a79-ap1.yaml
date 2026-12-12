@@ -24,12 +24,11 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: se prohíbe el cambio de sentido en: situaciones que impidan
-    comprobar circunstancias del art. 78, pasos a nivel, túneles/pasos inferiores/tramos
-    con señal Túnel (S-5), autopistas/autovías (salvo lugares habilitados), y tramos
-    con adelantamiento prohibido (salvo cambio expresamente autorizado).'
+  descripcion: 'Apartado 1 del artículo 79 del RD 1428/2003: prohibición de cambio
+    de sentido en diversas situaciones, salvo lugares habilitados (autopistas/autovías)
+    o autorización expresa (adelantamiento prohibido)'
   formula:
-    pred: efectuar_cambio_de_sentido
+    pred: conductor_efectua_cambio_sentido
     args:
     - conductor
     - vehiculo
@@ -37,56 +36,73 @@ supuesto:
 condiciones:
 - descripcion: Condición 1
   formula:
+    pred: situacion_impide_comprobar_circunstancias_art78
+    args:
+    - via
+    - conductor
+    justificacion: en toda situación que impida comprobar las circunstancias a que
+      alude el artículo anterior (apartado 1)
+- descripcion: Condición 2
+  formula:
     pred: paso_a_nivel
     args:
     - via
-- descripcion: Condición 2
-  formula:
-    pred: tunel_o_paso_inferior
-    args:
-    - via
+    justificacion: en los pasos a nivel (apartado 1)
 - descripcion: Condición 3
   formula:
-    pred: tramo_via_afectado_por_senal_tunel_S-5
+    pred: tunel_paso_inferior_tramo_senal_tunel_s5
     args:
     - via
+    justificacion: en los túneles, pasos inferiores y tramos de vía afectados por
+      la señal «Túnel» (S-5) (apartado 1)
 - descripcion: Condición 4
   formula:
     pred: autopista_o_autovia
     args:
     - via
+    justificacion: así como en las autopistas y autovías (apartado 1)
 - descripcion: Condición 5
   formula:
-    pred: tramo_via_adelantamiento_prohibido
+    pred: tramo_via_prohibido_adelantamiento
     args:
     - via
+    justificacion: en todos los tramos de la vía en que esté prohibido el adelantamiento
+      (apartado 1)
 consecuencia:
-  descripcion: 'Apartado 1: se prohíbe el cambio de sentido en: situaciones que impidan
-    comprobar circunstancias del art. 78, pasos a nivel, túneles/pasos inferiores/tramos
-    con señal Túnel (S-5), autopistas/autovías (salvo lugares habilitados), y tramos
-    con adelantamiento prohibido (salvo cambio expresamente autorizado).'
-  accion: no_cambiar_sentido_de_marcha
+  descripcion: 'Apartado 1 del artículo 79 del RD 1428/2003: prohibición de cambio
+    de sentido en diversas situaciones, salvo lugares habilitados (autopistas/autovías)
+    o autorización expresa (adelantamiento prohibido)'
+  accion: prohibir efectuar cambio de sentido en situaciones que impidan comprobar
+    circunstancias, pasos a nivel, túneles, pasos inferiores, tramos señal S-5, autopistas,
+    autovías y tramos con adelantamiento prohibido, salvo lugares habilitados o autorización
+    expresa
   formula:
-    pred: no_efectuar_cambio_de_sentido
+    pred: prohibicion_cambio_sentido
     args:
     - conductor
     - vehiculo
+    - via
 modalidad: prohibicion
 excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    pred: lugar_habilitado_para_efectuar_cambio_de_sentido
+    pred: lugar_habilitado_para_cambio_sentido
     args:
     - via
+    - lugar
+    justificacion: salvo en los lugares habilitados al efecto (apartado 1, autopistas
+      y autovías)
   fuente: texto_original
 - id: EXC-002
   descripcion: Excepción 2
   formula:
-    pred: cambio_de_sentido_expresamente_autorizado
+    pred: cambio_sentido_expresamente_autorizado
     args:
     - conductor
-    - vehiculo
+    - via
+    justificacion: salvo que el cambio de sentido esté expresamente autorizado (apartado
+      1, tramos con adelantamiento prohibido)
   fuente: texto_original
 relaciones: []
 habilitacion: null

@@ -24,13 +24,15 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: conductores de vehículos prioritarios harán uso ponderado
-    del régimen especial únicamente en servicio urgente, cuidando de no vulnerar prioridad
-    en intersecciones o señales de semáforos sin antes adoptar extremadas precauciones
-    (cerciorarse de no riesgo de atropello a peatones y de que otros conductores han
-    detenido su marcha o se disponen a facilitarla).'
+  descripcion: 'ap2: ''harán uso ponderado de su régimen especial únicamente cuando
+    circulen en prestación de un servicio urgente'' (condición). ''cuidarán de no
+    vulnerar la prioridad de paso en las intersecciones de vías o las señales de los
+    semáforos'' (excepciones/negativas). ''sin antes adoptar extremadas precauciones,
+    hasta cerciorarse de que no existe riesgo de atropello a peatones y de que los
+    conductores de otros vehículos han detenido su marcha o se disponen a facilitar
+    la suya'' (condiciones previas).'
   formula:
-    pred: conductor_de_vehiculo_prioritario_en_servicio_urgente
+    pred: conductor_de_vehiculo_destinado_a_servicios_de_urgencia
     args:
     - conductor
     - vehiculo
@@ -39,21 +41,54 @@ condiciones:
   formula:
     pred: circula_en_prestacion_de_servicio_urgente
     args:
+    - conductor
     - vehiculo
-consecuencia:
-  descripcion: 'Apartado 2: conductores de vehículos prioritarios harán uso ponderado
-    del régimen especial únicamente en servicio urgente, cuidando de no vulnerar prioridad
-    en intersecciones o señales de semáforos sin antes adoptar extremadas precauciones
-    (cerciorarse de no riesgo de atropello a peatones y de que otros conductores han
-    detenido su marcha o se disponen a facilitarla).'
-  accion: usar_regimen_especial_con_precauciones
+- descripcion: Condición 2
   formula:
-    pred: hace_uso_ponderado_regimen_especial_y_adopta_extremadas_precauciones
+    pred: adopta_extremadas_precauciones
+    args:
+    - conductor
+- descripcion: Condición 3
+  formula:
+    pred: se_cerciora_de_no_existir_riesgo_de_atropello_a_peatones
+    args:
+    - conductor
+- descripcion: Condición 4
+  formula:
+    pred: se_cerciora_de_que_conductores_de_otros_vehiculos_han_detenido_marcha_o_se_dispongan_a_facilitarla
+    args:
+    - conductor
+    - otros_conductores
+consecuencia:
+  descripcion: 'ap2: ''harán uso ponderado de su régimen especial únicamente cuando
+    circulen en prestación de un servicio urgente'' (condición). ''cuidarán de no
+    vulnerar la prioridad de paso en las intersecciones de vías o las señales de los
+    semáforos'' (excepciones/negativas). ''sin antes adoptar extremadas precauciones,
+    hasta cerciorarse de que no existe riesgo de atropello a peatones y de que los
+    conductores de otros vehículos han detenido su marcha o se disponen a facilitar
+    la suya'' (condiciones previas).'
+  accion: cumplir_obligacion_uso_ponderado_regimen_especial
+  formula:
+    pred: hace_uso_ponderado_de_regimen_especial
     args:
     - conductor
     - vehiculo
 modalidad: obligacion
-excepciones: []
+excepciones:
+- id: EXC-001
+  descripcion: Excepción 1
+  formula:
+    pred: no_vulnerar_prioridad_paso_en_intersecciones_de_vias
+    args:
+    - conductor
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
+  formula:
+    pred: no_vulnerar_senales_de_semaforos
+    args:
+    - conductor
+  fuente: texto_original
 relaciones: []
 habilitacion: null
 calificacion: null

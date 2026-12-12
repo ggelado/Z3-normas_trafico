@@ -19,25 +19,31 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: se prohíbe la maniobra de marcha atrás en autovías y autopistas.'
+  descripcion: 'Apartado 3 del artículo 80 del RD 1428/2003: prohibición de maniobra
+    de marcha atrás en autovías y autopistas'
   formula:
-    pred: maniobra_de_marcha_atras
+    pred: conductor_realiza_marcha_atras
     args:
+    - conductor
     - vehiculo
     - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: autovia_o_autopista
+    pred: via_es_autovia_o_autopista
     args:
     - via
+    justificacion: en autovías y autopistas (apartado 3)
 consecuencia:
-  descripcion: 'Apartado 3: se prohíbe la maniobra de marcha atrás en autovías y autopistas.'
-  accion: no_marcha_atras_en_autopista_autovia
+  descripcion: 'Apartado 3 del artículo 80 del RD 1428/2003: prohibición de maniobra
+    de marcha atrás en autovías y autopistas'
+  accion: prohibir la maniobra de marcha atrás en autovías y autopistas
   formula:
-    pred: no_realizar_maniobra_de_marcha_atras
+    pred: prohibicion_marcha_atras_autovia_autopista
     args:
+    - conductor
     - vehiculo
+    - via
 modalidad: prohibicion
 excepciones: []
 relaciones: []

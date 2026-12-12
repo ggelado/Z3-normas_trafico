@@ -24,46 +24,49 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: conductores de bicicletas tienen prioridad respecto a
-    otros vehículos en tres supuestos (carril bici/paso/arcén señalizado; giro de
-    vehículo de motor con ciclista cerca; grupo de ciclistas donde primero inició
-    cruce o entró en glorieta).'
+  descripcion: 'Apartado 2 artículo 64: ''los conductores tienen la obligación de
+    dejar pasar a los peatones que circulen por ellas (artículo 25.2 del texto refundido)''.
+    Nota de modificación RD 518/2026 efectos 01/10/2026.'
   formula:
-    pred: conductor_de_bicicleta
+    pred: and
     args:
-    - conductor
-    - bicicleta
+    - pred: zona_peatonal
+      args:
+      - via
+    - pred: vehiculo_cruza_zona_habilitada
+      args:
+      - v
+      - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: circula_por_carril_bici_o_paso_ciclistas_o_arcen_senalizado
-    args:
-    - bicicleta
-    - via
+    id: cond-a64-ap2-zona-peatonal
+    formula:
+      pred: zona_peatonal
+      args:
+      - via
+    justificacion: '''En las zonas peatonales'' (apartado 2).'
 - descripcion: Condición 2
   formula:
-    pred: vehiculo_de_motor_gira_para_entrar_otra_via_y_hay_ciclista_proximidades
-    args:
-    - vehiculo
-    - bicicleta
-- descripcion: Condición 3
-  formula:
-    pred: ciclistas_circulan_en_grupo_y_primero_inicio_cruce_o_entro_glorieta
-    args:
-    - bicicleta
-    - via
+    id: cond-a64-ap2-cruce-habilitado
+    formula:
+      pred: vehiculo_cruza_zona_habilitada
+      args:
+      - v
+      - via
+    justificacion: '''cuando los vehículos las crucen por las zonas habilitadas al
+      efecto'' (apartado 2).'
 consecuencia:
-  descripcion: 'Apartado 2: conductores de bicicletas tienen prioridad respecto a
-    otros vehículos en tres supuestos (carril bici/paso/arcén señalizado; giro de
-    vehículo de motor con ciclista cerca; grupo de ciclistas donde primero inició
-    cruce o entró en glorieta).'
-  accion: tener_prioridad_de_paso_ciclista
+  descripcion: 'Apartado 2 artículo 64: ''los conductores tienen la obligación de
+    dejar pasar a los peatones que circulen por ellas (artículo 25.2 del texto refundido)''.
+    Nota de modificación RD 518/2026 efectos 01/10/2026.'
+  accion: dejar_pasar_peatones_en_zona_peatonal
   formula:
-    pred: tiene_prioridad_de_paso_respecto_a_otros_vehiculos
+    pred: obligacion_dejar_pasar_peatones
     args:
-    - bicicleta
-    - vehiculo
-modalidad: permiso
+    - conductor
+    - peatones_que_circulan_por_zona_peatonal
+modalidad: obligacion
 excepciones: []
 relaciones: []
 habilitacion: null

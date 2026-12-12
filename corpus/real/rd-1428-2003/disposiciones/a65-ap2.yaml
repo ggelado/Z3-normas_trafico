@@ -20,37 +20,46 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 2: en zonas peatonales, cuando los vehículos las crucen por
-    zonas habilitadas, los conductores tienen obligación de dejar pasar a los peatones
-    que circulen por ellas.'
+  descripcion: 'Apartado 2 artículo 65: ''los conductores tienen la obligación de
+    dejar pasar a los peatones que circulen por ellas (artículo 25.2 del texto refundido)''.'
   formula:
-    pred: vehiculo_cruza_zona_peatonal_por_zona_habilitada
+    pred: and
     args:
-    - vehiculo
-    - via
+    - pred: zona_peatonal
+      args:
+      - via
+    - pred: vehiculo_cruza_por_zona_habilitada
+      args:
+      - v
+      - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: zona_peatonal
-    args:
-    - via
+    id: cond-a65-ap2-zona-peatonal
+    formula:
+      pred: zona_peatonal
+      args:
+      - via
+    justificacion: '''En las zonas peatonales'' (apartado 2).'
 - descripcion: Condición 2
   formula:
-    pred: peatones_circulan_por_ella
-    args:
-    - peaton
-    - via
+    id: cond-a65-ap2-cruce-habilitado
+    formula:
+      pred: vehiculo_cruza_por_zona_habilitada
+      args:
+      - v
+      - via
+    justificacion: '''cuando los vehículos las crucen por las zonas habilitadas al
+      efecto'' (apartado 2).'
 consecuencia:
-  descripcion: 'Apartado 2: en zonas peatonales, cuando los vehículos las crucen por
-    zonas habilitadas, los conductores tienen obligación de dejar pasar a los peatones
-    que circulen por ellas.'
-  accion: ceder_paso_a_peatones_zona_peatonal
+  descripcion: 'Apartado 2 artículo 65: ''los conductores tienen la obligación de
+    dejar pasar a los peatones que circulen por ellas (artículo 25.2 del texto refundido)''.'
+  accion: dejar_pasar_peatones_zona_peatonal
   formula:
-    pred: conductor_deja_pasar_a_peatones
+    pred: obligacion_dejar_pasar_peatones
     args:
     - conductor
-    - vehiculo
-    - peaton
+    - peatones_que_circulan_por_zona_peatonal
 modalidad: obligacion
 excepciones: []
 relaciones: []

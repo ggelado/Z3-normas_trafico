@@ -23,33 +23,34 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: los demás conductores (independientemente de la obligación
-    del que se incorpora) facilitarán, en la medida de lo posible, la maniobra de
-    incorporación, especialmente si es vehículo de transporte colectivo de viajeros
-    desde parada señalizada.'
+  descripcion: 'Apartado 1 del artículo 73 del RD 1428/2003: los demás conductores
+    facilitarán, en la medida de lo posible, la maniobra de incorporación, especialmente
+    si se trata de vehículo de transporte colectivo de viajeros desde parada señalizada.'
   formula:
-    pred: otro_vehiculo_se_incorpora_a_circulacion
+    pred: vehiculo_se_incorpora_a_circulacion
     args:
-    - otro_vehiculo
-    - via
+    - vehiculo
+    - circulacion
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: vehiculo_de_transporte_colectivo_de_viajeros_que_pretende_incorporarse_desde_parada_senalizada
+    pred: otros_conductores_facilitaran_maniobra
     args:
-    - otro_vehiculo
+    - otros_conductores
+    - maniobra_incorporacion
+    justificacion: los demás conductores facilitarán, en la medida de lo posible,
+      dicha maniobra (apartado 1)
 consecuencia:
-  descripcion: 'Apartado 1: los demás conductores (independientemente de la obligación
-    del que se incorpora) facilitarán, en la medida de lo posible, la maniobra de
-    incorporación, especialmente si es vehículo de transporte colectivo de viajeros
-    desde parada señalizada.'
-  accion: facilitar_maniobra_incorporacion
+  descripcion: 'Apartado 1 del artículo 73 del RD 1428/2003: los demás conductores
+    facilitarán, en la medida de lo posible, la maniobra de incorporación, especialmente
+    si se trata de vehículo de transporte colectivo de viajeros desde parada señalizada.'
+  accion: obligar a los demás conductores a facilitar la maniobra de incorporación,
+    en la medida de lo posible
   formula:
-    pred: facilitar_maniobra_de_incorporacion_en_medida_de_lo_posible
+    pred: obligacion_facilitar_maniobra_incorporacion
     args:
-    - conductor
+    - otros_conductores
     - vehiculo
-    - otro_vehiculo
 modalidad: obligacion
 excepciones: []
 relaciones: []

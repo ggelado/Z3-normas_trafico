@@ -26,56 +26,63 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: conductor que pretenda girar a derecha/izquierda debe
-    advertir previamente y con antelación, cerciorarse de que velocidad/distancia
-    de vehículos en sentido contrario permiten la maniobra sin peligro (absteniéndose
-    si no), y abstenerse de girar a la izquierda si no hay visibilidad suficiente.'
+  descripcion: 'Apartado 1 del artículo 74 del RD 1428/2003: girar a derecha o izquierda,
+    advertir previamente, cerciorarse de velocidad y distancia de vehículos en sentido
+    contrario, abstenerse si no hay circunstancias y en cambio a izquierda sin visibilidad
+    suficiente'
   formula:
-    pred: pretende_girar_derecha_o_izquierda_para_utilizar_via_distinta_o_salir_de_ella
+    pred: vehiculo_pretende_girar_derecha_o_izquierda
     args:
-    - conductor
     - vehiculo
     - via
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: circula_por_calzada_de_doble_sentido_con_tres_carriles
+    pred: advertir_previamente_suficiente_antelacion_conductores_atras
     args:
-    - via
+    - conductor
+    - conductores_que_circulan_detras
+    justificacion: deberá advertirlo previamente y con suficiente antelación a los
+      conductores de los vehículos que circulan detrás del suyo (apartado 1)
 - descripcion: Condición 2
   formula:
-    pred: cambio_de_direccion_a_izquierda
+    pred: cerciorarse_velocidad_distancia_vehiculos_sentido_contrario_permiten_maniobra
     args:
     - conductor
-    - vehiculo
+    - vehiculos_sentido_contrario
+    justificacion: cerciorarse de que la velocidad y la distancia de los vehículos
+      que se acerquen en sentido contrario le permiten efectuar la maniobra sin peligro
+      (apartado 1)
 - descripcion: Condición 3
   formula:
-    pred: no_existe_visibilidad_suficiente
+    pred: abstenerse_realizar_maniobra_si_no_circunstancias
     args:
     - conductor
-    - vehiculo
-    - via
+    justificacion: absteniéndose de realizarla de no darse estas circunstancias (apartado
+      1)
+- descripcion: Condición 4
+  formula:
+    pred: abstenerse_cambio_direccion_izquierda_sin_visibilidad_suficiente
+    args:
+    - conductor
+    justificacion: También deberá abstenerse de realizar la maniobra cuando se trate
+      de un cambio de dirección a la izquierda y no exista visibilidad suficiente
+      (apartado 1)
 consecuencia:
-  descripcion: 'Apartado 1: conductor que pretenda girar a derecha/izquierda debe
-    advertir previamente y con antelación, cerciorarse de que velocidad/distancia
-    de vehículos en sentido contrario permiten la maniobra sin peligro (absteniéndose
-    si no), y abstenerse de girar a la izquierda si no hay visibilidad suficiente.'
-  accion: girar_cambiando_direccion_con_seguridad
+  descripcion: 'Apartado 1 del artículo 74 del RD 1428/2003: girar a derecha o izquierda,
+    advertir previamente, cerciorarse de velocidad y distancia de vehículos en sentido
+    contrario, abstenerse si no hay circunstancias y en cambio a izquierda sin visibilidad
+    suficiente'
+  accion: obligar a advertir previamente, cerciorarse de velocidad/distancia de vehículos
+    en sentido contrario, y abstenerse si no hay circunstancias o sin visibilidad
+    suficiente
   formula:
-    pred: advertir_previamente_con_suficiente_anticipacion_y_cerciorarse_de_que_puede_efectuar_maniobra_sin_peligro
-    args:
-    - conductor
-    - vehiculo
-modalidad: obligacion
-excepciones:
-- id: EXC-001
-  descripcion: Excepción 1
-  formula:
-    pred: vehiculos_que_se_acercan_en_sentido_contrario_permiten_maniobra_sin_peligro
+    pred: efectuar_maniobra_giro_sin_peligro
     args:
     - vehiculo
     - via
-  fuente: texto_original
+modalidad: obligacion
+excepciones: []
 relaciones: []
 habilitacion: null
 calificacion: null

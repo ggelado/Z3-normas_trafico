@@ -24,47 +24,95 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: en tramos de gran pendiente (inclinación mínima 7 %) con
-    estrechez, tiene preferencia el vehículo en sentido ascendente, salvo que pueda
-    llegar antes a un apartadero. Regla de prelación, no mandato deóntico directo.'
+  descripcion: 'Apartado 1 artículo 63: preferencia al vehículo en sentido ascendente
+    salvo que llegue antes a apartadero; en caso de duda, remitir al artículo 62.
+    Valor numérico: inclinación mínima del siete por ciento (7%).'
   formula:
-    pred: circula_por_tramo_gran_pendiente
+    pred: and
     args:
-    - vehiculo
-    - via
+    - pred: tramo_gran_pendiente
+      args:
+      - tr
+    - pred: estrechez_art60
+      args:
+      - tr
+    - pred: vehiculo_circula_sentido_ascendente
+      args:
+      - v
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: inclinacion_minima_siete_por_ciento
-    args:
-    - via
-    - valor_por_ciento
+    id: cond-a63-ap1-tramo-pendiente
+    formula:
+      pred: tramo_gran_pendiente
+      args:
+      - tr
+    justificacion: '''En los tramos de gran pendiente'' (apartado 1).'
 - descripcion: Condición 2
   formula:
-    pred: circunstancias_estrechez_articulo_60
-    args:
-    - via
+    id: cond-a63-ap1-estrechez
+    formula:
+      pred: estrechez_art60
+      args:
+      - tr
+    justificacion: '''en los que se den las circunstancias de estrechez señaladas
+      en el artículo 60'' (apartado 1).'
 - descripcion: Condición 3
   formula:
-    pred: circula_sentido_ascendente
-    args:
-    - vehiculo
-    - via
+    id: cond-a63-ap1-inclinacion
+    formula:
+      pred: inclinacion_minima_porcentaje
+      args:
+      - tr
+      - 7
+    justificacion: '''Se entienden por tramos de gran pendiente los que tienen una
+      inclinación mínima del siete por ciento.'' (apartado 1). Valor numérico: 7 por
+      ciento.'
+- descripcion: Condición 4
+  formula:
+    id: cond-a63-ap1-sentido-ascendente
+    formula:
+      pred: vehiculo_circula_sentido_ascendente
+      args:
+      - v
+    justificacion: '''la preferencia de paso la tendrá el vehículo que circule en
+      sentido ascendente'' (apartado 1).'
 consecuencia:
-  descripcion: 'Apartado 1: en tramos de gran pendiente (inclinación mínima 7 %) con
-    estrechez, tiene preferencia el vehículo en sentido ascendente, salvo que pueda
-    llegar antes a un apartadero. Regla de prelación, no mandato deóntico directo.'
-  accion: ninguna
-  formula: null
-modalidad: ninguna
+  descripcion: 'Apartado 1 artículo 63: preferencia al vehículo en sentido ascendente
+    salvo que llegue antes a apartadero; en caso de duda, remitir al artículo 62.
+    Valor numérico: inclinación mínima del siete por ciento (7%).'
+  accion: preferencia_vehiculo_sentido_ascendente_o_remitir_art62_si_dueda
+  formula:
+    pred: prioridad_paso
+    args:
+    - v
+    - otro_vehiculo
+modalidad: obligacion
 excepciones:
 - id: EXC-001
   descripcion: Excepción 1
   formula:
-    pred: puede_llegar_antes_a_apartadero
-    args:
-    - vehiculo
-    - via
+    id: exc-a63-ap1-apartadero
+    formula:
+      pred: not
+      args:
+      - pred: puede_llegar_antes_apartadero
+        args:
+        - v
+    justificacion: '''salvo si éste pudiera llegar antes a un apartadero establecido
+      al efecto'' (apartado 1).'
+  fuente: texto_original
+- id: EXC-002
+  descripcion: Excepción 2
+  formula:
+    id: exc-a63-ap1-dueda
+    formula:
+      pred: not
+      args:
+      - pred: no_hay_dueda_inclinacion_o_distancia_apartadero
+        args: []
+    justificacion: '''En caso de duda sobre la inclinación de la pendiente o la distancia
+      al apartadero, se estará a lo establecido en el artículo 62'' (apartado 1).'
   fuente: texto_original
 relaciones: []
 habilitacion: null

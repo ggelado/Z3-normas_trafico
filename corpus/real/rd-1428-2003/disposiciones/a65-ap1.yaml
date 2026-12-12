@@ -28,61 +28,94 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 1: peatones tienen prioridad respecto a vehículos en cinco
-    supuestos (a-e): pasos señalizados/aceras/zonas peatonales; giro con peatones
-    cruzando; cruce de arcén con peatones sin zona peatonal; peatones subiendo/bajando
-    de transporte colectivo en parada señalizada; unidades militares/filas escolares/comitivas.'
+  descripcion: 'Apartado 1 artículo 65: ''Los peatones tienen prioridad de paso, respecto
+    de los vehículos, en los casos siguientes, con independencia de otros supuestos
+    contemplados en el presente reglamento''. Supuestos a)-e).'
   formula:
-    pred: peatones_cruzan_o_circulan_por_via
+    pred: vehiculo_acerca_a_peatones
     args:
-    - peaton
-    - via
+    - v
 condiciones:
 - descripcion: Condición 1
   formula:
-    pred: paso_para_peatones_debidamente_senalizado
-    args:
-    - via
+    id: cond-a65-ap1-paso-peatonal-acera-zona-peatonal
+    formula:
+      pred: or
+      args:
+      - pred: paso_peatonal_debidamente_senalizado
+        args: []
+      - pred: acera
+        args: []
+      - pred: zona_peatonal
+        args: []
+    justificacion: a) 'En los pasos para peatones debidamente señalizados, aceras
+      y demás zonas peatonales' (apartado 1).
 - descripcion: Condición 2
   formula:
-    pred: aceras_o_zonas_peatonales
-    args:
-    - via
+    id: cond-a65-ap1-girar-entrar-otra-via
+    formula:
+      pred: and
+      args:
+      - pred: vehiculo_va_a_girar_para_entrar_en_otra_via
+        args:
+        - v
+      - pred: hay_peatones_cruzandola
+        args: []
+    justificacion: b) 'Cuando un vehículo vaya a girar para entrar en otra vía y haya
+      peatones cruzándola, aunque no exista paso para éstos' (apartado 1).
 - descripcion: Condición 3
   formula:
-    pred: vehiculo_gira_para_entrar_otra_via_y_hay_peatones_cruzando
-    args:
-    - vehiculo
-    - peaton
+    id: cond-a65-ap1-cruce-arcen
+    formula:
+      pred: and
+      args:
+      - pred: vehiculo_cruza_arcen
+        args:
+        - v
+      - pred: peatones_circulan_por_arcen_sin_zona_peatonal
+        args: []
+    justificacion: c) 'Cuando el vehículo cruce un arcén por el que estén circulando
+      peatones que no dispongan de zona peatonal' (apartado 1).
 - descripcion: Condición 4
   formula:
-    pred: vehiculo_cruza_arcen_con_peatones_sin_zona_peatal
-    args:
-    - vehiculo
-    - peaton
+    id: cond-a65-ap1-bajar-subir-transporte-colectivo
+    formula:
+      pred: and
+      args:
+      - pred: peatones_van_a_subir_o_hayan_bajado_vehiculo_transporte_colectivo
+        args: []
+      - pred: parada_senalizada
+        args: []
+      - pred: peatones_entre_vehiculo_y_zona_peatonal_o_refugio
+        args: []
+    justificacion: d) 'Cuando los peatones vayan a subir o hayan bajado de un vehículo
+      de transporte colectivo de viajeros, en una parada señalizada como tal, y se
+      encuentren entre dicho vehículo y la zona peatonal o refugio más próximo' (apartado
+      1).
 - descripcion: Condición 5
   formula:
-    pred: peatones_suben_o_bajan_vehiculo_transporte_colectivo_parada_senalizada
-    args:
-    - peaton
-    - vehiculo
-- descripcion: Condición 6
-  formula:
-    pred: transitan_unidades_militares_a_pie_filas_escolares_o_comitivas
-    args:
-    - peaton
+    id: cond-a65-ap1-unidades-militares-filas-escolares
+    formula:
+      pred: or
+      args:
+      - pred: unidades_militares_a_pie
+        args: []
+      - pred: filas_escolares
+        args: []
+      - pred: comitivas_organizadas
+        args: []
+    justificacion: e) 'Cuando transiten unidades militares a pie, filas escolares
+      y comitivas organizadas' (apartado 1).
 consecuencia:
-  descripcion: 'Apartado 1: peatones tienen prioridad respecto a vehículos en cinco
-    supuestos (a-e): pasos señalizados/aceras/zonas peatonales; giro con peatones
-    cruzando; cruce de arcén con peatones sin zona peatonal; peatones subiendo/bajando
-    de transporte colectivo en parada señalizada; unidades militares/filas escolares/comitivas.'
-  accion: ceder_paso_a_peatones
+  descripcion: 'Apartado 1 artículo 65: ''Los peatones tienen prioridad de paso, respecto
+    de los vehículos, en los casos siguientes, con independencia de otros supuestos
+    contemplados en el presente reglamento''. Supuestos a)-e).'
+  accion: peatones_tienen_prioridad_vehiculo_cede
   formula:
-    pred: conductor_deja_pasar_a_peatones
+    pred: prioridad_paso_peatones_respecto_vehiculos
     args:
-    - conductor
-    - vehiculo
-    - peaton
+    - peatones
+    - v
 modalidad: obligacion
 excepciones: []
 relaciones: []

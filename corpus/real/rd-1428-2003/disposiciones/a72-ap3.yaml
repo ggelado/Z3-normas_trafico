@@ -19,23 +19,26 @@ version:
 sujeto: conductor
 sujeto_tipo: conductor
 supuesto:
-  descripcion: 'Apartado 3: el conductor que se incorpore a la circulación advertirá
-    ópticamente la maniobra conforme al artículo 109.'
+  descripcion: 'Apartado 3 del artículo 72 del RD 1428/2003: conductor que se incorpora
+    a la circulación advertirá ópticamente la maniobra en la forma prevista en el
+    artículo 109.'
   formula:
-    pred: se_incorpora_a_circulacion
+    pred: conductor_se_incorpora_a_circulacion
     args:
     - conductor
     - vehiculo
 condiciones: []
 consecuencia:
-  descripcion: 'Apartado 3: el conductor que se incorpore a la circulación advertirá
-    ópticamente la maniobra conforme al artículo 109.'
-  accion: advertir_maniobra_incorporacion
+  descripcion: 'Apartado 3 del artículo 72 del RD 1428/2003: conductor que se incorpora
+    a la circulación advertirá ópticamente la maniobra en la forma prevista en el
+    artículo 109.'
+  accion: obligar a advertir ópticamente la maniobra de incorporación conforme al
+    artículo 109
   formula:
-    pred: advierte_opticamente_maniobra_conforme_articulo_109
+    pred: advertir_opticamente_maniobra
     args:
     - conductor
-    - vehiculo
+    - señales_articulo_109
 modalidad: obligacion
 excepciones: []
 relaciones: []
