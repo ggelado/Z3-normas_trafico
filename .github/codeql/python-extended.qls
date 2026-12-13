@@ -1,0 +1,5 @@
+- description: Extended security and extended code-quality queries for Python (no experimental queries)
+- import: codeql-suites/python-security-extended.qls
+  from: codeql/python-queries
+- import: codeql-suites/python-code-quality-extended.qls
+  from: codeql/python-queries

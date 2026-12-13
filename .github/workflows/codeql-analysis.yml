@@ -19,7 +19,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: ["actions", "python"]
+        include:
+          - language: "actions"
+            config-file: "./.github/codeql/actions-config.yml"
+          - language: "python"
+            config-file: "./.github/codeql/python-config.yml"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,7 +42,9 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-          queries: security-and-quality
+          # Solo sets extended (security-extended + code-quality-extended
+          # por lenguaje); sin queries experimentales. Ver .github/codeql/.
+          config-file: ${{ matrix.config-file }}
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4

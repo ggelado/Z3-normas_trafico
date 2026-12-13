@@ -1,0 +1,9 @@
+name: "CodeQL extended (GitHub Actions)"
+
+# Solo los sets extended: sin queries por defecto adicionales y sin
+# queries experimentales (ni security-experimental ni packs experimentales).
+disable-default-queries: true
+
+queries:
+  - name: "security-extended + code-quality-extended (GitHub Actions)"
+    uses: ./.github/codeql/actions-extended.qls

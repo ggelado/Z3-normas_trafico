@@ -1,0 +1,5 @@
+- description: Extended security and extended code-quality queries for GitHub Actions (no experimental queries)
+- import: codeql-suites/actions-security-extended.qls
+  from: codeql/actions-queries
+- import: codeql-suites/actions-code-quality-extended.qls
+  from: codeql/actions-queries

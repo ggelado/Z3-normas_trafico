@@ -30,15 +30,31 @@ Pasos del job:
    instalación de dependencias de ejecución (`python -m pip install -e .`).
    No se instalan extras de desarrollo, que CodeQL no necesita.
 3. **Inicialización** (`github/codeql-action/init@v4`) para el lenguaje de la
-   matriz, seleccionando `security-and-quality`.
+   matriz, con el fichero de configuración de ese lenguaje
+   (`.github/codeql/python-config.yml` o `.github/codeql/actions-config.yml`).
+   Ambos desactivan las consultas por defecto (`disable-default-queries: true`)
+   y ejecutan únicamente una suite local `*extended.qls` que importa, del pack
+   oficial del lenguaje, `security-extended` y `code-quality-extended`:
 4. **Análisis y subida de resultados** (`github/codeql-action/analyze@v4`).
    Python y GitHub Actions son lenguajes interpretados/de configuración y no
    requieren un paso de compilación.
 
+| Lenguaje | Suite local | Sets importados |
+|---|---|---|
+| `python` | `.github/codeql/python-extended.qls` | `python-security-extended` + `python-code-quality-extended` (`codeql/python-queries`) |
+| `actions` | `.github/codeql/actions-extended.qls` | `actions-security-extended` + `actions-code-quality-extended` (`codeql/actions-queries`) |
+
+No se usa ninguna consulta experimental (`security-experimental` ni rutas
+`experimental/`, que los selectores de `security-extended` ya excluyen) ni el
+alias `security-and-quality`. Este último, en Python, combinaba
+`security-extended` con una lista *congelada* de consultas de calidad; la suite
+local lo sustituye por el selector mantenido `code-quality-extended`
+(precision `high`/`very-high`/`medium`), por lo que pueden aparecer alertas de
+calidad adicionales de confianza media o baja, que deben revisarse y
+triagerse.
+
 El permiso del job se limita a lectura del código/Actions y escritura de
-resultados de seguridad. La suite `security-and-quality` incluye las consultas
-de `security-extended` y añade comprobaciones de mantenibilidad y fiabilidad;
-puede producir más alertas de menor confianza, que deben revisarse y triagearse.
+resultados de seguridad.
 
 Los resultados se suben como alertas de seguridad (SARIF) y se pueden revisar
 desde la interfaz de GitHub en *Security → Code scanning*.
@@ -53,14 +69,15 @@ python -m pip install -e .
 codeql database create codeql-python-db --language=python --source-root=.
 codeql database create codeql-actions-db --language=actions --source-root=.
 
-# 2. Ejecutar las mismas suites seleccionadas en el workflow.
+# 2. Ejecutar las mismas suites locales que usa el workflow en GitHub
+#    (security-extended + code-quality-extended, sin experimental).
 codeql database analyze codeql-python-db \
-  codeql/python-queries:codeql-suites/python-security-and-quality.qls \
+  ./.github/codeql/python-extended.qls \
   --format=sarif-latest \
   --output=codeql-python-results.sarif \
   --download
 codeql database analyze codeql-actions-db \
-  codeql/actions-queries:codeql-suites/actions-security-and-quality.qls \
+  ./.github/codeql/actions-extended.qls \
   --format=sarif-latest \
   --output=codeql-actions-results.sarif \
   --download
@@ -105,6 +122,8 @@ Estas carpetas nunca se commitean; son artefactos de CI o de ejecución local.
 - [GitHub CodeQL docs — preparar código para análisis](https://docs.github.com/en/code-security/tutorials/customize-code-scanning/prepare-code-for-analysis)
 - [GitHub CodeQL docs — opciones del workflow](https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options)
 - [GitHub CodeQL docs — query suites](https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-query-suites)
+- [GitHub CodeQL docs — crear query suites](https://docs.github.com/en/code-security/tutorials/customize-code-scanning/create-query-suites)
+- [GitHub CodeQL docs — configuración avanzada y fichero de configuración](https://docs.github.com/en/code-security/how-tos/scan-code-for-vulnerabilities/configure-code-scanning/customizing-your-advanced-setup-for-code-scanning)
 - [GitHub CodeQL docs — Actions queries](https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-queries/actions-built-in-queries)
 - [github/codeql-action](https://github.com/github/codeql-action)
 - [CodeQL queries para Python](https://github.com/github/codeql/tree/main/python/ql/src)
