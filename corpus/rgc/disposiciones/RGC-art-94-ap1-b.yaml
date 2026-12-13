@@ -1,0 +1,76 @@
+id: RGC-art-94-ap1-b
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. Queda prohibido parar:
+
+  b) En pasos a nivel, pasos para ciclistas y pasos para peatones.'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido parar en pasos a nivel, pasos para ciclistas y pasos para peatones
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: esta_en
+      args:
+      - v
+      - l
+    - or:
+      - pred: es_tipo_lugar
+        args:
+        - l
+        - paso_nivel
+      - pred: es_tipo_lugar
+        args:
+        - l
+        - paso_ciclistas
+      - pred: es_tipo_lugar
+        args:
+        - l
+        - paso_peatones
+condiciones: []
+consecuencia:
+  descripcion: Prohibido parar en pasos a nivel, pasos para ciclistas y pasos para peatones
+  accion: parar
+  formula:
+    pred: parar
+    args:
+    - c
+    - v
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-94-ap1-b-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 94. Lugares prohibidos. · párrafos [0, 2]
+  hash_texto: sha256:595f444635f423e4bd59e33e5d9231e3ebaa8d87b96e2dee78c3304addb7bc24

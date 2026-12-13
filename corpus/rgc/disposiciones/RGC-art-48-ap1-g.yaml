@@ -38,9 +38,10 @@ supuesto:
       args:
       - v
       - via
-    - pred: tiene_permiso_ensayo
+    - pred: tiene_autorizacion
       args:
       - v
+      - ensayo
     - pred: circula_por_itinerario_fijado
       args:
       - v
@@ -100,6 +101,6 @@ estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
-  fecha_consulta: '2026-12-12'
+  fecha_consulta: '2026-12-13'
   fragmento: Artículo 48. Velocidades máximas en vías fuera de poblado. · párrafos [13]
   hash_texto: sha256:4189d207f349583cfdc84f7df21145941a99b3e6e259774a838d2e0193558fcf

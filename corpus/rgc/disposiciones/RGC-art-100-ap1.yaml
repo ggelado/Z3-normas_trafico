@@ -1,0 +1,124 @@
+id: RGC-art-100-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Todo vehículo equipado con luz de largo alcance o carretera que circule a más de 40
+  kilómetros por hora, entre el ocaso y la salida del sol, fuera de poblado, por vías insuficientemente
+  iluminadas o a cualquier hora del día por túneles, pasos inferiores y tramos de vía afectados por la
+  señal «Túnel» (S-5) insuficientemente iluminados, la llevará encendida, excepto cuando haya de utilizarse
+  la de corto alcance o de cruce, de acuerdo con lo previsto en los artículos 101 y 102, especialmente
+  para evitar los deslumbramientos.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Llevar encendida la luz de carretera a >40 km/h de noche fuera de poblado en vías insuficientemente
+    iluminadas, o en túneles insuficientemente iluminados a cualquier hora
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: tiene_luz_instalada
+      args:
+      - v
+      - carretera
+    - cmp:
+        fn: velocidad
+        args:
+        - v
+        op: '>'
+        valor: 40
+    - or:
+      - and:
+        - pred: circula_por
+          args:
+          - v
+          - via
+        - pred: es_de_noche
+          args:
+          - via
+        - not:
+            pred: esta_en_poblado
+            args:
+            - via
+        - not:
+            pred: esta_iluminada_suficientemente
+            args:
+            - via
+      - and:
+        - pred: circula_por
+          args:
+          - v
+          - t
+        - not:
+            pred: esta_iluminada_suficientemente
+            args:
+            - t
+condiciones: []
+consecuencia:
+  descripcion: Llevar encendida la luz de carretera a >40 km/h de noche fuera de poblado en vías insuficientemente
+    iluminadas, o en túneles insuficientemente iluminados a cualquier hora
+  accion: encender_luz
+  formula:
+    pred: encender_luz
+    args:
+    - c
+    - v
+    - carretera
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: Debe usarse la luz de corto alcance o de cruce (arts. 101 y 102), en especial para evitar
+    deslumbramientos
+  formula:
+    pred: deslumbra_a
+    args:
+    - v
+    - c
+  fuente: Artículo 100. Alumbrado de largo alcance o carretera.
+relaciones:
+- tipo: excepcion_de
+  destino: RGC-art-101
+  nota: cede ante el alumbrado de cruce del art. 101
+- tipo: excepcion_de
+  destino: RGC-art-102
+  nota: cede ante la sustitución por luz de cruce para evitar deslumbramiento
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-100-ap1-01
+  descripcion: «Excepto cuando haya de utilizarse la de cruce» se aproxima con deslumbra_a(v, c); los
+    demás supuestos de los arts. 101 y 102 (cruce con otro vehículo, seguir a otro) quedan remitidos a
+    esas disposiciones.
+  estado: propuesta
+- id: H-art-100-ap1-02
+  descripcion: Los túneles, pasos inferiores y tramos con señal S-5 se agrupan en el sort Tunel.
+  estado: propuesta
+- id: H-art-100-ap1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 100. Alumbrado de largo alcance o carretera. · párrafos [0]
+  hash_texto: sha256:5aa9ddaa248eb406746ca9659f81a465b30de684a252496d0344c897eb37d0ad

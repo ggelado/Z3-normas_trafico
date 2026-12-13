@@ -1,0 +1,68 @@
+id: RGC-art-100-ap2-parado
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Se prohíbe la utilización de la luz de largo alcance o de carretera siempre que el
+  vehículo se encuentre parado o estacionado, así como el empleo alternativo, en forma de destellos de
+  la luz de largo alcance o de carretera y de la luz de corto alcance o de cruce, con finalidades distintas
+  a las previstas en este reglamento.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido usar la luz de carretera con el vehículo parado o estacionado
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: esta_parado
+        args:
+        - v
+      - pred: esta_estacionado
+        args:
+        - v
+condiciones: []
+consecuencia:
+  descripcion: Prohibido usar la luz de carretera con el vehículo parado o estacionado
+  accion: encender_luz
+  formula:
+    pred: encender_luz
+    args:
+    - c
+    - v
+    - carretera
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-100-ap2-parado-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 100. Alumbrado de largo alcance o carretera. · párrafos [2]
+  hash_texto: sha256:51fb1b8358c1da6d64f7f84fd355102f245b54f1bfa6e5251b63b71d6218bd07

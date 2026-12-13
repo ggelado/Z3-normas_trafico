@@ -1,0 +1,1788 @@
+{
+"conductor_usa_pantalla_internet": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza una pantalla con acceso a internet"
+},
+"conductor_usa_monitor_television": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza un monitor de televisión"
+},
+"conductor_usa_reproductor_video_dvd": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza un reproductor de vídeo o DVD"
+},
+"vehiculo_tiene_proteccion_carga": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene instalada una protección para la carga"
+},
+"proteccion_carga_evitar_estorbo": {
+"args": [
+"Vehiculo"
+],
+"def": "la protección impide que la carga estorbe a los ocupantes"
+},
+"proteccion_carga_evitar_danos_proyeccion": {
+"args": [
+"Vehiculo"
+],
+"def": "la protección impide daños a los ocupantes por proyección de la carga"
+},
+"vehiculo_esta_sobre_railes_tranvia": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está situado sobre los raíles del tranvía"
+},
+"vehiculo_esta_proximo_railes_tranvia": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está situado próximo a los raíles del tranvía"
+},
+"vehiculo_entorpece_tranvia": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo entorpece la circulación del tranvía"
+},
+"via_tiene_barrera_paso_nivel": {
+"args": [
+"Via"
+],
+"def": "el paso a nivel dispone de barrera"
+},
+"via_tiene_semibarrera_paso_nivel": {
+"args": [
+"Via"
+],
+"def": "el paso a nivel dispone de semibarrera"
+},
+"via_tiene_semaforo_paso_nivel": {
+"args": [
+"Via"
+],
+"def": "el paso a nivel dispone de semáforo"
+},
+"vehiculo_ha_llegado_salida_tunel": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo ha llegado a la salida del túnel"
+},
+"vehiculo_ha_llegado_salida_paso_inferior": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo ha llegado a la salida del paso inferior"
+},
+"hay_incendio_vehiculo": {
+"args": [
+"Vehiculo"
+],
+"def": "hay un incendio en el vehículo"
+},
+"hay_incendio_tunel": {
+"args": [
+"Via"
+],
+"def": "hay un incendio en el túnel"
+},
+"dispositivo_presenalizacion_esta_colocado": {
+"args": [
+"Vehiculo"
+],
+"def": "el dispositivo de preseñalización está colocado"
+},
+"dispositivo_presenalizacion_esta_activado": {
+"args": [
+"Vehiculo"
+],
+"def": "el dispositivo de preseñalización está activado"
+},
+"conductor_permanece_en_vehiculo": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor permanece dentro del vehículo"
+},
+"pasajeros_permanecen_en_vehiculo": {
+"args": [
+"Vehiculo"
+],
+"def": "los pasajeros permanecen dentro del vehículo"
+},
+"vehiculo_estacionado_en_acera": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado sobre la acera"
+},
+"vehiculo_estacionado_en_paseo": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado sobre el paseo"
+},
+"vehiculo_estacionado_en_zona_peatonal": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado en una zona peatonal"
+},
+"vehiculo_parado_en_elemento_canalizacion": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está parado sobre un elemento de canalización del tráfico"
+},
+"usuario_accede_paso_inferior": {
+"args": [
+"Usuario",
+"Via"
+],
+"def": "el usuario se dispone a entrar en un paso inferior"
+},
+"parada_transporte_senalizada": {
+"args": [
+"Via"
+],
+"def": "la parada de transporte está señalizada"
+},
+"parada_transporte_delimitada": {
+"args": [
+"Via"
+],
+"def": "la parada de transporte está delimitada"
+},
+"zona_carga_descarga_en_horario_uso": {
+"args": [
+"Via"
+],
+"def": "la zona de carga y descarga está dentro de su horario de utilización"
+},
+"vehiculo_estacionado_en_reserva_servicio": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado en un espacio reservado a servicios"
+},
+"via_reserva_destinada_urgencia": {
+"args": [
+"Via"
+],
+"def": "la reserva está destinada a servicios de urgencia"
+},
+"via_reserva_destinada_seguridad": {
+"args": [
+"Via"
+],
+"def": "la reserva está destinada a servicios de seguridad"
+},
+"parada_constituye_riesgo": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la parada del vehículo constituye un riesgo para los usuarios de la vía"
+},
+"estacionamiento_constituye_riesgo": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el estacionamiento del vehículo constituye un riesgo para los usuarios de la vía"
+},
+"parada_obstaculiza_gravemente": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la parada del vehículo obstaculiza gravemente la circulación"
+},
+"estacionamiento_obstaculiza_gravemente": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el estacionamiento del vehículo obstaculiza gravemente la circulación"
+},
+"semaforo_boca_tunel_prohibe_paso": {
+"args": [
+"Via"
+],
+"def": "el semáforo situado en la boca del túnel no permite el paso"
+},
+"semaforo_boca_paso_inferior_prohibe_paso": {
+"args": [
+"Via"
+],
+"def": "el semáforo situado en la boca del paso inferior no permite el paso"
+},
+"paso_nivel_esta_abierto": {
+"args": [
+"Via"
+],
+"def": "el paso a nivel está abierto"
+},
+"paso_nivel_permite_paso": {
+"args": [
+"Via"
+],
+"def": "el paso a nivel permite el paso"
+},
+"vehiculo_se_aproxima_tunel": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo se aproxima a un túnel"
+},
+"vehiculo_se_aproxima_paso_inferior": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo se aproxima a un paso inferior"
+},
+"via_tiene_paseo": {
+"args": [
+"Via"
+],
+"def": "la vía contiene un paseo"
+},
+"via_tiene_zona_peatonal": {
+"args": [
+"Via"
+],
+"def": "la vía contiene una zona peatonal"
+},
+"vehiculo_impide_incorporacion": {
+"args": [
+"Vehiculo",
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo impide la incorporación del otro vehículo"
+},
+"operacion_descarga_en_via": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la operación de descarga se realiza en la vía"
+},
+"operacion_produce_ruido": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la operación produce ruido innecesario"
+},
+"operacion_produce_molestias": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la operación produce molestias innecesarias"
+},
+"mercancia_depositada_en_calzada": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la mercancía se deposita en la calzada"
+},
+"mercancia_depositada_en_arcen": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la mercancía se deposita en el arcén"
+},
+"mercancia_depositada_en_zona_peatonal": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la mercancía se deposita en una zona peatonal"
+},
+"conductor_lleva_animales_corriendo": {
+"args": [
+"Conductor",
+"Animal",
+"Via"
+],
+"def": "el conductor lleva animales corriendo por la vía"
+},
+"hay_otros_animales_proximos": {
+"args": [
+"Animal",
+"Via"
+],
+"def": "hay otros animales próximos al animal conducido"
+},
+"hay_peatones_proximos": {
+"args": [
+"Via"
+],
+"def": "hay peatones próximos al animal conducido"
+},
+"conductor_abandona_conduccion_animales": {
+"args": [
+"Conductor",
+"Animal",
+"Via"
+],
+"def": "el conductor abandona la conducción de los animales"
+},
+"animales_marchan_libremente": {
+"args": [
+"Animal",
+"Via"
+],
+"def": "los animales marchan libremente por el camino"
+},
+"animales_se_detienen_camino": {
+"args": [
+"Animal",
+"Via"
+],
+"def": "los animales se detienen en el camino"
+},
+"monitor_esta_a_la_vista_conductor": {
+"args": [
+"Vehiculo"
+],
+"def": "el monitor está a la vista del conductor"
+},
+"monitor_necesario_vision_acceso_bajada": {
+"args": [
+"Vehiculo"
+],
+"def": "el monitor es necesario para la visión de acceso o bajada de peatones"
+},
+"monitor_necesario_vision_camara_trasera": {
+"args": [
+"Vehiculo"
+],
+"def": "el monitor es necesario para la visión de la cámara de maniobras traseras"
+},
+"conductor_usa_casco_audio": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza un casco de audio"
+},
+"conductor_usa_auriculares": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza auriculares"
+},
+"conductor_usa_instrumento_audio_similar": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza un instrumento de audio similar"
+},
+"dispositivo_conectado_audio": {
+"args": [
+"Vehiculo"
+],
+"def": "el dispositivo está conectado a un receptor o reproductor de sonido"
+},
+"conductor_usa_manos_comunicacion": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor emplea las manos para desarrollar la comunicación"
+},
+"vehiculo_pertenece_fuerzas_armadas": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo pertenece a las Fuerzas Armadas"
+},
+"vehiculo_circula_en_convoy": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo circula en convoy"
+},
+"conductor_realiza_ensenanza_circuito_abierto": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor realiza enseñanza de conducción en circuito abierto"
+},
+"conductor_realiza_prueba_aptitud_circuito_abierto": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor realiza una prueba de aptitud en circuito abierto"
+},
+"conductor_usa_telefono_movil": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza un teléfono móvil"
+},
+"conductor_usa_otro_medio_comunicacion": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor utiliza otro medio o sistema de comunicación"
+},
+"vehiculo_lleva_inhibidor_radar": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo lleva un inhibidor de radar"
+},
+"vehiculo_lleva_inhibidor_cinemometro": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo lleva un inhibidor de cinemómetro"
+},
+"vehiculo_lleva_detector_radar": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo lleva un detector de radar"
+},
+"vehiculo_lleva_detector_cinemometro": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo lleva un detector de cinemómetro"
+},
+"emite_senal_eludir_vigilancia": {
+"args": [
+"Vehiculo"
+],
+"def": "desde el vehículo se emiten señales para eludir la vigilancia del tráfico"
+},
+"emite_senal_interferir_vigilancia": {
+"args": [
+"Vehiculo"
+],
+"def": "desde el vehículo se emiten señales para interferir la vigilancia del tráfico"
+},
+"conductor_mantiene_posicion_adecuada": {
+"args": [
+"Conductor"
+],
+"def": "el conductor mantiene una posición adecuada"
+},
+"pasajeros_mantienen_posicion_adecuada": {
+"args": [
+"Vehiculo"
+],
+"def": "los pasajeros mantienen una posición adecuada"
+},
+"objetos_transportados_interfieren_conductor": {
+"args": [
+"Vehiculo"
+],
+"def": "los objetos transportados interfieren con el conductor"
+},
+"animales_transportados_interfieren_conductor": {
+"args": [
+"Vehiculo"
+],
+"def": "los animales transportados interfieren con el conductor"
+},
+"carga_inexcusable_en_via": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "resulta inexcusable realizar la carga en la vía"
+},
+"descarga_inexcusable_en_via": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "resulta inexcusable realizar la descarga en la vía"
+},
+"vehiculo_tiene_laminas_adhesivas": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene láminas adhesivas contra el sol"
+},
+"vehiculo_tiene_cortinillas_sol": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene cortinillas contra el sol"
+},
+"laminas_solo_ventanillas_traseras": {
+"args": [
+"Vehiculo"
+],
+"def": "las láminas adhesivas están únicamente en las ventanillas traseras"
+},
+"cortinillas_solo_ventanillas_traseras": {
+"args": [
+"Vehiculo"
+],
+"def": "las cortinillas están únicamente en las ventanillas traseras"
+},
+"vehiculo_tiene_vidrio_tintado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene vidrio tintado"
+},
+"vidrio_tintado_homologado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vidrio tintado está homologado"
+},
+"vehiculo_tiene_vidrio_coloreado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene vidrio coloreado"
+},
+"vidrio_coloreado_homologado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vidrio coloreado está homologado"
+},
+"monitor_necesario_vision_acceso_peatones": {
+"args": [
+"Vehiculo"
+],
+"def": "el monitor es necesario para la visión de acceso de peatones"
+},
+"monitor_necesario_vision_bajada_peatones": {
+"args": [
+"Vehiculo"
+],
+"def": "el monitor es necesario para la visión de bajada de peatones"
+},
+"dispositivo_conectado_receptor_sonido": {
+"args": [
+"Vehiculo"
+],
+"def": "el dispositivo está conectado a un receptor de sonido"
+},
+"dispositivo_conectado_reproductor_sonido": {
+"args": [
+"Vehiculo"
+],
+"def": "el dispositivo está conectado a un reproductor de sonido"
+},
+"via_tiene_senal_preferencia": {
+"args": [
+"Via"
+],
+"def": "la intersección tiene una señal que regula la preferencia"
+},
+"vehiculo_puede_girar": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la velocidad y la distancia permiten al vehículo realizar el giro"
+},
+"hay_peligro_durante_giro": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la maniobra de giro presenta peligro"
+},
+"conductor_puede_permanecer_carril_adelantamiento": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el conductor puede permanecer en el carril utilizado para adelantar"
+},
+"vehiculos_rapidos_traseros_resultan_molestados": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "los vehículos más rápidos que circulan detrás resultan molestados"
+},
+"conductor_presente_vehiculo": {
+"args": [
+"Vehiculo"
+],
+"def": "hay un conductor presente en el vehículo"
+},
+"vehiculo_estacionado_zona_tiempo_limitado": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado en una zona de estacionamiento de tiempo limitado"
+},
+"vehiculo_tiene_distintivo_horario": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene el distintivo horario autorizante"
+},
+"vehiculo_puede_cruzar_paso": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo puede cruzar el paso a nivel"
+},
+"vehiculo_puede_ser_utilizado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo puede ser utilizado"
+},
+"conductor_autoriza_uso_vehiculo": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor autoriza el uso del vehículo"
+},
+"vehiculo_emite_perturbaciones_electromagneticas": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo emite perturbaciones electromagnéticas"
+},
+"ruido_supera_limite_reglamentario": {
+"args": [
+"Vehiculo"
+],
+"def": "el nivel de ruido emitido por el vehículo supera el límite reglamentario"
+},
+"gases_superan_limite_reglamentario": {
+"args": [
+"Vehiculo"
+],
+"def": "el nivel de gases emitidos por el vehículo supera el límite reglamentario"
+},
+"humos_superan_limite_reglamentario": {
+"args": [
+"Vehiculo"
+],
+"def": "el nivel de humos emitidos por el vehículo supera el límite reglamentario"
+},
+"silenciador_esta_incompleto": {
+"args": [
+"Vehiculo"
+],
+"def": "el silenciador del vehículo está incompleto"
+},
+"silenciador_es_inadecuado": {
+"args": [
+"Vehiculo"
+],
+"def": "el silenciador del vehículo es inadecuado"
+},
+"silenciador_esta_deteriorado": {
+"args": [
+"Vehiculo"
+],
+"def": "el silenciador del vehículo está deteriorado"
+},
+"vehiculo_tiene_tubos_resonadores": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene tubos resonadores"
+},
+"vehiculo_emite_humos_nocivos": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo emite humos nocivos"
+},
+"persona_ocupa_emplazamiento": {
+"args": [
+"Persona",
+"Lugar"
+],
+"def": "la persona ocupa el emplazamiento"
+},
+"emplazamiento_destinado_personas": {
+"args": [
+"Lugar"
+],
+"def": "el emplazamiento está destinado a personas"
+},
+"emplazamiento_acondicionado_personas": {
+"args": [
+"Lugar"
+],
+"def": "el emplazamiento está acondicionado para personas"
+},
+"devolver_deposito_analisis": {
+"args": [
+"Autoridad",
+"Persona"
+],
+"def": "devolver el depósito"
+},
+"asumir_coste_analisis": {
+"args": [
+"Autoridad",
+"Prueba"
+],
+"def": "asumir el coste del análisis de contraste"
+},
+"mantener_carril": {
+"args": [
+"Conductor",
+"Carril"
+],
+"def": "mantenerse en el carril utilizado"
+},
+"moderar_velocidad": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "moderar la velocidad"
+},
+"salir_calzada_derecha": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "salir de la calzada por el lado derecho"
+},
+"calzada_carriles_delimitados_marcas": {
+"args": [
+"Calzada"
+],
+"def": "los carriles de la calzada están delimitados por marcas longitudinales"
+},
+"hay_retencion_en_via": {
+"args": [
+"Via"
+],
+"def": "hay una retención de vehículos en la vía"
+},
+"vehiculos_avanzan_paso_peaton": {
+"args": [
+"Via"
+],
+"def": "los vehículos avanzan a paso de peatón"
+},
+"vehiculos_se_detienen_retencion": {
+"args": [
+"Via"
+],
+"def": "los vehículos se detienen en la retención"
+},
+"circunstancias_trafico_aconsejan_otro_carril": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "las circunstancias del tráfico aconsejan utilizar otro carril del mismo sentido"
+},
+"circunstancias_via_aconsejan_otro_carril": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "las características de la vía aconsejan utilizar otro carril del mismo sentido"
+},
+"conductor_se_prepara_parar": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor se prepara para parar"
+},
+"conductor_se_prepara_estacionar": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor se prepara para estacionar"
+},
+"vehiculo_realiza_construccion_via": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo realiza trabajos de construcción de vías"
+},
+"vehiculo_realiza_reparacion_via": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo realiza reparación de la vía"
+},
+"vehiculo_realiza_conservacion_via": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo realiza conservación de la vía"
+},
+"vehiculo_remolca_accidentado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo está destinado a remolcar vehículos accidentados"
+},
+"vehiculo_remolca_averiado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo está destinado a remolcar vehículos averiados"
+},
+"vehiculo_remolca_mal_estacionado": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo está destinado a remolcar vehículos mal estacionados"
+},
+"vehiculo_realiza_limpieza_via": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo realiza limpieza de la vía"
+},
+"vehiculo_realiza_senalizacion_via": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo realiza señalización de la vía"
+},
+"conductor_pretende_girar_otra_via": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor pretende girar para acceder a otra vía"
+},
+"conductor_pretende_acceder_otra_calzada": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor pretende acceder a otra calzada de la misma vía"
+},
+"conductor_pretende_salir_via": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor pretende salir de la vía"
+},
+"via_acondicionada_para_giro": {
+"args": [
+"Via"
+],
+"def": "la vía está acondicionada para realizar el giro de otra manera"
+},
+"via_senalizada_para_giro": {
+"args": [
+"Via"
+],
+"def": "la vía está señalizada para realizar el giro de otra manera"
+},
+"vehiculo_puede_avanzar": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo puede avanzar hacia delante"
+},
+"vehiculo_puede_cambiar_direccion": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo puede cambiar de dirección"
+},
+"vehiculo_puede_cambiar_sentido": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo puede cambiar el sentido de marcha"
+},
+"velocidad_contraria_permite_giro": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la velocidad de los vehículos en sentido contrario permite efectuar el giro"
+},
+"distancia_contraria_permite_giro": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la distancia de los vehículos en sentido contrario permite efectuar el giro"
+},
+"adelantamiento_es_facil": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el adelantamiento puede efectuarse con facilidad"
+},
+"adelantamiento_es_seguro": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el adelantamiento puede efectuarse con seguridad"
+},
+"vehiculo_puede_situarse_fuera_calzada": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo puede situarse fuera de la calzada"
+},
+"vehiculo_puede_situarse_en_arcen": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo puede situarse en la parte transitable del arcén"
+},
+"via_tiene_refugio": {
+"args": [
+"Via"
+],
+"def": "la vía contiene un refugio"
+},
+"via_tiene_isleta": {
+"args": [
+"Via"
+],
+"def": "la vía contiene una isleta"
+},
+"via_tiene_dispositivo_guia": {
+"args": [
+"Via"
+],
+"def": "la vía contiene un dispositivo de guía"
+},
+"lugar_es_plaza": {
+"args": [
+"Via"
+],
+"def": "el lugar es una plaza"
+},
+"lugar_es_glorieta": {
+"args": [
+"Via"
+],
+"def": "el lugar es una glorieta"
+},
+"lugar_es_encuentro_vias": {
+"args": [
+"Via"
+],
+"def": "el lugar es un encuentro de vías"
+},
+"hay_nubes_polvo": {
+"args": [
+"Via"
+],
+"def": "hay nubes de polvo en la vía"
+},
+"hay_nubes_humo": {
+"args": [
+"Via"
+],
+"def": "hay nubes de humo en la vía"
+},
+"vehiculo_dificulta_giro_interseccion": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo dificulta el giro de otros vehículos en una intersección"
+},
+"vehiculo_dificulta_giro_proximidad": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo dificulta el giro de otros vehículos en las proximidades de una intersección"
+},
+"lleva_inhibidor_radar": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo lleva inhibidor de radar o cinemómetro"
+},
+"lleva_detector_radar": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo lleva mecanismo de detección de radares o cinemómetros"
+},
+"emite_senal_elusion_vigilancia": {
+"args": [
+"Vehiculo"
+],
+"def": "desde el vehículo se emiten señales destinadas a eludir o interferir la vigilancia del tráfico"
+},
+"tiene_laminas_adhesivas": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene láminas adhesivas o cortinillas contra el sol"
+},
+"vidrio_tintado_sin_homologacion": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo tiene vidrios tintados o coloreados sin homologación"
+},
+"conductor_novel_dos_anos": {
+"args": [
+"Conductor"
+],
+"def": "el conductor se encuentra en los dos años siguientes a la obtención del permiso o licencia"
+},
+"cumple_normas_parada_estacionamiento": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la operación respeta las normas de parada y estacionamiento"
+},
+"cumple_ordenanza_horarios_lugares": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la operación respeta horarios y lugares adecuados fijados por la autoridad municipal"
+},
+"vehiculo_militar_convoy": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo pertenece a las Fuerzas Armadas y circula en convoy"
+},
+"realiza_ensenanza_prueba_circuito": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "la conducción se realiza durante enseñanza o prueba de aptitud en circuito abierto"
+},
+"presenta_sintomas_alcohol": {
+"args": [
+"Conductor"
+],
+"def": "el conductor presenta síntomas o manifestaciones que denotan influencia de alcohol"
+},
+"persona_imposibilitada_prueba": {
+"args": [
+"Persona"
+],
+"def": "lesiones, dolencias o enfermedad grave impiden practicar las pruebas ordinarias"
+},
+"orden_judicial_deposito_vehiculo": {
+"args": [
+"Vehiculo"
+],
+"def": "la autoridad judicial ha ordenado el depósito o intervención del vehículo"
+},
+"sustituto_habilitado_garantia": {
+"args": [
+"Vehiculo",
+"Persona"
+],
+"def": "un conductor sustituto habilitado ofrece garantía suficiente a los agentes y ha sido requerido por el interesado"
+},
+"prueba_alcohol_positiva": {
+"args": [
+"Persona"
+],
+"def": "el resultado de las pruebas o análisis de alcoholemia es positivo"
+},
+"presenta_sintomas_sustancias": {
+"args": [
+"Persona"
+],
+"def": "la persona presenta síntomas o manifestaciones que denotan presencia de sustancias psicoactivas"
+},
+"altera_estado_fisico_mental": {
+"args": [
+"Conductor"
+],
+"def": "la sustancia ingerida altera el estado físico o mental necesario para circular sin peligro"
+},
+"curva_rasante_visibilidad_reducida": {
+"args": [
+"Via"
+],
+"def": "la vía presenta curva o cambio de rasante de visibilidad reducida"
+},
+"circunstancias_aconsejan_otro_carril": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "las circunstancias del tráfico o de la vía aconsejan utilizar otro carril del mismo sentido"
+},
+"retencion_circulacion_paso_peaton": {
+"args": [
+"Via"
+],
+"def": "existe retención y los vehículos avanzan a paso de peatón o se detienen"
+},
+"calzada_poblado_carriles_marcados": {
+"args": [
+"Via"
+],
+"def": "la calzada está en poblado y tiene al menos dos carriles del mismo sentido delimitados por marcas longitudinales"
+},
+"maniobra_preparatoria_parada_estacionamiento": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor se prepara para parar o estacionar"
+},
+"es_camion_furgon": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo es camión o furgón"
+},
+"calzada_tres_mas_carriles": {
+"args": [
+"Via"
+],
+"def": "la calzada tiene tres o más carriles en el mismo sentido"
+},
+"carril_emergencia_izquierda_contiguo": {
+"args": [
+"Via"
+],
+"def": "el carril de emergencia se forma entre el carril más a la izquierda y el contiguo"
+},
+"carriles_izquierda_libres": {
+"args": [
+"Via"
+],
+"def": "quedan expeditos los carriles situados a la izquierda para emergencias y quitanieves"
+},
+"es_via_urbana_ordinaria": {
+"args": [
+"Via"
+],
+"def": "la calzada urbana no es autopista ni autovía"
+},
+"carril_vao_habilitado": {
+"args": [
+"Via"
+],
+"def": "el carril está habilitado o reservado para vehículos de alta ocupación"
+},
+"vehiculo_servicio_emergencia": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo de policía, bomberos, protección civil, salvamento o asistencia sanitaria presta servicio de urgencia"
+},
+"equipo_mantenimiento_via": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo pertenece a equipos de mantenimiento de instalaciones o infraestructura viaria"
+},
+"excede_masas_dimensiones": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo especial o transporte especial excede masas o dimensiones reglamentarias"
+},
+"carril_reversible": {
+"args": [
+"Via"
+],
+"def": "el carril está delimitado por marcas dobles discontinuas y es reversible"
+},
+"usa_senales_servicio_arcen": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo utiliza las señales exigibles V-1, V-2, V-23 y V-24"
+},
+"existe_via_especial_destinada": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "existe una vía o parte de ella especialmente destinada al vehículo"
+},
+"condiciones_exigen_restriccion": {
+"args": [
+"Via"
+],
+"def": "las condiciones de seguridad o fluidez exigen limitaciones de circulación"
+},
+"intensidad_trafico_previsible_alta": {
+"args": [
+"Via"
+],
+"def": "se prevén intensidades elevadas por festividades, vacaciones o desplazamientos masivos"
+},
+"tramo_singular_puente_tunel": {
+"args": [
+"Via"
+],
+"def": "el tramo incluye un puente o túnel singular"
+},
+"urgencia_reconocida_desplazamiento": {
+"args": [
+"Vehiculo"
+],
+"def": "existe urgencia reconocida y necesidad ineludible de realizar el desplazamiento"
+},
+"velocidad_inferior_minima": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo no alcanza o no puede alcanzar la velocidad mínima fijada"
+},
+"refugio_isleta_dispositivo_guia": {
+"args": [
+"Via"
+],
+"def": "la vía contiene refugio, isleta o dispositivo de guía"
+},
+"plaza_glorieta_encuentro_vias": {
+"args": [
+"Via"
+],
+"def": "el lugar es plaza, glorieta o encuentro de vías"
+},
+"mercado_centro_docente": {
+"args": [
+"Via"
+],
+"def": "la vía se aproxima a mercado, centro docente o lugar de presencia previsible de niños"
+},
+"proyeccion_materias_posible": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "puede salpicarse o proyectarse agua, gravilla u otras materias a usuarios"
+},
+"lugar_reducida_visibilidad": {
+"args": [
+"Via"
+],
+"def": "el vehículo se aproxima a un lugar de visibilidad reducida o estrechamiento"
+},
+"elemento_balizamiento_alterado": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo altera elementos de balizamiento permanentes o móviles"
+},
+"limite_generico_exterior": {
+"args": [
+"Via"
+],
+"def": "el límite genérico de la autopista o autovía fuera de poblado está identificado"
+},
+"acuerdo_autoridad_titular": {
+"args": [
+"Autoridad",
+"Titular",
+"Via"
+],
+"def": "la autoridad municipal y el titular de la vía acuerdan modificar el límite"
+},
+"hay_nubes_polvo_humo": {
+"args": [
+"Via"
+],
+"def": "hay nubes de polvo o humo en la vía"
+},
+"tiene_permiso_ensayo": {
+"args": [
+"Vehiculo"
+],
+"def": "permiso especial para ensayos o experimentación"
+},
+"senal_stop": {
+"args": [
+"Via"
+],
+"def": "la vía tiene señal de detención obligatoria o stop"
+},
+"trayectorias_usuarios_se_cortan": {
+"args": [
+"Via"
+],
+"def": "las trayectorias de vehículos y peatones o animales se cruzan"
+},
+"canada_paso_ganado": {
+"args": [
+"Via"
+],
+"def": "existe cañada o paso general de ganado"
+},
+"trayectorias_peaton_vehiculo_cortan": {
+"args": [
+"Via"
+],
+"def": "las trayectorias de peatones y vehículos se cortan"
+},
+"peaton_entre_vehiculo_zona_peatonal": {
+"args": [
+"Persona",
+"Vehiculo"
+],
+"def": "el peatón está entre el vehículo y la zona peatonal"
+},
+"peaton_entre_vehiculo_refugio": {
+"args": [
+"Persona",
+"Vehiculo"
+],
+"def": "el peatón está entre el vehículo y un refugio"
+},
+"vehiculo_activa_luz_roja_frontal": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo activa un dispositivo de luz roja frontal intermitente o destellante"
+},
+"supera_limites_emision": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo supera los límites normativos de emisiones electromagnéticas, ruido, gases o humos"
+},
+"tiene_silenciador_inadecuado": {
+"args": [
+"Vehiculo"
+],
+"def": "el sistema silenciador es incompleto, inadecuado, está deteriorado o utiliza tubos resonadores"
+},
+"esta_en_zona_afeccion_carretera": {
+"args": [
+"Entidad",
+"Via"
+],
+"def": "el foco o vertedero está dentro de la zona de afección de una carretera"
+},
+"esta_autorizado_transporte_escolar": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo está autorizado para transporte escolar o de menores"
+},
+"es_autobus_linea_urbana_interurbana": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo es autobús de línea urbana o interurbana"
+},
+"persona_en_asiento_habilitado": {
+"args": [
+"Persona",
+"Vehiculo"
+],
+"def": "la persona ocupa un emplazamiento destinado y acondicionado para personas"
+},
+"vehiculo_con_proteccion_adecuada": {
+"args": [
+"Vehiculo"
+],
+"def": "la protección de la carga evita molestias o daños a los ocupantes si la carga se desplaza"
+},
+"es_vertedero_residuos": {
+"args": [
+"Entidad"
+],
+"def": "la entidad es un vertedero de basuras o residuos"
+},
+"emite_humo_nocivo": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo emite humos nocivos o que dificultan la visibilidad de otros conductores"
+},
+"transporta_personas_equipaje": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo transporta viajeros y equipaje"
+},
+"vehiculo_transporta_personas_carga": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo está autorizado para transportar simultáneamente personas y carga"
+},
+"vehiculo_trabajo_construccion_via": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo está destinado a trabajos de construcción, reparación o conservación de vías"
+},
+"vehiculo_trabaja_mantenimiento": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo realiza limpieza, conservación, señalización o reparación de la vía"
+},
+"pretende_cambiar_direccion": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor pretende girar para utilizar otra vía o calzada o salir de la vía"
+},
+"puede_girar_sin_peligro": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la velocidad y distancia de vehículos en sentido contrario permiten girar sin peligro"
+},
+"via_acondicionada_giro": {
+"args": [
+"Via"
+],
+"def": "la vía está acondicionada o señalizada para realizar el giro de otra manera"
+},
+"lugar_giro_sentido_adecuado": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el lugar permite efectuar el cambio de sentido con seguridad y mínima ocupación de la vía"
+},
+"cambio_sentido_seguro": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el cambio de sentido no pone en peligro ni obstaculiza a otros usuarios"
+},
+"puede_salir_calzada_derecha": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo puede salir de la calzada por su lado derecho mientras espera"
+},
+"imposible_cambiar_direccion_sentido": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "no es posible cambiar de dirección o sentido de marcha"
+},
+"ciclo_ciclomotor_dos_ruedas": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo es ciclo o ciclomotor de dos ruedas"
+},
+"puede_adelantarse_con_seguridad": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el adelantamiento puede efectuarse con seguridad aunque el vehículo no se ciña completamente a la derecha"
+},
+"emergencia_imposible_fuera_calzada": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "una emergencia impide situar el vehículo fuera de la calzada y del arcén transitable"
+},
+"municipio_ordenanza_parada_estacionamiento": {
+"args": [
+"Autoridad",
+"Via"
+],
+"def": "la autoridad municipal ha establecido ordenanza sobre parada y estacionamiento"
+},
+"vehiculo_realiza_mantenimiento_vial": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo realiza mantenimiento de instalaciones o infraestructura viaria"
+},
+"vehiculo_regula_trafico": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo realiza funciones de regulación, ordenación o gestión del tráfico"
+},
+"vehiculo_ocupa_carril_sentido": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo ocupa total o parcialmente el carril del sentido de marcha"
+},
+"conductor_realiza_maniobra_impeditiva": {
+"args": [
+"Conductor",
+"Vehiculo"
+],
+"def": "el conductor realiza una maniobra que impide o dificulta el adelantamiento"
+},
+"vehiculo_ocupa_calzada": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo ocupa total o parcialmente la calzada"
+},
+"hay_situacion_peligrosa_en_via": {
+"args": [
+"Via"
+],
+"def": "hay una situación peligrosa para vehículos o usuarios en la vía"
+},
+"vehiculo_ocupa_carril_contiguo": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo ocupa parte o todo el carril contiguo"
+},
+"via_tiene_carril_reservado": {
+"args": [
+"Via"
+],
+"def": "la vía contiene un carril reservado exclusivamente a determinados usuarios o servicios"
+},
+"vehiculo_dificulta_giro_otros": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo dificulta el giro de otros vehículos en la intersección o sus proximidades"
+},
+"vehiculo_obstaculiza_railes": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está sobre raíles de tranvía o tan próximo que entorpece su circulación"
+},
+"via_tiene_zona_carga_descarga": {
+"args": [
+"Via"
+],
+"def": "la vía contiene una zona señalizada de carga y descarga"
+},
+"vehiculo_estacionado_en_parada_transporte": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado en una parada de transporte público señalizada y delimitada"
+},
+"vehiculo_estacionado_en_reserva_urgencia": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado en espacio reservado a servicios de urgencia o seguridad"
+},
+"vehiculo_estacionado_zona_carga_descarga": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado en zona de carga y descarga durante su horario de uso"
+},
+"vehiculo_estacionado_sobre_acera": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está estacionado sobre acera, paseo o zona peatonal"
+},
+"parada_estacionamiento_constituye_riesgo": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la parada o estacionamiento constituye un riesgo para los usuarios de la vía"
+},
+"parada_estacionamiento_obstaculiza_gravemente": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "la parada o estacionamiento obstaculiza gravemente la circulación"
+},
+"barrera_paso_nivel_esta_bajada": {
+"args": [
+"Via"
+],
+"def": "las barreras o semibarreras del paso a nivel están atravesadas en la vía"
+},
+"paso_nivel_carece_barreras_semaforos": {
+"args": [
+"Via"
+],
+"def": "el paso a nivel carece de barreras, semibarreras y semáforos"
+},
+"paso_nivel_tiene_paso_libre": {
+"args": [
+"Via"
+],
+"def": "el paso a nivel se encuentra abierto y permite el paso"
+},
+"vehiculo_se_aproxima_a_tunel": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo se aproxima a un túnel o paso inferior"
+},
+"via_tiene_circulacion_dos_sentidos": {
+"args": [
+"Via"
+],
+"def": "el túnel o paso inferior permite circulación en ambos sentidos"
+},
+"via_tiene_panel_mensaje_variable": {
+"args": [
+"Via"
+],
+"def": "el túnel o paso inferior dispone de panel de mensaje variable"
+},
+"via_tiene_megafonia": {
+"args": [
+"Via"
+],
+"def": "el túnel o paso inferior dispone de sistema de megafonía"
+},
+"via_tiene_sistema_instrucciones": {
+"args": [
+"Via"
+],
+"def": "el túnel o paso inferior dispone de otro medio de transmisión de instrucciones"
+},
+"vehiculo_circula_en_tunel": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo circula por túnel, paso inferior o tramo afectado por señal de túnel"
+},
+"vehiculo_tiene_luz_largo_alcance": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo está equipado con luz de largo alcance o carretera"
+},
+"vehiculo_tiene_luz_cruce": {
+"args": [
+"Vehiculo"
+],
+"def": "el vehículo dispone de luz de corto alcance o cruce"
+},
+"vehiculo_debe_usar_luz_cruce": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "las circunstancias exigen utilizar la luz de corto alcance o cruce para evitar deslumbramientos"
+},
+"vehiculo_esta_inmovilizado_en_tunel": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo queda inmovilizado dentro de un túnel o paso inferior"
+},
+"usuario_accede_tunel": {
+"args": [
+"Usuario",
+"Via"
+],
+"def": "el usuario se dispone a entrar en un túnel o paso inferior"
+},
+"vehiculo_parado_en_isleta": {
+"args": [
+"Vehiculo",
+"Via"
+],
+"def": "el vehículo está parado en una isleta o elemento de canalización"
+},
+"vehiculo_en_incendio": {
+"args": [
+"Vehiculo"
+],
+"def": "se produce un incendio en el vehículo o en el túnel"
+},
+"vehiculo_tiene_dispositivo_presenalizacion_activo": {
+"args": [
+"Vehiculo"
+],
+"def": "el dispositivo luminoso de preseñalización está colocado y activado"
+},
+"ocupantes_permanecen_vehiculo": {
+"args": [
+"Vehiculo"
+],
+"def": "el conductor y los pasajeros permanecen dentro del vehículo"
+}
+}

@@ -1,0 +1,123 @@
+id: RGC-art-20-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Cuando se trate de vehículos destinados al transporte de mercancías con una masa máxima
+  autorizada superior a 3.500 kilogramos, vehículos destinados al transporte de viajeros de más de nueve
+  plazas, o de servicio público, al transporte escolar y de menores, al de mercancías peligrosas o de
+  servicio de urgencia o transportes especiales, los conductores no podrán hacerlo con una tasa de alcohol
+  en sangre superior a 0,3 gramos por litro, o de alcohol en aire espirado superior a 0,15 miligramos
+  por litro.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: 'Vehículos de transporte pesado, de viajeros, servicio público, escolar, mercancías peligrosas,
+    urgencia o transporte especial: tope de 0,3 g/l en sangre o 0,15 mg/l en aire'
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - and:
+        - pred: transporta_carga
+          args:
+          - v
+        - cmp:
+            fn: masa_maxima_autorizada
+            args:
+            - v
+            op: '>'
+            valor: 3500
+      - and:
+        - pred: transporta_personas
+          args:
+          - v
+        - cmp:
+            fn: numero_plazas_autorizadas
+            args:
+            - v
+            op: '>'
+            valor: 9
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_servicio_publico
+      - pred: transporta_escolares
+        args:
+        - v
+      - pred: transporta_mercancias_peligrosas
+        args:
+        - v
+      - pred: es_vehiculo_servicio_urgencia
+        args:
+        - v
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_transporte_especial
+    - or:
+      - cmp:
+          fn: tasa_alcohol_sangre
+          args:
+          - c
+          op: '>'
+          valor: 0.3
+      - cmp:
+          fn: tasa_alcohol_aire
+          args:
+          - c
+          op: '>'
+          valor: 0.15
+condiciones: []
+consecuencia:
+  descripcion: 'Vehículos de transporte pesado, de viajeros, servicio público, escolar, mercancías peligrosas,
+    urgencia o transporte especial: tope de 0,3 g/l en sangre o 0,15 mg/l en aire'
+  accion: circular_por
+  formula:
+    pred: circular_por
+    args:
+    - c
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones:
+- tipo: especialidad
+  destino: RGC-art-20
+  nota: regla especial respecto de la tasa general de 0,5 g/l / 0,25 mg/l (ap1)
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-20-ap2-01
+  descripcion: «Vehículos destinados al transporte de mercancías con MMA > 3.500 kg» se modela como transporta_carga
+    ∧ MMA > 3500; «más de nueve plazas» como numero_plazas_autorizadas > 9 (el texto no aclara si incluye
+    al conductor).
+  estado: propuesta
+- id: H-art-20-ap2-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 20. Tasas de alcohol en sangre y aire espirado. · párrafos [1]
+  hash_texto: sha256:633d26048233dc3fd87b12061e70f09cd3e8f2e8bb1511902b3618b7a9ef2485

@@ -1,0 +1,54 @@
+id: RGC-art-94-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. Las paradas o estacionamientos en los lugares enumerados en los párrafos a), d), e),
+  f), g) e i) del apartado 1, en los pasos a nivel y en los carriles destinados al uso del transporte
+  público urbano tendrán la consideración de infracciones graves, conforme se prevé en el artículo 65.4.d)
+  del texto articulado.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: 'Paradas o estacionamientos en los lugares a, d, e, f, g, i, pasos a nivel y carriles de
+    transporte público urbano: infracciones graves (65.4.d)'
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: 'Paradas o estacionamientos en los lugares a, d, e, f, g, i, pasos a nivel y carriles de
+    transporte público urbano: infracciones graves (65.4.d)'
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-94-ap3-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 94. Lugares prohibidos. · párrafos [19]
+  hash_texto: sha256:f100231f194644ebeb4077f9705641d9968e49ea60506ad48a7165aef46d2de5

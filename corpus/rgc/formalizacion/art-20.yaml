@@ -1,0 +1,71 @@
+# Art. 20 RGC — Tasas de alcohol. Patrón: prohibición con umbrales alternativos (sangre / aire),
+# regla especial (grupo profesional) y regla por antigüedad; relación de especialidad.
+unidad: art-20
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Conductores (también de bicicletas): prohibido circular con >0,5 g/l en sangre o >0,25 mg/l en aire espirado"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {cmp: {fn: tasa_alcohol_sangre, args: [c], op: ">", valor: 0.5}}
+            - {cmp: {fn: tasa_alcohol_aire, args: [c], op: ">", valor: 0.25}}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    hipotesis:
+      - "El supuesto no restringe el tipo de vía porque el artículo se refiere a «las vías objeto de la legislación sobre tráfico»; la variable `via` representa cualquiera de ellas."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Vehículos de transporte pesado, de viajeros, servicio público, escolar, mercancías peligrosas, urgencia o transporte especial: tope de 0,3 g/l en sangre o 0,15 mg/l en aire"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - and:
+                - {pred: transporta_carga, args: [v]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+            - and:
+                - {pred: transporta_personas, args: [v]}
+                - {cmp: {fn: numero_plazas_autorizadas, args: [v], op: ">", valor: 9}}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_servicio_publico]}
+            - {pred: transporta_escolares, args: [v]}
+            - {pred: transporta_mercancias_peligrosas, args: [v]}
+            - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+        - or:
+            - {cmp: {fn: tasa_alcohol_sangre, args: [c], op: ">", valor: 0.3}}
+            - {cmp: {fn: tasa_alcohol_aire, args: [c], op: ">", valor: 0.15}}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    relaciones:
+      - {tipo: especialidad, destino: art-20, nota: "regla especial respecto de la tasa general de 0,5 g/l / 0,25 mg/l (ap1)"}
+    hipotesis:
+      - "«Vehículos destinados al transporte de mercancías con MMA > 3.500 kg» se modela como transporta_carga ∧ MMA > 3500; «más de nueve plazas» como numero_plazas_autorizadas > 9 (el texto no aclara si incluye al conductor)."
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Conductores en los dos años siguientes a obtener el permiso: tope de 0,3 g/l en sangre o 0,15 mg/l en aire"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {cmp: {fn: antiguedad_permiso, args: [c], op: "<=", valor: 2}}
+        - or:
+            - {cmp: {fn: tasa_alcohol_sangre, args: [c], op: ">", valor: 0.3}}
+            - {cmp: {fn: tasa_alcohol_aire, args: [c], op: ">", valor: 0.15}}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    relaciones:
+      - {tipo: especialidad, destino: art-20, nota: "regla especial para noveles respecto de la tasa general (ap1)"}
+    hipotesis:
+      - "«Durante los dos años siguientes» se modela como antiguedad_permiso <= 2 (años). Un cómputo exacto por fecha exigiría la función fecha."
+  - id: ap4
+    parrafos: [3]
+    descripcion: "Solo cuenta la antigüedad de la licencia cuando esta basta para conducir ese vehículo"
+    modalidad: ninguna
+    tipo_contenido: declarativa

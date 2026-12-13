@@ -314,7 +314,7 @@ disposiciones:
       and:
         - {pred: conduce, args: [c, v]}
         - {pred: circula_por, args: [v, via]}
-        - {pred: tiene_permiso_ensayo, args: [v]}
+        - {pred: tiene_autorizacion, args: [v, ensayo]}
         - {pred: circula_por_itinerario_fijado, args: [v]}
     excepciones:
       - id: e1

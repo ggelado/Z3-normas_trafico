@@ -1,0 +1,80 @@
+# Art. 100 RGC — Luz de largo alcance. Patrón: obligación con muchas condiciones, excepción por remisión,
+# prohibición de estado (parado/estacionado), definición de un concepto (vía insuficientemente iluminada).
+unidad: art-100
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Llevar encendida la luz de carretera a >40 km/h de noche fuera de poblado en vías insuficientemente iluminadas, o en túneles insuficientemente iluminados a cualquier hora"
+    variables: {c: Conductor, v: Vehiculo, via: Via, t: Tunel}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_luz_instalada, args: [v, carretera]}
+        - {cmp: {fn: velocidad, args: [v], op: ">", valor: 40}}
+        - or:
+            - and:
+                - {pred: circula_por, args: [v, via]}
+                - {pred: es_de_noche, args: [via]}
+                - {not: {pred: esta_en_poblado, args: [via]}}
+                - {not: {pred: esta_iluminada_suficientemente, args: [via]}}
+            - and:
+                - {pred: circula_por, args: [v, t]}
+                - {not: {pred: esta_iluminada_suficientemente, args: [t]}}
+    excepciones:
+      - id: e1
+        descripcion: "Debe usarse la luz de corto alcance o de cruce (arts. 101 y 102), en especial para evitar deslumbramientos"
+        formula: {pred: deslumbra_a, args: [v, c]}
+    consecuencia: {accion: encender_luz, args: [c, v, carretera]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-101, nota: "cede ante el alumbrado de cruce del art. 101"}
+      - {tipo: excepcion_de, destino: art-102, nota: "cede ante la sustitución por luz de cruce para evitar deslumbramiento"}
+    hipotesis:
+      - "«Excepto cuando haya de utilizarse la de cruce» se aproxima con deslumbra_a(v, c); los demás supuestos de los arts. 101 y 102 (cruce con otro vehículo, seguir a otro) quedan remitidos a esas disposiciones."
+      - "Los túneles, pasos inferiores y tramos con señal S-5 se agrupan en el sort Tunel."
+  - id: ap1-compatibilidad
+    parrafos: [1]
+    descripcion: "La luz de carretera puede usarse sola o junto con la de cruce"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: encender_luz, args: [c, v, carretera]}
+  - id: ap2-parado
+    parrafos: [2]
+    descripcion: "Prohibido usar la luz de carretera con el vehículo parado o estacionado"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_parado, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+    consecuencia: {accion: encender_luz, args: [c, v, carretera]}
+  - id: ap2-destellos
+    parrafos: [2]
+    descripcion: "Prohibido alternar destellos de largas y cruce con fines distintos de los previstos en el reglamento"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: emitir_aviso, args: [c, v, destello_largas]}
+    hipotesis:
+      - "«Con finalidades distintas a las previstas en este reglamento» no se modela como excepción porque el reglamento prevé usos (p. ej. art. 110.2 advertencias acústicas/ópticas) en otros preceptos; ver relaciones."
+    relaciones:
+      - {tipo: concordancia, destino: art-110, nota: "los usos admitidos de destellos se regulan en las advertencias de los arts. 108-113"}
+  - id: ap3-definicion
+    parrafos: [3]
+    descripcion: "Definición: vía insuficientemente iluminada (placa ilegible a 10 m o vehículo oscuro indistinguible a 50 m)"
+    modalidad: ninguna
+    tipo_contenido: definicion
+    hipotesis:
+      - "esta_iluminada_suficientemente(via) equivale a distancia_lectura_placa >= 10 m y distancia_deteccion_vehiculo_oscuro >= 50 m en todo punto de la calzada; el motor no deriva automáticamente esta definición."
+  - id: ap4
+    parrafos: [4]
+    descripcion: "Deslumbramiento y circulación sin alumbrado con visibilidad reducida: infracciones graves (art. 65.4.e)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

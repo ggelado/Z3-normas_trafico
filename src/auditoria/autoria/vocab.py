@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -10,8 +11,6 @@ from typing import Any
 import yaml
 
 NOMBRE_OK = re.compile(r"^[a-z][a-z0-9_]*$")
-CONECTORES = ("_y_", "_o_", "_si_", "_cuando_", "_salvo_", "_siempre_", "_aunque_", "_mientras_", "_ni_")
-MAX_TOKENS = 5
 
 
 @dataclass
@@ -23,8 +22,10 @@ class Vocab:
     acciones: dict[str, dict[str, Any]] = field(default_factory=dict)
     tipos_contenido: list[str] = field(default_factory=list)
     alias: dict[str, str] = field(default_factory=dict)
+    origen: dict[tuple[str, str], str] = field(default_factory=dict)
     errores: list[str] = field(default_factory=list)
     avisos: list[str] = field(default_factory=list)
+    hallazgos: list[Any] = field(default_factory=list)
 
     # -- sorts ---------------------------------------------------------
     def es_subsort(self, hijo: str, padre: str) -> bool:
@@ -60,6 +61,8 @@ def _fusionar(v: Vocab, datos: dict[str, Any], origen: str) -> None:
                 v.errores.append(f"[{origen}] {clave} '{k}' redefinido con firma/def distinta")
             elif k in destino:
                 v.avisos.append(f"[{origen}] {clave} '{k}' duplicado idéntico")
+            else:
+                v.origen[(clave, k)] = origen
             destino[k] = val
     for k, val in (datos.get("enums") or {}).items():
         if k in v.enums and v.enums[k] != val:
@@ -81,7 +84,7 @@ def _fusionar(v: Vocab, datos: dict[str, Any], origen: str) -> None:
         v.alias[k] = val
 
 
-def cargar_vocab(raiz: Path) -> Vocab:
+def cargar_vocab(raiz: Path, con_uso: bool = True) -> Vocab:
     v = Vocab()
     nucleo = raiz / "vocabulario" / "rgc.yaml"
     _fusionar(v, yaml.safe_load(nucleo.read_text(encoding="utf-8")), "rgc.yaml")
@@ -90,41 +93,62 @@ def cargar_vocab(raiz: Path) -> Vocab:
     al = raiz / "vocabulario" / "alias.yaml"
     if al.exists():
         v.alias.update(yaml.safe_load(al.read_text(encoding="utf-8")) or {})
-    lint_vocab(v)
+    lint_vocab(v, contar_uso(raiz) if con_uso else None)
     return v
 
 
-def _lint_nombre(v: Vocab, tipo: str, nombre: str) -> None:
-    if not NOMBRE_OK.match(nombre):
-        v.errores.append(f"{tipo} '{nombre}': solo [a-z0-9_] ASCII, empieza por letra")
-    if nombre.startswith("no_") or "_no_" in nombre or nombre.startswith("sin_"):
-        v.errores.append(f"{tipo} '{nombre}': la negación no va en el nombre (usa 'not' o la modalidad)")
-    if any(c in nombre + "_" for c in CONECTORES):
-        v.errores.append(f"{tipo} '{nombre}': contiene conector lógico; descompón en átomos")
-    if len(nombre.split("_")) > MAX_TOKENS:
-        v.errores.append(f"{tipo} '{nombre}': más de {MAX_TOKENS} palabras; probablemente no es atómico")
-    if re.search(r"\d", nombre):
-        v.errores.append(f"{tipo} '{nombre}': sin números en el nombre; usa una función numérica")
+def contar_uso(raiz: Path) -> Counter[str]:
+    """Apariciones de cada símbolo (pred/accion/fn) en corpus/rgc/formalizacion/*.yaml."""
+    c: Counter[str] = Counter()
+
+    def rec(x: Any) -> None:
+        if isinstance(x, dict):
+            for k in ("pred", "accion", "fn"):
+                if isinstance(x.get(k), str):
+                    c[x[k]] += 1
+            for y in x.values():
+                rec(y)
+        elif isinstance(x, list):
+            for y in x:
+                rec(y)
+
+    for f in sorted((raiz / "corpus" / "rgc" / "formalizacion").glob("*.yaml")):
+        try:
+            rec(yaml.safe_load(f.read_text(encoding="utf-8")))
+        except yaml.YAMLError:
+            continue
+    return c
 
 
-def lint_vocab(v: Vocab) -> None:
+def lint_vocab(v: Vocab, uso: Counter[str] | None = None) -> None:
+    from auditoria.autoria.vocab_lint import analizar
+
     for s, padre in v.sorts.items():
         if padre is not None and padre not in v.sorts:
             v.errores.append(f"sort '{s}': padre '{padre}' no declarado")
     for tipo, d in (("predicado", v.predicados), ("accion", v.acciones), ("funcion", v.funciones)):
         for nombre, spec in d.items():
-            _lint_nombre(v, tipo, nombre)
             if "def" not in spec or not str(spec["def"]).strip():
                 v.errores.append(f"{tipo} '{nombre}': falta 'def'")
             for a in spec.get("args", []):
                 if not v.sort_existe(a):
                     v.errores.append(f"{tipo} '{nombre}': sort/enum '{a}' no declarado")
+            if "lint_ok" in spec and not re.search(r"V\d{2}\s+\S", str(spec["lint_ok"])):
+                v.errores.append(f"{tipo} '{nombre}': lint_ok necesita código y motivo (p. ej. 'V04 lo define la norma')")
     for nombre, spec in v.funciones.items():
         if "unidad" not in spec:
             v.errores.append(f"funcion '{nombre}': falta 'unidad'")
     for k, val in v.alias.items():
         if val not in v.predicados and val not in v.acciones and val not in v.funciones:
             v.errores.append(f"alias '{k}' -> '{val}': destino no existe")
-    comunes = set(v.predicados) & set(v.acciones)
-    for c in comunes:
+    for c in set(v.predicados) & set(v.acciones):
         v.errores.append(f"'{c}' es a la vez predicado y acción")
+    vistos: set[tuple[str, str]] = set()
+    for h in analizar(v, v.origen, uso):
+        clave = (h.regla, h.nombre)
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        (v.errores if h.sev == "E" else v.avisos).append(h.texto())
+
+    v.hallazgos = [h for h in analizar(v, v.origen, uso)]

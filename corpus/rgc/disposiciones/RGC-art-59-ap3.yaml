@@ -45,6 +45,6 @@ estado_revision: propuesta_ia
 trazabilidad:
   fuente: BOE
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
-  fecha_consulta: '2026-12-12'
+  fecha_consulta: '2026-12-13'
   fragmento: Artículo 59. Intersecciones. · párrafos [2]
   hash_texto: sha256:253f79731003e6d99d5c58e97d2ab32bbba5397ad006d9a3ae4f984c6ec65989

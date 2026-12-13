@@ -1,0 +1,58 @@
+id: RGC-art-100-ap1-compatibilidad
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: La luz de largo alcance o de carretera podrá utilizarse aisladamente o con la de corto
+  alcance.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: La luz de carretera puede usarse sola o junto con la de cruce
+  formula:
+    pred: conduce
+    args:
+    - c
+    - v
+condiciones: []
+consecuencia:
+  descripcion: La luz de carretera puede usarse sola o junto con la de cruce
+  accion: encender_luz
+  formula:
+    pred: encender_luz
+    args:
+    - c
+    - v
+    - carretera
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-100-ap1-compatibilidad-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 100. Alumbrado de largo alcance o carretera. · párrafos [1]
+  hash_texto: sha256:743810368f223dd8a9ce2d6cd7a5a9b4468f8f72a8479238556a5609e5bfdf99

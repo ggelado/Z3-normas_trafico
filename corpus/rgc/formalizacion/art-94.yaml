@@ -1,0 +1,246 @@
+# Art. 94 RGC — Lugares de parada/estacionamiento prohibidos. Patrón: una prohibición por letra,
+# lugares clasificados con es_tipo_lugar / es_zona_reservada_a, «proximidades» con cmp distancia_entre,
+# remisión «en todos los descritos» como relación (no se duplican las reglas de parada).
+unidad: art-94
+disposiciones:
+  - id: ap1-a
+    parrafos: [0, 1]
+    descripcion: "Prohibido parar en curvas y cambios de rasante de visibilidad reducida (y proximidades) y en túneles y pasos inferiores"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - or:
+            - and:
+                - or:
+                    - {pred: es_tipo_lugar, args: [l, curva]}
+                    - {pred: es_tipo_lugar, args: [l, cambio_rasante]}
+                - {pred: hay_visibilidad_reducida, args: [l]}
+            - {pred: es_tipo_lugar, args: [l, tunel]}
+            - {pred: es_tipo_lugar, args: [l, paso_inferior]}
+    consecuencia: {accion: parar, args: [c, v]}
+    hipotesis:
+      - "«y en sus proximidades» (de curvas/rasantes) se absorbe en esta_en(v, l) con l = lugar o tramo de proximidad; el reglamento no fija distancia. Los tramos con señal «Túnel» (S-5) se incluyen en es_tipo_lugar tunel."
+  - id: ap1-b
+    parrafos: [0, 2]
+    descripcion: "Prohibido parar en pasos a nivel, pasos para ciclistas y pasos para peatones"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - or:
+            - {pred: es_tipo_lugar, args: [l, paso_nivel]}
+            - {pred: es_tipo_lugar, args: [l, paso_ciclistas]}
+            - {pred: es_tipo_lugar, args: [l, paso_peatones]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap1-c
+    parrafos: [0, 3]
+    descripcion: "Prohibido parar en carriles o partes de vía reservados exclusivamente a determinados usuarios"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - or:
+            - {pred: es_zona_reservada_a, args: [l, vehiculos_determinados]}
+            - {pred: es_zona_reservada_a, args: [l, servicio_determinados_usuarios]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap1-d
+    parrafos: [0, 4]
+    descripcion: "Prohibido parar en intersecciones y proximidades si se dificulta el giro, o en vías interurbanas si se genera peligro por falta de visibilidad"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - or:
+            - and:
+                - {pred: es_tipo_lugar, args: [l, interseccion]}
+                - {pred: dificulta_giro, args: [v, l]}
+            - and:
+                - {not: {pred: esta_en_poblado, args: [l]}}
+                - {pred: hay_visibilidad_reducida, args: [l]}
+                - {pred: existe_peligro, args: [v]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap1-e
+    parrafos: [0, 5]
+    descripcion: "Prohibido parar sobre raíles de tranvía o tan cerca que se entorpezca su circulación"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - {pred: es_tipo_lugar, args: [l, railes_tranvia]}
+    consecuencia: {accion: parar, args: [c, v]}
+    hipotesis:
+      - "«Tan cerca de ellos que pueda entorpecerse su circulación» se absorbe en es_tipo_lugar railes_tranvia aplicado al lugar ocupado o contiguo."
+  - id: ap1-f
+    parrafos: [0, 6]
+    descripcion: "Prohibido parar donde se impida la visibilidad de la señalización a quienes afecta"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: impide_visibilidad_senal, args: [v]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap1-g
+    parrafos: [0, 7]
+    descripcion: "Prohibido parar en autopistas y autovías salvo en las zonas habilitadas"
+    variables: {c: Conductor, v: Vehiculo, via: Via, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+    excepciones:
+      - id: e1
+        descripcion: "Zonas habilitadas para parar"
+        formula: {pred: esta_habilitado_para_parada, args: [via]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap1-h
+    parrafos: [0, 8]
+    descripcion: "Prohibido parar en carriles de uso exclusivo del transporte público urbano o reservados a bicicletas"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - or:
+            - {pred: es_zona_reservada_a, args: [l, transporte_publico]}
+            - {pred: es_zona_reservada_a, args: [l, bicicletas]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap1-i
+    parrafos: [0, 9]
+    descripcion: "Prohibido parar en zonas de estacionamiento y parada de uso exclusivo del transporte público urbano"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - {pred: es_zona_reservada_a, args: [l, transporte_publico]}
+        - {pred: es_tipo_lugar, args: [l, parada_transporte_publico]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap1-j
+    parrafos: [0, 10]
+    descripcion: "Prohibido parar en zonas de uso exclusivo de personas con movilidad reducida y en pasos para peatones"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - or:
+            - {pred: es_zona_reservada_a, args: [l, personas_movilidad_reducida]}
+            - {pred: es_tipo_lugar, args: [l, paso_peatones]}
+    consecuencia: {accion: parar, args: [c, v]}
+  - id: ap2-a
+    parrafos: [11, 12]
+    descripcion: "Prohibido estacionar en todos los lugares donde está prohibido parar (ap. 1)"
+    modalidad: ninguna
+    tipo_contenido: remision
+    relaciones:
+      - {tipo: remision, destino: art-94, nota: "la prohibición de estacionar se extiende a todos los lugares de las letras a) a j) del apartado 1"}
+  - id: ap2-b
+    parrafos: [11, 13]
+    descripcion: "Prohibido estacionar en zona de estacionamiento limitado sin distintivo o excediendo el tiempo máximo de la ordenanza"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - {pred: es_zona_reservada_a, args: [l, estacionamiento_limitado]}
+        - or:
+            - {not: {pred: tiene_distintivo_estacionamiento, args: [v]}}
+            - {cmp: {fn: tiempo_detencion, args: [v], op: ">", contra: {fn: tiempo_maximo_permitido, args: [l]}}}
+    consecuencia: {accion: estacionar, args: [c, v]}
+  - id: ap2-c
+    parrafos: [11, 14]
+    descripcion: "Prohibido estacionar en zonas señalizadas para carga y descarga"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - {pred: es_zona_reservada_a, args: [l, carga_descarga]}
+    consecuencia: {accion: estacionar, args: [c, v]}
+  - id: ap2-d
+    parrafos: [11, 15]
+    descripcion: "Prohibido estacionar en zonas señalizadas de uso exclusivo de personas con movilidad reducida"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - {pred: es_zona_reservada_a, args: [l, personas_movilidad_reducida]}
+    consecuencia: {accion: estacionar, args: [c, v]}
+  - id: ap2-e
+    parrafos: [11, 16]
+    descripcion: "Prohibido estacionar sobre aceras, paseos y demás zonas destinadas al paso de peatones"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - or:
+            - {pred: es_tipo_lugar, args: [l, acera]}
+            - {pred: es_tipo_lugar, args: [l, zona_peatonal]}
+    consecuencia: {accion: estacionar, args: [c, v]}
+  - id: ap2-f
+    parrafos: [11, 17]
+    descripcion: "Prohibido estacionar delante de vados señalizados correctamente"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [v, l]}
+        - {pred: es_tipo_lugar, args: [l, vado]}
+    consecuencia: {accion: estacionar, args: [c, v]}
+  - id: ap2-g
+    parrafos: [11, 18]
+    descripcion: "Prohibido estacionar en doble fila"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en_doble_fila, args: [v]}
+    consecuencia: {accion: estacionar, args: [c, v]}
+  - id: ap3
+    parrafos: [19]
+    descripcion: "Paradas o estacionamientos en los lugares a, d, e, f, g, i, pasos a nivel y carriles de transporte público urbano: infracciones graves (65.4.d)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

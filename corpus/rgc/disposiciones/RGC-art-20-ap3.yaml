@@ -1,0 +1,87 @@
+id: RGC-art-20-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Los conductores de cualquier vehículo no podrán superar la tasa de alcohol en sangre de
+  0,3 gramos por litro ni de alcohol en aire espirado de 0,15 miligramos por litro durante los dos años
+  siguientes a la obtención del permiso o licencia que les habilita para conducir.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: 'Conductores en los dos años siguientes a obtener el permiso: tope de 0,3 g/l en sangre
+    o 0,15 mg/l en aire'
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - cmp:
+        fn: antiguedad_permiso
+        args:
+        - c
+        op: <=
+        valor: 2
+    - or:
+      - cmp:
+          fn: tasa_alcohol_sangre
+          args:
+          - c
+          op: '>'
+          valor: 0.3
+      - cmp:
+          fn: tasa_alcohol_aire
+          args:
+          - c
+          op: '>'
+          valor: 0.15
+condiciones: []
+consecuencia:
+  descripcion: 'Conductores en los dos años siguientes a obtener el permiso: tope de 0,3 g/l en sangre
+    o 0,15 mg/l en aire'
+  accion: circular_por
+  formula:
+    pred: circular_por
+    args:
+    - c
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones:
+- tipo: especialidad
+  destino: RGC-art-20
+  nota: regla especial para noveles respecto de la tasa general (ap1)
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-20-ap3-01
+  descripcion: «Durante los dos años siguientes» se modela como antiguedad_permiso <= 2 (años). Un cómputo
+    exacto por fecha exigiría la función fecha.
+  estado: propuesta
+- id: H-art-20-ap3-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 20. Tasas de alcohol en sangre y aire espirado. · párrafos [2]
+  hash_texto: sha256:1b1f570dab71ab3c1c12a37b38e78eb3aca1455ed446d76b64150b55bb4230ba
