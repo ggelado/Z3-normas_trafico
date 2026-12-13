@@ -20,9 +20,11 @@ RELACIONES = {"remision", "excepcion_de", "especialidad", "desarrollo", "complem
               "supletoriedad", "habilitacion", "modificacion", "desplazamiento", "concordancia"}
 CLAVES_DISP = {"id", "parrafos", "variables", "modalidad", "tipo_contenido", "sujeto", "descripcion",
                "supuesto", "consecuencia", "excepciones", "relaciones", "hipotesis"}
-PATRON_SALVO = re.compile(r"\b(salvo|excepto|exceptuando|no ser[aá]n? de aplicaci[oó]n|a menos que|con excepci[oó]n)\b", re.I)
+PATRON_SALVO = re.compile(r"\b(salvo|excepto|exceptuando|no ser[aá]n? de aplicaci[oó]n|a menos que|"
+                          r"con excepci[oó]n)\b", re.I)
 PATRON_NUM = re.compile(r"\d+(?:[.,]\d+)?\s*(km/h|kil[oó]metros|metros|\bm\b|\bkg\b|kilogramos|\bt\b|toneladas|"
-                        r"cent[ií]metros|\bcm\b|miligramos|gramos|a[nñ]os|minutos|horas|d[ií]as|%|por ciento|litros)", re.I)
+                        r"cent[ií]metros|\bcm\b|miligramos|gramos|a[nñ]os|minutos|horas|d[ií]as|%|por ciento|"
+                        r"litros)", re.I)
 PATRON_VERBO_ACCION = re.compile(r"^[a-z]+(ar|er|ir|ír)(_|$)")
 
 
@@ -86,7 +88,7 @@ def lint_formula(v: Vocab, rep: Informe, ctx: str, f: Any, variables: dict[str, 
         if len(args) != len(spec["args"]):
             rep.e(ctx, f"{p} espera {len(spec['args'])} args, recibe {len(args)}")
             return
-        for a, s in zip(args, spec["args"]):
+        for a, s in zip(args, spec["args"], strict=True):
             if isinstance(a, str) and a in variables:
                 usadas.add(a)
             _termino_ok(v, rep, f"{ctx}/{p}", a, s, variables)
@@ -105,7 +107,7 @@ def lint_formula(v: Vocab, rep: Informe, ctx: str, f: Any, variables: dict[str, 
             rep.e(ctx, "cmp debe ser un mapa")
             return
         fn = c.get("fn")
-        spec = v.funciones.get(fn)
+        spec = v.funciones.get(fn) if isinstance(fn, str) else None
         if spec is None:
             rep.e(ctx, f"función numérica '{fn}' no está en el vocabulario")
             return
@@ -115,7 +117,7 @@ def lint_formula(v: Vocab, rep: Informe, ctx: str, f: Any, variables: dict[str, 
             rep.e(ctx, "cmp necesita exactamente uno de 'valor' o 'contra'")
         if "valor" in c and (isinstance(c["valor"], bool) or not isinstance(c["valor"], (int, float))):
             rep.e(ctx, f"cmp.valor debe ser numérico, es {c['valor']!r}")
-        for a, s in zip(c.get("args", []), spec["args"]):
+        for a, s in zip(c.get("args", []), spec["args"], strict=False):
             if isinstance(a, str) and a in variables:
                 usadas.add(a)
             _termino_ok(v, rep, f"{ctx}/cmp:{fn}", a, s, variables)
@@ -129,7 +131,7 @@ def lint_formula(v: Vocab, rep: Informe, ctx: str, f: Any, variables: dict[str, 
             else:
                 if s2["unidad"] != spec["unidad"]:
                     rep.e(ctx, f"cmp compara unidades distintas ({spec['unidad']} vs {s2['unidad']})")
-                for a, s in zip(ct.get("args", []), s2["args"]):
+                for a, s in zip(ct.get("args", []), s2["args"], strict=False):
                     if isinstance(a, str) and a in variables:
                         usadas.add(a)
                     _termino_ok(v, rep, f"{ctx}/cmp:{ct['fn']}", a, s, variables)
@@ -148,8 +150,8 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
     ctx0 = ruta.name
     try:
         datos = yaml.safe_load(ruta.read_text(encoding="utf-8"))
-    except yaml.YAMLError as exc:
-        rep.e(ctx0, f"YAML inválido: {exc}")
+    except yaml.YAMLError as err_yaml:
+        rep.e(ctx0, f"YAML inválido: {err_yaml}")
         return rep
     if not isinstance(datos, dict) or "unidad" not in datos or "disposiciones" not in datos:
         rep.e(ctx0, "debe tener 'unidad' y 'disposiciones'")
@@ -226,11 +228,12 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
                     if len(args) != len(spec["args"]):
                         rep.e(ctx, f"acción {nombre} espera {len(spec['args'])} args, recibe {len(args)}")
                     else:
-                        for a, s in zip(args, spec["args"]):
+                        for a, s in zip(args, spec["args"], strict=True):
                             if isinstance(a, str) and a in variables:
                                 usadas.add(a)
                             _termino_ok(v, rep, f"{ctx}/accion:{nombre}", a, s, variables)
-                if mod not in ("obligacion", "prohibicion", "permiso", "derecho", "facultad", "exencion", "competencia", "sancion"):
+                if mod not in ("obligacion", "prohibicion", "permiso", "derecho", "facultad",
+                               "exencion", "competencia", "sancion"):
                     rep.e(ctx, f"modalidad {mod} incompatible con consecuencia")
             else:
                 lint_formula(v, rep, f"{ctx}/estado", cons["estado"], variables, usadas)
@@ -258,14 +261,16 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
             rep.a(ctx, f"variable '{var}' declarada y no usada")
         # heurísticas de completitud
         if mod != "ninguna":
-            cubierta = any(r.get("tipo") in ("excepcion_de", "especialidad", "remision") for r in (d.get("relaciones") or []))
+            cubierta = any(r.get("tipo") in ("excepcion_de", "especialidad", "remision")
+                           for r in (d.get("relaciones") or []))
             if PATRON_SALVO.search(texto) and not exc and not cubierta:
                 rep.a(ctx, "el texto contiene 'salvo/excepto…' pero no hay 'excepciones'")
             if PATRON_NUM.search(texto) and not (_tiene_cmp(sup) or _tiene_cmp(cons) or _tiene_cmp(exc)):
                 rep.a(ctx, "el texto contiene magnitudes numéricas pero la formalización no usa 'cmp'")
             if mod in ("obligacion", "prohibicion", "permiso") and not d.get("descripcion"):
                 rep.a(ctx, "falta 'descripcion' (una línea)")
-            if d.get("hipotesis") is None and re.search(r"\b(adecuad|razonabl|suficient|peligro|notori|prudent|oportun|necesari)\w*", texto, re.I):
+            patron_ind = r"\b(adecuad|razonabl|suficient|peligro|notori|prudent|oportun|necesari)\w*"
+            if d.get("hipotesis") is None and re.search(patron_ind, texto, re.I):
                 rep.a(ctx, "concepto jurídico indeterminado sin 'hipotesis' que fije la interpretación")
     huecos = [i for i in range(n) if i not in cubiertos]
     if huecos:
@@ -275,8 +280,6 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
 
 def _extraer_regla(mensaje: str) -> tuple[str, str, str]:
     """Extrae (rule_id, titulo, descripcion) de un mensaje de lint."""
-    import re
-
     # Buscar código de regla tipo [VXX]
     m = re.search(r"\[(V\d{2})\]", mensaje)
     if m:
@@ -331,8 +334,6 @@ def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str] | None:
     
     Devuelve None si no se puede determinar.
     """
-    import re
-
     # Caso: [VXX] nombre_simbolo (archivo): mensaje -> buscar en vocabulario/rgc.yaml
     m = re.search(r"\[(V\d{2})\].*?['\"]([^'\"]+)['\"]", mensaje)
     if m:
