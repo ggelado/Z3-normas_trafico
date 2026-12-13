@@ -20,7 +20,7 @@ from typing import Any
 import yaml
 
 from auditoria.autoria.vocab import cargar_vocab, contar_uso
-from auditoria.autoria.vocab_lint import _sin_acentos, _stem, STOP, GENERICAS
+from auditoria.autoria.vocab_lint import GENERICAS, STOP, _sin_acentos, _stem
 
 CATS = ("funciones", "predicados", "acciones")
 ORDEN = ("sorts", "enums", "funciones", "predicados", "acciones", "tipos_contenido")
@@ -56,8 +56,8 @@ def _linea(nombre: str, spec: dict[str, Any]) -> str:
 
 
 def _insertar(lineas: list[str], cat: str, nuevas: list[str]) -> None:
-    idx = next(i for i, l in enumerate(lineas) if l.startswith(cat + ":"))
-    sig = next((i for i, l in enumerate(lineas) if i > idx and re.match(r"^[a-z_]+:", l)), len(lineas))
+    idx = next(i for i, linea in enumerate(lineas) if linea.startswith(cat + ":"))
+    sig = next((i for i, linea in enumerate(lineas) if i > idx and re.match(r"^[a-z_]+:", linea)), len(lineas))
     while sig - 1 > idx and (not lineas[sig - 1].strip() or lineas[sig - 1].lstrip().startswith("#")):
         sig -= 1
     lineas[sig:sig] = nuevas
@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     for f in sorted((raiz / "vocabulario" / "extensiones").glob("*.yaml")):
         datos = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
         for c in CATS:
-            for n in list((datos.get(c) or {})):
+            for n in list(datos.get(c) or {}):
                 if n in fundibles[c]:
                     del datos[c][n]
         resto = sum(len(datos.get(c) or {}) for c in CATS)

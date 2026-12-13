@@ -305,7 +305,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Variable declarada y no usada",
         "nivel": "warning",
         "tags": ["variable", "unused", "clean-code"],
-        "help": "Una variable declarada en `variables` no se utiliza en `supuesto`, `consecuencia` o `excepciones`. Revise si la variable sobra o si falta usarla.",
+        "help": "Una variable declarada en `variables` no se utiliza en `supuesto`, "
+                "consecuencia o `excepciones`. Revise si la variable sobra o si falta usarla.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#variable-no-usada",
     },
     "predicado_no_en_vocabulario": {
@@ -313,7 +314,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Predicado no está en el vocabulario",
         "nivel": "error",
         "tags": ["predicado", "vocabulario", "simbolo"],
-        "help": "El predicado usado no está definido en `vocabulario/rgc.yaml` ni en extensiones. Revise la ortografía o añádalo al vocabulario.",
+        "help": "El predicado usado no está definido en `vocabulario/rgc.yaml` ni en "
+                "extensiones. Revise la ortografía o añádalo al vocabulario.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#predicado-no-en-vocabulario",
     },
     "accion_no_en_vocabulario": {
@@ -345,7 +347,9 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Modalidad no válida",
         "nivel": "error",
         "tags": ["modalidad", "deontica"],
-        "help": "La modalidad no es uno de los valores permitidos: obligacion, prohibicion, permiso, derecho, facultad, exencion, competencia, sancion, ninguna.",
+        "help": "La modalidad no es uno de los valores permitidos: obligacion, "
+                "prohibicion, permiso, derecho, facultad, exencion, competencia, "
+                "sancion, ninguna.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#modalidad-invalida",
     },
     "modalidad_sin_tipo_contenido": {
@@ -353,7 +357,9 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Modalidad 'ninguna' sin tipo_contenido",
         "nivel": "error",
         "tags": ["modalidad", "tipo_contenido"],
-        "help": "Cuando `modalidad` es 'ninguna', se debe especificar `tipo_contenido` para clasificar el contenido (definicion, remision, organizativa, etc.).",
+        "help": "Cuando `modalidad` es 'ninguna', se debe especificar "
+                "`tipo_contenido` para clasificar el contenido (definicion, "
+                "remision, organizativa, etc.).",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#modalidad-sin-tipo-contenido",
     },
     "modalidad_sin_consecuencia": {
@@ -361,7 +367,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Modalidad deóntica sin consecuencia",
         "nivel": "error",
         "tags": ["modalidad", "consecuencia"],
-        "help": "Una modalidad deóntica (obligacion, prohibicion, permiso, etc.) debe tener una `consecuencia` con `accion` o `estado`.",
+        "help": "Una modalidad deóntica (obligacion, prohibicion, permiso, etc.) "
+                "debe tener una `consecuencia` con `accion` o `estado`.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#modalidad-sin-consecuencia",
     },
     "modalidad_incompatible_consecuencia": {
@@ -385,7 +392,10 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Clave desconocida en disposición",
         "nivel": "error",
         "tags": ["yaml", "clave", "estructura"],
-        "help": "La disposición contiene una clave que no está en el conjunto permitido: id, parrafos, variables, modalidad, tipo_contenido, sujeto, descripcion, supuesto, consecuencia, excepciones, relaciones, hipotesis.",
+        "help": "La disposición contiene una clave que no está en el conjunto "
+                "permitido: id, parrafos, variables, modalidad, tipo_contenido, "
+                "sujeto, descripcion, supuesto, consecuencia, excepciones, "
+                "relaciones, hipotesis.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#clave-desconocida",
     },
     "id_duplicado": {
@@ -409,7 +419,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Párrafos con formato inválido",
         "nivel": "error",
         "tags": ["parrafos", "formato"],
-        "help": "`parrafos` debe ser una lista de enteros entre 0 y n-1, donde n es el número de párrafos del artículo en la fuente.",
+        "help": "`parrafos` debe ser una lista de enteros entre 0 y n-1, donde n "
+                "es el número de párrafos del artículo en la fuente.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#parrafos-formato-invalido",
     },
     "parrafos_sin_cubrir": {
@@ -417,7 +428,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Párrafos sin cubrir",
         "nivel": "error",
         "tags": ["parrafos", "cobertura"],
-        "help": "Algunos párrafos del artículo no están cubiertos por ninguna disposición. Todos los párrafos deben estar formalizados.",
+        "help": "Algunos párrafos del artículo no están cubiertos por ninguna disposición. Todos los "
+                "párrafos deben estar formalizados.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#parrafos-sin-cubrir",
     },
     "salvo_excepto_sin_excepciones": {
@@ -425,7 +437,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Salvo/excepto sin excepciones",
         "nivel": "warning",
         "tags": ["salvo", "excepto", "excepciones", "texto-legal"],
-        "help": "El texto legal contiene 'salvo' o 'excepto' pero la formalización no tiene el campo `excepciones`. Revise si se debe añadir una excepción.",
+        "help": "El texto legal contiene 'salvo' o 'excepto' pero la formalización no tiene el campo "
+                "`excepciones`. Revise si se debe añadir una excepción.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#salvo-excepto-sin-excepciones",
     },
     "magnitud_sin_cmp": {
@@ -433,7 +446,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Magnitud numérica sin cmp",
         "nivel": "warning",
         "tags": ["numerico", "cmp", "magnitud"],
-        "help": "El texto contiene magnitudes numéricas pero la formalización no usa `cmp` para expresar la relación numérica.",
+        "help": "El texto contiene magnitudes numéricas pero la formalización no usa `cmp` para expresar "
+                "la relación numérica.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#magnitud-sin-cmp",
     },
     "concepto_indeterminado_sin_hipotesis": {
@@ -441,7 +455,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Concepto jurídico indeterminado sin hipótesis",
         "nivel": "warning",
         "tags": ["concepto-indeterminado", "hipotesis", "interpretacion"],
-        "help": "El texto contiene un concepto jurídico indeterminado (adecuado, razonable, peligro, suficiente, etc.) pero no hay `hipotesis` que fije su interpretación.",
+        "help": "El texto contiene un concepto jurídico indeterminado (adecuado, razonable, peligro, "
+                "suficiente, etc.) pero no hay `hipotesis` que fije su interpretación.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#concepto-indeterminado",
     },
     "falta_descripcion": {
@@ -449,7 +464,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Falta descripción",
         "nivel": "warning",
         "tags": ["descripcion", "documentacion"],
-        "help": "Las disposiciones con modalidad deóntica deben tener un campo `descripcion` con una línea explicativa.",
+        "help": "Las disposiciones con modalidad deóntica deben tener un campo `descripcion` con una "
+                "línea explicativa.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#falta-descripcion",
     },
     "falta_supuesto": {
@@ -457,7 +473,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Falta supuesto",
         "nivel": "error",
         "tags": ["supuesto", "obligatorio"],
-        "help": "Una disposición con modalidad deóntica debe tener un `supuesto` (use `{pred: tautologia, args: []}` si es incondicional).",
+        "help": "Una disposición con modalidad deóntica debe tener un `supuesto` (use "
+                "`{pred: tautologia, args: []}` si es incondicional).",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#falta-supuesto",
     },
     "consecuencia_mal_formada": {
@@ -473,7 +490,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Texto relegado a hipótesis",
         "nivel": "warning",
         "tags": ["hipotesis", "texto-legal", "no-formalizado"],
-        "help": "Parte del texto legal se relegó a `hipotesis` con frases como 'se modela como nota' o 'no se formaliza'. Formalícelo en otra disposición o en `excepciones`.",
+        "help": "Parte del texto legal se relegó a `hipotesis` con frases como 'se modela como nota' o "
+                "'no se formaliza'. Formalícelo en otra disposición o en `excepciones`.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#texto-relegado-hipotesis",
     },
     "hipotesis_duplicada": {
@@ -481,7 +499,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Hipótesis duplicada (copia y pega)",
         "nivel": "warning",
         "tags": ["hipotesis", "duplicado", "copia-pega"],
-        "help": "La misma hipótesis aparece en múltiples disposiciones. Revise si es realmente la misma o si debe diferenciarse.",
+        "help": "La misma hipótesis aparece en múltiples disposiciones. Revise si es realmente la "
+                "misma o si debe diferenciarse.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#hipotesis-duplicada",
     },
     "unidades_sin_formalizar": {
@@ -489,7 +508,8 @@ CATEGORIAS_PROBLEMA = {
         "titulo": "Unidades sin formalizar",
         "nivel": "warning",
         "tags": ["cobertura", "pendiente"],
-        "help": "Hay unidades del corpus fuente que aún no tienen un archivo de formalización en `corpus/rgc/formalizacion/`.",
+        "help": "Hay unidades del corpus fuente que aún no tienen un archivo de formalización en "
+                "`corpus/rgc/formalizacion/`.",
         "help_uri": "https://docs.z3-normas_trafico.org/linter#unidades-sin-formalizar",
     },
     "estructura_invalida": {
@@ -540,6 +560,10 @@ def _clasificar_mensaje(mensaje: str) -> tuple[str, str, str, list[str]]:
         if "/" in posible_ctx:
             cuerpo = cuerpo.strip()
 
+    # Primero, intentar extraer el código VXX del mensaje si está presente
+    m_vxx = re.search(r"\[(V\d{2})\]", mensaje)
+    vxx_codigo = m_vxx.group(1) if m_vxx else None
+
     # Mapear patrones a categorías
     mapeo = [
         (r"variable '([^']+)' declarada y no usada", "variable_no_usada", r"'([^']+)'"),
@@ -580,6 +604,34 @@ def _clasificar_mensaje(mensaje: str) -> tuple[str, str, str, list[str]]:
                 if mv:
                     valor_simbolo = mv.group(1)
             return categoria, "", valor_simbolo, []
+
+    # Si no coincidió con ningún patrón específico pero hay un código VXX en el mensaje,
+    # usar ese código como categoría
+    if vxx_codigo:
+        # Mapear códigos VXX conocidos a nombres de categoría
+        mapeo_vxx = {
+            "V01": "variable_no_usada",
+            "V02": "predicado_no_en_vocabulario",
+            "V03": "accion_no_en_vocabulario",
+            "V04": "valor_enum_invalido",
+            "V05": "funcion_no_en_vocabulario",
+            "V06": "modalidad_invalida",
+            "V07": "valor_enum_invalido",  # V07 en vocab_lint es "valor de enum"
+            "V08": "variable_en_posicion_enum",
+            "V09": "clave_desconocida",
+            "V10": "clave_desconocida",
+            "V11": "termino_no_valido",
+            "V12": "id_duplicado",
+            "V13": "id_formato_invalido",
+            "V14": "clave_desconocida",
+            "V15": "parrafos_sin_cubrir",
+            "V16": "salvo_excepto_sin_excepciones",
+            "V17": "magnitud_sin_cmp",
+            "V18": "concepto_indeterminado_sin_hipotesis",
+        }
+        categoria = mapeo_vxx.get(vxx_codigo, "desconocido")
+        return categoria, "", valor_simbolo, []
+
     return "desconocido", "", None, []
 
 
@@ -609,27 +661,38 @@ def _extraer_regla(mensaje: str, archivo_rel: str | None = None) -> dict:
         "help_uri": None,
     })
 
-    # Extraer contexto de ubicación para hacer el rule_id único
-    # Formato del mensaje: "art-XX/ap-YY/campo: descripción del problema"
-    cuerpo = mensaje
-    if ": " in cuerpo:
-        posible_ctx, cuerpo = cuerpo.split(": ", 1)
-
-    # Construir rule_id: VXX-art-XX-ap-YY-campo-categoria[-valor]
+    # Construir rule_id: VXX-categoria[-archivo][-disposicion][-campo][-valor]
     rule_id_parts = [cat_info["codigo"]]
 
-    # Extraer artículo, disposición y campo del contexto
-    if "/" in posible_ctx:
-        partes = posible_ctx.split("/")
-        articulo = partes[0] if len(partes) > 0 else ""
-        disp = partes[1] if len(partes) > 1 else ""
-        campo = partes[2] if len(partes) > 2 else ""
-        if articulo:
-            rule_id_parts.append(articulo)
-        if disp:
-            rule_id_parts.append(disp)
-        if campo:
-            rule_id_parts.append(campo)
+    # Determinar el contexto del archivo para el rule_id
+    archivo_base = None
+    id_disposicion = None
+    campo_ctx = None
+
+    if archivo_rel:
+        archivo_base = archivo_rel.replace("\\", "/")
+        # Si es un archivo de formalización de artículo, extraer disposición y campo del mensaje
+        if archivo_base.startswith("corpus/rgc/formalizacion/"):
+            cuerpo = mensaje
+            if ": " in cuerpo:
+                posible_ctx, _ = cuerpo.split(": ", 1)
+                if "/" in posible_ctx:
+                    partes = posible_ctx.split("/")
+                    if len(partes) >= 2:
+                        id_disposicion = partes[1]
+                    if len(partes) >= 3:
+                        campo_ctx = partes[2]
+        elif archivo_rel.startswith("vocabulario/extensiones/"):
+            # Archivo de extensión: usar el nombre del archivo sin .yaml
+            nombre_ext = archivo_rel.replace("vocabulario/extensiones/", "").replace(".yaml", "")
+            rule_id_parts.append(f"ext-{nombre_ext}")
+        elif archivo_rel == "vocabulario/rgc.yaml":
+            rule_id_parts.append("vocabulario-nucleo")
+
+    if id_disposicion:
+        rule_id_parts.append(id_disposicion)
+    if campo_ctx:
+        rule_id_parts.append(campo_ctx)
     rule_id_parts.append(categoria)
     if valor_simbolo:
         rule_id_parts.append(valor_simbolo.replace("'", ""))
@@ -664,6 +727,9 @@ def _extraer_regla(mensaje: str, archivo_rel: str | None = None) -> dict:
         "valor_simbolo": valor_simbolo,
         "archivo": archivo_rel,
     }
+
+
+
 
 
 def _buscar_bloque_disposicion(ruta_archivo: str, id_disposicion: str, campo: str | None = None) -> tuple[int, int]:
@@ -731,25 +797,46 @@ def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str, str | None] | None:
     """Extrae (ruta_archivo, id_disposicion, campo) para encontrar la línea en el archivo.
     
     Devuelve None si no se puede determinar.
+    
+    Soporta dos formatos:
+      1. [VXX] nombre_simbolo (archivo.yaml): mensaje  -> buscar en ese archivo
+      2. art-XX/ap-YY/contexto: mensaje              -> buscar en corpus/rgc/formalizacion/art-XX.yaml
     """
-    # Caso: [VXX] nombre_simbolo (archivo): mensaje -> buscar en vocabulario/rgc.yaml
-    m = re.search(r"\[(V\d{2})\].*?['\"]([^'\"]+)['\"]", mensaje)
+    # Caso 1: [VXX] nombre_simbolo (archivo): mensaje
+    # El archivo puede estar entre paréntesis después del nombre del símbolo
+    m = re.search(r"\[(V\d{2})\].*?['\"]([^'\"]+)['\"]\s*\(([^)]+\.yaml)\)", mensaje)
     if m:
         nombre_simbolo = m.group(2)
-        return ("vocabulario/rgc.yaml", nombre_simbolo, None)
+        archivo = m.group(3)
+        # Determinar si es un archivo de vocabulario o de extensión
+        if archivo.startswith("vocabulario/"):
+            ruta_real = archivo
+        elif archivo.startswith("lote-"):
+            ruta_real = f"vocabulario/extensiones/{archivo}"
+        else:
+            ruta_real = archivo
+        return (ruta_real, nombre_simbolo, None)
 
-    # Caso: art-XX/ap-YY/contexto: mensaje -> buscar id: ap-YY en el archivo YAML
-    # El contexto puede ser: supuesto, estado, accion, exc, etc.
+    # Caso 1b: [VXX] nombre_simbolo (archivo): mensaje  (sin .yaml, asumir extensión)
+    m = re.search(r"\[(V\d{2})\].*?['\"]([^'\"]+)['\"]\s*\(([^)]+)\)", mensaje)
+    if m:
+        nombre_simbolo = m.group(2)
+        archivo = m.group(3)
+        if archivo.startswith("lote-"):
+            ruta_real = f"vocabulario/extensiones/{archivo}.yaml"
+        else:
+            ruta_real = archivo if archivo.endswith(".yaml") else f"{archivo}.yaml"
+        return (ruta_real, nombre_simbolo, None)
+
+    # Caso 2: art-XX/ap-YY/contexto: mensaje -> buscar id: ap-YY en el archivo YAML
     m = re.match(r"art-\d+/(\S+?)(?:/supuesto|/estado|/accion|/exc|\s*:)", mensaje)
     if m:
         id_disposicion = m.group(1)
-        # Extraer el campo del contexto (después del id, antes del siguiente /)
         m2 = re.match(r"art-\d+/\S+?(/[^/]+)", mensaje)
         campo = None
         if m2:
             campo_raw = m2.group(1)
             campo = campo_raw.strip("/").split("/")[0]
-        # Extraer el número de artículo del mensaje para construir la ruta
         m3 = re.match(r"(art-\d+)", mensaje)
         if m3:
             articulo = m3.group(1)

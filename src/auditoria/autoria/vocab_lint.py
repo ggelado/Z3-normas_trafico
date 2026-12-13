@@ -266,7 +266,8 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
                             hit = next((x for x in vals if len(x.split("_")) >= 2 and
                                         {_stem(t) for t in _sin_acentos(x).split("_")} <= st), None)
                             if hit:
-                                add("V07", tipo, nombre, f"contiene el valor de enum {e}.{hit}: ¿es una clasificación?", "A")
+                                add("V07", tipo, nombre, f"contiene el valor de enum {e}.{hit}: "
+                                    "¿es una clasificación?", "A")
                                 break
             # -- definición --
             d = str(spec.get("def", "")).strip()
@@ -374,7 +375,8 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
             sa, sb = v.predicados[a].get("args", []), v.predicados[b].get("args", [])
             if len(sa) != len(sb) or not nm[a] or not nm[b]:
                 continue
-            compat = all(x == y or v.es_subsort(x, y) or v.es_subsort(y, x) for x, y in zip(sa, sb))
+            compat = all(x == y or v.es_subsort(x, y) or v.es_subsort(y, x)
+                         for x, y in zip(sa, sb, strict=False))
             if not compat or (a, b) in cierre or (b, a) in cierre:
                 continue
             if nm[a] == nm[b]:

@@ -317,7 +317,7 @@ class Escenario(Base):
 
     @field_validator("hechos")
     @classmethod
-    def _hechos_validos(cls, valores: list[str]) -> list[str]:
+    def _hechos_validos(_cls, valores: list[str]) -> list[str]:
         for valor in valores:
             if not valor.endswith(")") or "(" not in valor:
                 raise ValueError(f"Hecho no ground: {valor}")
