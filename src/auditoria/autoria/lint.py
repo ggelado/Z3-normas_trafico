@@ -321,8 +321,9 @@ def _buscar_linea_en_archivo(ruta_archivo: str, texto_buscar: str) -> int:
             for i, linea in enumerate(f, 1):
                 if texto_buscar in linea:
                     return i
-    except Exception:
-        pass
+    except (OSError, UnicodeDecodeError):
+        # Archivo ilegible: el SARIF apuntará a la línea 1 por defecto.
+        return 1
     return 1
 
 
