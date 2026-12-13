@@ -295,40 +295,375 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
     return rep
 
 
-def _extraer_regla(mensaje: str) -> tuple[str, str, str]:
-    """Extrae (rule_id, titulo, descripcion) de un mensaje de lint."""
-    # Buscar código de regla tipo [VXX]
-    m = re.search(r"\[(V\d{2})\]", mensaje)
-    if m:
-        rule_id = m.group(1)
-        resto = mensaje[m.end():].strip()
-        if "] " in resto:
-            resto = resto.split("] ", 1)[1]
+# ============================================================================
+# CATEGORÍAS DE PROBLEMAS PARA SARIF
+# Cada categoría tiene: código, título base, nivel, tags, helpUri, descripción
+# ============================================================================
+CATEGORIAS_PROBLEMA = {
+    "variable_no_usada": {
+        "codigo": "V01",
+        "titulo": "Variable declarada y no usada",
+        "nivel": "warning",
+        "tags": ["variable", "unused", "clean-code"],
+        "help": "Una variable declarada en `variables` no se utiliza en `supuesto`, `consecuencia` o `excepciones`. Revise si la variable sobra o si falta usarla.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#variable-no-usada",
+    },
+    "predicado_no_en_vocabulario": {
+        "codigo": "V02",
+        "titulo": "Predicado no está en el vocabulario",
+        "nivel": "error",
+        "tags": ["predicado", "vocabulario", "simbolo"],
+        "help": "El predicado usado no está definido en `vocabulario/rgc.yaml` ni en extensiones. Revise la ortografía o añádalo al vocabulario.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#predicado-no-en-vocabulario",
+    },
+    "accion_no_en_vocabulario": {
+        "codigo": "V03",
+        "titulo": "Acción no está en el vocabulario",
+        "nivel": "error",
+        "tags": ["accion", "vocabulario", "simbolo"],
+        "help": "La acción usada en `consecuencia.accion` no está definida en el vocabulario.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#accion-no-en-vocabulario",
+    },
+    "valor_enum_invalido": {
+        "codigo": "V04",
+        "titulo": "Valor de enum inválido",
+        "nivel": "error",
+        "tags": ["enum", "valor", "vocabulario"],
+        "help": "El valor usado no pertenece al enum declarado en `vocabulario/rgc.yaml`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#valor-enum-invalido",
+    },
+    "funcion_no_en_vocabulario": {
+        "codigo": "V05",
+        "titulo": "Función numérica no está en el vocabulario",
+        "nivel": "error",
+        "tags": ["funcion", "cmp", "vocabulario"],
+        "help": "La función numérica usada en `cmp` no está definida en `vocabulario/rgc.yaml`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#funcion-no-en-vocabulario",
+    },
+    "modalidad_invalida": {
+        "codigo": "V06",
+        "titulo": "Modalidad no válida",
+        "nivel": "error",
+        "tags": ["modalidad", "deontica"],
+        "help": "La modalidad no es uno de los valores permitidos: obligacion, prohibicion, permiso, derecho, facultad, exencion, competencia, sancion, ninguna.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#modalidad-invalida",
+    },
+    "modalidad_sin_tipo_contenido": {
+        "codigo": "V07",
+        "titulo": "Modalidad 'ninguna' sin tipo_contenido",
+        "nivel": "error",
+        "tags": ["modalidad", "tipo_contenido"],
+        "help": "Cuando `modalidad` es 'ninguna', se debe especificar `tipo_contenido` para clasificar el contenido (definicion, remision, organizativa, etc.).",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#modalidad-sin-tipo-contenido",
+    },
+    "modalidad_sin_consecuencia": {
+        "codigo": "V08",
+        "titulo": "Modalidad deóntica sin consecuencia",
+        "nivel": "error",
+        "tags": ["modalidad", "consecuencia"],
+        "help": "Una modalidad deóntica (obligacion, prohibicion, permiso, etc.) debe tener una `consecuencia` con `accion` o `estado`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#modalidad-sin-consecuencia",
+    },
+    "modalidad_incompatible_consecuencia": {
+        "codigo": "V09",
+        "titulo": "Modalidad incompatible con consecuencia",
+        "nivel": "error",
+        "tags": ["modalidad", "consecuencia"],
+        "help": "La modalidad no es compatible con tener una consecuencia de acción o estado.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#modalidad-incompatible",
+    },
+    "formula_sin_operador": {
+        "codigo": "V10",
+        "titulo": "Fórmula sin operador único",
+        "nivel": "error",
+        "tags": ["formula", "logica"],
+        "help": "Cada fórmula lógica debe tener exactamente un operador: pred, and, or, not o cmp.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#formula-sin-operador",
+    },
+    "clave_desconocida": {
+        "codigo": "V11",
+        "titulo": "Clave desconocida en disposición",
+        "nivel": "error",
+        "tags": ["yaml", "clave", "estructura"],
+        "help": "La disposición contiene una clave que no está en el conjunto permitido: id, parrafos, variables, modalidad, tipo_contenido, sujeto, descripcion, supuesto, consecuencia, excepciones, relaciones, hipotesis.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#clave-desconocida",
+    },
+    "id_duplicado": {
+        "codigo": "V12",
+        "titulo": "ID de disposición duplicado",
+        "nivel": "error",
+        "tags": ["id", "duplicado", "estructura"],
+        "help": "Dos disposiciones en el mismo archivo tienen el mismo `id`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#id-duplicado",
+    },
+    "id_formato_invalido": {
+        "codigo": "V13",
+        "titulo": "ID con formato inválido",
+        "nivel": "error",
+        "tags": ["id", "formato"],
+        "help": "El `id` debe ser minúsculas, números y guiones, comenzando con letra o número: ^[a-z0-9][a-z0-9-]*$",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#id-formato-invalido",
+    },
+    "parrafos_formato_invalido": {
+        "codigo": "V14",
+        "titulo": "Párrafos con formato inválido",
+        "nivel": "error",
+        "tags": ["parrafos", "formato"],
+        "help": "`parrafos` debe ser una lista de enteros entre 0 y n-1, donde n es el número de párrafos del artículo en la fuente.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#parrafos-formato-invalido",
+    },
+    "parrafos_sin_cubrir": {
+        "codigo": "V15",
+        "titulo": "Párrafos sin cubrir",
+        "nivel": "error",
+        "tags": ["parrafos", "cobertura"],
+        "help": "Algunos párrafos del artículo no están cubiertos por ninguna disposición. Todos los párrafos deben estar formalizados.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#parrafos-sin-cubrir",
+    },
+    "salvo_excepto_sin_excepciones": {
+        "codigo": "V16",
+        "titulo": "Salvo/excepto sin excepciones",
+        "nivel": "warning",
+        "tags": ["salvo", "excepto", "excepciones", "texto-legal"],
+        "help": "El texto legal contiene 'salvo' o 'excepto' pero la formalización no tiene el campo `excepciones`. Revise si se debe añadir una excepción.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#salvo-excepto-sin-excepciones",
+    },
+    "magnitud_sin_cmp": {
+        "codigo": "V17",
+        "titulo": "Magnitud numérica sin cmp",
+        "nivel": "warning",
+        "tags": ["numerico", "cmp", "magnitud"],
+        "help": "El texto contiene magnitudes numéricas pero la formalización no usa `cmp` para expresar la relación numérica.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#magnitud-sin-cmp",
+    },
+    "concepto_indeterminado_sin_hipotesis": {
+        "codigo": "V18",
+        "titulo": "Concepto jurídico indeterminado sin hipótesis",
+        "nivel": "warning",
+        "tags": ["concepto-indeterminado", "hipotesis", "interpretacion"],
+        "help": "El texto contiene un concepto jurídico indeterminado (adecuado, razonable, peligro, suficiente, etc.) pero no hay `hipotesis` que fije su interpretación.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#concepto-indeterminado",
+    },
+    "falta_descripcion": {
+        "codigo": "V19",
+        "titulo": "Falta descripción",
+        "nivel": "warning",
+        "tags": ["descripcion", "documentacion"],
+        "help": "Las disposiciones con modalidad deóntica deben tener un campo `descripcion` con una línea explicativa.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#falta-descripcion",
+    },
+    "falta_supuesto": {
+        "codigo": "V20",
+        "titulo": "Falta supuesto",
+        "nivel": "error",
+        "tags": ["supuesto", "obligatorio"],
+        "help": "Una disposición con modalidad deóntica debe tener un `supuesto` (use `{pred: tautologia, args: []}` si es incondicional).",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#falta-supuesto",
+    },
+    "consecuencia_mal_formada": {
+        "codigo": "V21",
+        "titulo": "Consecuencia mal formada",
+        "nivel": "error",
+        "tags": ["consecuencia", "estructura"],
+        "help": "La consecuencia debe ser un mapa con exactamente una de `accion` o `estado`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#consecuencia-mal-formada",
+    },
+    "texto_relegado_hipotesis": {
+        "codigo": "V22",
+        "titulo": "Texto relegado a hipótesis",
+        "nivel": "warning",
+        "tags": ["hipotesis", "texto-legal", "no-formalizado"],
+        "help": "Parte del texto legal se relegó a `hipotesis` con frases como 'se modela como nota' o 'no se formaliza'. Formalícelo en otra disposición o en `excepciones`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#texto-relegado-hipotesis",
+    },
+    "hipotesis_duplicada": {
+        "codigo": "V23",
+        "titulo": "Hipótesis duplicada (copia y pega)",
+        "nivel": "warning",
+        "tags": ["hipotesis", "duplicado", "copia-pega"],
+        "help": "La misma hipótesis aparece en múltiples disposiciones. Revise si es realmente la misma o si debe diferenciarse.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#hipotesis-duplicada",
+    },
+    "unidades_sin_formalizar": {
+        "codigo": "V24",
+        "titulo": "Unidades sin formalizar",
+        "nivel": "warning",
+        "tags": ["cobertura", "pendiente"],
+        "help": "Hay unidades del corpus fuente que aún no tienen un archivo de formalización en `corpus/rgc/formalizacion/`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#unidades-sin-formalizar",
+    },
+    "estructura_invalida": {
+        "codigo": "V25",
+        "titulo": "Estructura inválida",
+        "nivel": "error",
+        "tags": ["estructura", "yaml"],
+        "help": "El archivo no tiene la estructura esperada: debe contener `unidad` y `disposiciones`.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#estructura-invalida",
+    },
+    "termino_no_valido": {
+        "codigo": "V26",
+        "titulo": "Término no válido",
+        "nivel": "error",
+        "tags": ["termino", "variable", "constante"],
+        "help": "Un argumento no es una variable declarada ni una constante de enum válida.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#termino-no-valido",
+    },
+    "variable_sort_incorrecto": {
+        "codigo": "V27",
+        "titulo": "Variable con sort incorrecto",
+        "nivel": "error",
+        "tags": ["variable", "sort", "tipo"],
+        "help": "La variable se declaró con un sort pero se usa en una posición que espera otro sort.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#variable-sort-incorrecto",
+    },
+    "variable_en_posicion_enum": {
+        "codigo": "V28",
+        "titulo": "Variable en posición de enum",
+        "nivel": "error",
+        "tags": ["variable", "enum", "constante"],
+        "help": "Una variable se usa donde se espera un valor constante de enum.",
+        "help_uri": "https://docs.z3-normas_trafico.org/linter#variable-en-posicion-enum",
+    },
+}
+
+
+def _clasificar_mensaje(mensaje: str) -> tuple[str, str, str, list[str]]:
+    """Clasifica un mensaje de lint en (categoria_codigo, subcategoria, valor_simbolo, tags_extra).
+    
+    Devuelve el código de categoría, una subcategoría específica, el valor del símbolo involucrado (si aplica),
+    y tags adicionales.
+    """
+    # Quitar contexto de ruta tipo "art-XX/ap-YY/..."
+    cuerpo = mensaje
+    if ": " in cuerpo:
+        posible_ctx, cuerpo = cuerpo.split(": ", 1)
+        if "/" in posible_ctx:
+            cuerpo = cuerpo.strip()
+
+    # Mapear patrones a categorías
+    mapeo = [
+        (r"variable '([^']+)' declarada y no usada", "variable_no_usada", r"'([^']+)'"),
+        (r"predicado '([^']+)' no está en el vocabulario", "predicado_no_en_vocabulario", r"'([^']+)'"),
+        (r"acción '([^']+)' no está en el vocabulario", "accion_no_en_vocabulario", r"'([^']+)'"),
+        (r"valor '([^']+)' no pertenece al enum", "valor_enum_invalido", r"'([^']+)'"),
+        (r"función numérica '([^']+)' no está en el vocabulario", "funcion_no_en_vocabulario", r"'([^']+)'"),
+        (r"modalidad '([^']+)' no válida", "modalidad_invalida", r"'([^']+)'"),
+        (r"modalidad '([^']+)' exige tipo_contenido", "modalidad_sin_tipo_contenido", r"'([^']+)'"),
+        (r"modalidad '([^']+)' no lleva 'consecuencia'", "modalidad_sin_consecuencia", r"'([^']+)'"),
+        (r"modalidad '([^']+)' incompatible con consecuencia", "modalidad_incompatible_consecuencia", r"'([^']+)'"),
+        (r"la fórmula necesita exactamente un operador", "formula_sin_operador", None),
+        (r"clave desconocida '([^']+)'", "clave_desconocida", r"'([^']+)'"),
+        (r"id duplicado", "id_duplicado", None),
+        (r"id: solo \[a-z0-9-\]", "id_formato_invalido", None),
+        (r"'parrafos' debe ser lista", "parrafos_formato_invalido", None),
+        (r"párrafos sin cubrir", "parrafos_sin_cubrir", None),
+        (r"el texto contiene 'salvo/excepto…' pero no hay 'excepciones'", "salvo_excepto_sin_excepciones", None),
+        (r"el texto contiene magnitudes numéricas pero la formalización no usa 'cmp'", "magnitud_sin_cmp", None),
+        (r"concepto jurídico indeterminado sin 'hipotesis'", "concepto_indeterminado_sin_hipotesis", None),
+        (r"falta 'descripcion'", "falta_descripcion", None),
+        (r"falta 'supuesto'", "falta_supuesto", None),
+        (r"consecuencia necesita exactamente una de 'accion' o 'estado'", "consecuencia_mal_formada", None),
+        (r"parte del texto relegada a 'hipotesis'", "texto_relegado_hipotesis", None),
+        (r"la misma hipótesis aparece", "hipotesis_duplicada", None),
+        (r"unidades sin formalizar", "unidades_sin_formalizar", None),
+        (r"estructura inválida", "estructura_invalida", None),
+        (r"término '([^']+)' no es variable declarada ni constante de enum", "termino_no_valido", r"'([^']+)'"),
+        (r"variable '([^']+)' es ([^ ]+) pero se pide", "variable_sort_incorrecto", r"'([^']+)'"),
+        (r"variable '([^']+)' en posición de enumeración", "variable_en_posicion_enum", r"'([^']+)'"),
+    ]
+    for patron, categoria, patron_valor in mapeo:
+        mm = re.search(patron, cuerpo, re.I)
+        if mm:
+            valor_simbolo = None
+            if patron_valor:
+                mv = re.search(patron_valor, cuerpo)
+                if mv:
+                    valor_simbolo = mv.group(1)
+            return categoria, "", valor_simbolo, []
+    return "desconocido", "", None, []
+
+
+def _extraer_regla(mensaje: str, archivo_rel: str | None = None) -> dict:
+    """Extrae información completa de una regla SARIF a partir de un mensaje de lint.
+    
+    Devuelve un diccionario con:
+        rule_id: identificador único de la regla (ej. V01-art-10-ap3-variable_no_usada-c)
+        titulo: título corto y descriptivo
+        descripcion: mensaje completo del problema
+        categoria: código de categoría (ej. variable_no_usada)
+        nivel: severity (error/warning)
+        tags: lista de tags para filtrado
+        ayuda: texto de ayuda para resolver el problema
+        ayuda_uri: URI de documentación
+        valor_simbolo: símbolo involucrado (variable, predicado, etc.) o None
+        archivo: archivo donde ocurre el problema
+    """
+    # Clasificar el mensaje
+    categoria, subcategoria, valor_simbolo, tags_extra = _clasificar_mensaje(mensaje)
+    cat_info = CATEGORIAS_PROBLEMA.get(categoria, {
+        "codigo": "V99",
+        "titulo": "Problema desconocido",
+        "nivel": "warning",
+        "tags": ["desconocido"],
+        "help": mensaje,
+        "help_uri": None,
+    })
+
+    # Extraer contexto de ubicación para hacer el rule_id único
+    # Formato del mensaje: "art-XX/ap-YY/campo: descripción del problema"
+    cuerpo = mensaje
+    if ": " in cuerpo:
+        posible_ctx, cuerpo = cuerpo.split(": ", 1)
+
+    # Construir rule_id: VXX-art-XX-ap-YY-campo-categoria[-valor]
+    rule_id_parts = [cat_info["codigo"]]
+
+    # Extraer artículo, disposición y campo del contexto
+    if "/" in posible_ctx:
+        partes = posible_ctx.split("/")
+        articulo = partes[0] if len(partes) > 0 else ""
+        disp = partes[1] if len(partes) > 1 else ""
+        campo = partes[2] if len(partes) > 2 else ""
+        if articulo:
+            rule_id_parts.append(articulo)
+        if disp:
+            rule_id_parts.append(disp)
+        if campo:
+            rule_id_parts.append(campo)
+    rule_id_parts.append(categoria)
+    if valor_simbolo:
+        rule_id_parts.append(valor_simbolo.replace("'", ""))
+
+    rule_id = "-".join(rule_id_parts)
+
+    # Título: incluir categoría, símbolo si aplica, y contexto breve
+    titulo_base = cat_info["titulo"]
+    if valor_simbolo:
+        titulo = f"{titulo_base}: {valor_simbolo}"
     else:
-        # Sin código VXX: usar contexto del mensaje como identificador de regla
-        rule_id = "V00"
-        resto = mensaje
+        titulo = titulo_base
 
-    # Limpiar el contexto de ruta (ej. "art-21/ap2-b/supuesto/conduce: ...")
-    # Quitar la parte antes del primer ": " si parece un camino/contexto
-    if ": " in resto:
-        posible_contexto, resto = resto.split(": ", 1)
-        # Si el contexto parece un path (contiene / o .yaml), usarlo para el rule_id
-        if "/" in posible_contexto or posible_contexto.endswith(".yaml"):
-            partes_contexto = posible_contexto.split("/")
-            rule_id = f"{rule_id}-{partes_contexto[0]}" if rule_id == "V00" else rule_id
-
-    # Título: usar el mensaje completo para que sea descriptivo
-    titulo = mensaje
-
-    # Descripción: el mensaje completo
+    # Descripción: mensaje completo
     descripcion = mensaje
 
-    # Si el título es muy largo, acortar
-    if len(titulo) > 100:
-        titulo = titulo[:97] + "..."
+    # Nivel de severidad
+    nivel = cat_info["nivel"]
 
-    return rule_id, titulo, descripcion
+    # Tags: categoría + tags extra
+    tags = list(cat_info["tags"]) + tags_extra
+
+    return {
+        "rule_id": rule_id,
+        "titulo": titulo,
+        "descripcion": descripcion,
+        "categoria": categoria,
+        "nivel": nivel,
+        "tags": tags,
+        "ayuda": cat_info["help"],
+        "ayuda_uri": cat_info["help_uri"],
+        "valor_simbolo": valor_simbolo,
+        "archivo": archivo_rel,
+    }
 
 
 def _buscar_bloque_disposicion(ruta_archivo: str, id_disposicion: str, campo: str | None = None) -> tuple[int, int]:
@@ -426,53 +761,71 @@ def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str, str | None] | None:
 def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
     import json
 
-    reglas_vistas: dict[str, str] = {}
+    reglas_vistas: dict[str, dict] = {}
     sarif_results = []
     for r in resultados:
-        nivel = r.get("nivel", "error")
         mensaje = r["mensaje"]
-        rule_id, titulo, descripcion = _extraer_regla(mensaje)
-        reglas_vistas.setdefault(rule_id, titulo)
-        archivo = r["archivo"]
-        if archivo is not None:
-            archivo = archivo.replace("\\", "/")
+        archivo_rel = r.get("archivo")
+        info = _extraer_regla(mensaje, archivo_rel)
+        rule_id = info["rule_id"]
+        reglas_vistas[rule_id] = {
+            "id": rule_id,
+            "shortDescription": {"text": info["titulo"]},
+            "fullDescription": {"text": info["descripcion"]},
+            "help": info["ayuda"],
+            "helpUri": info["ayuda_uri"],
+            "properties": {
+                "tags": info["tags"],
+                "category": info["categoria"],
+                "precision": "very high",
+                "problem.severity": info["nivel"],
+                "valueSymbol": info["valor_simbolo"] or "",
+            },
+        }
 
-        # Intentar encontrar el rango de líneas real en el archivo
-        start_line = 1
-        end_line = 1
+        # Construir location con rango de líneas preciso
         location = None
-        if archivo:
+        if archivo_rel:
+            archivo = archivo_rel.replace("\\", "/")
+            start_line = 1
+            end_line = 1
             busqueda = _extraer_texto_busqueda(mensaje)
             if busqueda:
                 ruta_buscar, id_disposicion, campo = busqueda
-                # Si el mensaje especifica un archivo de vocabulario, usar ese; si no, usar el archivo del resultado
                 if ruta_buscar == "vocabulario/rgc.yaml":
                     ruta_real = "vocabulario/rgc.yaml"
                     texto_simbolo = f"'{id_disposicion}'"
                     linea = _buscar_linea_en_archivo(ruta_real, texto_simbolo)
-                    start_line = linea
-                    end_line = linea
+                    start_line = end_line = linea
                 else:
-                    ruta_real = archivo
-                    start_line, end_line = _buscar_bloque_disposicion(ruta_real, id_disposicion, campo)
+                    start_line, end_line = _buscar_bloque_disposicion(archivo, id_disposicion, campo)
             location = {
                 "physicalLocation": {
                     "artifactLocation": {"uri": archivo},
                     "region": {
                         "startLine": start_line,
-                        "endLine": end_line
-                    }
+                        "endLine": end_line,
+                    },
                 }
             }
 
         resultado_sarif = {
             "ruleId": rule_id,
-            "level": nivel,
-            "message": {"text": descripcion},
+            "level": info["nivel"],
+            "message": {"text": info["descripcion"]},
+            "properties": {
+                "categoria": info["categoria"],
+                "valorSimbolo": info["valor_simbolo"] or "",
+                "tags": info["tags"],
+            },
         }
         if location:
             resultado_sarif["locations"] = [location]
         sarif_results.append(resultado_sarif)
+
+    # Ordenar reglas por rule_id para salida determinística
+    reglas_ordenadas = sorted(reglas_vistas.values(), key=lambda r: r["id"])
+
     sarif = {
         "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
         "version": "2.1.0",
@@ -480,16 +833,14 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
             "tool": {
                 "driver": {
                     "name": "Vocab & Formalizations Linter",
-                    "rules": [
-                        {"id": rid, "shortDescription": {"text": desc}}
-                        for rid, desc in reglas_vistas.items()
-                    ]
+                    "semanticVersion": "2.0.0",
+                    "rules": reglas_ordenadas,
                 }
             },
-            "results": sarif_results
+            "results": sarif_results,
         }]
     }
-    ruta_sarif.write_text(json.dumps(sarif, indent=2), encoding="utf-8")
+    ruta_sarif.write_text(json.dumps(sarif, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
