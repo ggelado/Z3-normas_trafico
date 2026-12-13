@@ -6,7 +6,7 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 import yaml
 
@@ -299,7 +299,20 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
 # CATEGORÍAS DE PROBLEMAS PARA SARIF
 # Cada categoría tiene: código, título base, nivel, tags, helpUri, descripción
 # ============================================================================
-CATEGORIAS_PROBLEMA = {
+
+
+class CategoriaInfo(TypedDict):
+    """Metadatos de una categoría de problema del linter."""
+
+    codigo: str
+    titulo: str
+    nivel: str
+    tags: list[str]
+    help: str
+    help_uri: str | None
+
+
+CATEGORIAS_PROBLEMA: dict[str, CategoriaInfo] = {
     "variable_no_usada": {
         "codigo": "V01",
         "titulo": "Variable declarada y no usada",
@@ -547,7 +560,7 @@ CATEGORIAS_PROBLEMA = {
 }
 
 
-def _clasificar_mensaje(mensaje: str) -> tuple[str, str, str, list[str]]:
+def _clasificar_mensaje(mensaje: str) -> tuple[str, str, str | None, list[str]]:
     """Clasifica un mensaje de lint en (categoria_codigo, subcategoria, valor_simbolo, tags_extra).
     
     Devuelve el código de categoría, una subcategoría específica, el valor del símbolo involucrado (si aplica),
