@@ -273,35 +273,65 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
     return rep
 
 
-def _exportar_sarif(err: list[str], avi: list[str], ruta_sarif: Path) -> None:
+def _extraer_regla(mensaje: str) -> tuple[str, str, str]:
+    """Extrae (rule_id, titulo, descripcion) de un mensaje de lint."""
+    import re
+
+    # Buscar código de regla tipo [VXX]
+    m = re.search(r"\[(V\d{2})\]", mensaje)
+    if m:
+        rule_id = m.group(1)
+        resto = mensaje[m.end():].strip()
+        if "] " in resto:
+            resto = resto.split("] ", 1)[1]
+    else:
+        # Sin código VXX: usar contexto del mensaje como identificador de regla
+        rule_id = "V00"
+        resto = mensaje
+
+    # Limpiar el contexto de ruta (ej. "art-21/ap2-b/supuesto/conduce: ...")
+    # Quitar la parte antes del primer ": " si parece un camino/contexto
+    if ": " in resto:
+        posible_contexto, resto = resto.split(": ", 1)
+        # Si el contexto parece un path (contiene / o .yaml), usarlo para el rule_id
+        if "/" in posible_contexto or posible_contexto.endswith(".yaml"):
+            partes_contexto = posible_contexto.split("/")
+            rule_id = f"{rule_id}-{partes_contexto[0]}" if rule_id == "V00" else rule_id
+
+    # Título: primera parte significativa
+    titulo = resto
+    if ": " in resto:
+        partes = resto.split(": ", 1)
+        titulo = partes[0]
+        descripcion = partes[1]
+    else:
+        descripcion = resto
+
+    # Si el título es muy largo, acortar
+    if len(titulo) > 100:
+        titulo = titulo[:97] + "..."
+
+    return rule_id, titulo, descripcion
+
+
+def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
     import json
-    results = []
-    for m in err:
-        parts = m.split(":", 1)
-        file_path = parts[0].strip() if len(parts) > 1 else "general"
-        msg = parts[1].strip() if len(parts) > 1 else m
-        results.append({
-            "ruleId": "VOCAB_LINT_ERROR",
-            "level": "error",
-            "message": {"text": msg},
+
+    reglas_vistas: dict[str, str] = {}
+    sarif_results = []
+    for r in resultados:
+        nivel = r.get("nivel", "error")
+        mensaje = r["mensaje"]
+        rule_id, titulo, descripcion = _extraer_regla(mensaje)
+        reglas_vistas.setdefault(rule_id, titulo)
+        archivo = r["archivo"].replace("\\", "/")
+        sarif_results.append({
+            "ruleId": rule_id,
+            "level": nivel,
+            "message": {"text": descripcion},
             "locations": [{
                 "physicalLocation": {
-                    "artifactLocation": {"uri": file_path},
-                    "region": {"startLine": 1}
-                }
-            }]
-        })
-    for m in avi:
-        parts = m.split(":", 1)
-        file_path = parts[0].strip() if len(parts) > 1 else "general"
-        msg = parts[1].strip() if len(parts) > 1 else m
-        results.append({
-            "ruleId": "VOCAB_LINT_WARNING",
-            "level": "warning",
-            "message": {"text": msg},
-            "locations": [{
-                "physicalLocation": {
-                    "artifactLocation": {"uri": file_path},
+                    "artifactLocation": {"uri": archivo},
                     "region": {"startLine": 1}
                 }
             }]
@@ -314,12 +344,12 @@ def _exportar_sarif(err: list[str], avi: list[str], ruta_sarif: Path) -> None:
                 "driver": {
                     "name": "Vocab & Formalizations Linter",
                     "rules": [
-                        {"id": "VOCAB_LINT_ERROR", "shortDescription": {"text": "Error de vocabulario o formalización"}},
-                        {"id": "VOCAB_LINT_WARNING", "shortDescription": {"text": "Aviso de vocabulario o formalización"}}
+                        {"id": rid, "shortDescription": {"text": desc}}
+                        for rid, desc in reglas_vistas.items()
                     ]
                 }
             },
-            "results": results
+            "results": sarif_results
         }]
     }
     ruta_sarif.write_text(json.dumps(sarif, indent=2), encoding="utf-8")
@@ -341,16 +371,22 @@ def main(argv: list[str] | None = None) -> int:
     err = list(v.errores)
     avi = list(v.avisos)
     archivos = [Path(x) for x in a.archivos] or sorted((raiz / "corpus/rgc/formalizacion").glob("*.yaml"))
-    total_e = total_a = 0
+    resultados_sarif: list[dict] = []
     for f in archivos:
         r = lint_archivo(v, unidades, f)
         err += r.errores
         avi += r.avisos
+        archivo_rel = str(f).replace("\\", "/")
+        for m in r.errores:
+            resultados_sarif.append({"archivo": archivo_rel, "mensaje": m, "nivel": "error"})
+        for m in r.avisos:
+            resultados_sarif.append({"archivo": archivo_rel, "mensaje": m, "nivel": "warning"})
     pend = set(unidades) - {f.stem for f in (raiz / "corpus/rgc/formalizacion").glob("*.yaml")}
     if not a.archivos and pend:
         avi.append(f"unidades sin formalizar: {len(pend)}")
+        resultados_sarif.append({"archivo": "general", "mensaje": avi[-1], "nivel": "warning"})
     if a.sarif:
-        _exportar_sarif(err, avi, Path(a.sarif))
+        _exportar_sarif(resultados_sarif, Path(a.sarif))
     if not a.resumen:
         for m in err:
             print("ERROR", m)
