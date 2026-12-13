@@ -29,7 +29,7 @@ jobs:
         run: python -m auditoria.autoria.lint --solo-errores --sarif vocab-results.sarif || true
 
       - name: Upload Vocab SARIF to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: vocab-results.sarif
           category: vocab-lint
@@ -57,7 +57,7 @@ jobs:
         run: ruff check --output-format sarif -o ruff-results.sarif . || true
 
       - name: Upload Ruff SARIF to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: ruff-results.sarif
           category: ruff
@@ -117,7 +117,7 @@ jobs:
           ' || true
 
       - name: Upload Mypy SARIF to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: mypy-results.sarif
           category: mypy
