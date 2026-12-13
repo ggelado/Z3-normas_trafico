@@ -1,0 +1,28 @@
+# Art. 47 RGC — Velocidades máximas y mínimas.
+unidad: art-47
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Los titulares de la vía fijarán, mediante el empleo de la señalización correspondiente, las limitaciones de velocidad específicas que correspondan con arreglo a las características del tramo de la vía. En defecto de señalización específica, se cumplirá la genérica establecida para cada vía"
+    variables: {a: Autoridad, via: Via}
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    sujeto: Titular
+    supuesto: {pred: tautologia, args: []}
+    consecuencia:
+      accion:
+        pred: fijar_limite_velocidad
+        args: [a, via]
+
+  - id: ap2
+    parrafos: [1]
+    descripcion: "El organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica o local responsable de la regulación y control del tráfico, cuando las condiciones bajo las que se desarrolla la circulación así lo aconsejen, podrá fijar limitaciones de velocidad con carácter temporal mediante la correspondiente señalización circunstancial o variable"
+    variables: {a: Autoridad, via: Via}
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    sujeto: Titular
+    supuesto: {pred: tautologia, args: []}
+    consecuencia:
+      accion:
+        pred: fijar_limite_velocidad
+        args: [a, via]

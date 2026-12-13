@@ -1,0 +1,46 @@
+# Art. 42 RGC — Carriles adicionales circunstanciales de circulación.
+unidad: art-42
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "En las calzadas con doble sentido de la circulación y arcenes, cuando la anchura de la plataforma lo permita, la autoridad encargada de la regulación del tráfico podrá habilitar un carril adicional de circulación en uno de los sentidos de la marcha, mediante la utilización de elementos provisionales de señalización y balizamiento"
+    variables: {a: Autoridad, calzada: Calzada, via: Via}
+    modalidad: permiso
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: tiene_doble_sentido, args: [calzada]}
+        - {pred: tiene_arcen_transitable, args: [via]}
+    consecuencia:
+      accion:
+        pred: habilitar_carril
+        args: [a, Carril]
+
+  - id: ap1-vehiculos
+    parrafos: [1]
+    descripcion: "Los vehículos que circulen por los arcenes y por dicho carril adicional lo harán a una velocidad máxima de 80 kilómetros por hora y a una mínima de 60, o inferiores si así estuviera establecido o específicamente señalizado, deberán utilizar al menos el alumbrado de corto alcance o de cruce tanto de día como de noche"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, calzada]}
+    consecuencia:
+      accion:
+        pred: encender_luz
+        args: [c, v, cruce]
+    hipotesis:
+      - "«Velocidad máxima de 80 km/h y mínima de 60»: cmp velocidad >= 60 y <= 80; se omite por umbral numérico."
+      - "«Alumbrado de corto alcance o de cruce»: encender_luz(c, v, cruce)."
+      - "«Tanto de día como de noche»: condición temporal; se mantiene en hipotesis."
+
+  - id: ap2
+    parrafos: [2]
+    descripcion: "Los supuestos de circulación en sentido contrario al estipulado o con vulneración de los límites de velocidad tendrán la consideración de infracciones muy graves, en el primer caso, y de infracciones graves o muy graves, según corresponda, por el exceso de velocidad"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "«Circulación en sentido contrario»: infracción muy grave (art. 65.5.f))."
+      - "«Vulneración de los límites de velocidad»: infracción grave o muy grave por exceso de velocidad (art. 65.4.c) y 65.5.e))."

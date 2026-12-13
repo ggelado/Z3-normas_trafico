@@ -1,0 +1,20 @@
+# Art. 45 RGC — Adecuación de la velocidad a las circunstancias.
+unidad: art-45
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Todo conductor está obligado a respetar los límites de velocidad establecidos y a adecuar la velocidad de su vehículo a las circunstancias, de manera que siempre pueda detenerlo dentro de los límites de su campo de visión y ante cualquier obstáculo"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+    hipotesis:
+      - "«Siempre pueda detenerlo dentro de los límites de su campo de visión y ante cualquier obstáculo» se formaliza con moderar_velocidad que implica detener ante imprevisto (definición del predicado en vocabulario)."
+      - "Remisión al artículo 19.1 del texto articulado para el límite de velocidad aplicable."

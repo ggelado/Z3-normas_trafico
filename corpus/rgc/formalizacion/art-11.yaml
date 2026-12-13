@@ -1,0 +1,169 @@
+# Art. 11 RGC — Transporte colectivo de personas.
+unidad: art-11
+disposiciones:
+  - id: ap1-paradas
+    parrafos: [0]
+    descripcion: "El conductor deberá efectuar las paradas y arrancadas sin sacudidas ni movimientos bruscos, lo más cerca posible del borde derecho de la calzada, y se abstendrá de realizar acto alguno que le pueda distraer durante la marcha"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+    consecuencia:
+      accion:
+        pred: circular_por_lado
+        args: [c, v, derecha]
+    hipotesis:
+      - "«Paradas y arrancadas sin sacudidas ni movimientos bruscos» se modela como circular_por_lado(c, v, derecha) con atención a la conducción suave."
+      - "«Se abstendrá de realizar acto alguno que le pueda distraer» se modela como prohibición de distraer_conductor; se incluye como nota."
+
+  - id: ap1-distraccion-prohibida
+    parrafos: [0]
+    descripcion: "El conductor se abstendrá de realizar acto alguno que le pueda distraer durante la marcha"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+    consecuencia:
+      accion:
+        pred: distraer_conductor
+        args: [Pasajero, c]
+
+  - id: ap2-a
+    parrafos: [1, 2]
+    descripcion: "Se prohíbe a los viajeros distraer al conductor durante la marcha del vehículo"
+    variables: {p: Pasajero, c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: es_pasajero_de, args: [p, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+    consecuencia:
+      accion:
+        pred: distraer_conductor
+        args: [p, c]
+
+  - id: ap2-b
+    parrafos: [1, 3]
+    descripcion: "Se prohíbe a los viajeros entrar o salir del vehículo por lugares distintos a los destinados, respectivamente, a estos fines"
+    variables: {p: Pasajero, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: es_pasajero_de, args: [p, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+    consecuencia:
+      accion:
+        pred: acceder_a_vehiculo
+        args: [p, v]
+
+  - id: ap2-c
+    parrafos: [1, 4]
+    descripcion: "Se prohíbe a los viajeros entrar en el vehículo cuando se haya hecho la advertencia de que está completo"
+    variables: {p: Pasajero, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: es_pasajero_de, args: [p, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+        - {pred: esta_completo, args: [v]}
+    consecuencia:
+      accion:
+        pred: acceder_a_vehiculo
+        args: [p, v]
+    hipotesis:
+      - "«Está completo» es un estado del vehículo (plazas ocupadas); se mantiene como concepto indeterminado en hipotesis."
+
+  - id: ap2-d
+    parrafos: [1, 5]
+    descripcion: "Se prohíbe a los viajeros dificultar innecesariamente el paso en los lugares destinados al tránsito de personas"
+    variables: {p: Pasajero, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: es_pasajero_de, args: [p, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+    consecuencia:
+      accion:
+        pred: entorpecer_marcha
+        args: [c, v]
+    hipotesis:
+      - "Sujeto: viajero (Pasajero). «Dificultar innecesariamente el paso» se modela como entorpecer_marcha; la variable conductor c se añade como actor de la marcha entorpecida."
+
+  - id: ap2-e
+    parrafos: [1, 6]
+    descripcion: "Se prohíbe a los viajeros llevar consigo cualquier animal, salvo que exista en el vehículo lugar destinado para su transporte. Se exceptúan de esta prohibición, siempre bajo su responsabilidad, a los invidentes acompañados de perros, especialmente adiestrados como lazarillos"
+    variables: {p: Pasajero, v: Vehiculo, a: Animal}
+    modalidad: prohibicion
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: es_pasajero_de, args: [p, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+        - {pred: lleva_carga, args: [v, Carga]}
+        - {pred: es_animal_de_tipo, args: [a, perro_guia]}
+    consecuencia:
+      accion:
+        pred: llevar_animal
+        args: [p, v]
+    hipotesis:
+      - "Excepto invidentes acompañados de perros guía (es_animal_de_tipo(a, perro_guia))."
+
+  - id: ap2-f
+    parrafos: [1, 7]
+    descripcion: "Se prohíbe a los viajeros llevar materias u objetos peligrosos en condiciones distintas de las establecidas en la regulación específica sobre la materia"
+    variables: {p: Pasajero, v: Vehiculo, carga: Carga}
+    modalidad: prohibicion
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: es_pasajero_de, args: [p, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+        - {pred: es_carga_peligrosa, args: [carga]}
+    consecuencia:
+      accion:
+        pred: transportar_carga
+        args: [c, v]
+    hipotesis:
+      - "«En condiciones distintas de las establecidas en la regulación específica» es referencia normativa externa; se mantiene en hipotesis."
+
+  - id: ap2-g
+    parrafos: [1, 8]
+    descripcion: "Se prohíbe a los viajeros desatender las instrucciones que, sobre el servicio, den el conductor o el encargado del vehículo"
+    variables: {p: Pasajero, c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: es_pasajero_de, args: [p, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+    consecuencia:
+      accion:
+        pred: obedecer_agente
+        args: [p, c]
+    hipotesis:
+      - "«Instrucciones que den el conductor o el encargado» se modela como obedecer al conductor (c) como autoridad de servicio."
+
+  - id: ap2-encargado
+    parrafos: [9]
+    descripcion: "El conductor y, en su caso, el encargado de los vehículos destinados al servicio público de transporte colectivo de personas deben prohibir la entrada y ordenar su salida a los viajeros que incumplan los preceptos establecidos en este apartado"
+    variables: {c: Conductor, p: Pasajero, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+    consecuencia:
+      accion:
+        pred: acceder_a_vehiculo
+        args: [p, v]

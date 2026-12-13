@@ -1,0 +1,69 @@
+# Art. 43 RGC — Sentido de la circulación.
+unidad: art-43
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Cuando en la vía existan refugios, isletas o dispositivos de guía, se circulará por la parte de la calzada que quede a la derecha de éstos, en el sentido de la marcha, salvo cuando estén situados en una vía de sentido único o dentro de la parte correspondiente a un solo sentido de circulación, en cuyo caso podrá hacerse por cualquiera de los dos lados"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: es_tipo_lugar, args: [lugar, refugio]}
+    consecuencia:
+      accion:
+        pred: circular_por_lado
+        args: [c, v, derecha]
+
+  - id: ap1-salvo
+    parrafos: [0]
+    descripcion: "Salvo cuando estén situados en una vía de sentido único o dentro de la parte correspondiente a un solo sentido de circulación, en cuyo caso podrá hacerse por cualquiera de los dos lados"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: es_tipo_lugar, args: [lugar, interseccion]}
+    consecuencia:
+      accion:
+        pred: circular_por_lado
+        args: [c, v, izquierda]
+    hipotesis:
+      - "Remisión al artículo 17 del texto articulado para vías de sentido único."
+
+  - id: ap2
+    parrafos: [1]
+    descripcion: "En las plazas, glorietas y encuentros de vías los vehículos circularán dejando a su izquierda el centro de aquéllas"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: es_tipo_lugar, args: [lugar, glorieta]}
+    consecuencia:
+      accion:
+        pred: circular_por_lado
+        args: [c, v, izquierda]
+
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Los supuestos de circulación en sentido contrario al estipulado tendrán la consideración de infracciones muy graves, aunque no existan refugios, isletas o dispositivos de vía, conforme se prevén en el artículo 65.5.f) del texto articulado"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_en_sentido, args: [v, contrario]}
+    consecuencia:
+      accion:
+        pred: circular_en_sentido_contrario
+        args: [c, v]
+    hipotesis:
+      - "Infracción muy grave conforme art. 65.5.f) del texto articulado."

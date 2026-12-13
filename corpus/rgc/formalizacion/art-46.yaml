@@ -1,0 +1,231 @@
+# Art. 46 RGC — Moderación de la velocidad. Casos.
+unidad: art-46
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Se circulará a velocidad moderada y, si fuera preciso, se detendrá el vehículo cuando las circunstancias lo exijan, especialmente en los casos siguientes"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+    hipotesis:
+      - "Si fuera preciso, se detendrá el vehículo (accion detener)."
+      - "Los casos siguientes (a-k) son supuestos donde especialmente se exige moderación o detención."
+
+  - id: ap1-a
+    parrafos: [1]
+    descripcion: "Cuando haya peatones en la parte de la vía que se está utilizando o pueda preverse racionalmente su irrupción en ella, principalmente si se trata de niños, ancianos, invidentes u otras personas manifiestamente impedidas"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: hay_peatones_en, args: [via]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-b
+    parrafos: [2]
+    descripcion: "Al aproximarse a ciclos circulando, así como en las intersecciones y en las proximidades de vías de uso exclusivo de ciclos y de los pasos de peatones no regulados por semáforo o agentes de la circulación, así como al acercarse a mercados, centros docentes o a lugares en que sea previsible la presencia de niños"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: hay_ciclos_en, args: [lugar]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-c
+    parrafos: [3]
+    descripcion: "Cuando haya animales en la parte de la vía que se está utilizando o pueda preverse racionalmente su irrupción en ella"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: hay_animales_en, args: [via]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-d
+    parrafos: [4]
+    descripcion: "En los tramos con edificios de inmediato acceso a la parte de la vía que se está utilizando"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: hay_edificios_junto_a, args: [lugar]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-e
+    parrafos: [5]
+    descripcion: "Al aproximarse a un autobús en situación de parada, principalmente si se trata de un autobús de transporte escolar"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: se_aproxima_a, args: [v, v2]}
+        - {pred: tiene_tipo_vehiculo, args: [v2, autobus]}
+        - {pred: esta_parado, args: [v2]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-f
+    parrafos: [6]
+    descripcion: "Fuera de poblado al acercarse a vehículos inmovilizados en la calzada, a vehículos de auxilio prestando servicio y a ciclos que circulan por ella o por su arcén"
+    variables: {c: Conductor, v: Vehiculo, via: Via, v2: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: not esta_en_poblado, args: [via]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: hay_vehiculo_inmovilizado_en, args: [via]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-g
+    parrafos: [7]
+    descripcion: "Al circular por pavimento deslizante o cuando pueda salpicarse o proyectarse agua, gravilla u otras materias a los demás usuarios de la vía"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: hay_condicion_via, args: [lugar, pavimento_deslizante]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-h
+    parrafos: [8]
+    descripcion: "Al aproximarse a pasos a nivel, a glorietas e intersecciones en que no se goce de prioridad, a lugares de reducida visibilidad o a estrechamientos"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: hay_visibilidad_reducida, args: [lugar]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-h-limit
+    parrafos: [9]
+    descripcion: "Si las intersecciones están debidamente señalizadas y la visibilidad de la vía es prácticamente nula, la velocidad de los vehículos no deberá exceder de 50 kilómetros por hora"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: esta_senalizada, args: [lugar]}
+        - {pred: hay_visibilidad_reducida, args: [lugar]}
+    consecuencia:
+      cmp:
+        fn: velocidad
+        args: [v]
+        op: "<="
+        valor: 50
+    hipotesis:
+      - "«Velocidad no deberá exceder de 50 kilómetros por hora» se modela con cmp velocidad <= 50 km/h."
+
+  - id: ap1-i
+    parrafos: [10]
+    descripcion: "En el cruce con otro vehículo, cuando las circunstancias de la vía, de los vehículos o las meteorológicas o ambientales no permitan realizarlo con seguridad"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: se_aproxima_a, args: [v, v2]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap1-j
+    parrafos: [11]
+    descripcion: "En caso de deslumbramiento, de conformidad con lo dispuesto en el artículo 102.3"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: esta_deslumbrado, args: [c]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+    hipotesis:
+      - "Remisión al artículo 102.3 del texto articulado para el deslumbramiento."
+
+  - id: ap1-k
+    parrafos: [12]
+    descripcion: "En los casos de niebla densa, lluvia intensa, nevada o nubes de polvo o humo"
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: hay_condicion_ambiental, args: [lugar, niebla]}
+    consecuencia:
+      accion:
+        pred: moderar_velocidad
+        args: [c, v]
+
+  - id: ap2
+    parrafos: [13]
+    descripcion: "Las infracciones a las normas de este precepto tendrán la consideración de graves o muy graves, según corresponda por el exceso de velocidad, conforme se prevén en los artículos 65.4.c) y 65.5.e), ambos del texto articulado"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "Infracciones graves o muy graves según corresponda por el exceso de velocidad, conforme art. 65.4.c) y 65.5.e) del texto articulado."

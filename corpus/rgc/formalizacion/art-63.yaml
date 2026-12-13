@@ -1,0 +1,44 @@
+# Art. 63 RGC — Tramos de gran pendiente.
+unidad: art-63
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "En los tramos de gran pendiente, en los que se den las circunstancias de estrechez señaladas en el artículo 60, la preferencia de paso será para el vehículo que circule ascendente"
+    variables: {v1: Vehiculo, v2: Vehiculo, tramo: Tramo}
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    supuesto: {pred: tautologia, args: []}
+    consecuencia:
+      accion:
+        pred: ceder_paso
+        args: [Conductor, v1]
+    hipotesis:
+      - "Preferencia de paso para el vehículo que circula ascendente en tramos de gran pendiente con estrechez (art. 60)."
+
+  - id: ap1-def
+    parrafos: [1]
+    descripcion: "Se entienden por tramos de gran pendiente los que tienen una inclinación mínima del siete por ciento"
+    variables: {tramo: Tramo}
+    modalidad: ninguna
+    tipo_contenido: definicion
+    supuesto:
+      and:
+        - {pred: es_tipo_lugar, args: [tramo, tramo_gran_pendiente]}
+      cmp:
+        fn: pendiente
+        args: [tramo]
+        op: ">="
+        valor: 7
+    consecuencia:
+      estado:
+        pred: es_tipo_lugar
+        args: [tramo, tramo_gran_pendiente]
+
+  - id: ap2
+    parrafos: [2]
+    descripcion: "Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme se prevén en el artículo 65.4.c) del texto articulado"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "Infracciones graves conforme art. 65.4.c) del texto articulado."

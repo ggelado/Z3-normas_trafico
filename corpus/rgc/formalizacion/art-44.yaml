@@ -1,0 +1,41 @@
+# Art. 44 RGC — Utilización de las calzadas.
+unidad: art-44
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "En vías divididas en dos calzadas los vehículos deben utilizar la calzada de la derecha"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_separacion_fisica_sentidos, args: [via]}
+    consecuencia: {accion: circular_por_lado, args: [c, v, derecha]}
+    hipotesis:
+      - "«Vías divididas en dos calzadas» se modela con tiene_separacion_fisica_sentidos(via); «calzada de la derecha» con circular_por_lado(c, v, derecha)."
+
+  - id: ap2
+    parrafos: [1]
+    descripcion: "En vías con tres calzadas, la central puede ser de dos sentidos o uno solo; las laterales de un solo sentido"
+    variables: []
+    modalidad: ninguna
+    tipo_contenido: definicion
+    hipotesis:
+      - "El apartado 2 regula la configuración de tres calzadas (central de dos o un sentido, laterales de uno); no impone conducta concreta al conductor."
+
+  - id: ap3
+    parrafos: [2]
+    descripcion: "La circulación en sentido contrario al estipulado es infracción muy grave"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: circula_en_sentido, args: [v, contrario]}
+    consecuencia: {accion: circular_en_sentido_contrario, args: [c, v]}
+    hipotesis:
+      - "La calificación de infracción muy grave corresponde al artículo 65.5.f) del texto articulado; aquí se modela la conducta prohibida."

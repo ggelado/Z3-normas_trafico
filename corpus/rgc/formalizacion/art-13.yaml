@@ -1,0 +1,48 @@
+# Art. 13 RGC — Dimensiones del vehículo y su carga.
+unidad: art-13
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "En ningún caso, la longitud, anchura y altura de los vehículos y su carga excederá de la señalada en las normas reguladoras de los vehículos o para la vía por la que circulen"
+    variables: {v: Vehiculo, carga: Carga, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [Conductor, v]}
+        - {pred: lleva_carga, args: [v, carga]}
+    consecuencia:
+      accion:
+        pred: excede_limites_vehiculo
+        args: [v]
+    hipotesis:
+      - "«Longitud, anchura y altura»: funciones longitud, anchura, altura con cmp contra límites de la vía o del vehículo."
+      - "«Normas reguladoras de los vehículos»: referencia al Reglamento General de Vehículos; se mantiene en hipotesis."
+
+  - id: ap2
+    parrafos: [1]
+    descripcion: "El transporte de cargas indivisibles que, inevitablemente, rebasen los límites señalados en el apartado anterior deberá realizarse mediante autorizaciones complementarias de circulación"
+    variables: {c: Conductor, v: Vehiculo, carga: Carga}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_carga_indivisible, args: [carga]}
+        - {pred: excede_limites_vehiculo, args: [v]}
+    consecuencia:
+      accion:
+        pred: tiene_autorizacion
+        args: [v, complementaria_circulacion]
+    hipotesis:
+      - "«Autorizaciones complementarias de circulación»: tiene_autorizacion(v, complementaria_circulacion)."
+      - "«Reguladas en el Reglamento General de Vehículos, anexo III»: referencia normativa externa; se mantiene en hipotesis."
+
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Las infracciones a las normas de este precepto serán sancionadas con arreglo a lo dispuesto en el artículo 67.2 del texto articulado de la Ley sobre tráfico, circulación de vehículos a motor y seguridad vial"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "Infracciones sancionadas conforme art. 67.2 del texto articulado."
