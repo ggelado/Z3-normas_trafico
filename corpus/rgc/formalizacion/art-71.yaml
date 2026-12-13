@@ -1,0 +1,191 @@
+# Artículo 71 RGC — Normas de circulación y señalización de vehículos especiales y de obras.
+unidad: art-71
+disposiciones:
+  - id: ap1-anexo-iii
+    parrafos: [0]
+    descripcion: Remisión a las normas específicas del anexo III y a las reglas generales de circulación aplicables.
+    variables: {v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: remision
+    supuesto: {pred: tautologia, args: []}
+    hipotesis:
+      - Las condiciones concretas del anexo III no se reproducen aquí; la formalización conserva la remisión y las reglas generales aplicables.
+
+  - id: ap1-trabajos
+    parrafos: [1]
+    descripcion: Se prohíbe utilizar un vehículo especial para realizar en la vía pública las tareas para las que está técnicamente destinado, salvo las excepciones previstas para trabajos en la vía y auxilio.
+    variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+        - {pred: es_via_publica, args: [via]}
+        - {pred: circula_por, args: [v, via]}
+    consecuencia:
+      accion: realizar_actuacion_en_via
+      args: [c, via]
+    excepciones:
+      - id: trabajos-en-zona
+        descripcion: El vehículo realiza trabajos de construcción, reparación o conservación exclusivamente en la zona de obras.
+        formula:
+          and:
+            - {pred: presta_servicio_mantenimiento, args: [v]}
+            - {pred: es_tipo_lugar, args: [lugar, obra_en_via]}
+            - {pred: esta_en_zona_afeccion_carretera, args: [lugar, via]}
+      - id: auxilio-vehiculos
+        descripcion: El vehículo está específicamente destinado a remolcar vehículos accidentados, averiados o mal estacionados.
+        formula: {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+
+  - id: ap1-carga
+    parrafos: [1]
+    descripcion: Se prohíbe transportar carga en vehículos especiales, salvo los destinados al transporte especial que cuenten con autorización.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+        - {pred: transporta_carga, args: [v]}
+    consecuencia:
+      accion: transportar_carga
+      args: [c, v]
+    excepciones:
+      - id: transporte-especial-autorizado
+        descripcion: El vehículo está destinado a prestar servicios de transporte especial y dispone de autorización.
+        formula:
+          and:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+            - {pred: tiene_autorizacion, args: [v, circulacion_especial]}
+
+  - id: ap1-exencion-trabajos
+    parrafos: [2]
+    descripcion: Régimen de exención de las normas de circulación para vehículos empleados en trabajos de construcción, reparación o conservación de vías, condicionado a trabajar en la zona, adoptar precauciones y regular el tráfico.
+    variables: {v: Vehiculo, via: Via, lugar: Lugar}
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    supuesto:
+      and:
+        - {pred: presta_servicio_mantenimiento, args: [v]}
+        - {pred: es_tipo_lugar, args: [lugar, obra_en_via]}
+        - {pred: esta_en_zona_afeccion_carretera, args: [lugar, via]}
+        - {pred: esta_regulado_por_agente, args: [lugar]}
+        - {not: {pred: existe_peligro, args: [v]}}
+    hipotesis:
+      - La exención se limita a la zona de trabajo y presupone que se adoptan las precauciones necesarias; no se interpreta como una exención general fuera de ella.
+
+  - id: ap2-v2-auxilio
+    parrafos: [3, 4]
+    descripcion: Los vehículos específicamente destinados a remolcar vehículos accidentados, averiados o mal estacionados deben utilizar la señal luminosa especial para indicar su situación cuando interrumpan u obstaculicen la circulación.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+        - or:
+            - {pred: hay_accidente_en, args: [lugar]}
+            - {pred: hay_obstaculo_en, args: [lugar]}
+    consecuencia:
+      accion: usar_senal_especial
+      args: [c, v, luz_especial]
+    hipotesis:
+      - La señal se utiliza únicamente para indicar la situación del vehículo de auxilio, conforme al límite expreso del apartado.
+
+  - id: ap2-v2-mantenimiento
+    parrafos: [3, 5]
+    descripcion: Los vehículos destinados a limpieza, conservación, señalización o reparación de vías deben utilizar la señal luminosa especial cuando su situación pueda suponer peligro para los demás usuarios.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: presta_servicio_mantenimiento, args: [v]}
+        - {pred: es_tipo_lugar, args: [lugar, obra_en_via]}
+        - {pred: hay_peligro_inminente, args: [lugar]}
+    consecuencia:
+      accion: usar_senal_especial
+      args: [c, v, luz_especial]
+
+  - id: ap2-v2-autopista-autovia
+    parrafos: [3, 5]
+    descripcion: Los vehículos especiales destinados a trabajos en vías deben utilizar la señal luminosa especial desde su entrada en autopista o autovía hasta llegar al lugar de trabajo.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+        - {pred: presta_servicio_mantenimiento, args: [v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+    consecuencia:
+      accion: usar_senal_especial
+      args: [c, v, luz_especial]
+    hipotesis:
+      - El intervalo desde la entrada en la vía hasta la llegada al lugar de trabajo se conserva como condición temporal del escenario.
+
+  - id: ap3-v2-circulacion
+    parrafos: [6]
+    descripcion: Los conductores de vehículos especiales o en régimen de transporte especial deben utilizar la señal luminosa especial al circular por vías de uso público a una velocidad no superior a 40 kilómetros por hora, tanto de día como de noche.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+        - {pred: es_via_publica, args: [via]}
+        - {pred: circula_por, args: [v, via]}
+        - {cmp: {fn: velocidad, args: [v], op: "<=", valor: 40}}
+    consecuencia:
+      accion: usar_senal_especial
+      args: [c, v, luz_especial]
+    hipotesis:
+      - La condición de uso diurno y nocturno se entiende constante durante la circulación y no modifica la fórmula de aplicación.
+
+  - id: ap3-averia-cruce
+    parrafos: [6]
+    descripcion: Si la señal luminosa especial está averiada, el conductor debe utilizar la luz de cruce.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_averiada_senal_especial, args: [v]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap3-averia-emergencia
+    parrafos: [6]
+    descripcion: Si la señal luminosa especial está averiada, el conductor debe utilizar las luces indicadoras de dirección con señal de emergencia.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_averiada_senal_especial, args: [v]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, emergencia]
+
+  - id: ap4
+    parrafos: [7]
+    descripcion: Clasificación de las infracciones por incumplir la obligación de llevar instalada la señalización luminosa del vehículo.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La sanción se remite al artículo 67.2 del texto articulado.

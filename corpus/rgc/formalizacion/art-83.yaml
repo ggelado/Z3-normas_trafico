@@ -1,0 +1,136 @@
+# Artículo 83 RGC — Adelantamiento en calzadas de varios carriles y circulación densa.
+unidad: art-83
+disposiciones:
+- id: ap1-permanecer-carril
+  parrafos: [0]
+  descripcion: En calzadas con al menos dos carriles para el mismo sentido, el 
+    conductor que realiza un nuevo adelantamiento puede permanecer en el carril 
+    utilizado para el anterior si no molesta indebidamente a vehículos más 
+    rápidos que circulan detrás.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, carril: Carril, calzada: 
+      Calzada}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: intenta_maniobra
+      args:
+      - v
+      - adelantamiento
+    - pred: circula_por
+      args:
+      - v
+      - calzada
+    - pred: circula_por
+      args:
+      - v
+      - carril
+    - cmp:
+        fn: numero_carriles_sentido
+        args:
+        - calzada
+        op: '>='
+        valor: 2
+    - pred: se_aproxima_a
+      args:
+      - v2
+      - v
+  consecuencia:
+    accion: mantenerse_en_carril
+    args:
+    - c
+    - v
+    - carril
+  hipotesis:
+  - La ausencia de molestia indebida al vehículo más rápido que se aproxima por 
+    detrás debe verificarse en el escenario; no se presume por la mera 
+    existencia de dos carriles.
+
+- id: ap2-circulacion-densa
+  parrafos: [1]
+  descripcion: En circulación densa que ocupa toda la anchura de la calzada y 
+    depende de la velocidad del vehículo precedente, las diferencias de 
+    velocidad entre carriles no constituyen adelantamiento.
+  variables: {v: Vehiculo, carril: Carril}
+  modalidad: ninguna
+  tipo_contenido: definicion
+  supuesto:
+    and:
+    - {pred: circula_a_paso_de_peaton, args: [v]}
+    - {pred: circula_por, args: [v, carril]}
+  hipotesis:
+  - La ocupación de toda la anchura de la calzada y la dependencia de la 
+    velocidad del vehículo precedente son condiciones contextuales de la 
+    circulación densa.
+
+- id: ap3-prohibicion-cambio-carril
+  parrafos: [2]
+  descripcion: En circulación densa, se prohíbe cambiar de carril para adelantar
+    o efectuar otra maniobra, salvo para prepararse a girar, salir de la calzada
+    o tomar una dirección determinada.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_a_paso_de_peaton, args: [v]}
+    - {pred: intenta_maniobra, args: [v, cambio_carril]}
+  consecuencia:
+    accion: cambiar_de_carril
+    args: [c, v]
+  excepciones:
+  - id: maniobras-permitidas
+    descripcion: El cambio de carril se realiza para preparar un giro o una 
+      salida de la calzada.
+    formula:
+      or:
+      - {pred: intenta_maniobra, args: [v, giro_derecha]}
+      - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+      - {pred: intenta_maniobra, args: [v, salida_via]}
+
+- id: ap4-carriles-especiales
+  parrafos: [3]
+  descripcion: El avance más rápido por carriles de aceleración, deceleración o 
+    reservados a determinados vehículos no constituye adelantamiento.
+  variables: {v: Vehiculo, carril: Carril}
+  modalidad: ninguna
+  tipo_contenido: definicion
+  supuesto:
+    and:
+    - {pred: circula_por, args: [v, carril]}
+    - or:
+      - pred: es_carril_de_tipo
+        args:
+        - carril
+        - transporte_publico
+      - pred: es_carril_de_tipo
+        args:
+        - carril
+        - bici
+      - pred: es_carril_de_tipo
+        args:
+        - carril
+        - vehiculos_lentos
+      - pred: es_carril_de_tipo
+        args:
+        - carril
+        - emergencia
+      - pred: es_carril_de_tipo
+        args:
+        - carril
+        - alta_ocupacion
+- id: ap5
+  parrafos: [4]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

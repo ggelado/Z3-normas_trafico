@@ -1,0 +1,121 @@
+# Artículo 66 RGC — Prioridad de paso de los animales.
+unidad: art-66
+disposiciones:
+- id: ap1-a
+  parrafos: [0, 1]
+  descripcion: El conductor debe ceder el paso a los animales que circulan por 
+    cañadas debidamente señalizadas.
+  variables: {c: Conductor, v: Vehiculo, a: Animal, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_tipo_lugar, args: [lugar, canada]}
+    - {pred: esta_senalizada, args: [lugar]}
+    - {pred: esta_en, args: [a, lugar]}
+    - {pred: trayectorias_se_cortan, args: [v, a]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, a]
+  relaciones:
+  - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una 
+      excepción a la prioridad general de los vehículos frente a los animales.}
+
+- id: ap1-b
+  parrafos: [0, 2]
+  descripcion: El conductor que gira para entrar en otra vía debe ceder el paso 
+    a los animales que la están cruzando.
+  variables: {c: Conductor, v: Vehiculo, a: Animal, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - or:
+      - {pred: intenta_maniobra, args: [v, giro_derecha]}
+      - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    - {pred: esta_en, args: [a, lugar]}
+    - {pred: trayectorias_se_cortan, args: [v, a]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, a]
+  relaciones:
+  - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una 
+      excepción a la prioridad general de los vehículos frente a los animales.}
+
+- id: ap1-c
+  parrafos: [0, 3]
+  descripcion: El conductor debe ceder el paso a los animales que circulan por 
+    el arcén que cruza cuando no disponen de cañada.
+  variables: {c: Conductor, v: Vehiculo, a: Animal, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_por, args: [v, lugar]}
+    - {pred: es_tipo_lugar, args: [lugar, arcen]}
+    - {pred: esta_en, args: [a, lugar]}
+    - {pred: trayectorias_se_cortan, args: [v, a]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, a]
+  hipotesis:
+  - La ausencia de una cañada asignada a los animales no tiene un predicado 
+    específico; se conserva como condición interpretativa pendiente.
+  relaciones:
+  - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una 
+      excepción a la prioridad general de los vehículos frente a los animales.}
+
+- id: ap2-senal-canada
+  parrafos: [4]
+  descripcion: La señalización de cañadas o pasos generales de ganado debe 
+    incluir el panel complementario con la inscripción cañada bajo la señal de 
+    advertencia correspondiente.
+  variables: {t: Titular, via: Via, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Titular
+  supuesto:
+    and:
+    - {pred: es_tipo_lugar, args: [lugar, canada]}
+    - {pred: esta_en_zona_afeccion_carretera, args: [lugar, via]}
+  consecuencia:
+    accion: senalizar_via
+    args: [t, via]
+  hipotesis:
+  - La atribución de la obligación al titular de la vía es una hipótesis 
+    operativa porque el apartado no identifica expresamente al sujeto 
+    responsable.
+  - El contenido exacto del panel y su colocación bajo la señal de advertencia 
+    se conservan como especificación pendiente de un símbolo de señalización más
+    detallado.
+
+- id: ap2-limitacion-velocidad
+  parrafos: [5]
+  descripcion: La señalización de los pasos de ganado debe complementarse con 
+    señales de limitación de velocidad.
+  variables: {t: Titular, via: Via, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Titular
+  supuesto:
+    and:
+    - {pred: es_tipo_lugar, args: [lugar, canada]}
+    - {pred: esta_en_zona_afeccion_carretera, args: [lugar, via]}
+  consecuencia:
+    accion: senalizar_via
+    args: [t, via]
+  hipotesis:
+  - La atribución de la obligación al titular de la vía es una hipótesis 
+    operativa pendiente de validación humana.
+
+- id: ap3
+  parrafos: [6]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

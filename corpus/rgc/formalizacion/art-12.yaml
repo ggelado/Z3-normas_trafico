@@ -1,161 +1,249 @@
 # Art. 12 RGC — Normas relativas a ciclomotores y motocicletas.
 unidad: art-12
 disposiciones:
-  - id: ap1
-    parrafos: [0]
-    descripcion: "En los ciclomotores y en las motocicletas, además del conductor y, en su caso, del ocupante del sidecar, puede viajar un pasajero mayor de doce años, con casco homologado y que cumpla las condiciones siguientes"
-    variables: {c: Conductor, v: Vehiculo, p: Pasajero}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
+- id: ap1
+  parrafos: [0]
+  descripcion: En los ciclomotores y en las motocicletas, además del conductor
+    y, en su caso, del ocupante del sidecar, puede viajar un pasajero mayor de
+    doce años, con casco homologado y que cumpla las condiciones siguientes
+  variables: {c: Conductor, v: Vehiculo, p: Pasajero}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - motocicleta
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclomotor
+    - cmp:
+        fn: edad
+        args:
+        - p
+        op: '>'
+        valor: 12
+    - pred: lleva_casco
+      args:
+      - p
+  consecuencia:
+    accion: viajar_como_pasajero
+    args: [p, v]
+  hipotesis:
+  - «Siempre que así conste en su licencia o permiso de circulación» se modela
+    como tiene_autorizacion(c, circulacion_especial) o similar; se mantiene en
+    hipotesis.
+- id: ap1-a
+  parrafos: [1]
+  descripcion: Que vaya a horcajadas y con los pies apoyados en los reposapiés
+    laterales
+  variables: {p: Pasajero, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Pasajero
+  supuesto:
+    and:
+    - {pred: es_pasajero_de, args: [p, v]}
+    - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+  consecuencia:
+    estado:
       and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
-        - {pred: es_menor_de_edad, args: [p]}
-        - {pred: lleva_casco, args: [p]}
-    consecuencia:
-      accion: viajar_como_pasajero
-      args: [p, v]
-    hipotesis:
-      - "«Mayor de doce años» se modela con cmp edad > 12; se omite por no ser umbral numérico directo del vocabulario cerrado."
-      - "«Siempre que así conste en su licencia o permiso de circulación» se modela como tiene_autorizacion(c, circulacion_especial) o similar; se mantiene en hipotesis."
-      - "Ocupante del sidecar: se omite como caso particular sin cambiar la estructura general."
+      - pred: esta_sentado_a_horcajadas
+        args:
+        - p
+      - pred: tiene_pies_en_reposapies
+        args:
+        - p
 
-  - id: ap1-a
-    parrafos: [1]
-    descripcion: "Que vaya a horcajadas y con los pies apoyados en los reposapiés laterales"
-    variables: {p: Pasajero, v: Vehiculo}
-    modalidad: obligacion
-    sujeto: Pasajero
-    supuesto:
-      and:
-        - {pred: es_pasajero_de, args: [p, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
-    consecuencia:
-      accion: utilizar_dispositivo
-      args: [p, v, casco]
+- id: ap1-b
+  parrafos: [2]
+  descripcion: Que utilice el asiento correspondiente detrás del conductor
+  variables: {p: Pasajero, v: Vehiculo, c: Conductor}
+  modalidad: obligacion
+  sujeto: Pasajero
+  supuesto:
+    and:
+    - {pred: es_pasajero_de, args: [p, v]}
+    - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+  consecuencia:
+    estado:
+      pred: ocupa_asiento_trasero
+      args:
+      - p
 
-  - id: ap1-b
-    parrafos: [2]
-    descripcion: "Que utilice el asiento correspondiente detrás del conductor"
-    variables: {p: Pasajero, v: Vehiculo, c: Conductor}
-    modalidad: obligacion
-    sujeto: Pasajero
-    supuesto:
-      and:
-        - {pred: es_pasajero_de, args: [p, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
-    consecuencia:
-      accion: viajar_como_pasajero
-      args: [p, v]
+- id: ap1-prohibicion-intermedio
+  parrafos: [3]
+  descripcion: En ningún caso podrá situarse el pasajero en lugar intermedio
+    entre la persona que conduce y el manillar de dirección del ciclomotor o
+    motocicleta
+  variables: {p: Pasajero, c: Conductor, v: Vehiculo}
+  modalidad: prohibicion
+  sujeto: Pasajero
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+    - pred: ocupa_lugar_intermedio
+      args:
+      - p
+  consecuencia:
+    accion: situarse_en_posicion_intermedia
+    args:
+    - p
+    - v
 
-  - id: ap1-prohibicion-intermedio
-    parrafos: [3]
-    descripcion: "En ningún caso podrá situarse el pasajero en lugar intermedio entre la persona que conduce y el manillar de dirección del ciclomotor o motocicleta"
-    variables: {p: Pasajero, c: Conductor, v: Vehiculo}
-    modalidad: prohibicion
-    sujeto: Pasajero
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
-    consecuencia:
-      accion: ocupar_plaza_delantera
-      args: [p]
+- id: ap2
+  parrafos: [4]
+  descripcion: Excepcionalmente, los mayores de siete años podrán circular en
+    motocicletas o ciclomotores conducidos por su padre, madre o tutor o por
+    personas mayores de edad por ellos autorizadas, siempre que utilicen casco
+    de protección homologado y se cumplan las prescripciones del apartado
+    anterior
+  variables: {c: Conductor, p: Pasajero, v: Vehiculo}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - motocicleta
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclomotor
+    - cmp:
+        fn: edad
+        args:
+        - p
+        op: '>'
+        valor: 7
+    - pred: lleva_casco
+      args:
+      - p
+  consecuencia:
+    accion: viajar_como_pasajero
+    args: [p, v]
+  hipotesis:
+  - '«Conducidos por su padre, madre o tutor o por personas mayores de edad por ellos
+    autorizadas»: relación de autorización del conductor; se mantiene en hipotesis.'
+  - Remisión al artículo 13.5 del texto refundido de la Ley.
+- id: ap3
+  parrafos: [5]
+  descripcion: Las motocicletas, los vehículos de tres ruedas y los ciclomotores
+    podrán arrastrar un remolque o semirremolque, siempre que no superen el 50
+    por ciento de la masa en vacío del vehículo tractor y se cumplan las
+    condiciones siguientes
+  variables: {c: Conductor, v: Vehiculo, r: Remolque}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - motocicleta
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_tres_ruedas
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclomotor
+    - pred: arrastra
+      args:
+      - v
+      - r
+    - cmp:
+        fn: porcentaje_masa_remolque
+        args:
+        - v
+        - r
+        op: <=
+        valor: 50
+  consecuencia:
+    accion: arrastrar_remolque
+    args: [c, v]
+  hipotesis: []
+- id: ap3-a
+  parrafos: [6]
+  descripcion: Que la circulación sea de día y en condiciones que no disminuyan
+    la visibilidad
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_por, args: [v, lugar]}
+  consecuencia:
+    accion: mantener_atencion
+    args: [c, v]
+  hipotesis:
+  - '«De día»: not es_de_noche(lugar); se omite por simplicidad.'
+  - '«Condiciones que no disminuyan la visibilidad»: not disminuye_visibilidad(lugar).'
 
-  - id: ap2
-    parrafos: [4]
-    descripcion: "Excepcionalmente, los mayores de siete años podrán circular en motocicletas o ciclomotores conducidos por su padre, madre o tutor o por personas mayores de edad por ellos autorizadas, siempre que utilicen casco de protección homologado y se cumplan las prescripciones del apartado anterior"
-    variables: {c: Conductor, p: Pasajero, v: Vehiculo}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
-        - {pred: es_menor_de_edad, args: [p]}
-        - {pred: lleva_casco, args: [p]}
-    consecuencia:
-      accion: viajar_como_pasajero
-      args: [p, v]
-    hipotesis:
-      - "«Mayores de siete años»: cmp edad >= 7; se omite por umbral numérico."
-      - "«Conducidos por su padre, madre o tutor o por personas mayores de edad por ellos autorizadas»: relación de autorización del conductor; se mantiene en hipotesis."
-      - "Remisión al artículo 13.5 del texto refundido de la Ley."
+- id: ap3-b
+  parrafos: [7]
+  descripcion: Que la velocidad a que se circule en estas condiciones quede
+    reducida en un 10 por ciento respecto a las velocidades genéricas que para
+    estos vehículos se establecen en el artículo 48
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+  consecuencia:
+    estado:
+      cmp:
+        fn: velocidad
+        args:
+        - v
+        op: <=
+        contra:
+          fn: limite_velocidad_remolque
+          args:
+          - v
+  hipotesis: []
+- id: ap3-c
+  parrafos: [8]
+  descripcion: Que en ningún caso transporten personas en el vehículo remolcado
+  variables: {c: Conductor, v: Vehiculo, r: Remolque}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto: {pred: arrastra, args: [v, r]}
+  consecuencia:
+    accion: transportar_personas
+    args: [c, r]
 
-  - id: ap3
-    parrafos: [5]
-    descripcion: "Las motocicletas, los vehículos de tres ruedas y los ciclomotores podrán arrastrar un remolque o semirremolque, siempre que no superen el 50 por ciento de la masa en vacío del vehículo tractor y se cumplan las condiciones siguientes"
-    variables: {c: Conductor, v: Vehiculo, r: Remolque}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
-        - {pred: arrastra, args: [v, r]}
-    consecuencia:
-      accion: arrastrar_remolque
-      args: [c, v]
-    hipotesis:
-      - "«No superen el 50 por ciento de la masa en vacío del vehículo tractor»: cmp masa_en_vacio <= 50%; se omite por umbral numérico."
-      - "«Vehículos de tres ruedas»: tiene_tipo_vehiculo(v, vehiculo_tres_ruedas); tiene_tipo_vehiculo(v, ciclomotor)."
-
-  - id: ap3-a
-    parrafos: [6]
-    descripcion: "Que la circulación sea de día y en condiciones que no disminuyan la visibilidad"
-    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: circula_por, args: [v, lugar]}
-    consecuencia:
-      accion: mantener_atencion
-      args: [c, v]
-    hipotesis:
-      - "«De día»: not es_de_noche(lugar); se omite por simplicidad."
-      - "«Condiciones que no disminuyan la visibilidad»: not disminuye_visibilidad(lugar)."
-
-  - id: ap3-b
-    parrafos: [7]
-    descripcion: "Que la velocidad a que se circule en estas condiciones quede reducida en un 10 por ciento respecto a las velocidades genéricas que para estos vehículos se establecen en el artículo 48"
-    variables: {c: Conductor, v: Vehiculo}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
-    consecuencia:
-      accion: reducir_velocidad
-      args: [c, v]
-    hipotesis:
-      - "«Reducida en un 10 por ciento respecto a las velocidades genéricas del artículo 48»: cmp velocidad <= 0.9 * limite_velocidad_general(v); se omite por umbral numérico."
-
-  - id: ap3-c
-    parrafos: [8]
-    descripcion: "Que en ningún caso transporten personas en el vehículo remolcado"
-    variables: {c: Conductor, v: Vehiculo, r: Remolque}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: arrastra, args: [v, r]}
-    consecuencia:
-      accion: transportar_personas
-      args: [c, r]
-
-  - id: ap3-urbano
-    parrafos: [9]
-    descripcion: "En circulación urbana se estará a lo dispuesto por las ordenanzas municipales correspondientes"
-    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
-    modalidad: ninguna
-    tipo_contenido: remision
-    supuesto: {pred: esta_en_poblado, args: [lugar]}
-    consecuencia:
-      accion: circular_por
-      args: [c, lugar]
-    hipotesis:
-      - "Remisión a las ordenanzas municipales correspondientes."
+- id: ap3-urbano
+  parrafos: [9]
+  descripcion: En circulación urbana se estará a lo dispuesto por las ordenanzas
+    municipales correspondientes
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto: {pred: esta_en_poblado, args: [lugar]}
+  hipotesis:
+  - Remisión a las ordenanzas municipales correspondientes.
+  - El apartado remite a las ordenanzas municipales para la circulación urbana;
+    no formula aquí una acción autónoma.

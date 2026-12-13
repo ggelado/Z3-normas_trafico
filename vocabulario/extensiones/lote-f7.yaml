@@ -1,0 +1,32 @@
+# Extensión acotada para pasos a nivel, túneles y emergencias en su interior.
+predicados:
+  se_aproxima_vehiculo_ferroviario:
+    args: [Lugar]
+    def: se aproxima un vehículo que circula sobre raíles al paso
+  se_mueve_barrera:
+    args: [Lugar]
+    def: la barrera del paso se mueve
+  hay_restriccion_paso:
+    args: [Lugar]
+    def: hay una señal que restringe el paso en el lugar
+acciones:
+  obedecer_indicaciones_tunel:
+    args:
+    - Conductor
+    - Vehiculo
+    def: obedecer semáforos, paneles de mensaje variable y avisos transmitidos 
+      en túneles o pasos inferiores
+funciones:
+  longitud_lugar:
+    args: [Lugar]
+    unidad: m
+    def: longitud del túnel o paso inferior
+  tiempo_separacion:
+    args: [Vehiculo, Vehiculo]
+    unidad: s
+    def: intervalo temporal entre el paso del vehículo precedente y el siguiente
+  anchura_vehiculo:
+    args:
+    - Vehiculo
+    unidad: m
+    def: anchura máxima del vehículo

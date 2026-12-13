@@ -1,0 +1,30 @@
+# Artículo 89 RGC — Rebasamiento de obstáculos.
+unidad: art-89
+disposiciones:
+  - id: ap1-rebasar-obstaculo
+    parrafos: [0]
+    descripcion: El conductor puede rebasar un obstáculo que le obliga a ocupar el espacio reservado al sentido contrario si comprueba que puede hacerlo sin peligro.
+    variables: {c: Conductor, v: Vehiculo, e: Entidad, lugar: Lugar}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: es_obstaculo_para_circulacion, args: [e, lugar]}
+        - {pred: hay_espacio_suficiente, args: [lugar]}
+        - {not: {pred: existe_peligro, args: [v]}}
+    consecuencia:
+      accion: rebasar
+      args: [c, e]
+    hipotesis:
+      - La ocupación temporal del espacio reservado al sentido contrario se admite únicamente durante el rebasamiento seguro del obstáculo.
+
+  - id: ap2
+    parrafos: [1]
+    descripcion: Clasificación de las infracciones a las normas del artículo como graves.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación de las infracciones se remite al artículo 65.4.d) del texto articulado.

@@ -1,0 +1,132 @@
+# Artículo 80 RGC — Normas generales sobre la marcha atrás.
+unidad: art-80
+disposiciones:
+  - id: ap1-prohibicion-general
+    parrafos: [0]
+    descripcion: Se prohíbe circular marcha atrás salvo cuando no sea posible avanzar ni cambiar de dirección o cuando sea maniobra complementaria de otra que lo exija.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+    consecuencia:
+      accion: realizar_marcha_atras
+      args: [c, v]
+    excepciones:
+      - id: imposibilidad-avanzar-o-girar
+        descripcion: No es posible marchar hacia adelante ni cambiar de dirección o sentido.
+        formula:
+          and:
+            - {pred: hay_obstaculo_en, args: [lugar]}
+            - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+      - id: marcha-atras-complementaria
+        descripcion: La marcha atrás es complementaria de una maniobra de parada, estacionamiento o incorporación que la exige.
+        formula:
+          or:
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, estacionamiento]}
+            - {pred: intenta_maniobra, args: [v, incorporacion]}
+
+  - id: ap1-complementaria
+    parrafos: [0]
+    descripcion: Se permite la marcha atrás como maniobra complementaria de una parada, estacionamiento o incorporación que la exija.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, estacionamiento]}
+            - {pred: intenta_maniobra, args: [v, incorporacion]}
+    consecuencia:
+      accion: realizar_marcha_atras
+      args: [c, v]
+    hipotesis:
+      - La marcha atrás y la maniobra principal se representan como hechos independientes; la relación complementaria se expresa mediante la disyunción de parada, estacionamiento e incorporación.
+
+  - id: ap1-imposibilidad
+    parrafos: [0]
+    descripcion: Se permite la marcha atrás cuando un obstáculo y la falta de espacio impiden avanzar o cambiar de dirección o sentido.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+        - {pred: hay_obstaculo_en, args: [lugar]}
+        - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+    consecuencia:
+      accion: realizar_marcha_atras
+      args: [c, v]
+
+  - id: ap2-limite-distancia
+    parrafos: [1]
+    descripcion: La marcha atrás complementaria de parada, estacionamiento o incorporación no puede superar los 15 metros.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, estacionamiento]}
+            - {pred: intenta_maniobra, args: [v, incorporacion]}
+        - {cmp: {fn: distancia_marcha_atras, args: [v], op: ">", valor: 15}}
+    consecuencia:
+      accion: realizar_marcha_atras
+      args: [c, v]
+
+  - id: ap2-no-cruce
+    parrafos: [1]
+    descripcion: La marcha atrás complementaria de parada, estacionamiento o incorporación no puede invadir un cruce de vías.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, estacionamiento]}
+            - {pred: intenta_maniobra, args: [v, incorporacion]}
+        - {pred: es_tipo_lugar, args: [lugar, interseccion]}
+    consecuencia:
+      accion: realizar_marcha_atras
+      args: [c, v]
+
+  - id: ap3-autopista-autovia
+    parrafos: [2]
+    descripcion: Se prohíbe realizar la maniobra de marcha atrás en autopistas y autovías.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+    consecuencia:
+      accion: realizar_marcha_atras
+      args: [c, v]
+
+  - id: ap4
+    parrafos: [3]
+    descripcion: Clasificación como muy graves de las infracciones que constituyan circulación en sentido contrario al estipulado.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    supuesto: {pred: circula_en_sentido, args: [v, contrario]}
+    hipotesis:
+      - La calificación como muy grave se aplica únicamente cuando la marcha atrás constituya circulación en sentido contrario al estipulado; se remite al artículo 65.5.f) del texto articulado.

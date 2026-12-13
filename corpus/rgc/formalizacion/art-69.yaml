@@ -1,0 +1,102 @@
+# Artículo 69 RGC — Comportamiento de los demás conductores respecto de vehículos prioritarios.
+unidad: art-69
+disposiciones:
+- id: ap1-facilitar-paso
+  parrafos: [0]
+  descripcion: Los demás conductores deben facilitar el paso al vehículo 
+    prioritario cuando perciben las señales especiales que anuncian su 
+    proximidad.
+  variables: {c: Conductor, v: Vehiculo, vp: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [vp]}
+    - {pred: presta_servicio_urgente, args: [vp]}
+    - {pred: se_aproxima_a, args: [vp, v]}
+  consecuencia:
+    accion: facilitar_paso
+    args: [c, vp]
+  hipotesis:
+  - Las medidas concretas incluyen apartarse normalmente a la derecha o 
+    detenerse si fuera preciso, según las circunstancias del momento y lugar.
+  relaciones:
+  - {tipo: remision, destino: art-32, nota: El precepto permite actuar conforme 
+      al régimen del artículo 32 cuando proceda.}
+
+- id: ap2-detencion-vehiculo-policia
+  parrafos: [1]
+  descripcion: El conductor requerido por un vehículo policial que activa una 
+    luz roja frontal debe detenerse con precaución a la derecha, delante del 
+    vehículo policial, en un lugar que no genere mayores riesgos o molestias y 
+    permanecer en el interior.
+  variables: {c: Conductor, v: Vehiculo, vp: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [vp]}
+    - {pred: circula_detras_de, args: [vp, v]}
+    - {pred: lleva_luz_de_color, args: [vp, roja]}
+    - {pred: tiene_encendida_luz, args: [vp, emergencia]}
+  consecuencia:
+    accion: detener
+    args: [c, v]
+  hipotesis:
+  - La condición de vehículo policial se aproxima mediante 
+    es_vehiculo_prioritario; el vocabulario no distingue todavía la adscripción 
+    concreta a policía.
+  - La ubicación delante del vehículo policial, la elección de un lugar sin 
+    riesgo añadido y la permanencia en el interior se conservan como condiciones
+    de ejecución pendientes de representación específica.
+  - El conductor debe seguir las instrucciones que el agente comunique por 
+    megafonía o por otro medio claramente perceptible.
+  - La señal roja debe proyectarse hacia delante y activarse de forma 
+    intermitente o destellante; el vocabulario no codifica todavía la 
+    orientación ni el patrón temporal.
+  relaciones:
+  - {tipo: desarrollo, destino: art-68, nota: La señal roja frontal se añade a 
+      la señalización de presencia regulada para los vehículos prioritarios.}
+- id: ap2-instrucciones
+  parrafos:
+  - 1
+  descripcion: El conductor detenido debe seguir las instrucciones que el agente
+    comunique por megafonía o por otro medio claramente perceptible.
+  variables:
+    c: Conductor
+    v: Vehiculo
+    vp: Vehiculo
+    ag: Agente
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: es_vehiculo_prioritario
+      args:
+      - vp
+    - pred: circula_detras_de
+      args:
+      - vp
+      - v
+    - pred: lleva_luz_de_color
+      args:
+      - vp
+      - roja
+    - pred: tiene_encendida_luz
+      args:
+      - vp
+      - emergencia
+  consecuencia:
+    accion: seguir_indicaciones
+    args:
+    - c
+    - ag
+  hipotesis:
+  - ag representa al agente que comunica las instrucciones desde el vehículo 
+    policial.

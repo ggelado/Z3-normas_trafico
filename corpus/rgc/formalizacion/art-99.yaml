@@ -1,0 +1,51 @@
+# Artículo 99 RGC — Alumbrado de posición y de gálibo.
+unidad: art-99
+disposiciones:
+  - id: ap1-posicion
+    parrafos: [0]
+    descripcion: Los vehículos deben llevar encendidas las luces de posición durante la noche, en las condiciones de visibilidad del artículo 106 y al pasar por túneles, pasos inferiores o tramos afectados por la señal de túnel.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_de_noche, args: [lugar]}
+            - {pred: hay_visibilidad_reducida, args: [lugar]}
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+        - {pred: circula_por, args: [v, lugar]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+
+  - id: ap1-gabarito
+    parrafos: [0]
+    descripcion: Si la anchura del vehículo excede de 2,10 metros, también deben llevarse encendidas las luces de gálibo.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_de_noche, args: [lugar]}
+            - {pred: hay_visibilidad_reducida, args: [lugar]}
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+        - {cmp: {fn: anchura_vehiculo, args: [v], op: ">", valor: 2.10}}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, gabarito]
+
+  - id: ap2
+    parrafos: [1]
+    descripcion: Clasificación como graves de las infracciones por circular sin alumbrado en situaciones de falta o disminución de visibilidad.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación se remite al artículo 65.4.e) del texto articulado.

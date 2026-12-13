@@ -1,0 +1,141 @@
+# Artículo 84 RGC — Obligaciones del conductor que pretende adelantar.
+unidad: art-84
+disposiciones:
+  - id: ap1-aviso
+    parrafos: [0, 6]
+    descripcion: Antes de iniciar un adelantamiento que implique desplazamiento lateral, el conductor debe advertir la maniobra con suficiente antelación.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    consecuencia:
+      accion: advertir_maniobra
+      args: [c, v, adelantamiento]
+    relaciones:
+      - {tipo: remision, destino: art-109, nota: Las señales preceptivas del desplazamiento lateral se regulan en el artículo 109.}
+
+  - id: ap1-comprobacion-espacio
+    parrafos: [0]
+    descripcion: Antes de adelantar, el conductor debe comprobar que existe espacio libre suficiente en el carril que pretende utilizar y que no pondrá en peligro ni entorpecerá a quienes circulen en sentido contrario.
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    consecuencia:
+      accion: asegurarse_de_maniobra
+      args: [c, v]
+    hipotesis:
+      - La velocidad propia y la de los demás usuarios afectados deben formar parte de los hechos del escenario al evaluar la suficiencia del espacio.
+
+  - id: ap1-abstenerse
+    parrafos: [0, 1]
+    descripcion: El conductor debe abstenerse de adelantar varios vehículos cuando no tenga seguridad de poder regresar a la derecha sin perjuicio o peligro.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+        - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+    consecuencia:
+      accion: adelantar
+      args: [c, v]
+    hipotesis:
+      - La pluralidad de vehículos adelantados y la posibilidad de regresar a la derecha sin afectar a terceros deben comprobarse en el escenario.
+
+  - id: ap2-carril-central
+    parrafos: [2]
+    descripcion: En calzadas de doble sentido con tres carriles, se prohíbe adelantar si los vehículos del sentido contrario ya ocupan el carril central para adelantar.
+    variables: {c: Conductor, v: Vehiculo, c2: Conductor, v2: Vehiculo, calzada: Calzada, carril: Carril}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: conduce, args: [c2, v2]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+        - {pred: tiene_doble_sentido, args: [calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: "==", valor: 3}}
+        - {pred: es_carril_de_tipo, args: [carril, central]}
+        - {pred: circula_por, args: [v2, carril]}
+        - {pred: intenta_maniobra, args: [v2, adelantamiento]}
+    consecuencia:
+      accion: adelantar
+      args: [c, v]
+
+  - id: ap2-prioridad-precedente
+    parrafos: [3]
+    descripcion: El conductor debe respetar la prioridad del vehículo que le precede cuando este ha indicado su intención de desplazarse al mismo lado.
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+        - {pred: senala_maniobra, args: [v2, cambio_carril]}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, v2]
+    hipotesis:
+      - La prioridad del vehículo precedente se mantiene durante un tiempo prudencial; la eventual falta de ejercicio efectivo de esa prioridad requiere un dato temporal del escenario.
+
+  - id: ap2-tercero
+    parrafos: [4]
+    descripcion: Se prohíbe que un tercer vehículo adelante a otro que ya está adelantando si para ello debe invadir la parte de la calzada reservada al sentido contrario.
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+        - {pred: intenta_maniobra, args: [v2, adelantamiento]}
+        - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+    consecuencia:
+      accion: adelantar
+      args: [c, v]
+
+  - id: ap3-comprobacion-retorno
+    parrafos: [5]
+    descripcion: Antes de adelantar, el conductor debe comprobar que ningún vehículo que le sigue ha iniciado ya el adelantamiento y que dispone de espacio para reintegrarse a su carril.
+    variables: {c: Conductor, v: Vehiculo, v3: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+        - {pred: es_adelantado_por, args: [v, v3]}
+    consecuencia:
+      accion: asegurarse_de_maniobra
+      args: [c, v]
+
+  - id: ap5-ciclistas-grupo
+    parrafos: [7]
+    descripcion: Los adelantamientos entre ciclistas que circulan en grupo no se consideran adelantamientos a efectos del artículo.
+    variables: {c: Ciclista, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: definicion
+    supuesto:
+      and:
+        - {pred: circula_en_grupo, args: [c]}
+        - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+    hipotesis:
+      - La unidad móvil considerada es el grupo de ciclistas y no cada ciclista aisladamente.
+
+  - id: ap6
+    parrafos: [8]
+    descripcion: Clasificación de las infracciones a las normas del artículo como graves.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación de las infracciones se remite al artículo 65.4.c) del texto articulado.

@@ -1,0 +1,106 @@
+# Artículo 74 RGC — Normas generales para los cambios de dirección.
+unidad: art-74
+disposiciones:
+  - id: ap1-aviso-derecha
+    parrafos: [0]
+    descripcion: El conductor que pretende girar a la derecha debe advertirlo previamente y con suficiente antelación.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, giro_derecha]}
+    consecuencia:
+      accion: advertir_maniobra
+      args: [c, v, giro_derecha]
+
+  - id: ap1-aviso-izquierda
+    parrafos: [0]
+    descripcion: El conductor que pretende girar a la izquierda debe advertirlo previamente y con suficiente antelación.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    consecuencia:
+      accion: advertir_maniobra
+      args: [c, v, giro_izquierda]
+
+  - id: ap1-comprobacion-seguridad
+    parrafos: [0]
+    descripcion: Antes de cambiar de dirección, el conductor debe comprobar que la velocidad y la distancia de los vehículos que se aproximan en sentido contrario permiten realizar la maniobra sin peligro.
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, giro_derecha]}
+            - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+        - {pred: se_aproxima_a, args: [v2, v]}
+    consecuencia:
+      accion: asegurarse_de_maniobra
+      args: [c, v]
+    hipotesis:
+      - La valoración conjunta de velocidad y distancia de los vehículos que se aproximan se representa mediante la comprobación de seguridad; el escenario debe aportar esos hechos.
+
+  - id: ap1-prohibicion-sin-espacio
+    parrafos: [0]
+    descripcion: Se prohíbe realizar el cambio de dirección cuando la velocidad o la distancia de los vehículos que se aproximan impiden efectuarlo sin peligro.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, giro_derecha]}
+            - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+        - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+    consecuencia:
+      accion: cambiar_de_direccion
+      args: [c, v]
+
+  - id: ap1-prohibicion-sin-visibilidad
+    parrafos: [0]
+    descripcion: Se prohíbe el cambio de dirección a la izquierda cuando no existe visibilidad suficiente.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+        - {pred: hay_visibilidad_reducida, args: [lugar]}
+    consecuencia:
+      accion: cambiar_de_direccion
+      args: [c, v]
+
+  - id: ap2-ceder-carril
+    parrafos: [1]
+    descripcion: El conductor que cambia de carril debe respetar la prioridad del vehículo que circula por el carril que pretende ocupar.
+    variables: {c: Conductor, v: Vehiculo, c2: Conductor, v2: Vehiculo, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: conduce, args: [c2, v2]}
+        - {pred: intenta_maniobra, args: [v, cambio_carril]}
+        - {pred: circula_por, args: [v2, carril]}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, v2]
+
+  - id: ap3
+    parrafos: [2]
+    descripcion: Clasificación de las infracciones a las normas del artículo como graves.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación de las infracciones se remite al artículo 65.4.c) del texto articulado.

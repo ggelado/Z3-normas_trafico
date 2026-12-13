@@ -1,0 +1,54 @@
+# Extensión acotada para lugares de parada/estacionamiento y medidas de aseguramiento del vehículo.
+enums_ampliar:
+  TipoLugar: [separador, paso_rebajado, acceso_inmueble, zona_carga_descarga, 
+      zona_servicio_urgencia, zona_atencion_preferente]
+enums:
+  TipoMarcha: [primera, reversa, estacionamiento]
+predicados:
+  esta_en_horario_uso:
+    args: [Lugar]
+    def: el lugar reservado a una actividad se encuentra dentro de su horario de
+      utilización
+  hay_conductor_en:
+    args: [Vehiculo]
+    def: el vehículo tiene un conductor presente en su interior
+  ocupa_medio_calzada:
+    args: [Vehiculo, Lugar]
+    def: el vehículo está estacionado en la parte central de la calzada
+  esta_acondicionado_como_vivienda:
+    args:
+    - Vehiculo
+    def: el vehículo está acondicionado para utilizarse como vivienda
+  tiene_caja_automatica:
+    args:
+    - Vehiculo
+    def: el vehículo dispone de caja de cambios automática
+acciones:
+  desconectar_sistema_arranque:
+    args: [Conductor, Vehiculo]
+    def: desconectar el sistema de arranque del vehículo
+  cerrar_vehiculo:
+    args: [Conductor, Vehiculo]
+    def: adoptar medidas para impedir el uso no autorizado del vehículo
+  accionar_freno_estacionamiento:
+    args: [Conductor, Vehiculo]
+    def: dejar accionado el freno de estacionamiento
+  seleccionar_marcha:
+    args: [Conductor, Vehiculo, TipoMarcha]
+    def: dejar seleccionada la marcha o posición indicada en el vehículo
+  colocar_calzos:
+    args: [Conductor, Vehiculo]
+    def: calzar el vehículo con dispositivos destinados expresamente a esa 
+      función
+  retirar_calzos:
+    args: [Conductor, Vehiculo]
+    def: retirar los calzos antes de reanudar la marcha
+  extender_elementos_exteriores:
+    args: [Conductor, Vehiculo]
+    def: extender elementos propios del vehículo más allá de su perímetro
+  apoyar_sobre_neumaticos:
+    args: [Conductor, Vehiculo]
+    def: mantener el vehículo apoyado únicamente sobre sus neumáticos
+  verter_fluidos:
+    args: [Conductor, Vehiculo]
+    def: verter fluidos procedentes del habitáculo del vehículo

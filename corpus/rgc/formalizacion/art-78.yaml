@@ -1,0 +1,77 @@
+# Artículo 78 RGC — Ejecución del cambio de sentido de la marcha.
+unidad: art-78
+disposiciones:
+  - id: ap1-aviso
+    parrafos: [0, 1]
+    descripcion: El conductor que pretende invertir el sentido de la marcha debe advertirlo con las señales preceptivas y con antelación suficiente.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+    consecuencia:
+      accion: advertir_maniobra
+      args: [c, v, media_vuelta]
+    relaciones:
+      - {tipo: remision, destino: art-109, nota: Las señales para advertir el cambio de sentido son las previstas en el artículo 109.}
+
+  - id: ap1-comprobacion
+    parrafos: [0]
+    descripcion: El conductor debe elegir un lugar adecuado y comprobar que el cambio de sentido no pone en peligro ni obstaculiza a otros usuarios.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+    consecuencia:
+      accion: asegurarse_de_maniobra
+      args: [c, v]
+    hipotesis:
+      - La elección de un lugar adecuado y la reducción del tiempo de ocupación de la vía son condiciones de ejecución; la comprobación de seguridad se aporta mediante hechos del escenario.
+
+  - id: ap1-prohibicion-peligro
+    parrafos: [0]
+    descripcion: Se prohíbe realizar el cambio de sentido cuando la maniobra pone en peligro u obstaculiza a otros usuarios.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+        - or:
+            - {pred: existe_peligro, args: [v]}
+            - {pred: es_obstaculo_para_circulacion, args: [v, lugar]}
+    consecuencia:
+      accion: dar_media_vuelta
+      args: [c, v]
+
+  - id: ap1-espera-derecha
+    parrafos: [0]
+    descripcion: Si la espera para cambiar de sentido impide continuar a los vehículos que circulan detrás, el conductor debe salir de la calzada por la derecha cuando sea posible.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_detenido, args: [v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+        - {pred: es_obstaculo_para_circulacion, args: [v, lugar]}
+        - {pred: hay_espacio_suficiente, args: [lugar]}
+    consecuencia:
+      accion: situarse_en_borde
+      args: [c, v, derecha]
+
+  - id: ap2
+    parrafos: [2]
+    descripcion: Clasificación de las infracciones a las normas del artículo como graves.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación de las infracciones se remite al artículo 65.4.c) del texto articulado.

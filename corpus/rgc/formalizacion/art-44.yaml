@@ -1,0 +1,48 @@
+# Art. 44 RGC — Utilización de las calzadas.
+unidad: art-44
+disposiciones:
+- id: ap1
+  parrafos: [0]
+  descripcion: En las vías divididas en dos calzadas, en el sentido de su
+    longitud, por medianas, separadores o dispositivos análogos los vehículos
+    deben utilizar la calzada de la derecha, en relación con el sentido de su
+    marcha
+  variables: {c: Conductor, v: Vehiculo, via: Via}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_por, args: [v, via]}
+    - {pred: tiene_separacion_fisica_sentidos, args: [via]}
+  consecuencia:
+    accion: circular_por_lado
+    args:
+    - c
+    - v
+    - derecha
+
+- id: ap2
+  parrafos: [1]
+  descripcion: Cuando la división determine tres calzadas, la central podrá
+    estar destinada a la circulación en los dos sentidos, o en un sentido único,
+    permanente o temporal, según se disponga mediante las correspondientes
+    señales, y las laterales para la circulación en uno solo
+  variables: {via: Via, calzada: Calzada}
+  modalidad: ninguna
+  tipo_contenido: organizativa
+  supuesto: {pred: tautologia, args: []}
+  hipotesis:
+  - 'Configuración de tres calzadas: central de dos o un sentido; laterales de uno
+    solo.'
+
+- id: ap3
+  parrafos: [2]
+  descripcion: Los supuestos de circulación en sentido contrario al estipulado
+    tendrán la consideración de infracciones muy graves, conforme se prevé en el
+    artículo 65.5.f) del texto articulado
+  variables: {c: Conductor, v: Vehiculo, via: Via}
+  modalidad: ninguna
+  hipotesis:
+  - Infracción muy grave conforme art. 65.5.f) del texto articulado.
+  tipo_contenido: clasificacion_infraccion

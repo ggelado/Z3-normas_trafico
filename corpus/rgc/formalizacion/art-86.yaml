@@ -1,0 +1,221 @@
+# Artículo 86 RGC — Conducta del conductor del vehículo adelantado.
+unidad: art-86
+disposiciones:
+- id: ap1-cenir-derecha
+  parrafos: [0]
+  descripcion: El conductor cuyo vehículo va a ser adelantado debe ceñirse al 
+    borde derecho de la calzada, salvo que vaya a girar a la izquierda o 
+    detenerse en ese lado.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v, v2]}
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, derecha]
+  excepciones:
+  - id: giro-o-parada-izquierda
+    descripcion: El conductor pretende girar a la izquierda o detenerse en ese 
+      lado.
+    formula:
+      or:
+      - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+      - {pred: intenta_maniobra, args: [v, parada]}
+
+- id: ap1-aviso-brazo
+  parrafos: [1]
+  descripcion: Si no puede ceñirse completamente a la derecha y el 
+    adelantamiento puede efectuarse con seguridad, el conductor debe indicar esa
+    posibilidad extendiendo el brazo y moviéndolo repetidamente.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v, v2]}
+    - {pred: hay_espacio_suficiente, args: [lugar]}
+  consecuencia:
+    accion: emitir_aviso
+    args: [c, v, brazo]
+  hipotesis:
+  - La imposibilidad de ceñirse completamente al borde derecho se conserva como 
+    condición contextual; el gesto se representa como aviso mediante el brazo.
+
+- id: ap1-aviso-intermitente
+  parrafos: [1]
+  descripcion: Cuando no resulte conveniente hacer la señal con el brazo, el 
+    conductor puede indicar la posibilidad de adelantamiento mediante el 
+    indicador derecho.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v, v2]}
+  consecuencia:
+    accion: emitir_aviso
+    args: [c, v, indicador_direccion]
+
+- id: ap2-no-aumentar
+  parrafos: [2]
+  descripcion: Se prohíbe al conductor del vehículo adelantado aumentar la 
+    velocidad durante el adelantamiento.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v, v2]}
+  consecuencia:
+    accion: aumentar_velocidad
+    args: [c, v]
+
+- id: ap2-no-obstaculizar
+  parrafos: [2]
+  descripcion: Se prohíbe al conductor del vehículo adelantado realizar 
+    maniobras que impidan o dificulten el adelantamiento.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v, v2]}
+  consecuencia:
+    accion: obstaculizar_con_vehiculo
+    args: [c, v]
+
+- id: ap2-reducir-peligro
+  parrafos: [3]
+  descripcion: Si durante el adelantamiento aparece una situación peligrosa para
+    cualquiera de los usuarios afectados, el conductor del vehículo adelantado 
+    debe reducir la velocidad.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v, v2]}
+    - {pred: existe_peligro, args: [v]}
+  consecuencia:
+    accion: reducir_velocidad
+    args: [c, v]
+
+- id: ap3-facilitar-retorno
+  parrafos: [4]
+  descripcion: Si el adelantante desiste de la maniobra, el conductor del 
+    vehículo adelantado debe facilitar su regreso al carril.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v, v2]}
+    - {pred: senala_maniobra, args: [v2, adelantamiento]}
+  consecuencia:
+    accion: facilitar_paso
+    args: [c, v2]
+  hipotesis:
+  - La señal de desistimiento del adelantante se conserva como hecho del 
+    escenario; si reducir la velocidad pusiera en peligro la circulación, el 
+    conductor adelantado no tiene obligación de hacerlo.
+
+- id: ap4-reducir-o-apartar
+  parrafos: [5]
+  descripcion: Los conductores de vehículos pesados, grandes o sujetos a límite 
+    específico deben aminorar la marcha o apartarse al arcén practicable cuando 
+    las condiciones dificulten el adelantamiento seguro.
+  variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - or:
+      - {pred: tiene_tipo_vehiculo, args: [v, camion]}
+      - {pred: tiene_tipo_vehiculo, args: [v, tractocamion]}
+      - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_articulado]}
+      - {pred: tiene_restriccion_velocidad_personal, args: [c]}
+    - or:
+      - {pred: hay_visibilidad_reducida, args: [lugar]}
+      - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+  consecuencia:
+    accion: reducir_velocidad
+    args: [c, v]
+  hipotesis:
+  - El apartamiento al arcén se realiza cuando este sea practicable; la 
+    reducción de velocidad es la medida alternativa expresamente prevista.
+
+- id: ap5
+  parrafos: [6]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.
+- id: ap4-apartarse-arcen
+  parrafos:
+  - 5
+  descripcion: El conductor de un vehículo pesado, grande o sujeto a límite 
+    específico debe apartarse al arcén cuando sea practicable y las condiciones 
+    dificulten el adelantamiento seguro.
+  variables:
+    c: Conductor
+    v: Vehiculo
+    via: Via
+    lugar: Lugar
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - camion
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - tractocamion
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_articulado
+      - pred: tiene_restriccion_velocidad_personal
+        args:
+        - c
+    - pred: tiene_arcen_transitable
+      args:
+      - via
+    - or:
+      - pred: hay_visibilidad_reducida
+        args:
+        - lugar
+      - not:
+          pred: hay_espacio_suficiente
+          args:
+          - lugar
+  consecuencia:
+    accion: situarse_en_borde
+    args:
+    - c
+    - v
+    - derecha
+  hipotesis:
+  - El apartamiento se realiza al arcén practicable, tan pronto como resulte 
+    posible y sin generar un riesgo adicional.

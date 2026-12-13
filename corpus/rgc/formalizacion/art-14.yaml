@@ -1,103 +1,148 @@
 # Art. 14 RGC — Disposición de la carga.
 unidad: art-14
 disposiciones:
-  - id: ap1
-    parrafos: [0]
-    descripcion: "La carga transportada en un vehículo, así como los accesorios que se utilicen para su acondicionamiento o protección, deben estar dispuestos y, si fuera necesario, sujetos de tal forma que no puedan arrastrar, caer total o parcialmente o desplazarse de manera peligrosa, comprometer la estabilidad del vehículo, producir ruido, polvo u otras molestias que puedan ser evitadas, u ocultar los dispositivos de alumbrado o de señalización luminosa, las placas o distintivos obligatorios y las advertencias manuales de sus conductores"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: esta_sujeta
-      args: [carga]
+- id: ap1
+  parrafos: [0]
+  descripcion: "La carga transportada en un vehículo, así como los accesorios que
+    se utilicen para su acondicionamiento o protección, deben estar dispuestos y,
+    si fuera necesario, sujetos de tal forma que no puedan arrastrar, caer total o
+    parcialmente o desplazarse de manera peligrosa, comprometer la estabilidad del
+    vehículo, producir ruido, polvo u otras molestias que puedan ser evitadas, u ocultar
+    los dispositivos de alumbrado o de señalización luminosa, las placas o distintivos
+    obligatorios y las advertencias manuales de sus conductores"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: lleva_carga, args: [v, carga]}
+  consecuencia:
+    accion: asegurar_carga
+    args:
+    - c
+    - v
 
-  - id: ap1-a
-    parrafos: [1]
-    descripcion: "Arrastrar, caer total o parcialmente o desplazarse de manera peligrosa"
-    variables: {v: Vehiculo, carga: Carga}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
-    hipotesis:
-      - "«Arrastrar, caer total o parcialmente o desplazarse de manera peligrosa»: se modela como prohibición de sobresalir_carga o desplazarse peligrosamente; se mantiene en hipotesis."
+- id: ap1-a
+  parrafos: [1]
+  descripcion: "Arrastrar, caer total o parcialmente o desplazarse de manera peligrosa"
+  variables: {v: Vehiculo, carga: Carga, c: Conductor}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: lleva_carga
+      args:
+      - v
+      - carga
+    - not:
+        pred: esta_sujeta
+        args:
+        - carga
+  consecuencia:
+    accion: transportar_carga
+    args:
+    - c
+    - v
+  hipotesis:
+  - "«Arrastrar, caer total o parcialmente o desplazarse de manera peligrosa»: se
+    modela como prohibición de sobresalir_carga o desplazarse peligrosamente; se mantiene
+    en hipotesis."
 
-  - id: ap1-b
-    parrafos: [2]
-    descripcion: "Comprometer la estabilidad del vehículo"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: afecta_estabilidad_vehiculo
-      args: [v]
+- id: ap1-b
+  parrafos: [2]
+  descripcion: "Comprometer la estabilidad del vehículo"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: lleva_carga, args: [v, carga]}
+    - pred: afecta_estabilidad_vehiculo
+      args:
+      - carga
+      - v
+  consecuencia:
+    accion: transportar_carga
+    args:
+    - c
+    - v
 
-  - id: ap1-c
-    parrafos: [3]
-    descripcion: "Producir ruido, polvo u otras molestias que puedan ser evitadas"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: emitir_contaminantes
-      args: [c, v]
+- id: ap1-c
+  parrafos: [3]
+  descripcion: "Producir ruido, polvo u otras molestias que puedan ser evitadas"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: lleva_carga, args: [v, carga]}
+    - pred: emite_materias
+      args:
+      - v
+    - pred: emite_molestias
+      args:
+      - carga
+  consecuencia:
+    accion: emitir_contaminantes
+    args: [c, v]
+  hipotesis:
+  - La emisión de materias y la producción de molestias se representan como
+    hechos independientes.
 
-  - id: ap1-d
-    parrafos: [4]
-    descripcion: "Ocultar los dispositivos de alumbrado o de señalización luminosa, las placas o distintivos obligatorios y las advertencias manuales de sus conductores"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: oculta_dispositivos
-      args: [carga]
+- id: ap1-d
+  parrafos: [4]
+  descripcion: "Ocultar los dispositivos de alumbrado o de señalización luminosa,
+    las placas o distintivos obligatorios y las advertencias manuales de sus conductores"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: lleva_carga, args: [v, carga]}
+    - pred: oculta_dispositivos
+      args:
+      - carga
+  consecuencia:
+    accion: transportar_carga
+    args:
+    - c
+    - v
 
-  - id: ap2
-    parrafos: [5]
-    descripcion: "El transporte de materias que produzcan polvo o puedan caer se efectuará siempre cubriéndolas total y eficazmente"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: esta_cubierta
-      args: [carga]
+- id: ap2
+  parrafos: [5]
+  descripcion: "El transporte de materias que produzcan polvo o puedan caer se efectuará
+    siempre cubriéndolas total y eficazmente"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: lleva_carga, args: [v, carga]}
+  consecuencia:
+    accion: cubrir_carga
+    args:
+    - c
+    - v
 
-  - id: ap3
-    parrafos: [6]
-    descripcion: "El transporte de cargas molestas, nocivas, insalubres o peligrosas, así como las que entrañen especialidades en su acondicionamiento o estiba, se atenderá, además, a las normas específicas que regulan la materia"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: ninguna
-    tipo_contenido: remision
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: es_carga_peligrosa, args: [carga]}
-    consecuencia:
-      accion: transportar_carga
-      args: [c, v]
-    hipotesis:
-      - "«Normas específicas que regulan la materia»: referencia normativa externa; se mantiene en hipotesis."
+- id: ap3
+  parrafos: [6]
+  descripcion: "El transporte de cargas molestas, nocivas, insalubres o peligrosas,
+    así como las que entrañen especialidades en su acondicionamiento o estiba, se
+    atenderá, además, a las normas específicas que regulan la materia"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carga_peligrosa, args: [carga]}
+  hipotesis:
+  - "«Normas específicas que regulan la materia»: referencia normativa externa; se
+    mantiene en hipotesis."
+  - El apartado remite a las normas específicas sobre transporte y
+    acondicionamiento; no se formaliza como una acción adicional autónoma.

@@ -1,0 +1,68 @@
+# Artículo 76 RGC — Supuestos especiales de cambio de dirección.
+unidad: art-76
+disposiciones:
+  - id: ap1-excepcion
+    parrafos: [0]
+    descripcion: Excepción a la ejecución ordinaria del cambio de dirección cuando las dimensiones del vehículo u otras circunstancias justificadas impiden seguir estrictamente el artículo 75; el conductor debe adoptar precauciones para evitar peligros.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+        - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+    hipotesis:
+      - La imposibilidad de seguir estrictamente el artículo 75 se aproxima mediante falta de espacio suficiente; el conductor debe adoptar precauciones adicionales y no queda dispensado de evitar todo peligro.
+    relaciones:
+      - {tipo: excepcion_de, destino: art-75, nota: El artículo 76 establece una excepción condicionada a la forma ordinaria de ejecutar el cambio de dirección.}
+
+  - id: ap2-situacion-ciclo-ciclomotor
+    parrafos: [1]
+    descripcion: En vías interurbanas, los ciclos y ciclomotores de dos ruedas sin carril especialmente acondicionado para girar a la izquierda deben situarse a la derecha y fuera de la calzada cuando sea posible.
+    variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+        - {not: {pred: tiene_tipo_via, args: [via, via_urbana]}}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+        - {pred: hay_espacio_suficiente, args: [lugar]}
+    consecuencia:
+      accion: situarse_en_borde
+      args: [c, v, derecha]
+    hipotesis:
+      - La ausencia de carril específicamente acondicionado para el giro a la izquierda se conserva como condición del escenario porque no hay un predicado que la represente de forma directa.
+
+  - id: ap2-iniciar-giro
+    parrafos: [1]
+    descripcion: El ciclo o ciclomotor que se ha situado a la derecha fuera de la calzada debe iniciar desde ese lugar el giro a la izquierda.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+        - {not: {pred: tiene_tipo_via, args: [via, via_urbana]}}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    consecuencia:
+      accion: cambiar_de_direccion
+      args: [c, v]
+
+  - id: ap3
+    parrafos: [2]
+    descripcion: Clasificación de las infracciones a las normas del artículo como graves.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación de las infracciones se remite al artículo 65.4.c) del texto articulado.

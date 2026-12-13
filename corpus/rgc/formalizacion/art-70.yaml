@@ -1,0 +1,120 @@
+# Artículo 70 RGC — Vehículos no prioritarios en servicio de urgencia.
+unidad: art-70
+disposiciones:
+- id: ap1-aviso-acustico
+  parrafos: [0]
+  descripcion: El conductor de un vehículo no prioritario forzado a prestar un 
+    servicio urgente debe advertir de la situación mediante el avisador acústico
+    de forma intermitente.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+    - {pred: hay_motivo, args: [v, fuerza_mayor]}
+    - {pred: tiene_causa_justificada, args: [v]}
+  consecuencia:
+    accion: emitir_aviso
+    args: [c, v, bocina]
+  hipotesis:
+  - La intermitencia del aviso acústico se conserva como condición de ejecución;
+    el vocabulario actual solo identifica el tipo de aviso.
+  - La imposibilidad de recurrir a otro medio se conserva como hipótesis 
+    explícita porque no existe un predicado específico para ese hecho.
+
+- id: ap1-luz-emergencia
+  parrafos: [0]
+  descripcion: Si el vehículo dispone de ella, el conductor debe conectar la luz
+    de emergencia para advertir de la situación excepcional.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+    - {pred: hay_motivo, args: [v, fuerza_mayor]}
+    - {pred: tiene_causa_justificada, args: [v]}
+    - {pred: tiene_luz_instalada, args: [v, emergencia]}
+  consecuencia:
+    accion: encender_luz
+    args: [c, v, emergencia]
+
+- id: ap1-aviso-gestual
+  parrafos: [0]
+  descripcion: Cuando no se dispone de luz de emergencia, el conductor debe 
+    advertir de la situación mediante un pañuelo o procedimiento similar.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+    - {pred: hay_motivo, args: [v, fuerza_mayor]}
+    - {pred: tiene_causa_justificada, args: [v]}
+    - {not: {pred: tiene_luz_instalada, args: [v, emergencia]}}
+  consecuencia:
+    accion: emitir_aviso
+    args: [c, v, brazo]
+  hipotesis:
+  - El aviso mediante brazo representa el pañuelo o procedimiento similar 
+    mencionado en el texto.
+
+- id: ap2-respeto-normas
+  parrafos: [1]
+  descripcion: El conductor del vehículo no prioritario debe respetar las normas
+    de circulación, especialmente en las intersecciones.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+    - {pred: hay_motivo, args: [v, fuerza_mayor]}
+    - {pred: es_tipo_lugar, args: [lugar, interseccion]}
+  consecuencia:
+    accion: conducir_con_diligencia
+    args: [c, v]
+
+- id: ap2-otros-usuarios
+  parrafos: [1]
+  descripcion: Remisión a las obligaciones de los demás usuarios para facilitar 
+    el paso al vehículo en situación excepcional.
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto: {pred: tautologia, args: []}
+  relaciones:
+  - {tipo: remision, destino: art-69, nota: Los demás usuarios deben facilitar 
+      el paso conforme al artículo 69.}
+
+- id: ap3-exigir-justificacion
+  parrafos: [2]
+  descripcion: Los agentes de la autoridad pueden exigir al conductor la 
+    justificación de las circunstancias excepcionales que motivaron el servicio.
+  variables: {ag: Agente, c: Conductor, v: Vehiculo}
+  modalidad: facultad
+  sujeto: Agente
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+    - {pred: hay_motivo, args: [v, fuerza_mayor]}
+    - {pred: esta_en_servicio, args: [ag]}
+  consecuencia:
+    accion: exigir_justificacion
+    args: [ag, c]
+
+- id: ap4
+  parrafos: [3]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

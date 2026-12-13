@@ -1,0 +1,164 @@
+# Artículo 73 RGC — Obligación de facilitar la incorporación.
+unidad: art-73
+disposiciones:
+- id: ap1-general
+  parrafos:
+  - 0
+  descripcion: Los demás conductores deben facilitar, en la medida de lo 
+    posible, la incorporación de cualquier vehículo.
+  variables:
+    c: Conductor
+    v: Vehiculo
+    cb: Conductor
+    vb: Vehiculo
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: conduce
+      args:
+      - cb
+      - vb
+    - pred: intenta_maniobra
+      args:
+      - vb
+      - incorporacion
+  consecuencia:
+    accion: facilitar_paso
+    args:
+    - c
+    - vb
+- id: ap1-facilitar
+  parrafos: [0]
+  descripcion: Los demás conductores deben facilitar, en la medida de lo 
+    posible, la incorporación de otro vehículo, especialmente si es transporte 
+    colectivo que sale de una parada señalizada.
+  variables: {c: Conductor, v: Vehiculo, cb: Conductor, vb: Vehiculo, lugar: 
+      Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: conduce, args: [cb, vb]}
+    - {pred: intenta_maniobra, args: [vb, incorporacion]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, vehiculo_transporte_colectivo]}
+    - {pred: es_tipo_lugar, args: [lugar, parada_transporte_publico]}
+    - {pred: esta_senalizada, args: [lugar]}
+  consecuencia:
+    accion: facilitar_paso
+    args: [c, vb]
+
+- id: ap2-desplazamiento-lateral
+  parrafos: [1]
+  descripcion: En poblado, el conductor de otro vehículo debe desplazarse 
+    lateralmente cuando sea posible para facilitar la salida del transporte 
+    colectivo desde una parada señalizada.
+  variables: {c: Conductor, v: Vehiculo, cb: Conductor, vb: Vehiculo, via: Via, 
+      lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: conduce, args: [cb, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, vehiculo_transporte_colectivo]}
+    - {pred: intenta_maniobra, args: [vb, incorporacion]}
+    - {pred: tiene_tipo_via, args: [via, via_urbana]}
+    - {pred: es_tipo_lugar, args: [lugar, parada_transporte_publico]}
+    - {pred: esta_senalizada, args: [lugar]}
+    - {pred: hay_espacio_suficiente, args: [lugar]}
+  consecuencia:
+    accion: cambiar_de_carril
+    args: [c, v]
+
+- id: ap2-reducir-velocidad
+  parrafos: [1]
+  descripcion: En poblado, el conductor debe reducir la velocidad para facilitar
+    la salida del transporte colectivo desde una parada señalizada.
+  variables: {c: Conductor, v: Vehiculo, cb: Conductor, vb: Vehiculo, via: Via, 
+      lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: conduce, args: [cb, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, vehiculo_transporte_colectivo]}
+    - {pred: intenta_maniobra, args: [vb, incorporacion]}
+    - {pred: tiene_tipo_via, args: [via, via_urbana]}
+    - {pred: es_tipo_lugar, args: [lugar, parada_transporte_publico]}
+    - {pred: esta_senalizada, args: [lugar]}
+    - not:
+        pred: hay_espacio_suficiente
+        args:
+        - lugar
+  consecuencia:
+    accion: reducir_velocidad
+    args: [c, v]
+  hipotesis:
+  - El desplazamiento lateral y la reducción de velocidad son formas 
+    alternativas de facilitar la maniobra, seleccionadas según las 
+    circunstancias.
+
+- id: ap2-detenerse
+  parrafos: [1]
+  descripcion: En poblado, el conductor debe detenerse si es preciso para 
+    permitir que el transporte colectivo se incorpore desde la parada 
+    señalizada.
+  variables: {c: Conductor, v: Vehiculo, cb: Conductor, vb: Vehiculo, via: Via, 
+      lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: conduce, args: [cb, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, vehiculo_transporte_colectivo]}
+    - {pred: intenta_maniobra, args: [vb, incorporacion]}
+    - {pred: tiene_tipo_via, args: [via, via_urbana]}
+    - {pred: es_tipo_lugar, args: [lugar, parada_transporte_publico]}
+    - {pred: esta_senalizada, args: [lugar]}
+    - pred: hay_peligro_inminente
+      args:
+      - lugar
+  consecuencia:
+    accion: detener
+    args: [c, v]
+
+- id: ap3-senal
+  parrafos: [2]
+  descripcion: El conductor del transporte colectivo debe anunciar con los 
+    indicadores de dirección su intención de reanudar la marcha.
+  variables: {cb: Conductor, vb: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [cb, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, vehiculo_transporte_colectivo]}
+    - {pred: intenta_maniobra, args: [vb, incorporacion]}
+  consecuencia:
+    accion: advertir_maniobra
+    args: [cb, vb, incorporacion]
+
+- id: ap3-precauciones
+  parrafos: [2]
+  descripcion: El conductor del transporte colectivo debe adoptar las 
+    precauciones necesarias para evitar accidentes después de anunciar la 
+    reanudación de la marcha.
+  variables: {cb: Conductor, vb: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [cb, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, vehiculo_transporte_colectivo]}
+    - {pred: senala_maniobra, args: [vb, incorporacion]}
+  consecuencia:
+    accion: asegurarse_de_maniobra
+    args: [cb, vb]

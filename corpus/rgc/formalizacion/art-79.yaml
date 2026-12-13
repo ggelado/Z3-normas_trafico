@@ -1,0 +1,80 @@
+# Artículo 79 RGC — Prohibiciones relativas al cambio de sentido.
+unidad: art-79
+disposiciones:
+  - id: ap1-prohibicion-visibilidad
+    parrafos: [0]
+    descripcion: Se prohíbe cambiar de sentido cuando las circunstancias impiden comprobar las condiciones de seguridad exigidas para la maniobra.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+        - {pred: hay_visibilidad_reducida, args: [lugar]}
+    consecuencia:
+      accion: dar_media_vuelta
+      args: [c, v]
+
+  - id: ap1-prohibicion-paso-especial
+    parrafos: [0]
+    descripcion: Se prohíbe cambiar de sentido en pasos a nivel, túneles, pasos inferiores y tramos afectados por la señal de túnel.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+    consecuencia:
+      accion: dar_media_vuelta
+      args: [c, v]
+
+  - id: ap1-prohibicion-autopista-autovia
+    parrafos: [0]
+    descripcion: Se prohíbe cambiar de sentido en autopistas y autovías, salvo en los lugares habilitados al efecto.
+    variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {not: {pred: permite_cambio_sentido, args: [lugar]}}
+    consecuencia:
+      accion: dar_media_vuelta
+      args: [c, v]
+
+  - id: ap1-prohibicion-adelantamiento
+    parrafos: [0]
+    descripcion: Se prohíbe cambiar de sentido en los tramos donde está prohibido adelantar, salvo autorización expresa para el cambio de sentido.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, media_vuelta]}
+        - {not: {pred: permite_adelantamiento, args: [lugar]}}
+        - {not: {pred: permite_cambio_sentido, args: [lugar]}}
+    consecuencia:
+      accion: dar_media_vuelta
+      args: [c, v]
+
+  - id: ap2
+    parrafos: [1]
+    descripcion: Clasificación de las infracciones a las normas del artículo como graves.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación de las infracciones se remite al artículo 65.4.c) del texto articulado.

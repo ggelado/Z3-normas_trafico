@@ -1,0 +1,118 @@
+# Artículo 90 RGC — Lugares en que deben efectuarse las paradas y estacionamientos.
+unidad: art-90
+disposiciones:
+- id: ap1-interurbana-fuera-calzada
+  parrafos: [0]
+  descripcion: En vías interurbanas, la parada o el estacionamiento debe 
+    realizarse fuera de la calzada y del arcén transitable, en el lado derecho.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar, via: Via}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {not: {pred: esta_en_poblado, args: [lugar]}}
+    - or:
+      - {pred: esta_detenido, args: [v]}
+      - {pred: esta_estacionado, args: [v]}
+    - {pred: es_via_publica, args: [via]}
+  consecuencia:
+    accion: situarse_fuera_calzada
+    args: [c, v]
+  hipotesis:
+  - La posición en el lado derecho se expresa como obligación complementaria de 
+    situarse fuera de la calzada y del arcén transitable.
+
+- id: ap1-interurbana-derecha
+  parrafos: [0]
+  descripcion: En vías interurbanas, el vehículo detenido o estacionado debe 
+    quedar situado en el lado derecho de la vía.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {not: {pred: esta_en_poblado, args: [lugar]}}
+    - or:
+      - {pred: esta_detenido, args: [v]}
+      - {pred: esta_estacionado, args: [v]}
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, derecha]
+
+- id: ap2-emergencia
+  parrafos: [1]
+  descripcion: Si por emergencia no es posible situar el vehículo fuera de la 
+    calzada y del arcén transitable, se aplican las normas específicas de los 
+    artículos siguientes y del artículo 130.
+  variables: {v: Vehiculo, lugar: Lugar}
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto:
+    and:
+    - {pred: hay_motivo, args: [v, emergencia]}
+    - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+  relaciones:
+  - {tipo: remision, destino: art-91, nota: Normas siguientes del capítulo sobre
+      inmovilización en la vía.}
+  - {tipo: remision, destino: art-92, nota: Normas siguientes del capítulo sobre
+      inmovilización en la vía.}
+  - {tipo: remision, destino: art-93, nota: Normas siguientes del capítulo sobre
+      inmovilización en la vía.}
+  - {tipo: remision, destino: art-130, nota: Señalización de vehículos 
+      inmovilizados.}
+
+- id: ap3-urbana-derecha
+  parrafos: [2]
+  descripcion: En vías urbanas, cuando la parada o el estacionamiento se realice
+    en la calzada o el arcén, el vehículo debe situarse lo más cerca posible del
+    borde derecho.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: esta_en_poblado, args: [lugar]}
+    - or:
+      - {pred: esta_detenido, args: [v]}
+      - {pred: esta_estacionado, args: [v]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, calzada]}
+      - {pred: es_tipo_lugar, args: [lugar, arcen]}
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, derecha]
+
+- id: ap3-urbana-un-sentido
+  parrafos: [2]
+  descripcion: En vías urbanas de sentido único, el vehículo detenido o 
+    estacionado puede situarse también en el lado izquierdo cuando se encuentre 
+    en la calzada o el arcén.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar, calzada: Calzada}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: esta_en_poblado, args: [lugar]}
+    - {pred: circula_por, args: [v, calzada]}
+    - {not: {pred: tiene_doble_sentido, args: [calzada]}}
+    - or:
+      - {pred: esta_detenido, args: [v]}
+      - {pred: esta_estacionado, args: [v]}
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, izquierda]
+
+- id: ap4-ordenanzas
+  parrafos: [3]
+  descripcion: Remisión a las ordenanzas municipales que regulan las paradas y 
+    estacionamientos.
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto: {pred: tautologia, args: []}
+  relaciones:
+  - {tipo: remision, destino: art-93, nota: Las autoridades municipales pueden 
+      regular la parada y el estacionamiento mediante ordenanza.}

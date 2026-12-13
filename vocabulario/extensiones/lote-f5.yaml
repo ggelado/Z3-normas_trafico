@@ -1,0 +1,71 @@
+# Extensión acotada para reparar y continuar las formalizaciones de los artículos 11–15 y 61–80.
+predicados:
+  esta_completo:
+    args: [Vehiculo]
+    def: el vehículo ha alcanzado la capacidad de ocupación autorizada
+  esta_sentado_a_horcajadas:
+    args:
+    - Pasajero
+    def: el pasajero se sienta a horcajadas sobre el asiento del vehículo
+  tiene_pies_en_reposapies:
+    args:
+    - Pasajero
+    def: el pasajero apoya los pies en los reposapiés laterales
+  tiene_averiada_senal_especial:
+    args: [Vehiculo]
+    def: la señal luminosa especial del vehículo presenta una avería
+  permite_cambio_sentido:
+    args: [Lugar]
+    def: la señalización del lugar autoriza el cambio de sentido
+acciones:
+  situarse_en_posicion_intermedia:
+    args: [Pasajero, Vehiculo]
+    def: situarse el pasajero entre la persona conductora y el manillar de 
+      dirección
+  circular_con_dimensiones_excesivas:
+    args: [Conductor, Vehiculo]
+    def: circular con un vehículo cuya longitud, anchura o altura excede los 
+      límites aplicables
+  asegurar_carga:
+    args: [Conductor, Vehiculo]
+    def: disponer y sujetar la carga para impedir que se desplace peligrosamente
+  cruzar_puente:
+    args: [Conductor, Puente]
+    def: cruzar un puente u obra de paso con el vehículo conducido
+  exigir_justificacion:
+    args: [Agente, Conductor]
+    def: requerir al conductor que justifique las circunstancias excepcionales 
+      de su actuación
+  desistir_maniobra:
+    args:
+    - Conductor
+    - Vehiculo
+    - TipoManiobra
+    def: abandonar la ejecución de la maniobra que se había iniciado
+  mantenerse_en_carril:
+    args:
+    - Conductor
+    - Vehiculo
+    - Carril
+    def: continuar circulando por el carril que ya se está utilizando
+  situarse_fuera_calzada:
+    args:
+    - Conductor
+    - Vehiculo
+    def: situar el vehículo fuera de la calzada y del arcén transitable
+enums_ampliar:
+  TipoVehiculo:
+  - tranvia
+funciones:
+  limite_velocidad_rebasamiento:
+    args:
+    - Via
+    unidad: km/h
+    def: límite de velocidad de la vía reducido en 20 km/h para el rebasamiento 
+      regulado en los artículos 85 y 88
+  numero_carriles_sentido:
+    args:
+    - Calzada
+    unidad: unidades
+    def: número de carriles reservados a la circulación en el mismo sentido 
+      sobre la calzada

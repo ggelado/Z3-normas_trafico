@@ -1,0 +1,88 @@
+# Artículo 91 RGC — Paradas y estacionamientos peligrosos u obstaculizadores.
+unidad: art-91
+disposiciones:
+  - id: ap1-regla-general
+    parrafos: [0]
+    descripcion: La parada y el estacionamiento no deben obstaculizar la circulación ni crear riesgo para los usuarios; el vehículo debe quedar colocado de forma que no pueda ponerse en movimiento sin conductor.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_detenido, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+        - or:
+            - {pred: existe_peligro, args: [v]}
+            - {pred: es_obstaculo_para_circulacion, args: [v, lugar]}
+    consecuencia:
+      accion: obstaculizar_con_vehiculo
+      args: [c, v]
+    hipotesis:
+      - La colocación que impide que el vehículo se ponga en movimiento en ausencia del conductor se desarrolla mediante las medidas específicas del artículo 92.
+
+  - id: ap2-supuestos-peligrosos
+    parrafos: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    descripcion: Se prohíben las paradas o estacionamientos que generan riesgo u obstaculizan gravemente la circulación en cualquiera de los supuestos enumerados en el apartado 2.
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar, borde: Entidad}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_detenido, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+        - or:
+            - {cmp: {fn: distancia_lateral, args: [v, borde], op: "<", valor: 3}}
+            - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+            - and:
+                - {pred: esta_en, args: [v, lugar]}
+                - {pred: es_obstaculo_para_circulacion, args: [v, lugar]}
+                - {pred: esta_detenido, args: [v2]}
+            - and:
+                - {pred: esta_en, args: [v, lugar]}
+                - or:
+                    - {pred: es_tipo_lugar, args: [lugar, acceso_inmueble]}
+                    - {pred: es_tipo_lugar, args: [lugar, vado]}
+                    - {pred: es_tipo_lugar, args: [lugar, paso_rebajado]}
+                    - {pred: es_tipo_lugar, args: [lugar, mediana]}
+                    - {pred: es_tipo_lugar, args: [lugar, separador]}
+                    - {pred: es_tipo_lugar, args: [lugar, isleta]}
+                    - {pred: es_tipo_lugar, args: [lugar, zona_carga_descarga]}
+                    - {pred: es_tipo_lugar, args: [lugar, parada_transporte_publico]}
+                    - {pred: es_tipo_lugar, args: [lugar, zona_servicio_urgencia]}
+                    - {pred: es_tipo_lugar, args: [lugar, zona_atencion_preferente]}
+                - {pred: es_obstaculo_para_circulacion, args: [v, lugar]}
+            - and:
+                - {pred: esta_estacionado, args: [v]}
+                - {pred: esta_en_doble_fila, args: [v]}
+                - {not: {pred: hay_conductor_en, args: [v]}}
+            - and:
+                - {pred: esta_estacionado, args: [v]}
+                - {pred: es_tipo_lugar, args: [lugar, zona_carga_descarga]}
+                - {pred: esta_en_horario_uso, args: [lugar]}
+            - and:
+                - {pred: esta_estacionado, args: [v]}
+                - {pred: es_tipo_lugar, args: [lugar, calzada]}
+                - {pred: ocupa_medio_calzada, args: [v, lugar]}
+            - or:
+                - {pred: existe_peligro, args: [v]}
+                - {pred: es_obstaculo_para_circulacion, args: [v, lugar]}
+    consecuencia:
+      accion: obstaculizar_con_vehiculo
+      args: [c, v]
+    hipotesis:
+      - El borde opuesto o la marca longitudinal se representa mediante la entidad borde para calcular la distancia lateral.
+      - Los supuestos de acceso a inmuebles, pasos rebajados, elementos de canalización, zonas reservadas y estacionamiento en medio de la calzada se distinguen mediante el tipo de lugar y la relación de obstáculo.
+      - La ocupación de una parada señalizada y delimitada se aproxima mediante el tipo de lugar y la señalización de la parada.
+
+  - id: ap3
+    parrafos: [15]
+    descripcion: Clasificación como graves de las paradas o estacionamientos en lugares peligrosos o que obstaculizan gravemente la circulación.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación se remite al artículo 65.4.d) del texto articulado.

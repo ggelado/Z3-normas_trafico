@@ -1,0 +1,171 @@
+# Artículo 75 RGC — Ejecución de la maniobra de cambio de dirección.
+unidad: art-75
+disposiciones:
+- id: ap1-a-derecha
+  parrafos: [0, 1]
+  descripcion: El conductor que va a cambiar de dirección a la derecha debe 
+    advertir previamente la maniobra.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, giro_derecha]}
+  consecuencia:
+    accion: advertir_maniobra
+    args: [c, v, giro_derecha]
+  relaciones:
+  - {tipo: remision, destino: art-109, nota: La forma de advertir la maniobra se
+      regula en el artículo 109.}
+
+- id: ap1-a-izquierda
+  parrafos: [0, 1]
+  descripcion: El conductor que va a cambiar de dirección a la izquierda debe 
+    advertir previamente la maniobra.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+  consecuencia:
+    accion: advertir_maniobra
+    args: [c, v, giro_izquierda]
+  relaciones:
+  - {tipo: remision, destino: art-109, nota: La forma de advertir la maniobra se
+      regula en el artículo 109.}
+
+- id: ap1-b-derecha
+  parrafos: [0, 2]
+  descripcion: Para girar a la derecha, el conductor debe aproximarse todo lo 
+    posible al borde derecho de la calzada, salvo acondicionamiento o 
+    señalización distinta.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, giro_derecha]}
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, derecha]
+  hipotesis:
+  - La excepción por acondicionamiento o señalización distinta se conserva como 
+    condición contextual que debe validarse en cada escenario.
+
+- id: ap1-b-izquierda-un-sentido
+  parrafos: [0, 2]
+  descripcion: Para girar a la izquierda en una calzada de sentido único, el 
+    conductor debe aproximarse todo lo posible al borde izquierdo.
+  variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    - {not: {pred: tiene_doble_sentido, args: [calzada]}}
+    - pred: circula_por
+      args:
+      - v
+      - calzada
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, izquierda]
+
+- id: ap1-b-izquierda-doble-sentido
+  parrafos: [0, 2]
+  descripcion: Para girar a la izquierda en una calzada de doble sentido y dos 
+    carriles, el conductor debe aproximarse a la marca de separación de sentidos
+    o al eje sin invadir el sentido contrario.
+  variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    - {pred: tiene_doble_sentido, args: [calzada]}
+    - pred: circula_por
+      args:
+      - v
+      - calzada
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, izquierda]
+  hipotesis:
+  - situarse_en_borde representa aproximarse a la marca longitudinal de 
+    separación o, en su defecto, al eje de la calzada sin invadir el sentido 
+    contrario.
+
+  excepciones:
+  - id: calzada-tres-carriles
+    descripcion: La calzada de doble sentido dispone de tres carriles separados 
+      por líneas longitudinales discontinuas.
+    formula:
+      cmp:
+        fn: numero_carriles
+        args:
+        - calzada
+        op: ==
+        valor: 3
+- id: ap1-b-izquierda-tres-carriles
+  parrafos: [0, 2]
+  descripcion: Para girar a la izquierda en una calzada de doble sentido con 
+    tres carriles separados por líneas discontinuas, el conductor debe colocarse
+    en el carril central.
+  variables: {c: Conductor, v: Vehiculo, calzada: Calzada, carril: Carril}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    - {pred: tiene_doble_sentido, args: [calzada]}
+    - {cmp: {fn: numero_carriles, args: [calzada], op: ==, valor: 3}}
+    - {pred: es_carril_de_tipo, args: [carril, central]}
+    - pred: circula_por
+      args:
+      - v
+      - calzada
+  consecuencia:
+    accion: utilizar_carril
+    args: [c, carril]
+
+- id: ap1-c-centro-interseccion
+  parrafos: [0, 3]
+  descripcion: Para girar a la izquierda, el conductor debe dejar a su izquierda
+    el centro de la intersección, salvo que esté acondicionada o señalizada para
+    dejarlo a la derecha.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    - {pred: es_tipo_lugar, args: [lugar, interseccion]}
+    - pred: circula_por
+      args:
+      - v
+      - lugar
+  consecuencia:
+    accion: situarse_en_borde
+    args: [c, v, izquierda]
+  hipotesis:
+  - La excepción de intersecciones acondicionadas o señalizadas para dejar el 
+    centro a la derecha se conserva como condición contextual.
+
+- id: ap2
+  parrafos: [4]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

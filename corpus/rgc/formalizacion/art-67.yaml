@@ -1,0 +1,79 @@
+# Artículo 67 RGC — Vehículos de servicios de urgencia.
+unidad: art-67
+disposiciones:
+- id: ap1-regimen-prioritario
+  parrafos: [0]
+  descripcion: Régimen de prioridad y especialidad de circulación de los 
+    vehículos de servicios de urgencia cuando prestan un servicio urgente.
+  variables: {v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: organizativa
+  supuesto:
+    and:
+    - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+    - {pred: presta_servicio_urgente, args: [v]}
+  hipotesis:
+  - En este supuesto el vehículo tiene prioridad de paso y puede acogerse al 
+    régimen especial de velocidad y exención de determinadas normas o señales, 
+    en los casos y condiciones de la sección.
+
+- id: ap2-uso-ponderado
+  parrafos: [1]
+  descripcion: El conductor debe utilizar el régimen especial de forma ponderada
+    y únicamente durante la prestación de un servicio urgente.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - pred: presta_servicio_urgente
+      args:
+      - v
+  consecuencia:
+    accion: hacer_uso_ponderado
+    args: [c, v]
+  hipotesis: []
+- id: ap2-precauciones
+  parrafos: [1]
+  descripcion: El conductor debe cerciorarse de que no existe riesgo para 
+    peatones ni para otros vehículos antes de ejercer la prioridad en 
+    intersecciones o ante semáforos.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, interseccion]}
+      - {pred: esta_regulado_por_semaforo, args: [lugar]}
+    - pred: presta_servicio_urgente
+      args:
+      - v
+  consecuencia:
+    accion: asegurarse_de_maniobra
+    args: [c, v]
+  hipotesis:
+  - La comprobación de ausencia de riesgo de atropello y de que los demás 
+    conductores han detenido la marcha o facilitan el paso requiere hechos del 
+    escenario; no se presume por la mera condición de vehículo prioritario.
+
+- id: ap3-autorizacion-senalizacion
+  parrafos: [2]
+  descripcion: La instalación de luces y señales acústicas especiales en 
+    vehículos prioritarios requiere autorización de la Jefatura Provincial de 
+    Tráfico.
+  variables: {v: Vehiculo, a: Autoridad}
+  modalidad: ninguna
+  tipo_contenido: organizativa
+  supuesto:
+    and:
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {pred: es_autoridad_de_tipo, args: [a, jefatura_trafico]}
+  hipotesis:
+  - La autorización se representa mediante tiene_autorizacion(v, 
+    vehiculo_prioritario_aviso); el precepto atribuye su otorgamiento a la 
+    Jefatura Provincial de Tráfico.

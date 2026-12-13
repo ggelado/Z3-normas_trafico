@@ -1,0 +1,76 @@
+# Artículo 96 RGC — Normas de acceso a pasos a nivel y túneles.
+unidad: art-96
+disposiciones:
+  - id: ap1-prohibicion-paso-nivel
+    parrafos: [0]
+    descripcion: Se prohíbe penetrar en un paso a nivel cuando las barreras o semibarreras están atravesadas o en movimiento, o cuando los semáforos impiden el paso.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+        - or:
+            - {pred: tiene_barrera_cerrada, args: [lugar]}
+            - {pred: se_mueve_barrera, args: [lugar]}
+            - {pred: hay_restriccion_paso, args: [lugar]}
+    consecuencia:
+      accion: penetrar_en
+      args: [c, lugar]
+
+  - id: ap2-prohibicion-paso-sin-proteccion
+    parrafos: [1]
+    descripcion: Se prohíbe penetrar en un paso a nivel sin barreras ni semáforos cuando se aproxima un vehículo que circula sobre raíles.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+        - {pred: se_aproxima_vehiculo_ferroviario, args: [lugar]}
+    consecuencia:
+      accion: penetrar_en
+      args: [c, lugar]
+    hipotesis:
+      - La ausencia de barreras, semibarreras y semáforos se considera parte de la identificación del paso no protegido.
+
+  - id: ap2-comprobar-paso
+    parrafos: [1]
+    descripcion: Antes de penetrar en un paso a nivel sin barreras ni semáforos, el conductor debe cerciorarse de que no se aproxima ningún vehículo ferroviario.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+    consecuencia:
+      accion: asegurarse_de_maniobra
+      args: [c, v]
+
+  - id: ap3-prohibicion-tunel
+    parrafos: [2]
+    descripcion: Se prohíbe penetrar en un túnel o paso inferior cuando la señalización situada en su boca impide el paso.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {pred: hay_restriccion_paso, args: [lugar]}
+    consecuencia:
+      accion: penetrar_en
+      args: [c, lugar]
+    excepciones:
+      - id: servicios-especiales
+        descripcion: El vehículo pertenece a un servicio de urgencia, asistencia mecánica o conservación de carreteras.
+        formula:
+          or:
+            - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+            - {pred: presta_servicio_mantenimiento, args: [v]}

@@ -1,0 +1,118 @@
+# Artículo 82 RGC — Adelantamiento por la derecha.
+unidad: art-82
+disposiciones:
+- id: ap1-izquierda
+  parrafos:
+  - 0
+  - 1
+  descripcion: Como regla general, el adelantamiento debe efectuarse por la 
+    izquierda del vehículo adelantado.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+  consecuencia:
+    accion: adelantar_por_lado
+    args: [c, v2, izquierda]
+
+- id: ap2-derecha-giro-o-parada
+  parrafos: [2]
+  descripcion: Se permite adelantar por la derecha cuando el vehículo adelantado
+    indica claramente que va a girar a la izquierda o detenerse en ese lado, 
+    siempre que exista espacio suficiente y se adopten precauciones.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+    - or:
+      - {pred: senala_maniobra, args: [v2, giro_izquierda]}
+      - {pred: senala_maniobra, args: [v2, parada]}
+    - {pred: hay_espacio_suficiente, args: [lugar]}
+  consecuencia:
+    accion: adelantar_por_lado
+    args: [c, v2, derecha]
+  hipotesis:
+  - La obligación de adoptar las máximas precauciones se mantiene como condición
+    de ejecución de la excepción.
+
+- id: ap2-derecha-tranvia
+  parrafos: [2]
+  descripcion: En vías de doble sentido, se permite adelantar por la derecha a 
+    los tranvías que circulan por la zona central.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, calzada: Calzada}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+    - {pred: tiene_tipo_vehiculo, args: [v2, tranvia]}
+    - {pred: tiene_doble_sentido, args: [calzada]}
+    - {pred: circula_por, args: [v2, calzada]}
+  consecuencia:
+    accion: adelantar_por_lado
+    args: [c, v2, derecha]
+
+- id: ap3-derecha-poblado
+  parrafos: [3]
+  descripcion: En poblado, se permite adelantar por la derecha en calzadas con 
+    al menos dos carriles reservados al mismo sentido y delimitados por marcas 
+    longitudinales, si la maniobra puede hacerse sin peligro.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, calzada: Calzada, lugar: 
+      Lugar}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+    - {pred: esta_en_poblado, args: [lugar]}
+    - {pred: circula_por, args: [v, calzada]}
+    - {cmp: {fn: numero_carriles_sentido, args: [calzada], op: '>=', valor: 2}}
+    - {pred: esta_senalizada, args: [calzada]}
+    - {pred: hay_espacio_suficiente, args: [lugar]}
+  consecuencia:
+    accion: adelantar_por_lado
+    args: [c, v2, derecha]
+
+- id: ap4-senal-desplazamiento
+  parrafos: [4]
+  descripcion: Todo adelantamiento que implique desplazamiento lateral debe 
+    advertirse mediante la señal óptica correspondiente.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - or:
+      - {pred: adelanta_por_lado, args: [v, izquierda]}
+      - {pred: adelanta_por_lado, args: [v, derecha]}
+  consecuencia:
+    accion: advertir_maniobra
+    args: [c, v, adelantamiento]
+  relaciones:
+  - {tipo: remision, destino: art-109, nota: La señal óptica del desplazamiento 
+      lateral se regula en el artículo 109.}
+
+- id: ap5
+  parrafos: [5]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

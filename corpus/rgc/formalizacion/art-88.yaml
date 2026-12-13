@@ -1,0 +1,195 @@
+# Artículo 88 RGC — Rebasamiento de vehículos inmovilizados.
+unidad: art-88
+disposiciones:
+- id: ap1-distancia-lateral
+  parrafos: [0]
+  descripcion: Al rebasar un vehículo inmovilizado que ocupa total o 
+    parcialmente el carril del sentido de marcha, el conductor debe mantener una
+    distancia lateral mínima de 1,5 metros.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar, calzada: 
+      Calzada}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: esta_inmovilizado, args: [v2]}
+    - {pred: hay_vehiculo_inmovilizado_en, args: [lugar]}
+    - {pred: circula_por, args: [v2, calzada]}
+    - {pred: circula_por, args: [v, calzada]}
+    - pred: es_obstaculo_para_circulacion
+      args:
+      - v2
+      - lugar
+  consecuencia:
+    estado:
+      cmp: {fn: distancia_lateral, args: [v, v2], op: '>=', valor: 1.5}
+
+- id: ap1-velocidad
+  parrafos: [0]
+  descripcion: Al rebasar un vehículo inmovilizado que ocupa la calzada, el 
+    conductor debe reducir la velocidad al menos 20 kilómetros por hora por 
+    debajo del límite de la vía.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, via: Via, calzada: 
+      Calzada, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: esta_inmovilizado, args: [v2]}
+    - {pred: hay_vehiculo_inmovilizado_en, args: [lugar]}
+    - {pred: circula_por, args: [v2, calzada]}
+    - {pred: circula_por, args: [v, via]}
+    - pred: es_obstaculo_para_circulacion
+      args:
+      - v2
+      - lugar
+  consecuencia:
+    estado:
+      cmp: {fn: velocidad, args: [v], op: <=, contra: {fn: 
+            limite_velocidad_rebasamiento, args: [via]}}
+
+- id: ap2-rebasar-inmovilizado
+  parrafos: [1]
+  descripcion: En un tramo donde está prohibido adelantar, se permite rebasar un
+    vehículo inmovilizado que ocupa el carril del sentido de marcha si la 
+    inmovilización no responde a necesidades del tráfico y la maniobra puede 
+    realizarse sin peligro.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar, calzada: 
+      Calzada}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: esta_inmovilizado, args: [v2]}
+    - {pred: hay_vehiculo_inmovilizado_en, args: [lugar]}
+    - {pred: circula_por, args: [v2, calzada]}
+    - {not: {pred: permite_adelantamiento, args: [lugar]}}
+    - {not: {pred: hay_motivo, args: [v2, fluidez_circulacion]}}
+    - {pred: hay_espacio_suficiente, args: [lugar]}
+    - {not: {pred: existe_peligro, args: [v]}}
+    - pred: es_obstaculo_para_circulacion
+      args:
+      - v2
+      - lugar
+  consecuencia:
+    accion: rebasar
+    args: [c, v2]
+
+- id: ap2-rebasar-ciclos
+  parrafos: [1]
+  descripcion: En tramos donde está prohibido adelantar, se permite rebasar 
+    ciclos, ciclomotores, vehículos de movilidad personal y vehículos especiales
+    agrícolas cuando su velocidad permita hacerlo sin riesgo.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+    - {not: {pred: permite_adelantamiento, args: [lugar]}}
+    - or:
+      - {pred: tiene_tipo_vehiculo, args: [v2, bicicleta]}
+      - {pred: tiene_tipo_vehiculo, args: [v2, ciclo]}
+      - {pred: tiene_tipo_vehiculo, args: [v2, ciclomotor]}
+      - {pred: tiene_tipo_vehiculo, args: [v2, vehiculo_movilidad_personal]}
+      - {pred: tiene_tipo_vehiculo, args: [v2, tractor]}
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v2
+        - vehiculo_traccion_animal
+    - {pred: circula_a_velocidad_anormalmente_reducida, args: [v2]}
+    - {pred: hay_espacio_suficiente, args: [lugar]}
+    - {not: {pred: existe_peligro, args: [v]}}
+  consecuencia:
+    accion: rebasar
+    args: [c, v2]
+- id: ap3
+  parrafos: [2]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 76.c) del texto 
+    refundido.
+- id: ap2-rebasar-peatones
+  parrafos:
+  - 1
+  descripcion: En tramos donde está prohibido adelantar, se permite rebasar a un
+    peatón o animal cuando la maniobra pueda realizarse sin riesgo.
+  variables:
+    c: Conductor
+    v: Vehiculo
+    p: Peaton
+    lugar: Lugar
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - not:
+        pred: permite_adelantamiento
+        args:
+        - lugar
+    - pred: esta_en
+      args:
+      - p
+      - lugar
+    - pred: hay_espacio_suficiente
+      args:
+      - lugar
+    - not:
+        pred: existe_peligro
+        args:
+        - v
+  consecuencia:
+    accion: rebasar
+    args:
+    - c
+    - p
+- id: ap2-rebasar-animales
+  parrafos:
+  - 1
+  descripcion: En tramos donde está prohibido adelantar, se permite rebasar a un
+    peatón o animal cuando la maniobra pueda realizarse sin riesgo.
+  variables:
+    c: Conductor
+    v: Vehiculo
+    a: Animal
+    lugar: Lugar
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - not:
+        pred: permite_adelantamiento
+        args:
+        - lugar
+    - pred: esta_en
+      args:
+      - a
+      - lugar
+    - pred: hay_espacio_suficiente
+      args:
+      - lugar
+    - not:
+        pred: existe_peligro
+        args:
+        - v
+  consecuencia:
+    accion: rebasar
+    args:
+    - c
+    - a

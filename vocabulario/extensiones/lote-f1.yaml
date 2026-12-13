@@ -1,17 +1,14 @@
 # Extensión del lote F1 (arts. 1-15 RGC). Solo símbolos atómicos y generales que faltan en el núcleo.
 # Cada símbolo se usa en al menos una formalización del lote.
 predicados:
-  puede_peligrar_seguridad_vial: {args: [Entidad, Via], def: "la entidad puede poner en peligro la seguridad vial en la vía"}
-  puede_entorpecer_circulacion: {args: [Entidad, Lugar], def: "la entidad puede entorpecer la libre circulación en el lugar"}
   ocupa_emplazamiento_para_carga: {args: [Persona, Vehiculo], def: "la persona ocupa en el vehículo el espacio reservado a la carga"}
   tiene_proteccion_carga: {args: [Vehiculo], def: "el vehículo dispone de protección adecuada para la carga transportada"}
   usa_lugar_para_acceso: {args: [Pasajero, Vehiculo], def: "el pasajero utiliza para acceder al vehículo un lugar destinado a ese fin"}
   hay_lugar_para_animal: {args: [Vehiculo], def: "el vehículo dispone de un espacio destinado al transporte de animales"}
-  ocupa_asiento_trasero: {args: [Pasajero], def: "el pasajero ocupa el asiento trasero a horcajadas con los pies apoyados en los reposapiés"}
-  ocupa_lugar_intermedio: {args: [Pasajero], def: "el pasajero se sitúa entre el conductor y el manillar"}
+  ocupa_asiento_trasero: {args: [Pasajero], def: "el pasajero ocupa el asiento situado detrás del conductor"}
+  ocupa_lugar_intermedio: {args: [Pasajero], def: "el pasajero ocupa una posición intermedia en el vehículo"}
   afecta_estabilidad_vehiculo: {args: [Carga, Vehiculo], def: "la carga compromete la estabilidad del vehículo"}
   emite_molestias: {args: [Carga], def: "la carga genera molestias evitables"}
-  tiene_reforma_de_importancia: {args: [Vehiculo], def: "el vehículo ha sido objeto de una reforma de importancia"}
   esta_en_zona_afeccion_carretera: {args: [Lugar, Via], def: "el lugar se encuentra en la zona de afección de la carretera"}
 
 acciones:

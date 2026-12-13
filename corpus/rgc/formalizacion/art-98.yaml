@@ -1,0 +1,39 @@
+# Artículo 98 RGC — Normas generales sobre el alumbrado.
+unidad: art-98
+disposiciones:
+  - id: ap1-alumbrado-noche-tunel
+    parrafos: [0]
+    descripcion: Los vehículos deben llevar encendido el alumbrado que corresponda durante la noche y al circular por túneles, pasos inferiores o tramos afectados por la señal de túnel.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_de_noche, args: [lugar]}
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+        - {pred: circula_por, args: [v, lugar]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+    hipotesis:
+      - La selección del alumbrado concreto se completa con las reglas específicas de esta sección y de los artículos 99 a 105.
+
+  - id: ap2-reglamentacion-tecnica
+    parrafos: [1]
+    descripcion: La regulación de los sistemas de alumbrado no prohibidos y no previstos expresamente en este capítulo se remite a las normas reguladoras de los vehículos.
+    modalidad: ninguna
+    tipo_contenido: remision
+    supuesto: {pred: tautologia, args: []}
+    hipotesis:
+      - El precepto remite a la normativa técnica de vehículos, cuyo contenido no forma parte de esta unidad del RGC.
+
+  - id: ap3-suprimido
+    parrafos: [2]
+    descripcion: Apartado suprimido.
+    modalidad: ninguna
+    tipo_contenido: suprimido
+    supuesto: {pred: tautologia, args: []}

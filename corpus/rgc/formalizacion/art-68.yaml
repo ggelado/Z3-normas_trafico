@@ -1,0 +1,197 @@
+# Artículo 68 RGC — Facultades de los conductores de vehículos prioritarios.
+unidad: art-68
+disposiciones:
+- id: ap1-excepcion-general
+  parrafos: [0]
+  descripcion: Régimen excepcional de los vehículos prioritarios en servicio 
+    urgente, condicionado a no poner en peligro a los usuarios y al respeto de 
+    las órdenes y señales de los agentes.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: organizativa
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {pred: presta_servicio_urgente, args: [v]}
+    - {not: {pred: existe_peligro, args: [v]}}
+  hipotesis:
+  - La posibilidad de apartarse de determinadas normas de los títulos II, III y 
+    IV se conserva como régimen excepcional, sin convertirla en una autorización
+    ilimitada.
+  - Las órdenes y señales de los agentes quedan fuera de la excepción y deben 
+    seguir cumpliéndose.
+
+- id: ap1-media-vuelta
+  parrafos: [1]
+  descripcion: El conductor de un vehículo prioritario en servicio urgente puede
+    dar media vuelta en autopista o autovía si no compromete la seguridad de los
+    usuarios.
+  variables: {c: Conductor, v: Vehiculo, via: Via}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {pred: presta_servicio_urgente, args: [v]}
+    - {pred: circula_por, args: [v, via]}
+    - or:
+      - {pred: tiene_tipo_via, args: [via, autopista]}
+      - {pred: tiene_tipo_via, args: [via, autovia]}
+    - {not: {pred: existe_peligro, args: [v]}}
+  consecuencia:
+    accion: dar_media_vuelta
+    args: [c, v]
+
+- id: ap1-marcha-atras
+  parrafos: [1]
+  descripcion: El conductor de un vehículo prioritario en servicio urgente puede
+    realizar marcha atrás en autopista o autovía si no compromete la seguridad 
+    de los usuarios.
+  variables: {c: Conductor, v: Vehiculo, via: Via}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {pred: presta_servicio_urgente, args: [v]}
+    - {pred: circula_por, args: [v, via]}
+    - or:
+      - {pred: tiene_tipo_via, args: [via, autopista]}
+      - {pred: tiene_tipo_via, args: [via, autovia]}
+    - {not: {pred: existe_peligro, args: [v]}}
+  consecuencia:
+    accion: realizar_marcha_atras
+    args: [c, v]
+
+- id: ap1-sentido-contrario
+  parrafos: [1]
+  descripcion: El conductor de un vehículo prioritario en servicio urgente puede
+    circular en sentido contrario por el arcén de autopista o autovía si no 
+    compromete la seguridad de los usuarios.
+  variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {pred: presta_servicio_urgente, args: [v]}
+    - {pred: circula_por, args: [v, via]}
+    - or:
+      - {pred: tiene_tipo_via, args: [via, autopista]}
+      - {pred: tiene_tipo_via, args: [via, autovia]}
+    - {pred: es_tipo_lugar, args: [lugar, arcen]}
+    - {not: {pred: existe_peligro, args: [v]}}
+    - pred: circula_por
+      args:
+      - v
+      - lugar
+  consecuencia:
+    accion: circular_en_sentido_contrario
+    args: [c, v]
+
+- id: ap1-mediana
+  parrafos: [1]
+  descripcion: El conductor de un vehículo prioritario en servicio urgente puede
+    penetrar en la mediana o en sus pasos transversales si no compromete la 
+    seguridad de los usuarios.
+  variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {pred: presta_servicio_urgente, args: [v]}
+    - {pred: circula_por, args: [v, via]}
+    - or:
+      - {pred: tiene_tipo_via, args: [via, autopista]}
+      - {pred: tiene_tipo_via, args: [via, autovia]}
+    - {pred: es_tipo_lugar, args: [lugar, mediana]}
+    - {not: {pred: existe_peligro, args: [v]}}
+  consecuencia:
+    accion: penetrar_en
+    args: [c, lugar]
+
+- id: ap1-agentes
+  parrafos: [2]
+  descripcion: Los agentes responsables del tráfico pueden utilizar o situar sus
+    vehículos en la parte de la vía necesaria para prestar auxilio o atender 
+    necesidades del servicio o de la circulación.
+  variables: {ag: Agente, lugar: Lugar}
+  modalidad: facultad
+  sujeto: Agente
+  supuesto:
+    and:
+    - {pred: esta_en_servicio, args: [ag]}
+    - or:
+      - pred: hay_motivo
+        args:
+        - lugar
+        - servicio_urgente
+      - pred: hay_motivo
+        args:
+        - lugar
+        - fluidez_circulacion
+  consecuencia:
+    accion: regular_circulacion
+    args: [ag, lugar]
+  hipotesis:
+  - La facultad de situar el vehículo de los agentes se representa mediante la 
+    acción de regular la circulación en el lugar necesario.
+
+- id: ap2-definicion
+  parrafos: [3]
+  descripcion: Definición de los vehículos que tienen carácter prioritario 
+    cuando prestan servicio urgente y advierten de su presencia mediante las 
+    señales reglamentarias.
+  variables: {v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: definicion
+  supuesto:
+    and:
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {pred: presta_servicio_urgente, args: [v]}
+  hipotesis:
+  - La categoría comprende vehículos de policía, extinción de incendios, 
+    protección civil y salvamento, y asistencia sanitaria pública o privada.
+  - presta_servicio_urgente representa la utilización simultánea de señal 
+    luminosa y aparato emisor de señales acústicas especiales.
+
+- id: ap2-luz-aislada
+  parrafos: [4]
+  descripcion: El conductor del vehículo prioritario debe utilizar únicamente la
+    señal luminosa cuando la omisión de la señal acústica no entrañe peligro 
+    para los demás usuarios.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_vehiculo_prioritario, args: [v]}
+    - {not: {pred: existe_peligro, args: [v]}}
+    - pred: tiene_encendida_luz
+      args:
+      - v
+      - emergencia
+  consecuencia:
+    accion: usar_senal_especial
+    args: [c, v, luz_especial]
+  hipotesis:
+  - La omisión de la señal acústica se presupone para este supuesto; el texto 
+    exige que no entrañe peligro alguno para los demás usuarios.
+
+- id: ap3
+  parrafos: [5]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

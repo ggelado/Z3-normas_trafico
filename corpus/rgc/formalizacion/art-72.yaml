@@ -1,0 +1,200 @@
+# Artículo 72 RGC — Incorporación a la circulación.
+unidad: art-72
+disposiciones:
+- id: ap1-comprobacion
+  parrafos: [0]
+  descripcion: El conductor que parte de una inmovilización o accede desde una 
+    vía de acceso, zona de servicio o propiedad colindante debe comprobar que 
+    puede incorporarse sin peligro.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - or:
+      - {pred: esta_detenido, args: [v]}
+      - {pred: esta_estacionado, args: [v]}
+      - {pred: es_tipo_lugar, args: [lugar, via_privada]}
+      - {pred: es_tipo_lugar, args: [lugar, area_servicio]}
+  consecuencia:
+    accion: asegurarse_de_maniobra
+    args: [c, v]
+
+- id: ap1-ceder-paso
+  parrafos: [0]
+  descripcion: El conductor que se incorpora debe ceder el paso a los demás 
+    vehículos, teniendo en cuenta su posición, trayectoria y velocidad.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, incorporacion]}
+    - {pred: se_aproxima_a, args: [v2, v]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, v2]
+
+- id: ap1-senal
+  parrafos: [0, 2]
+  descripcion: El conductor que se incorpora debe advertir ópticamente la 
+    maniobra con la señal correspondiente.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, incorporacion]}
+  consecuencia:
+    accion: advertir_maniobra
+    args: [c, v, incorporacion]
+  relaciones:
+  - {tipo: remision, destino: art-109, nota: La forma de advertir ópticamente la
+      incorporación se regula en el artículo 109.}
+
+- id: ap1-carril-aceleracion
+  parrafos: [0]
+  descripcion: Si el acceso dispone de carril de aceleración, el conductor debe 
+    incorporarse con una velocidad adecuada a la vía.
+  variables: {c: Conductor, v: Vehiculo, carril: Carril}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carril_de_tipo, args: [carril, aceleracion]}
+    - {pred: intenta_maniobra, args: [v, incorporacion]}
+  consecuencia:
+    accion: utilizar_carril_aceleracion
+    args: [c, carril]
+  hipotesis:
+  - La velocidad adecuada al tipo de vía se mantiene como condición de 
+    ejecución; no se fija un umbral numérico en este apartado.
+
+- id: ap2-via-privada
+  parrafos: [1]
+  descripcion: El conductor que accede a una vía pública desde un camino 
+    exclusivamente privado debe comprobar que puede hacerlo sin peligro y ceder 
+    el paso a los vehículos que circulan por ella en ambos sentidos.
+  variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_tipo_lugar, args: [lugar, via_privada]}
+    - {pred: es_via_publica, args: [via]}
+    - {pred: intenta_maniobra, args: [v, incorporacion]}
+    - {pred: se_aproxima_a, args: [v2, v]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, v2]
+  hipotesis:
+  - La obligación de comprobar la ausencia de peligro se expresa mediante 
+    asegurarse_de_maniobra en una disposición complementaria.
+
+- id: ap2-comprobacion-velocidad
+  parrafos: [1]
+  descripcion: El conductor que accede desde un camino privado debe hacerlo a 
+    una velocidad que le permita detenerse inmediatamente.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_tipo_lugar, args: [lugar, via_privada]}
+    - {pred: intenta_maniobra, args: [v, incorporacion]}
+  consecuencia:
+    accion: reducir_velocidad
+    args: [c, v]
+  hipotesis:
+  - La velocidad que permite detenerse en el acto depende de las circunstancias 
+    y no se fija como magnitud numérica en el texto.
+
+- id: ap4-comprobacion-carril
+  parrafos: [3]
+  descripcion: El conductor que pretende incorporarse mediante un carril de 
+    aceleración debe comprobar al inicio que puede hacerlo sin peligro y 
+    detenerse si es necesario.
+  variables: {c: Conductor, v: Vehiculo, carril: Carril}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carril_de_tipo, args: [carril, aceleracion]}
+    - {pred: intenta_maniobra, args: [v, incorporacion]}
+  consecuencia:
+    accion: asegurarse_de_maniobra
+    args: [c, v]
+  hipotesis:
+  - La detención cuando sea necesaria es una medida de ejecución de la 
+    comprobación de seguridad.
+
+- id: ap4-acelerar
+  parrafos: [3]
+  descripcion: Tras comprobar la seguridad, el conductor debe acelerar hasta 
+    alcanzar la velocidad adecuada al final del carril de aceleración.
+  variables: {c: Conductor, v: Vehiculo, carril: Carril}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carril_de_tipo, args: [carril, aceleracion]}
+    - {pred: intenta_maniobra, args: [v, incorporacion]}
+  consecuencia:
+    accion: aumentar_velocidad
+    args: [c, v]
+  hipotesis:
+  - La velocidad adecuada se determina por las condiciones de la vía y del 
+    tráfico.
+
+- id: ap5
+  parrafos: [4]
+  descripcion: Clasificación de las infracciones por incorporarse sin ceder el 
+    paso a otros vehículos como graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.
+- id: ap2-comprobacion
+  parrafos:
+  - 1
+  descripcion: El conductor que accede a una vía pública desde un camino privado
+    debe cerciorarse de que puede hacerlo sin peligro.
+  variables:
+    c: Conductor
+    v: Vehiculo
+    lugar: Lugar
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: es_tipo_lugar
+      args:
+      - lugar
+      - via_privada
+    - pred: intenta_maniobra
+      args:
+      - v
+      - incorporacion
+    - pred: esta_en
+      args:
+      - v
+      - lugar
+  consecuencia:
+    accion: asegurarse_de_maniobra
+    args:
+    - c
+    - v

@@ -1,81 +1,93 @@
 # Art. 21 RGC — Investigación de la alcoholemia. Personas obligadas.
 unidad: art-21
 disposiciones:
-  - id: ap1-conductores
-    parrafos: [0]
-    descripcion: "Todos los conductores de vehículos y bicicletas están obligados a someterse a las pruebas de detección de alcohol"
-    variables: {c: Conductor, p: Prueba}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto: {pred: tautologia, args: []}
-    consecuencia: {accion: someterse_a_prueba, args: [c, p]}
-    hipotesis:
-      - "La prueba `p` representa la prueba de detección de alcohol ordenada conforme al art. 21.2; su tipo concreto se regula en el art. 22."
-  - id: ap1-usuarios
-    parrafos: [0]
-    descripcion: "Los demás usuarios de la vía implicados en un accidente están obligados a someterse a las pruebas"
-    variables: {u: Usuario, p: Prueba}
-    modalidad: obligacion
-    sujeto: Usuario
-    supuesto: {pred: ha_sufrido_accidente, args: [u]}
-    consecuencia: {accion: someterse_a_prueba, args: [u, p]}
-    hipotesis:
-      - "«Los demás usuarios» se modela con el sort Usuario; el texto no excluye expresamente a los conductores de este segundo supuesto."
-  - id: ap2-a
-    parrafos: [1, 2]
-    descripcion: "Los agentes pueden someter a las pruebas a cualquier usuario implicado como posible responsable en un accidente"
-    variables: {ag: Agente, x: Usuario, a: Evento}
-    modalidad: facultad
-    sujeto: Agente
-    supuesto:
-      and:
-        - {pred: es_agente_de_trafico, args: [ag]}
-        - {pred: esta_implicado_en, args: [x, a]}
-        - {pred: es_responsable_de, args: [x, a]}
-    consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
-    hipotesis:
-      - "«Posible responsable» se aproxima con es_responsable_de; la eventualidad no se representa."
-  - id: ap2-b
-    parrafos: [1, 3]
-    descripcion: "Los agentes pueden someter a las pruebas a quien conduce con síntomas o indicios de influencia del alcohol"
-    variables: {ag: Agente, x: Usuario, v: Vehiculo}
-    modalidad: facultad
-    sujeto: Agente
-    supuesto:
-      and:
-        - {pred: es_agente_de_trafico, args: [ag]}
-        - {pred: conduce, args: [x, v]}
-        - or:
-            - {pred: presenta_sintomas, args: [x, alcohol]}
-            - {pred: esta_bajo_efectos, args: [x, alcohol]}
-    consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
-    hipotesis:
-      - "«Que permitan razonablemente presumir» se aproxima con presenta_sintomas o esta_bajo_efectos; el juicio de razonabilidad no se resuelve."
-  - id: ap2-c
-    parrafos: [1, 4]
-    descripcion: "Los agentes pueden someter a las pruebas a los conductores denunciados por infracción de este reglamento"
-    variables: {ag: Agente, x: Usuario, v: Vehiculo}
-    modalidad: facultad
-    sujeto: Agente
-    supuesto:
-      and:
-        - {pred: es_agente_de_trafico, args: [ag]}
-        - {pred: conduce, args: [x, v]}
-        - {pred: ha_cometido_infraccion, args: [x]}
-    consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
-    hipotesis:
-      - "«Denunciados» se aproxima con ha_cometido_infraccion: la denuncia es el acto administrativo que la formaliza."
-  - id: ap2-d
-    parrafos: [1, 5]
-    descripcion: "Los agentes pueden someter a las pruebas a los conductores requeridos en controles preventivos ordenados por la autoridad"
-    variables: {ag: Agente, x: Usuario, v: Vehiculo}
-    modalidad: facultad
-    sujeto: Agente
-    supuesto:
-      and:
-        - {pred: es_agente_de_trafico, args: [ag]}
-        - {pred: conduce, args: [x, v]}
-        - {pred: es_requerido_por_agente, args: [x, ag]}
-    consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
-    hipotesis:
-      - "El programa de controles preventivos ordenado por la autoridad no tiene símbolo propio: se aproxima con el requerimiento del agente."
+- id: ap1-conductores
+  parrafos: [0]
+  descripcion: "Todos los conductores de vehículos y bicicletas están obligados a
+    someterse a las pruebas de detección de alcohol"
+  variables: {c: Conductor, p: Prueba}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto: {pred: tautologia, args: []}
+  consecuencia: {accion: someterse_a_prueba, args: [c, p]}
+  hipotesis:
+  - "La prueba `p` representa la prueba de detección de alcohol ordenada conforme
+    al art. 21.2; su tipo concreto se regula en el art. 22."
+- id: ap1-usuarios
+  parrafos: [0]
+  descripcion: "Los demás usuarios de la vía implicados en un accidente están obligados
+    a someterse a las pruebas"
+  variables: {u: Usuario, p: Prueba}
+  modalidad: obligacion
+  sujeto: Usuario
+  supuesto: {pred: ha_sufrido_accidente, args: [u]}
+  consecuencia: {accion: someterse_a_prueba, args: [u, p]}
+  hipotesis:
+  - "«Los demás usuarios» se modela con el sort Usuario; el texto no excluye expresamente
+    a los conductores de este segundo supuesto."
+- id: ap2-a
+  parrafos: [1, 2]
+  descripcion: "Los agentes pueden someter a las pruebas a cualquier usuario implicado
+    como posible responsable en un accidente"
+  variables: {ag: Agente, x: Usuario, a: Evento}
+  modalidad: facultad
+  sujeto: Agente
+  supuesto:
+    and:
+    - {pred: es_agente_de_trafico, args: [ag]}
+    - {pred: esta_implicado_en, args: [x, a]}
+    - {pred: es_responsable_de, args: [x, a]}
+  consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
+  hipotesis:
+  - "«Posible responsable» se aproxima con es_responsable_de; la eventualidad no se
+    representa."
+- id: ap2-b
+  parrafos: [1, 3]
+  descripcion: "Los agentes pueden someter a las pruebas a quien conduce con síntomas
+    o indicios de influencia del alcohol"
+  variables: {ag: Agente, x: Conductor, v: Vehiculo}
+  modalidad: facultad
+  sujeto: Agente
+  supuesto:
+    and:
+    - {pred: es_agente_de_trafico, args: [ag]}
+    - {pred: conduce, args: [x, v]}
+    - or:
+      - {pred: presenta_sintomas, args: [x, alcohol]}
+      - {pred: esta_bajo_efectos, args: [x, alcohol]}
+  consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
+  hipotesis:
+  - "«Que permitan razonablemente presumir» se aproxima con presenta_sintomas o esta_bajo_efectos;
+    el juicio de razonabilidad no se resuelve."
+- id: ap2-c
+  parrafos: [1, 4]
+  descripcion: "Los agentes pueden someter a las pruebas a los conductores denunciados
+    por infracción de este reglamento"
+  variables: {ag: Agente, x: Conductor, v: Vehiculo}
+  modalidad: facultad
+  sujeto: Agente
+  supuesto:
+    and:
+    - {pred: es_agente_de_trafico, args: [ag]}
+    - {pred: conduce, args: [x, v]}
+    - {pred: ha_cometido_infraccion, args: [x]}
+  consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
+  hipotesis:
+  - "«Denunciados» se aproxima con ha_cometido_infraccion: la denuncia es el acto
+    administrativo que la formaliza."
+- id: ap2-d
+  parrafos: [1, 5]
+  descripcion: "Los agentes pueden someter a las pruebas a los conductores requeridos
+    en controles preventivos ordenados por la autoridad"
+  variables: {ag: Agente, x: Conductor, v: Vehiculo}
+  modalidad: facultad
+  sujeto: Agente
+  supuesto:
+    and:
+    - {pred: es_agente_de_trafico, args: [ag]}
+    - {pred: conduce, args: [x, v]}
+    - {pred: es_requerido_por_agente, args: [x, ag]}
+  consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
+  hipotesis:
+  - "El programa de controles preventivos ordenado por la autoridad no tiene símbolo
+    propio: se aproxima con el requerimiento del agente."

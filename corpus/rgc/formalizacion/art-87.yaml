@@ -1,0 +1,137 @@
+# Artículo 87 RGC — Prohibiciones de adelantamiento.
+unidad: art-87
+disposiciones:
+- id: ap1-a-visibilidad
+  parrafos: [0, 1, 2]
+  descripcion: Se prohíbe adelantar en curvas, cambios de rasante y demás 
+    lugares con visibilidad insuficiente, incluido el caso en que el vehículo 
+    precedente impida ver la parte delantera de la vía.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - or:
+      - {pred: hay_visibilidad_reducida, args: [lugar]}
+      - {pred: disminuye_visibilidad, args: [lugar]}
+      - {pred: es_adelantado_por, args: [v2, v]}
+  consecuencia:
+    accion: adelantar
+    args: [c, v]
+  excepciones:
+  - id: sentidos-delimitados
+    descripcion: Los sentidos están claramente delimitados y el adelantamiento 
+      puede efectuarse sin invadir el espacio reservado al sentido contrario.
+    formula:
+      and:
+      - {pred: esta_senalizada, args: [lugar]}
+      - {pred: hay_espacio_suficiente, args: [lugar]}
+  hipotesis:
+  - La delimitación clara de los sentidos y la ausencia de invasión del sentido 
+    contrario deben verificarse de forma conjunta; la señalización y el espacio 
+    disponible son aproximaciones operativas.
+
+- id: ap1-b-pasos
+  parrafos: [3]
+  descripcion: Se prohíbe adelantar en pasos señalizados para peatones, 
+    intersecciones con vías ciclistas y pasos a nivel, así como en sus 
+    proximidades.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, paso_peatones]}
+      - {pred: es_tipo_lugar, args: [lugar, paso_ciclistas]}
+      - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+  consecuencia:
+    accion: adelantar
+    args: [c, v]
+  hipotesis:
+  - La proximidad a los pasos se conserva como condición espacial del escenario.
+
+- id: ap1-c-intersecciones
+  parrafos:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  descripcion: Se prohíbe adelantar en intersecciones y sus proximidades, salvo 
+    los supuestos expresamente permitidos.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: es_tipo_lugar, args: [lugar, interseccion]}
+  consecuencia:
+    accion: adelantar
+    args: [c, v]
+  excepciones:
+  - id: glorieta
+    descripcion: La intersección es una plaza de circulación giratoria o 
+      glorieta.
+    formula: {pred: es_tipo_lugar, args: [lugar, glorieta]}
+  - id: adelantamiento-derecha
+    descripcion: El adelantamiento debe efectuarse por la derecha en el supuesto
+      previsto en el artículo 82.2.
+    formula: {pred: adelanta_por_lado, args: [v, derecha]}
+  - id: via-prioritaria-senalizada
+    descripcion: La calzada por la que se adelanta tiene prioridad en la 
+      intersección y existe señal expresa que lo indica.
+    formula:
+      and:
+      - {pred: tiene_prioridad_de_paso, args: [c, lugar]}
+      - {pred: esta_senalizada, args: [lugar]}
+  - id: dos-ruedas
+    descripcion: El adelantamiento se realiza a un vehículo de dos ruedas.
+    formula:
+      and:
+      - {pred: es_adelantado_por, args: [v2, v]}
+      - or:
+        - {pred: tiene_tipo_vehiculo, args: [v2, motocicleta]}
+        - {pred: tiene_tipo_vehiculo, args: [v2, ciclomotor]}
+        - {pred: tiene_tipo_vehiculo, args: [v2, bicicleta]}
+
+- id: ap1-d-tuneles
+  parrafos:
+  - 9
+  descripcion: Se prohíbe adelantar en túneles, pasos inferiores y tramos 
+    afectados por la señal de túnel cuando solo existe un carril para el sentido
+    del vehículo que adelanta.
+  variables: {c: Conductor, v: Vehiculo, calzada: Calzada, lugar: Lugar}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: circula_por, args: [v, calzada]}
+    - {cmp: {fn: numero_carriles_sentido, args: [calzada], op: ==, valor: 1}}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, tunel]}
+      - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+      - {pred: hay_senal, args: [lugar, s_5]}
+  consecuencia:
+    accion: adelantar
+    args: [c, v]
+
+- id: ap2
+  parrafos:
+  - 10
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

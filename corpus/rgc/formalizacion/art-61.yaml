@@ -1,62 +1,96 @@
 # Art. 61 RGC — Paso de puentes u obras de paso señalizado.
 unidad: art-61
 disposiciones:
-  - id: ap1
-    parrafos: [0]
-    descripcion: "El orden de preferencia de paso por puentes u obras de paso cuya anchura no permita el cruce de vehículos se realizará de acuerdo con lo dispuesto en los artículos anteriores"
-    variables: {v1: Vehiculo, v2: Vehiculo, puente: Puente, c: Conductor}
-    modalidad: ninguna
-    tipo_contenido: remision
-    supuesto: {pred: tautologia, args: []}
-    consecuencia:
-      accion: ceder_paso
-      args: [c, v1]
-    hipotesis:
-      - "Remisión a los artículos anteriores para el orden de preferencia en puentes u obras de paso cuya anchura no permita el cruce."
+- id: ap1
+  parrafos: [0]
+  descripcion: El orden de preferencia de paso por puentes u obras de paso cuya
+    anchura no permita el cruce de vehículos se realizará de acuerdo con lo
+    dispuesto en los artículos anteriores
+  variables: {v1: Vehiculo, v2: Vehiculo, puente: Puente, c: Conductor}
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto: {pred: tautologia, args: []}
+  hipotesis:
+  - Remisión a los artículos anteriores para el orden de preferencia en puentes
+    u obras de paso cuya anchura no permita el cruce.
 
-  - id: ap2
-    parrafos: [1]
-    descripcion: "En caso de encuentro de dos vehículos que no se puedan cruzar en puentes u obras de paso en uno de cuyos extremos se encuentre señal de preferencia de paso, se atenderá a lo que dicha señal disponga"
-    variables: {v1: Vehiculo, v2: Vehiculo, lugar: Lugar, s: Senal, u: Usuario}
-    modalidad: ninguna
-    tipo_contenido: organizativa
-    supuesto: {pred: tautologia, args: []}
-    consecuencia:
-      accion: obedecer_senal
-      args: [u, s]
+  relaciones:
+  - tipo: concordancia
+    destino: art-60
+    nota: El orden de preferencia se aplica conforme a la señalización que
+      regule el paso.
+- id: ap2
+  parrafos: [1]
+  descripcion: En caso de encuentro de dos vehículos que no se puedan cruzar en
+    puentes u obras de paso en uno de cuyos extremos se encuentre señal de
+    preferencia de paso, se atenderá a lo que dicha señal disponga
+  variables: {v1: Vehiculo, v2: Vehiculo, lugar: Lugar, s: Senal, u: Usuario, c:
+      Conductor}
+  modalidad: obligacion
+  supuesto: {pred: tautologia, args: []}
+  sujeto: Conductor
+  consecuencia:
+    accion: realizar_marcha_atras
+    args:
+    - c
+    - v1
+  hipotesis:
+  - La obligación de retroceder se atribuye al conductor del vehículo que llega
+    por el extremo señalizado con prioridad en sentido contrario o ceda el paso.
 
-  - id: ap3
-    parrafos: [2]
-    descripcion: "En ausencia de señalización, el orden de preferencia entre los distintos tipos de vehículos se ajustará a lo establecido en el artículo 62"
-    variables: {v1: Vehiculo, v2: Vehiculo, lugar: Lugar, c: Conductor}
-    modalidad: ninguna
-    tipo_contenido: remision
-    supuesto: {pred: tautologia, args: []}
-    consecuencia:
-      accion: ceder_paso
-      args: [c, v1]
-    hipotesis:
-      - "Remisión al artículo 62 para el orden de preferencia en ausencia de señalización."
+- id: ap3
+  parrafos: [2]
+  descripcion: En ausencia de señalización, el orden de preferencia entre los
+    distintos tipos de vehículos se ajustará a lo establecido en el artículo 62
+  variables: {v1: Vehiculo, v2: Vehiculo, lugar: Lugar, c: Conductor}
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto: {pred: tautologia, args: []}
+  hipotesis:
+  - Remisión al artículo 62 para el orden de preferencia en ausencia de
+    señalización.
 
-  - id: ap4
-    parrafos: [3]
-    descripcion: "Los vehículos que necesitan autorización especial para circular no podrán cruzarse en los puentes si el ancho de la calzada no lo permite"
-    variables: {v: Vehiculo, puente: Puente}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
-        - {pred: circula_por, args: [v, puente]}
-    consecuencia:
-      accion: se_cruza_con
-      args: [v, v]
+  relaciones:
+  - tipo: remision
+    destino: art-62
+    nota: En ausencia de señalización, el orden de preferencia se determina por
+      el artículo 62.
+- id: ap4
+  parrafos: [3]
+  descripcion: Los vehículos que necesitan autorización especial para circular
+    no podrán cruzarse en los puentes si el ancho de la calzada no lo permite
+  variables: {v: Vehiculo, puente: Puente, c: Conductor}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: tiene_tipo_vehiculo
+      args:
+      - v
+      - vehiculo_transporte_especial
+    - pred: circula_por
+      args:
+      - v
+      - puente
+    - cmp:
+        fn: anchura_libre
+        args:
+        - puente
+        op: <
+        valor: 6
+  consecuencia:
+    accion: cruzar_puente
+    args:
+    - c
+    - puente
 
-  - id: ap5
-    parrafos: [4]
-    descripcion: "Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme se prevé en el artículo 65.4.c) del texto articulado"
-    variables: {c: Conductor, v: Vehiculo}
-    modalidad: ninguna
-    tipo_contenido: clasificacion_infraccion
-    hipotesis:
-      - "Infracciones graves conforme art. 65.4.c) del texto articulado."
+- id: ap5
+  parrafos: [4]
+  descripcion: Las infracciones a las normas de este precepto tendrán la
+    consideración de graves, conforme se prevé en el artículo 65.4.c) del texto
+    articulado
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - Infracciones graves conforme art. 65.4.c) del texto articulado.

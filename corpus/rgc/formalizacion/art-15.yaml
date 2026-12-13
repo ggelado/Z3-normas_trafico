@@ -1,190 +1,319 @@
 # Art. 15 RGC — Dimensiones de la carga.
 unidad: art-15
 disposiciones:
-  - id: ap1
-    parrafos: [0]
-    descripcion: "La carga no sobresaldrá de la proyección en planta del vehículo, salvo en los casos y condiciones previstos en los apartados siguientes. En los de tracción animal, se entiende por proyección la del vehículo propiamente dicho prolongada hacia adelante, con su misma anchura, sin sobrepasar la cabeza del animal de tiro más próximo a aquél"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
-    hipotesis:
-      - "«No sobresaldrá de la proyección en planta»: prohibición de sobresalir_carga."
-      - "«Tracción animal»: tiene_tipo_vehiculo(v, vehiculo_traccion_animal); proyección prolongada hacia adelante sin sobrepasar cabeza del animal de tiro."
+- id: ap1
+  parrafos: [0]
+  descripcion: "La carga no sobresaldrá de la proyección en planta del vehículo, salvo
+    en los casos y condiciones previstos en los apartados siguientes. En los de tracción
+    animal, se entiende por proyección la del vehículo propiamente dicho prolongada
+    hacia adelante, con su misma anchura, sin sobrepasar la cabeza del animal de tiro
+    más próximo a aquél"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: lleva_carga, args: [v, carga]}
+  consecuencia:
+    accion: sobresalir_carga
+    args: [c, v]
+  hipotesis:
+  - "«No sobresaldrá de la proyección en planta»: prohibición de sobresalir_carga."
+  - "«Tracción animal»: tiene_tipo_vehiculo(v, vehiculo_traccion_animal); proyección
+    prolongada hacia adelante sin sobrepasar cabeza del animal de tiro."
 
-  - id: ap2
-    parrafos: [1]
-    descripcion: "En los vehículos destinados exclusivamente al transporte de mercancías, tratándose de cargas indivisibles y siempre que se cumplan las condiciones establecidas para su estiba y acondicionamiento, podrán sobresalir"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: es_carga_indivisible, args: [carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
+- id: ap2
+  parrafos: [1]
+  descripcion: "En los vehículos destinados exclusivamente al transporte de mercancías,
+    tratándose de cargas indivisibles y siempre que se cumplan las condiciones establecidas
+    para su estiba y acondicionamiento, podrán sobresalir"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carga_indivisible, args: [carga]}
+  consecuencia:
+    accion: sobresalir_carga
+    args: [c, v]
 
-  - id: ap2-a-1
-    parrafos: [2, 3]
-    descripcion: "En el caso de vigas, postes, tubos u otras cargas de longitud indivisible: 1.º En vehículos de longitud superior a cinco metros, dos metros por la parte anterior y tres metros por la posterior"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: es_carga_indivisible, args: [carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
-    hipotesis:
-      - "«Vehículos de longitud superior a cinco metros»: cmp longitud(v) > 5 m."
-      - "«Dos metros por la parte anterior y tres metros por la posterior»: saliente_carga_anterior <= 2 m, saliente_carga_posterior <= 3 m."
+- id: ap2-a-1
+  parrafos: [2, 3]
+  descripcion: "En el caso de vigas, postes, tubos u otras cargas de longitud indivisible:
+    1.º En vehículos de longitud superior a cinco metros, dos metros por la parte
+    anterior y tres metros por la posterior"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carga_indivisible, args: [carga]}
+    - cmp:
+        fn: longitud
+        args:
+        - v
+        op: '>'
+        valor: 5
+    - cmp:
+        fn: saliente_carga_anterior
+        args:
+        - v
+        op: <=
+        valor: 2
+    - cmp:
+        fn: saliente_carga_posterior
+        args:
+        - v
+        op: <=
+        valor: 3
+  consecuencia:
+    accion: sobresalir_carga
+    args: [c, v]
+  hipotesis: []
+- id: ap2-a-2
+  parrafos: [2, 4]
+  descripcion: "2.º En vehículos de longitud igual o inferior a cinco metros, el tercio
+    de la longitud del vehículo por cada extremo anterior y posterior"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carga_indivisible, args: [carga]}
+    - cmp:
+        fn: longitud
+        args:
+        - v
+        op: <=
+        valor: 5
+    - cmp:
+        fn: saliente_carga_anterior
+        args:
+        - v
+        op: <=
+        contra:
+          fn: tercio_longitud_vehiculo
+          args:
+          - v
+    - cmp:
+        fn: saliente_carga_posterior
+        args:
+        - v
+        op: <=
+        contra:
+          fn: tercio_longitud_vehiculo
+          args:
+          - v
+  consecuencia:
+    accion: sobresalir_carga
+    args: [c, v]
+  hipotesis: []
+- id: ap2-b
+  parrafos: [1, 5]
+  descripcion: "En el caso de que la dimensión menor de la carga indivisible sea superior
+    al ancho del vehículo, podrá sobresalir hasta 0,40 metros por cada lateral, siempre
+    que el ancho total no sea superior a 2,55 metros"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_carga_indivisible, args: [carga]}
+  consecuencia:
+    accion: sobresalir_carga
+    args: [c, v]
+  hipotesis:
+  - "«Dimensión menor de la carga indivisible superior al ancho del vehículo»: anchura(carga)
+    > anchura(v)."
+  - "«Hasta 0,40 metros por cada lateral»: saliente_carga_lateral <= 0.40 m."
+  - "«Ancho total no sea superior a 2,55 metros»: anchura total <= 2.55 m."
 
-  - id: ap2-a-2
-    parrafos: [2, 4]
-    descripcion: "2.º En vehículos de longitud igual o inferior a cinco metros, el tercio de la longitud del vehículo por cada extremo anterior y posterior"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: es_carga_indivisible, args: [carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
-    hipotesis:
-      - "«Vehículos de longitud igual o inferior a cinco metros»: cmp longitud(v) <= 5 m."
-      - "«El tercio de la longitud del vehículo por cada extremo»: saliente <= longitud(v) / 3."
+- id: ap2-3
+  parrafos: [1, 6]
+  descripcion: "En el resto de los vehículos no destinados exclusivamente al transporte
+    de mercancías la carga podrá sobresalir por la parte posterior hasta un 10 por
+    ciento de su longitud, y si fuera indivisible, un 15 por ciento"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - not:
+        pred: es_carga_indivisible
+        args:
+        - carga
+    - cmp:
+        fn: porcentaje_saliente_posterior
+        args:
+        - v
+        op: <=
+        valor: 10
+  consecuencia:
+    accion: sobresalir_carga
+    args: [c, v]
+  hipotesis: []
+- id: ap2-4
+  parrafos: [1, 7]
+  descripcion: "En los vehículos de anchura inferior a un metro la carga no deberá
+    sobresalir lateralmente más de 0,50 metros a cada lado de su eje longitudinal.
+    No podrá sobresalir por la extremidad anterior, ni más de 0,25 metros por la posterior"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: lleva_carga, args: [v, carga]}
+  consecuencia:
+    accion: sobresalir_carga
+    args: [c, v]
+  hipotesis:
+  - "«Vehículos de anchura inferior a un metro»: anchura(v) < 1 m."
+  - "«No sobresalir lateralmente más de 0,50 metros a cada lado»: saliente_carga_lateral
+    <= 0.50 m."
+  - "«No sobresalir por la extremidad anterior»: saliente_carga_anterior = 0."
+  - "«Ni más de 0,25 metros por la posterior»: saliente_carga_posterior <= 0.25 m."
 
-  - id: ap2-b
-    parrafos: [1, 5]
-    descripcion: "En el caso de que la dimensión menor de la carga indivisible sea superior al ancho del vehículo, podrá sobresalir hasta 0,40 metros por cada lateral, siempre que el ancho total no sea superior a 2,55 metros"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: es_carga_indivisible, args: [carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
-    hipotesis:
-      - "«Dimensión menor de la carga indivisible superior al ancho del vehículo»: anchura(carga) > anchura(v)."
-      - "«Hasta 0,40 metros por cada lateral»: saliente_carga_lateral <= 0.40 m."
-      - "«Ancho total no sea superior a 2,55 metros»: anchura total <= 2.55 m."
+- id: ap2-5
+  parrafos: [1, 8]
+  descripcion: "Cuando la carga sobresalga de la proyección en planta del vehículo,
+    siempre dentro de los límites de los apartados anteriores, se deberán adoptar
+    todas las precauciones convenientes para evitar daños o peligros a los demás usuarios
+    de la vía pública, y deberá ir resguardada en la extremidad saliente para aminorar
+    los efectos de un roce o choque posibles"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: sobresale_de_proyeccion, args: [carga]}
+  consecuencia:
+    accion: senalizar_carga
+    args: [c, v]
 
-  - id: ap2-3
-    parrafos: [1, 6]
-    descripcion: "En el resto de los vehículos no destinados exclusivamente al transporte de mercancías la carga podrá sobresalir por la parte posterior hasta un 10 por ciento de su longitud, y si fuera indivisible, un 15 por ciento"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: permiso
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: not es_carga_indivisible, args: [carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
-    hipotesis:
-      - "«Hasta un 10 por ciento de su longitud»: saliente_carga_posterior <= 0.10 * longitud(v)."
-      - "«Si fuera indivisible, un 15 por ciento»: saliente_carga_posterior <= 0.15 * longitud(v)."
+- id: ap2-6
+  parrafos: [1, 9, 10]
+  descripcion: "En todo caso, la carga que sobresalga por detrás de los vehículos
+    a que se refieren los apartados 2 y 3 deberá ser señalizada por medio de la señal
+    V-20 a que se refiere el anexo XI del Reglamento General de Vehículos. Esta señal
+    se deberá colocar en el extremo posterior de la carga de manera que quede constantemente
+    perpendicular al eje del vehículo. Cuando la carga sobresalga longitudinalmente
+    por toda la anchura de la parte posterior del vehículo, se colocarán transversalmente
+    dos paneles de señalización, cada uno en un extremo de la carga o de la anchura
+    del material que sobresalga. Ambos paneles deberán colocarse de tal manera que
+    formen una geometría de «V» invertida. Cuando el vehículo circule entre la puesta
+    y la salida del sol o bajo condiciones meteorológicas o ambientales que disminuyan
+    sensiblemente la visibilidad, la carga deberá ir señalizada, además, con una luz
+    roja. Cuando la carga sobresalga por delante, la señalización deberá hacerse por
+    medio de una luz blanca"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: sobresale_de_proyeccion, args: [carga]}
+  consecuencia:
+    accion: senalizar_carga
+    args: [c, v]
+  hipotesis:
+  - "«Señal V-20»: muestra_senal(carga, v_20) o similar; se mantiene en hipotesis."
+  - "«Entre la puesta y la salida del sol o bajo condiciones meteorológicas que disminuyan
+    sensiblemente la visibilidad»: es_de_noche(lugar) o hay_condicion_ambiental(lugar,
+    niebla/lluvia_intensa/nevada/nube_polvo/nube_humo)."
+  - "«Luz roja»: encender_luz(c, v, emergencia) o lleva_luz_de_color(carga, roja)."
+  - "«Cuando sobresalga por delante, luz blanca»: lleva_luz_de_color(carga, blanca)."
 
-  - id: ap2-4
-    parrafos: [1, 7]
-    descripcion: "En los vehículos de anchura inferior a un metro la carga no deberá sobresalir lateralmente más de 0,50 metros a cada lado de su eje longitudinal. No podrá sobresalir por la extremidad anterior, ni más de 0,25 metros por la posterior"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: prohibicion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: lleva_carga, args: [v, carga]}
-    consecuencia:
-      accion: sobresalir_carga
-      args: [c, v]
-    hipotesis:
-      - "«Vehículos de anchura inferior a un metro»: anchura(v) < 1 m."
-      - "«No sobresalir lateralmente más de 0,50 metros a cada lado»: saliente_carga_lateral <= 0.50 m."
-      - "«No sobresalir por la extremidad anterior»: saliente_carga_anterior = 0."
-      - "«Ni más de 0,25 metros por la posterior»: saliente_carga_posterior <= 0.25 m."
+- id: ap2-7
+  parrafos: [1, 11]
+  descripcion: "Las cargas que sobresalgan lateralmente del guiño del vehículo, de
+    tal manera que su extremidad lateral se encuentre a más de 0,40 metros del borde
+    exterior de la luz delantera o trasera de posición del vehículo, deberán estar
+    entre la puesta y la salida del sol, así como cuando existan condiciones meteorológicas
+    o ambientales que disminuyan sensiblemente la visibilidad, respectivamente, señalizadas,
+    en cada una de sus extremidades laterales, hacia adelante, por medio de una luz
+    blanca y un dispositivo reflectante de color blanco, y hacia atrás, por medio
+    de una luz roja y de un dispositivo reflectante de color rojo"
+  variables: {c: Conductor, v: Vehiculo, carga: Carga}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: sobresale_de_proyeccion, args: [carga]}
+  consecuencia:
+    accion: senalizar_carga
+    args: [c, v]
+  hipotesis:
+  - "«Extremidad lateral a más de 0,40 metros del borde exterior de la luz delantera
+    o trasera»: saliente_carga_lateral > 0.40 m respecto a luz de posición."
+  - "«Entre la puesta y la salida del sol o condiciones meteorológicas que disminuyan
+    visibilidad»: es_de_noche(lugar) o hay_condicion_ambiental(lugar, ...)."
+  - "«Hacia adelante, luz blanca y dispositivo reflectante blanco»: lleva_luz_de_color(carga,
+    blanca) y elemento_reflectante blanco."
+  - "«Hacia atrás, luz roja y dispositivo reflectante rojo»: lleva_luz_de_color(carga,
+    roja) y elemento_reflectante rojo."
 
-  - id: ap2-5
-    parrafos: [1, 8]
-    descripcion: "Cuando la carga sobresalga de la proyección en planta del vehículo, siempre dentro de los límites de los apartados anteriores, se deberán adoptar todas las precauciones convenientes para evitar daños o peligros a los demás usuarios de la vía pública, y deberá ir resguardada en la extremidad saliente para aminorar los efectos de un roce o choque posibles"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: sobresalir_carga, args: [c, v]}
-    consecuencia:
-      accion: senalizar_carga
-      args: [c, v]
-
-  - id: ap2-6
-    parrafos: [1, 9, 10]
-    descripcion: "En todo caso, la carga que sobresalga por detrás de los vehículos a que se refieren los apartados 2 y 3 deberá ser señalizada por medio de la señal V-20 a que se refiere el anexo XI del Reglamento General de Vehículos. Esta señal se deberá colocar en el extremo posterior de la carga de manera que quede constantemente perpendicular al eje del vehículo. Cuando la carga sobresalga longitudinalmente por toda la anchura de la parte posterior del vehículo, se colocarán transversalmente dos paneles de señalización, cada uno en un extremo de la carga o de la anchura del material que sobresalga. Ambos paneles deberán colocarse de tal manera que formen una geometría de «V» invertida. Cuando el vehículo circule entre la puesta y la salida del sol o bajo condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, la carga deberá ir señalizada, además, con una luz roja. Cuando la carga sobresalga por delante, la señalización deberá hacerse por medio de una luz blanca"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: sobresalir_carga, args: [c, v]}
-    consecuencia:
-      accion: senalizar_carga
-      args: [c, v]
-    hipotesis:
-      - "«Señal V-20»: muestra_senal(carga, v_20) o similar; se mantiene en hipotesis."
-      - "«Entre la puesta y la salida del sol o bajo condiciones meteorológicas que disminuyan sensiblemente la visibilidad»: es_de_noche(lugar) o hay_condicion_ambiental(lugar, niebla/lluvia_intensa/nevada/nube_polvo/nube_humo)."
-      - "«Luz roja»: encender_luz(c, v, emergencia) o lleva_luz_de_color(carga, roja)."
-      - "«Cuando sobresalga por delante, luz blanca»: lleva_luz_de_color(carga, blanca)."
-
-  - id: ap2-7
-    parrafos: [1, 11]
-    descripcion: "Las cargas que sobresalgan lateralmente del guiño del vehículo, de tal manera que su extremidad lateral se encuentre a más de 0,40 metros del borde exterior de la luz delantera o trasera de posición del vehículo, deberán estar entre la puesta y la salida del sol, así como cuando existan condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad, respectivamente, señalizadas, en cada una de sus extremidades laterales, hacia adelante, por medio de una luz blanca y un dispositivo reflectante de color blanco, y hacia atrás, por medio de una luz roja y de un dispositivo reflectante de color rojo"
-    variables: {c: Conductor, v: Vehiculo, carga: Carga}
-    modalidad: obligacion
-    sujeto: Conductor
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: sobresalir_carga, args: [c, v]}
-    consecuencia:
-      accion: senalizar_carga
-      args: [c, v]
-    hipotesis:
-      - "«Extremidad lateral a más de 0,40 metros del borde exterior de la luz delantera o trasera»: saliente_carga_lateral > 0.40 m respecto a luz de posición."
-      - "«Entre la puesta y la salida del sol o condiciones meteorológicas que disminuyan visibilidad»: es_de_noche(lugar) o hay_condicion_ambiental(lugar, ...)."
-      - "«Hacia adelante, luz blanca y dispositivo reflectante blanco»: lleva_luz_de_color(carga, blanca) y elemento_reflectante blanco."
-      - "«Hacia atrás, luz roja y dispositivo reflectante rojo»: lleva_luz_de_color(carga, roja) y elemento_reflectante rojo."
-
-  - id: ap2-8
-    parrafos: [1, 12]
-    descripcion: "En el caso de circulación de vehículos en régimen de transporte especial, se estará a lo dispuesto en su autorización"
-    variables: {c: Conductor, v: Vehiculo}
-    modalidad: ninguna
-    tipo_contenido: remision
-    supuesto:
-      and:
-        - {pred: conduce, args: [c, v]}
-        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
-    consecuencia:
-      accion: circular_por_itinerario_fijado
-      args: [v]
-    hipotesis:
-      - "«Régimen de transporte especial»: tiene_tipo_vehiculo(v, vehiculo_transporte_especial)."
-      - "«Se estará a lo dispuesto en su autorización»: remisión a la autorización del vehículo especial."
+- id: ap2-8
+  parrafos: [1, 12]
+  descripcion: "En el caso de circulación de vehículos en régimen de transporte especial,
+    se estará a lo dispuesto en su autorización"
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+  hipotesis:
+  - "«Régimen de transporte especial»: tiene_tipo_vehiculo(v, vehiculo_transporte_especial)."
+  - "«Se estará a lo dispuesto en su autorización»: remisión a la autorización del
+    vehículo especial."
+  - El apartado remite al régimen de autorización del transporte especial; no
+    añade una acción independiente en esta disposición.
+- id: ap2-3-indivisible
+  parrafos:
+  - 1
+  - 6
+  descripcion: En el resto de los vehículos no destinados exclusivamente al
+    transporte de mercancías, cuando la carga sea indivisible, podrá sobresalir
+    por detrás hasta el porcentaje específico permitido.
+  variables:
+    c: Conductor
+    v: Vehiculo
+    carga: Carga
+  modalidad: permiso
+  sujeto: Conductor
+  supuesto:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: es_carga_indivisible
+      args:
+      - carga
+    - cmp:
+        fn: porcentaje_saliente_posterior
+        args:
+        - v
+        op: <=
+        valor: 15
+  consecuencia:
+    accion: sobresalir_carga
+    args:
+    - c
+    - v
+  hipotesis:
+  - El porcentaje de saliente posterior se expresa como proporción de la
+    longitud del vehículo, conforme al texto del apartado.

@@ -11,7 +11,6 @@ predicados:
 funciones:
   tiempo_marcha_paralela: {args: [Vehiculo], unidad: s, def: "duración de la marcha en posición paralela con otro vehículo"}
   distancia_marcha_paralela: {args: [Vehiculo], unidad: m, def: "recorrido efectuado en posición paralela con otro vehículo"}
-  numero_calzadas: {args: [Via], unidad: unidades, def: "número de calzadas de la vía"}
 
 acciones:
   habilitar_arcen: {args: [Autoridad, Arcen], def: "habilitar el uso del arcén para un fin determinado"}

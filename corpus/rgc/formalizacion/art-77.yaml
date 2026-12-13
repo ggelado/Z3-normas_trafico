@@ -1,0 +1,20 @@
+# Artículo 77 RGC — Utilización del carril de deceleración.
+unidad: art-77
+disposiciones:
+  - id: ap1-salida-via
+    parrafos: [0]
+    descripcion: Para abandonar una autopista, autovía u otra vía, el conductor debe situarse con antelación en el carril más próximo a la salida y entrar cuanto antes en el carril de deceleración cuando exista.
+    variables: {c: Conductor, v: Vehiculo, via: Via, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: intenta_maniobra, args: [v, salida_via]}
+        - {pred: es_carril_de_tipo, args: [carril, deceleracion]}
+    consecuencia:
+      accion: utilizar_carril_deceleracion
+      args: [c, carril]
+    hipotesis:
+      - La selección anticipada del carril más próximo a la salida se conserva como condición de ejecución; el vocabulario no identifica todavía el índice o posición relativa de cada carril.

@@ -1,0 +1,133 @@
+# Artículo 64 RGC — Normas generales y prioridad de los ciclistas.
+unidad: art-64
+disposiciones:
+- id: ap1-peatones
+  parrafos: [0]
+  descripcion: Prioridad general de los vehículos frente a peatones cuando se 
+    cortan sus trayectorias, con las excepciones previstas reglamentariamente.
+  variables: {c: Conductor, v: Vehiculo, p: Peaton, lugar: Lugar}
+  modalidad: ninguna
+  tipo_contenido: organizativa
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_por, args: [v, lugar]}
+    - {pred: trayectorias_se_cortan, args: [v, p]}
+  relaciones:
+  - {tipo: excepcion_de, destino: art-65, nota: El artículo 65 establece los 
+      supuestos en que los conductores deben dejar pasar a los peatones.}
+
+- id: ap1-animales
+  parrafos: [0]
+  descripcion: Prioridad general de los vehículos frente a animales cuando se 
+    cortan sus trayectorias, con las excepciones previstas reglamentariamente.
+  variables: {c: Conductor, v: Vehiculo, a: Animal, lugar: Lugar}
+  modalidad: ninguna
+  tipo_contenido: organizativa
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_por, args: [v, lugar]}
+    - {pred: trayectorias_se_cortan, args: [v, a]}
+  relaciones:
+  - {tipo: excepcion_de, destino: art-66, nota: El artículo 66 establece los 
+      supuestos en que los conductores deben dejar pasar a los animales.}
+
+- id: ap2-a
+  parrafos: [1, 2]
+  descripcion: El conductor de otro vehículo debe ceder el paso al ciclista que 
+    circula por carril bici, paso para ciclistas o arcén señalizado.
+  variables: {c: Conductor, v: Vehiculo, b: Ciclista, vb: Vehiculo, lugar: Lugar,
+    carril: Carril}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: conduce, args: [b, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, bicicleta]}
+    - {pred: circula_por, args: [vb, lugar]}
+    - {pred: circula_por, args: [v, lugar]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, paso_ciclistas]}
+      - and:
+        - {pred: es_tipo_lugar, args: [lugar, arcen]}
+        - {pred: esta_senalizada, args: [lugar]}
+      - and:
+        - {pred: es_carril_de_tipo, args: [carril, bici]}
+        - {pred: circula_por, args: [vb, carril]}
+        - {pred: circula_por, args: [v, carril]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, b]
+
+- id: ap2-b
+  parrafos: [1, 3]
+  descripcion: El conductor que gira para entrar en otra vía debe ceder el paso 
+    al ciclista que se encuentra en sus proximidades.
+  variables: {c: Conductor, v: Vehiculo, b: Ciclista, vb: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: conduce, args: [b, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, bicicleta]}
+    - or:
+      - {pred: es_vehiculo_a_motor, args: [v]}
+      - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+    - or:
+      - {pred: intenta_maniobra, args: [v, giro_derecha]}
+      - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    - {pred: se_aproxima_a, args: [vb, v]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, b]
+
+- id: ap2-c
+  parrafos: [1, 4]
+  descripcion: El conductor debe ceder el paso al ciclista que encabeza un grupo
+    cuando ya ha iniciado el cruce o ha entrado en una glorieta.
+  variables: {c: Conductor, v: Vehiculo, b: Ciclista, vb: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: conduce, args: [b, vb]}
+    - {pred: tiene_tipo_vehiculo, args: [vb, bicicleta]}
+    - {pred: circula_en_grupo, args: [b]}
+    - or:
+      - {pred: esta_cruzando, args: [b, lugar]}
+      - and:
+        - {pred: esta_en, args: [b, lugar]}
+        - {pred: es_tipo_lugar, args: [lugar, glorieta]}
+  consecuencia:
+    accion: ceder_paso
+    args: [c, b]
+  hipotesis:
+  - La variable b representa al ciclista que encabeza el grupo; la fuente no 
+    establece una relación de orden interna más detallada.
+
+- id: ap3
+  parrafos: [5]
+  descripcion: Remisión a las reglas generales de prioridad de paso entre 
+    vehículos para los restantes supuestos.
+  modalidad: ninguna
+  tipo_contenido: remision
+  supuesto: {pred: tautologia, args: []}
+  relaciones:
+  - {tipo: remision, destino: art-56, nota: Regla general de prioridad de paso 
+      en intersecciones.}
+  - {tipo: remision, destino: art-57, nota: Prioridad en intersecciones 
+      señalizadas.}
+  - {tipo: remision, destino: art-58, nota: Normas sobre ejecución de la 
+      prioridad de paso.}
+  - {tipo: remision, destino: art-59, nota: Tramos estrechos y de gran 
+      pendiente.}
+  - {tipo: remision, destino: art-60, nota: Paso por tramos estrechos.}
+  - {tipo: remision, destino: art-61, nota: Paso por puentes y obras de paso.}
+  - {tipo: remision, destino: art-62, nota: Orden de preferencia cuando uno de 
+      los vehículos deba dar marcha atrás.}
+  - {tipo: remision, destino: art-63, nota: Preferencia en tramos de gran 
+      pendiente.}

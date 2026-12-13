@@ -1,0 +1,320 @@
+# Artículo 85 RGC — Ejecución del adelantamiento.
+unidad: art-85
+disposiciones:
+- id: ap1-velocidad
+  parrafos: [0]
+  descripcion: Durante el adelantamiento, el conductor debe circular a una 
+    velocidad superior a la del vehículo adelantado.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+  consecuencia:
+    estado:
+      cmp:
+        fn: velocidad
+        args: [v]
+        op: '>'
+        contra: {fn: velocidad, args: [v2]}
+  hipotesis:
+  - La expresión notoriamente superior se aproxima mediante una velocidad 
+    estrictamente mayor; la entidad del diferencial se conserva como valoración 
+    contextual.
+
+- id: ap1-separacion-lateral
+  parrafos: [0]
+  descripcion: Durante el adelantamiento, el conductor debe mantener una 
+    separación lateral suficiente para realizar la maniobra con seguridad.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+  consecuencia:
+    accion: asegurarse_de_maniobra
+    args: [c, v]
+  hipotesis:
+  - La separación lateral suficiente depende de la clase de usuario adelantado y
+    de las circunstancias de la vía; los mínimos específicos se formalizan por 
+    separado.
+
+- id: ap2-desistir
+  parrafos: [1]
+  descripcion: Si aparecen circunstancias que dificultan terminar el 
+    adelantamiento sin riesgo, el conductor debe reducir la marcha y desistir de
+    la maniobra.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - or:
+      - {pred: hay_visibilidad_reducida, args: [lugar]}
+      - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+      - {pred: existe_peligro, args: [v]}
+  consecuencia:
+    accion: desistir_maniobra
+    args: [c, v, adelantamiento]
+
+- id: ap2-reducir
+  parrafos: [1]
+  descripcion: Cuando el adelantamiento no puede finalizarse sin riesgo, el 
+    conductor debe reducir rápidamente la velocidad.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - or:
+      - {pred: hay_visibilidad_reducida, args: [lugar]}
+      - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+      - {pred: existe_peligro, args: [v]}
+  consecuencia:
+    accion: reducir_velocidad
+    args: [c, v]
+
+- id: ap2-aviso-retorno
+  parrafos: [1]
+  descripcion: El conductor que desiste del adelantamiento debe advertirlo a 
+    quienes le siguen mediante las señales preceptivas.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - pred: intenta_maniobra
+      args:
+      - v
+      - adelantamiento
+  consecuencia:
+    accion: advertir_maniobra
+    args:
+    - c
+    - v
+    - adelantamiento
+  hipotesis:
+  - desistimiento_adelantamiento se emplea como hecho de señalización de la 
+    decisión de volver al carril propio.
+
+- id: ap3-reintegracion
+  parrafos: [2]
+  descripcion: Tras adelantar, el conductor debe reintegrarse a su carril tan 
+    pronto como sea posible y de forma gradual, sin obligar a otros usuarios a 
+    modificar su trayectoria o velocidad.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+  consecuencia:
+    accion: cambiar_de_carril
+    args: [c, v]
+  hipotesis:
+  - La gradualidad y la ausencia de perturbación a terceros son condiciones de 
+    ejecución de la reintegración.
+
+- id: ap4-distancia-peaton
+  parrafos: [3, 4]
+  descripcion: Al rebasar a un peatón, el conductor debe mantener una distancia 
+    lateral mínima de 1,5 metros y evitar cualquier situación de peligro.
+  variables: {c: Conductor, v: Vehiculo, p: Peaton, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: esta_en, args: [p, lugar]}
+    - pred: circula_por
+      args:
+      - v
+      - lugar
+  consecuencia:
+    estado:
+      cmp: {fn: distancia_lateral, args: [v, p], op: '>=', valor: 1.5}
+  hipotesis:
+  - La prohibición de poner en peligro o entorpecer a quienes circulan en 
+    sentido contrario se evalúa adicionalmente con los hechos del escenario.
+
+- id: ap4-distancia-animal
+  parrafos: [3, 4]
+  descripcion: Al rebasar a un animal, el conductor debe mantener una distancia 
+    lateral mínima de 1,5 metros y evitar cualquier situación de peligro.
+  variables: {c: Conductor, v: Vehiculo, a: Animal, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: esta_en, args: [a, lugar]}
+    - pred: circula_por
+      args:
+      - v
+      - lugar
+  consecuencia:
+    estado:
+      cmp: {fn: distancia_lateral, args: [v, a], op: '>=', valor: 1.5}
+
+- id: ap4-distancia-vehiculos-vulnerables
+  parrafos: [3, 4]
+  descripcion: Al adelantar a ciclos, ciclomotores, vehículos de movilidad 
+    personal o vehículos de tracción animal, el conductor debe mantener una 
+    distancia lateral mínima de 1,5 metros.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_adelantado_por, args: [v2, v]}
+    - or:
+      - {pred: tiene_tipo_vehiculo, args: [v2, bicicleta]}
+      - {pred: tiene_tipo_vehiculo, args: [v2, ciclomotor]}
+      - {pred: tiene_tipo_vehiculo, args: [v2, vehiculo_movilidad_personal]}
+      - {pred: tiene_tipo_vehiculo, args: [v2, vehiculo_traccion_animal]}
+  consecuencia:
+    estado:
+      cmp: {fn: distancia_lateral, args: [v, v2], op: '>=', valor: 1.5}
+
+- id: ap4-cambio-carril-completo
+  parrafos: [3, 4]
+  descripcion: Cuando la calzada tiene más de un carril por sentido, el 
+    adelantamiento a los usuarios vulnerables indicados debe realizarse mediante
+    cambio completo de carril.
+  variables: {c: Conductor, v: Vehiculo, calzada: Calzada, v2: Vehiculo, p: 
+      Peaton, a: Animal, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {cmp: {fn: numero_carriles_sentido, args: [calzada], op: '>', valor: 1}}
+    - pred: circula_por
+      args:
+      - v
+      - calzada
+    - &id001
+      or:
+      - pred: esta_en
+        args:
+        - p
+        - lugar
+      - pred: esta_en
+        args:
+        - a
+        - lugar
+      - and:
+        - pred: es_adelantado_por
+          args:
+          - v2
+          - v
+        - or:
+          - pred: tiene_tipo_vehiculo
+            args:
+            - v2
+            - bicicleta
+          - pred: tiene_tipo_vehiculo
+            args:
+            - v2
+            - ciclomotor
+          - pred: tiene_tipo_vehiculo
+            args:
+            - v2
+            - vehiculo_movilidad_personal
+          - pred: tiene_tipo_vehiculo
+            args:
+            - v2
+            - vehiculo_traccion_animal
+  consecuencia:
+    accion: cambiar_de_carril
+    args: [c, v]
+
+- id: ap4-velocidad-fuera-poblado
+  parrafos: [5]
+  descripcion: Fuera de poblado, al adelantar a los usuarios vulnerables 
+    indicados, el conductor debe circular al menos 20 kilómetros por hora por 
+    debajo del límite de velocidad de la vía.
+  variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar, v2: Vehiculo, p: 
+      Peaton, a: Animal}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {not: {pred: esta_en_poblado, args: [lugar]}}
+    - {pred: circula_por, args: [v, via]}
+    - pred: circula_por
+      args:
+      - v
+      - lugar
+    - *id001
+  consecuencia:
+    estado:
+      cmp: {fn: velocidad, args: [v], op: <=, contra: {fn: 
+            limite_velocidad_rebasamiento, args: [via]}}
+
+- id: ap4-grupo-ciclistas
+  parrafos: [6]
+  descripcion: Cuando los ciclistas circulan en grupo, el grupo se considera una
+    única unidad móvil.
+  variables: {c: Ciclista, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: definicion
+  supuesto:
+    and:
+    - {pred: circula_en_grupo, args: [c]}
+    - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+    - pred: conduce
+      args:
+      - c
+      - v
+
+- id: ap5-distancia-dos-ruedas
+  parrafos: [7]
+  descripcion: Fuera de poblado, el conductor de un vehículo de dos ruedas que 
+    adelanta a otro debe mantener una separación lateral mínima de 1,5 metros.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - or:
+      - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+      - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+      - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+    - {not: {pred: esta_en_poblado, args: [lugar]}}
+    - {pred: es_adelantado_por, args: [v2, v]}
+  consecuencia:
+    estado:
+      cmp: {fn: distancia_lateral, args: [v, v2], op: '>=', valor: 1.5}
+
+- id: ap6
+  parrafos: [8]
+  descripcion: Clasificación de las infracciones a las normas del artículo como 
+    graves.
+  variables: {c: Conductor, v: Vehiculo}
+  modalidad: ninguna
+  tipo_contenido: clasificacion_infraccion
+  hipotesis:
+  - La calificación de las infracciones se remite al artículo 65.4.c) del texto 
+    articulado.

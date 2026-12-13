@@ -1,0 +1,130 @@
+# Artículo 65 RGC — Prioridad de paso de los peatones.
+unidad: art-65
+disposiciones:
+  - id: ap1-a
+    parrafos: [0, 1]
+    descripcion: El conductor debe ceder el paso al peatón que utiliza un paso señalizado, una acera u otra zona peatonal.
+    variables: {c: Conductor, v: Vehiculo, p: Peaton, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [p, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, paso_peatones]}
+            - {pred: es_tipo_lugar, args: [lugar, acera]}
+            - {pred: es_tipo_lugar, args: [lugar, zona_peatonal]}
+        - {pred: trayectorias_se_cortan, args: [v, p]}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, p]
+    relaciones:
+      - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una excepción a la prioridad general de los vehículos frente a peatones.}
+
+  - id: ap1-b
+    parrafos: [0, 2]
+    descripcion: El conductor que gira para entrar en otra vía debe ceder el paso a los peatones que la están cruzando.
+    variables: {c: Conductor, v: Vehiculo, p: Peaton, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, giro_derecha]}
+            - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+        - {pred: esta_cruzando, args: [p, lugar]}
+        - {pred: trayectorias_se_cortan, args: [v, p]}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, p]
+    relaciones:
+      - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una excepción a la prioridad general de los vehículos frente a peatones.}
+
+  - id: ap1-c
+    parrafos: [0, 3]
+    descripcion: El conductor debe ceder el paso a los peatones que circulan por un arcén que el vehículo cruza cuando no disponen de zona peatonal.
+    variables: {c: Conductor, v: Vehiculo, p: Peaton, via: Via, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: esta_en, args: [p, lugar]}
+        - {pred: es_tipo_lugar, args: [lugar, arcen]}
+        - {pred: esta_en_zona_afeccion_carretera, args: [lugar, via]}
+        - {not: {pred: tiene_zona_peatonal, args: [via]}}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, p]
+    relaciones:
+      - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una excepción a la prioridad general de los vehículos frente a peatones.}
+
+  - id: ap1-d
+    parrafos: [0, 4]
+    descripcion: El conductor debe ceder el paso al peatón que sube o baja de un transporte colectivo en una parada señalizada.
+    variables: {c: Conductor, v: Vehiculo, p: Peaton, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
+        - {pred: esta_en, args: [p, lugar]}
+        - {pred: es_tipo_lugar, args: [lugar, parada_transporte_publico]}
+        - {pred: esta_senalizada, args: [lugar]}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, p]
+    hipotesis:
+      - La ubicación del peatón entre el vehículo de transporte colectivo y la zona peatonal o refugio más próximo se considera parte del contexto de la parada; no hay un predicado espacial específico en el vocabulario actual.
+    relaciones:
+      - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una excepción a la prioridad general de los vehículos frente a peatones.}
+
+  - id: ap1-e
+    parrafos: [0, 5]
+    descripcion: El conductor debe ceder el paso a peatones que transitan en unidades militares a pie, filas escolares o comitivas organizadas.
+    variables: {c: Conductor, v: Vehiculo, p: Peaton}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_peaton_en_grupo, args: [p]}
+        - {pred: circula_en_columna, args: [p]}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, p]
+    hipotesis:
+      - es_peaton_en_grupo y circula_en_columna representan filas escolares y comitivas; la inclusión de unidades militares se conserva como interpretación pendiente de un símbolo específico.
+    relaciones:
+      - {tipo: excepcion_de, destino: art-64, nota: Este supuesto constituye una excepción a la prioridad general de los vehículos frente a peatones.}
+
+  - id: ap2
+    parrafos: [6]
+    descripcion: El conductor que cruza una zona peatonal por un lugar habilitado debe dejar pasar a los peatones que circulan por ella.
+    variables: {c: Conductor, v: Vehiculo, p: Peaton, zona: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_tipo_lugar, args: [zona, zona_peatonal]}
+        - {pred: esta_en, args: [p, zona]}
+        - {pred: trayectorias_se_cortan, args: [v, p]}
+    consecuencia:
+      accion: ceder_paso
+      args: [c, p]
+    hipotesis:
+      - La habilitación del punto concreto de cruce de vehículos dentro de la zona peatonal no tiene un predicado específico en el vocabulario; se conserva como condición interpretativa pendiente.
+
+  - id: ap3
+    parrafos: [7]
+    descripcion: Clasificación de las infracciones a las normas del artículo como graves.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - La calificación de las infracciones se remite al artículo 76.c) del texto refundido.

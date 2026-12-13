@@ -412,7 +412,7 @@ predicados:
   # ---------- 4.8 Prioridad y maniobras (estado) ----------
   tiene_prioridad_de_paso:      {args: [Usuario, Lugar], def: "el usuario goza de prioridad de paso en el lugar"}
   tiene_prioridad_sobre:        {args: [Usuario, Entidad], def: "el usuario tiene prioridad de paso respecto de otro usuario"}
-  ha_llegado_antes_que:         {args: [Vehiculo, Vehiculo], def: "el primer vehículo ha llegado o entrado antes que el segundo al lugar considerado"}
+  ha_llegado_antes_que:         {args: [Vehiculo, Vehiculo], def: "el primer vehículo alcanza el punto de cruce antes que el segundo"}
   tiene_preferencia_de_paso:    {args: [Vehiculo, Vehiculo], def: "el primero tiene preferencia de paso sobre el segundo (estrechamientos, pendiente, art. 62)"}
   quedara_detenido_previsiblemente: {args: [Vehiculo, Lugar], def: "previsiblemente el vehículo quedará detenido en el lugar"}
   obstruye_circulacion_transversal: {args: [Vehiculo, Lugar], def: "el vehículo obstruye la circulación transversal"}

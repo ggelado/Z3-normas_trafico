@@ -1,0 +1,247 @@
+# Artículo 95 RGC — Normas de comportamiento en pasos a nivel, puentes móviles y túneles.
+unidad: art-95
+disposiciones:
+- id: ap1-reducir-velocidad
+  parrafos: [0]
+  descripcion: Al aproximarse a un paso a nivel o puente móvil, el conductor 
+    debe extremar la prudencia y reducir la velocidad por debajo de la máxima 
+    permitida.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: se_aproxima_a, args: [v, lugar]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+      - {pred: es_tipo_lugar, args: [lugar, puente]}
+  consecuencia:
+    accion: reducir_velocidad
+    args: [c, v]
+
+- id: ap2-prohibicion-entrada
+  parrafos: [1]
+  descripcion: Se prohíbe entrar en un paso a nivel o puente móvil cuando la 
+    barrera está cerrada o en movimiento, o cuando la señalización impide el 
+    paso.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - or:
+      - {pred: tiene_barrera_cerrada, args: [lugar]}
+      - {pred: se_mueve_barrera, args: [lugar]}
+      - {pred: hay_restriccion_paso, args: [lugar]}
+  consecuencia:
+    accion: penetrar_en
+    args: [c, lugar]
+
+- id: ap2-detener-esperar
+  parrafos: [1]
+  descripcion: Si el paso a nivel o puente móvil está cerrado o la barrera se 
+    mueve, el conductor debe detenerse y esperar en el carril correspondiente 
+    hasta que el paso quede libre.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - or:
+      - {pred: tiene_barrera_cerrada, args: [lugar]}
+      - {pred: se_mueve_barrera, args: [lugar]}
+      - {pred: hay_restriccion_paso, args: [lugar]}
+  consecuencia:
+    accion: esperar
+    args: [c, v]
+  hipotesis:
+  - La colocación de los vehículos uno detrás de otro en el carril 
+    correspondiente se conserva como condición de ejecución.
+
+- id: ap3-cruzar-seguro
+  parrafos: [2]
+  descripcion: El cruce de la vía férrea debe realizarse sin demora y después de
+    comprobar que no existe riesgo de quedar inmovilizado dentro del paso.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+    - {not: {pred: se_aproxima_vehiculo_ferroviario, args: [lugar]}}
+    - {pred: hay_espacio_suficiente, args: [lugar]}
+  consecuencia:
+    accion: penetrar_en
+    args: [c, lugar]
+  hipotesis:
+  - La ausencia de riesgo de quedar inmovilizado se aproxima mediante la 
+    ausencia de vehículo ferroviario que se aproxima y la disponibilidad de 
+    espacio suficiente.
+
+- id: ap4-senalizar-pasos
+  parrafos: [3]
+  descripcion: El titular de la vía debe señalizar debidamente los pasos a nivel
+    y puentes móviles.
+  variables: {t: Titular, via: Via, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Titular
+  supuesto:
+    and:
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+      - {pred: es_tipo_lugar, args: [lugar, puente]}
+    - {pred: esta_en_zona_afeccion_carretera, args: [lugar, via]}
+  consecuencia:
+    accion: senalizar_via
+    args: [t, via]
+  hipotesis:
+  - La señalización debe ajustarse a los artículos 142, 143 y 144 y al anexo I; 
+    la formalización conserva la obligación general de señalizar.
+
+- id: ap5-senalizar-tuneles
+  parrafos: [4]
+  descripcion: Los túneles de cualquier longitud y los pasos inferiores de más 
+    de 200 metros deben estar debidamente señalizados.
+  variables: {t: Titular, via: Via, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Titular
+  supuesto:
+    and:
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, tunel]}
+      - and:
+        - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {cmp: {fn: longitud_lugar, args: [lugar], op: '>', valor: 200}}
+    - {pred: esta_en_zona_afeccion_carretera, args: [lugar, via]}
+  consecuencia:
+    accion: senalizar_via
+    args: [t, via]
+
+- id: ap6-alumbrado-tunel
+  parrafos: [5]
+  descripcion: Al circular por túneles y pasos inferiores, el conductor debe 
+    utilizar el alumbrado correspondiente.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, tunel]}
+      - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    - {pred: circula_por, args: [v, lugar]}
+  consecuencia:
+    accion: encender_luz
+    args: [c, v, cruce]
+  relaciones:
+  - {tipo: remision, destino: art-94, nota: Prohibiciones de parada y 
+      estacionamiento en túneles y pasos inferiores.}
+  - {tipo: remision, destino: art-79, nota: Prohibición de cambio de sentido en 
+      túneles y pasos inferiores.}
+  - {tipo: remision, destino: art-80, nota: Prohibición de marcha atrás en 
+      autopistas y autovías.}
+  - {tipo: remision, destino: art-87, nota: Prohibición de adelantamiento en 
+      túneles y pasos inferiores con un carril por sentido.}
+
+- id: ap7-distancia-general
+  parrafos: [6]
+  descripcion: En túneles y pasos inferiores, cuando no se pretende adelantar, 
+    el conductor debe mantener al menos 100 metros o cuatro segundos de 
+    separación respecto del vehículo precedente.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_por, args: [v, lugar]}
+    - or:
+      - pred: es_tipo_lugar
+        args:
+        - lugar
+        - tunel
+      - pred: es_tipo_lugar
+        args:
+        - lugar
+        - paso_inferior
+    - {not: {pred: intenta_maniobra, args: [v, adelantamiento]}}
+  consecuencia:
+    estado:
+      or:
+      - {cmp: {fn: distancia_entre, args: [v, v2], op: '>=', valor: 100}}
+      - {cmp: {fn: tiempo_separacion, args: [v, v2], op: '>=', valor: 4}}
+
+- id: ap7-distancia-pesados
+  parrafos: [6]
+  descripcion: En túneles y pasos inferiores, los vehículos con masa máxima 
+    autorizada superior a 3.500 kilogramos deben mantener al menos 150 metros o 
+    seis segundos de separación respecto del vehículo precedente.
+  variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: circula_por, args: [v, lugar]}
+    - or:
+      - pred: es_tipo_lugar
+        args:
+        - lugar
+        - tunel
+      - pred: es_tipo_lugar
+        args:
+        - lugar
+        - paso_inferior
+    - {not: {pred: intenta_maniobra, args: [v, adelantamiento]}}
+    - {cmp: {fn: masa_maxima_autorizada, args: [v], op: '>', valor: 3500}}
+  consecuencia:
+    estado:
+      or:
+      - {cmp: {fn: distancia_entre, args: [v, v2], op: '>=', valor: 150}}
+      - {cmp: {fn: tiempo_separacion, args: [v, v2], op: '>=', valor: 6}}
+
+- id: ap8-prohibicion-adelantar
+  parrafos: [7]
+  descripcion: En túneles o pasos inferiores con circulación en ambos sentidos, 
+    se prohíbe adelantar salvo que exista más de un carril para el sentido de 
+    circulación propio.
+  variables: {c: Conductor, v: Vehiculo, calzada: Calzada, lugar: Lugar}
+  modalidad: prohibicion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - {pred: intenta_maniobra, args: [v, adelantamiento]}
+    - {pred: tiene_doble_sentido, args: [calzada]}
+    - {pred: circula_por, args: [v, calzada]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, tunel]}
+      - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    - {cmp: {fn: numero_carriles_sentido, args: [calzada], op: <=, valor: 1}}
+  consecuencia:
+    accion: adelantar
+    args: [c, v]
+
+- id: ap9-obedecer-indicaciones
+  parrafos: [8]
+  descripcion: Los conductores y usuarios que circulan por túneles o pasos 
+    inferiores deben obedecer semáforos, paneles de mensaje variable e 
+    instrucciones transmitidas por megafonía u otros medios.
+  variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+  modalidad: obligacion
+  sujeto: Conductor
+  supuesto:
+    and:
+    - {pred: conduce, args: [c, v]}
+    - or:
+      - {pred: es_tipo_lugar, args: [lugar, tunel]}
+      - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    - {pred: circula_por, args: [v, lugar]}
+  consecuencia:
+    accion: obedecer_indicaciones_tunel
+    args: [c, v]

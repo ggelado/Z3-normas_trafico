@@ -1,0 +1,250 @@
+# Artículo 92 RGC — Colocación del vehículo y medidas de aseguramiento.
+unidad: art-92
+disposiciones:
+  - id: ap1-paralelo
+    parrafos: [0]
+    descripcion: La parada y el estacionamiento deben realizarse situando el vehículo paralelamente al borde de la calzada.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_detenido, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+    consecuencia:
+      accion: situar_vehiculo_paralelo
+      args: [c, v]
+
+  - id: ap1-excepcion
+    parrafos: [1]
+    descripcion: Se permite una colocación distinta de la paralela cuando las características de la vía u otras circunstancias lo aconsejen.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_detenido, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+        - {not: {pred: hay_espacio_suficiente, args: [lugar]}}
+    hipotesis:
+      - La excepción también comprende otras circunstancias de la vía que aconsejen una colocación distinta; la falta de espacio es solo una hipótesis operativa.
+
+  - id: ap2-espacio-restante
+    parrafos: [2]
+    descripcion: El conductor debe colocar el vehículo de forma que permita la mejor utilización del espacio restante disponible.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_detenido, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+    consecuencia:
+      accion: situar_vehiculo_paralelo
+      args: [c, v]
+    hipotesis:
+      - La mejor utilización del espacio disponible condiciona la posición concreta del vehículo y debe evaluarse en el escenario.
+
+  - id: ap3-parar-motor
+    parrafos: [3, 4]
+    descripcion: Cuando el conductor de un vehículo a motor o ciclomotor lo abandona, debe parar el motor.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_vehiculo_a_motor, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+        - {pred: esta_estacionado, args: [v]}
+        - {not: {pred: hay_conductor_en, args: [v]}}
+    consecuencia:
+      accion: parar_motor
+      args: [c, v]
+
+  - id: ap3-desconectar-arranque
+    parrafos: [3, 4]
+    descripcion: Cuando el conductor abandona un vehículo a motor o ciclomotor, debe desconectar el sistema de arranque.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - {not: {pred: hay_conductor_en, args: [v]}}
+    consecuencia:
+      accion: desconectar_sistema_arranque
+      args: [c, v]
+
+  - id: ap3-evitar-uso
+    parrafos: [3, 4]
+    descripcion: Si el conductor se aleja del vehículo, debe adoptar precauciones para impedir su uso sin autorización.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - {not: {pred: hay_conductor_en, args: [v]}}
+    consecuencia:
+      accion: cerrar_vehiculo
+      args: [c, v]
+
+  - id: ap3-freno-estacionamiento
+    parrafos: [3, 5]
+    descripcion: Al abandonar un vehículo a motor o ciclomotor, el conductor debe dejar accionado el freno de estacionamiento.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - {not: {pred: hay_conductor_en, args: [v]}}
+    consecuencia:
+      accion: accionar_freno_estacionamiento
+      args: [c, v]
+
+  - id: ap3-marcha-ascendente
+    parrafos: [3, 6]
+    descripcion: En pendiente ascendente, el conductor debe dejar seleccionada la primera velocidad cuando el vehículo disponga de caja de cambios.
+    variables: {c: Conductor, v: Vehiculo, tramo: Tramo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - {pred: circula_por, args: [v, tramo]}
+        - {cmp: {fn: pendiente, args: [tramo], op: ">", valor: 0}}
+    consecuencia:
+      accion: seleccionar_marcha
+      args: [c, v, primera]
+
+  - id: ap3-marcha-descendente
+    parrafos: [3, 6]
+    descripcion: En pendiente descendente, el conductor debe dejar seleccionada la marcha atrás cuando el vehículo disponga de caja de cambios.
+    variables: {c: Conductor, v: Vehiculo, tramo: Tramo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - {pred: circula_por, args: [v, tramo]}
+        - {cmp: {fn: pendiente, args: [tramo], op: "<", valor: 0}}
+    consecuencia:
+      accion: seleccionar_marcha
+      args: [c, v, reversa]
+
+  - id: ap3-marcha-automatica
+    parrafos: [3, 6]
+    descripcion: En vehículos con caja automática, el conductor debe seleccionar la posición de estacionamiento.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - {pred: tiene_caja_automatica, args: [v]}
+    consecuencia:
+      accion: seleccionar_marcha
+      args: [c, v, estacionamiento]
+
+  - id: ap3-calzos
+    parrafos: [3, 7]
+    descripcion: Los vehículos de más de 3.500 kilogramos, autobuses y conjuntos de vehículos estacionados en pendientes sensibles deben quedar calzados.
+    variables: {c: Conductor, v: Vehiculo, tramo: Tramo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - or:
+            - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+            - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+            - {pred: tiene_tipo_vehiculo, args: [v, conjunto_vehiculos]}
+        - {pred: circula_por, args: [v, tramo]}
+        - {cmp: {fn: pendiente, args: [tramo], op: ">", valor: 0}}
+    consecuencia:
+      accion: colocar_calzos
+      args: [c, v]
+    hipotesis:
+      - La pendiente sensible no tiene umbral numérico en el precepto; se representa mediante una pendiente positiva y requiere valoración contextual.
+      - El apoyo de una rueda directriz contra el bordillo y la orientación de las ruedas se conservan como alternativa de ejecución pendiente de representación específica.
+
+  - id: ap3-retirar-calzos
+    parrafos: [3, 8]
+    descripcion: Los calzos deben retirarse de la vía antes de reanudar la marcha.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, incorporacion]}
+    consecuencia:
+      accion: retirar_calzos
+      args: [c, v]
+
+  - id: ap4-no-extender
+    parrafos: [9, 10]
+    descripcion: Las autocaravanas y otros vehículos acondicionados como vivienda no deben extender elementos propios más allá del perímetro del vehículo.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, autocaravana]}
+            - {pred: esta_acondicionado_como_vivienda, args: [v]}
+        - {pred: esta_estacionado, args: [v]}
+    consecuencia:
+      accion: extender_elementos_exteriores
+      args: [c, v]
+
+  - id: ap4-neumaticos
+    parrafos: [9, 11]
+    descripcion: Las autocaravanas y otros vehículos acondicionados como vivienda deben descansar únicamente sobre sus neumáticos, sin perjuicio del uso de calzos o cuñas de seguridad.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, autocaravana]}
+            - {pred: esta_acondicionado_como_vivienda, args: [v]}
+        - {pred: esta_estacionado, args: [v]}
+    consecuencia:
+      accion: apoyar_sobre_neumaticos
+      args: [c, v]
+
+  - id: ap4-no-vertidos
+    parrafos: [9, 12]
+    descripcion: Las autocaravanas y otros vehículos acondicionados como vivienda no deben verter fluidos procedentes del habitáculo.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, autocaravana]}
+            - {pred: esta_acondicionado_como_vivienda, args: [v]}
+        - {pred: esta_estacionado, args: [v]}
+    consecuencia:
+      accion: verter_fluidos
+      args: [c, v]

@@ -12,7 +12,6 @@ funciones:
 predicados:
   hay_impedimento_velocidad: {args: [Vehiculo], def: "las circunstancias concurrentes impiden mantener la velocidad mínima exigida"}
   presta_acompanamiento: {args: [Vehiculo], def: "el vehículo acompaña a otro durante la circulación"}
-  realiza_frenado_brusco: {args: [Vehiculo], def: "el vehículo reduce su velocidad de forma brusca"}
   tiene_restriccion_velocidad_personal: {args: [Conductor], def: "el conductor está sujeto a un límite concreto por sus circunstancias personales"}
 
 acciones:
