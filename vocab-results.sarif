@@ -1,0 +1,1701 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Vocab & Formalizations Linter",
+          "rules": [
+            {
+              "id": "VOCAB_LINT_ERROR",
+              "shortDescription": {
+                "text": "Error de vocabulario o formalizaci\u00f3n"
+              }
+            },
+            {
+              "id": "VOCAB_LINT_WARNING",
+              "shortDescription": {
+                "text": "Aviso de vocabulario o formalizaci\u00f3n"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "modalidad en el nombre (puede): la de\u00f3ntica va en `modalidad`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V05] predicado 'puede_peligrar_seguridad_vial' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "modalidad en el nombre (puede): la de\u00f3ntica va en `modalidad`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V05] predicado 'puede_entorpecer_circulacion' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "definici\u00f3n con conectores/lista: \u00abel pasajero se sit\u00faa entre el conductor y el manillar\u00bb; un predicado = un hecho (separa en \u00e1tomos, o usa un enum; ejemplos entre par\u00e9ntesis no cuentan)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V11] predicado 'ocupa_lugar_intermedio' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "es el valor TipoAutorizacion.reforma_de_importancia; usa tiene_autorizacion(x, reforma_de_importancia)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V07] predicado 'tiene_reforma_de_importancia' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'porcentaje_masa_remolque' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'limite_velocidad_remolque' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'tercio_longitud_vehiculo' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'porcentaje_saliente_posterior' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'usa_lugar_para_acceso' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'hay_lugar_para_animal' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'ocupa_asiento_trasero' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'ocupa_lugar_intermedio' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'afecta_estabilidad_vehiculo' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'emite_molestias' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'llevar_materia_peligrosa' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'controlar_acceso_pasajeros' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'numero_calzadas' (lote-f3.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n que ning\u00fan archivo usa: b\u00f3rralo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'emite_materias' (lote-f3.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "variable 'x' es Usuario pero se pide Conductor"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-21/ap2-b/supuesto/conduce"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "variable 'x' es Usuario pero se pide Conductor"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-21/ap2-b/supuesto/esta_bajo_efectos"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "variable 'x' es Usuario pero se pide Conductor"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-21/ap2-c/supuesto/conduce"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "variable 'x' es Usuario pero se pide Conductor"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-21/ap2-d/supuesto/conduce"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "id: solo [a-z0-9-]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-29/ap1-mitad_libre"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "id: solo [a-z0-9-]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-31/ap1-otros_carriles"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_ERROR",
+          "level": "error",
+          "message": {
+            "text": "id: solo [a-z0-9-]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-32/ap1-dos_carriles"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "repite el sort del primer argumento (Semaforo); qu\u00edtalo del nombre"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V08] predicado 'semaforo_muestra' (rgc.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "repite el sort del primer argumento (Agente); qu\u00edtalo del nombre"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V08] predicado 'agente_hace_gesto' (rgc.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "posible modalidad en el nombre (permite)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V05] predicado 'permite_adelantamiento' (rgc.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "posible modalidad en el nombre (permite)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V05] predicado 'permite_visibilidad_diafana' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "posible modalidad en el nombre (permite)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V05] predicado 'permite_vision_acceso_peatones' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "extensi\u00f3n 'lote-f1.yaml' con 20 s\u00edmbolos (>12): revisa el cat\u00e1logo antes de ampliar"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V17] extension 'lote-f1.yaml' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "extensi\u00f3n 'lote-f2.yaml' con 24 s\u00edmbolos (>12): revisa el cat\u00e1logo antes de ampliar"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V17] extension 'lote-f2.yaml' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'puede_peligrar_seguridad_vial' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'tiene_proteccion_carga' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'tiene_reforma_de_importancia' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'esta_en_zona_afeccion_carretera' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'regular_circulacion_privada' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'realizar_actuacion_en_via' (lote-f1.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'tiene_cristales_homologados' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'usa_modo_manos_libres' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'tiene_vinculo_fuerzas_armadas' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'tiene_lesion_que_impide_prueba' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'ha_desaparecido_causa_inmovilizacion' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'hay_orden_judicial_deposito' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'tiene_uso_de_arcen' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'efectuar_carga_descarga_por_lado' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'controlar_animal' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'hacer_correr_animal' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'utilizar_dispositivo_integrado_casco' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'emitir_senal_para_eludir_vigilancia' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'consignar_advertencias' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'decidir_prueba' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'determinar_programa_control' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'dejar_libre_mitad_calzada' (lote-f2.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'tiempo_marcha_paralela' (lote-f3.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'distancia_marcha_paralela' (lote-f3.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] funcion 'limite_velocidad_fuera_poblado' (lote-f4.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'hay_impedimento_velocidad' (lote-f4.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'realiza_frenado_brusco' (lote-f4.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] predicado 'tiene_restriccion_velocidad_personal' (lote-f4.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "s\u00edmbolo de extensi\u00f3n usado una sola vez: \u00bfse puede expresar con el n\u00facleo?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "[V16] accion 'llevar_senal_limitacion_velocidad' (lote-f4.yaml)"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "variable 'c' declarada y no usada"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-10/ap3"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-23/ap2-tiempo"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "concepto jur\u00eddico indeterminado sin 'hipotesis' que fije la interpretaci\u00f3n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-23/ap4-traslado"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene 'salvo/excepto\u2026' pero no hay 'excepciones'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-31/ap1-derecha"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene 'salvo/excepto\u2026' pero no hay 'excepciones'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-31/ap1-otros_carriles"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-31/ap1-otros_carriles"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-31/ap2-contiguo"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-36/ap3-7-columna"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene 'salvo/excepto\u2026' pero no hay 'excepciones'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-37/ap2-ejecucion"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-38/ap4-exceso"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-39/ap2"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap1-permiso"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap1-prohibicion"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap1-luz"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap1-no-invadir"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap2-no-invadir"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap2-luz"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap2-balizamiento"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene 'salvo/excepto\u2026' pero no hay 'excepciones'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap3-habilitacion"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene 'salvo/excepto\u2026' pero no hay 'excepciones'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-41/ap3-circulacion"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-48/ap1-a-1o"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene 'salvo/excepto\u2026' pero no hay 'excepciones'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-48/ap1-c2-ampliado"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene magnitudes num\u00e9ricas pero la formalizaci\u00f3n no usa 'cmp'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-49/ap1-entorpecer"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "el texto contiene 'salvo/excepto\u2026' pero no hay 'excepciones'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-9/ap3-inmovilizacion"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "concepto jur\u00eddico indeterminado sin 'hipotesis' que fije la interpretaci\u00f3n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-94/ap1-d"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "variable 'l' declarada y no usada"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "art-94/ap1-g"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VOCAB_LINT_WARNING",
+          "level": "warning",
+          "message": {
+            "text": "162"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "unidades sin formalizar"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

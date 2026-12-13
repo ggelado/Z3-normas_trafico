@@ -1,0 +1,19 @@
+# Extensión de vocabulario del lote F4 (arts. 49-58 RGC).
+# Solo conceptos que faltan de verdad; el resto se expresa con el núcleo y sus enums.
+
+enums_ampliar:
+  TipoManiobra: [reduccion_velocidad, cesion_paso]
+
+funciones:
+  limite_velocidad_minimo_generico: {args: [Vehiculo], unidad: km/h, def: "mitad del límite genérico de velocidad aplicable al vehículo"}
+  limite_velocidad_senalizado: {args: [Via], unidad: km/h, def: "límite máximo de velocidad fijado por la señalización de la vía"}
+  limite_velocidad_fuera_poblado: {args: [Via], unidad: km/h, def: "límite genérico de velocidad de la vía fuera de poblado"}
+
+predicados:
+  hay_impedimento_velocidad: {args: [Vehiculo], def: "las circunstancias concurrentes impiden mantener la velocidad mínima exigida"}
+  presta_acompanamiento: {args: [Vehiculo], def: "el vehículo acompaña a otro durante la circulación"}
+  realiza_frenado_brusco: {args: [Vehiculo], def: "el vehículo reduce su velocidad de forma brusca"}
+  tiene_restriccion_velocidad_personal: {args: [Conductor], def: "el conductor está sujeto a un límite concreto por sus circunstancias personales"}
+
+acciones:
+  llevar_senal_limitacion_velocidad: {args: [Conductor, Vehiculo], def: "llevar colocada en el vehículo la señal de limitación de velocidad"}

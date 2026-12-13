@@ -1,0 +1,21 @@
+# Extensiones del lote F3 (arts. 33-47 RGC). Símbolos atómicos y generales, no específicos de artículo.
+version: 1.0.0
+norma: ES-RD-1428-2003
+
+predicados:
+  esta_delimitado_por_marcas_longitudinales: {args: [Lugar], def: "el lugar está delimitado por marcas longitudinales en el pavimento"}
+  presta_servicio_mantenimiento: {args: [Vehiculo], def: "el vehículo presta servicio de mantenimiento de la infraestructura de la vía"}
+  circula_siguiendo_a_ciclistas: {args: [Vehiculo], def: "el vehículo sigue a ciclistas durante la marcha"}
+  emite_materias: {args: [Vehiculo], def: "el vehículo emite materias que pueden alcanzar a otros usuarios"}
+
+funciones:
+  tiempo_marcha_paralela: {args: [Vehiculo], unidad: s, def: "duración de la marcha en posición paralela con otro vehículo"}
+  distancia_marcha_paralela: {args: [Vehiculo], unidad: m, def: "recorrido efectuado en posición paralela con otro vehículo"}
+  numero_calzadas: {args: [Via], unidad: unidades, def: "número de calzadas de la vía"}
+
+acciones:
+  habilitar_arcen: {args: [Autoridad, Arcen], def: "habilitar el uso del arcén para un fin determinado"}
+
+enums_ampliar:
+  CondicionVia: [deficiencia_infraestructura]
+  TipoMotivo: [afluencia_vehiculos]

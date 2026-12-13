@@ -1,0 +1,34 @@
+# Extensiones del lote F2 (arts. 16-32 RGC).
+# Solo símbolos atómicos y generales que no existen en vocabulario/rgc.yaml.
+# Se reutiliza el núcleo siempre que ha sido posible (conduce, circula_por,
+# tiene_tipo_via, masa_maxima_autorizada, es_resultado_positivo, se_niega_a…).
+predicados:
+  permite_visibilidad_diafana: {args: [Vehiculo], def: "la superficie acristalada permite la visión diáfana del conductor sobre la vía"}
+  tiene_cristales_homologados: {args: [Vehiculo], def: "los vidrios tintados colocados están homologados"}
+  esta_en_formacion_conduccion: {args: [Conductor], def: "el conductor se encuentra en el proceso formativo de obtención del permiso"}
+  usa_modo_manos_libres: {args: [Conductor], def: "la comunicación se desarrolla mediante un modo de manos libres"}
+  tiene_vinculo_fuerzas_armadas: {args: [Vehiculo], def: "el vehículo pertenece a las Fuerzas Armadas"}
+  permite_vision_acceso_peatones: {args: [Vehiculo], def: "el monitor instalado permite la visión del acceso de peatones durante la maniobra"}
+  tiene_lesion_que_impide_prueba: {args: [Persona], def: "la persona sufre lesiones cuya gravedad impide practicar las pruebas"}
+  hay_orden_de_contraste: {args: [Autoridad], def: "la autoridad judicial ha ordenado la repetición de las pruebas a efectos de contraste"}
+  hay_indicios_delictivos: {args: [Persona], def: "concurren indicios de conducta delictiva en los hechos de la persona"}
+  hay_otra_persona_habilitada: {args: [Vehiculo], def: "existe otra persona debidamente habilitada para hacerse cargo de la conducción del vehículo"}
+  ha_desaparecido_causa_inmovilizacion: {args: [Vehiculo], def: "la causa que motivó la inmovilización del vehículo ha desaparecido"}
+  hay_orden_judicial_deposito: {args: [Autoridad, Vehiculo], def: "la autoridad judicial ha ordenado el depósito del vehículo"}
+  hay_circunstancias_para_otro_carril: {args: [Vehiculo], def: "las condiciones del tráfico del momento justifican emplear otro carril"}
+  tiene_uso_de_arcen: {args: [Vehiculo], def: "el vehículo especial tiene asignada la circulación por el arcén"}
+
+acciones:
+  efectuar_carga_descarga: {args: [Persona, Vehiculo, Lugar], def: "efectuar la operación de carga o descarga del vehículo en el lugar"}
+  efectuar_carga_descarga_por_lado: {args: [Persona, Vehiculo, Lado], def: "efectuar la carga o descarga por el lado indicado del vehículo"}
+  controlar_animal: {args: [Conductor, Animal], def: "mantener el control del animal que se conduce"}
+  hacer_correr_animal: {args: [Persona, Animal], def: "llevar corriendo caballerías, ganados o vehículos de tracción animal"}
+  utilizar_dispositivo_integrado_casco: {args: [Conductor, Vehiculo], def: "utilizar dispositivos inalámbricos integrados en el casco de protección con fines de intercomunicación o navegación"}
+  emitir_senal_para_eludir_vigilancia: {args: [Persona, Vehiculo], def: "emitir señales con la finalidad de eludir o interferir en los sistemas de vigilancia del tráfico"}
+  consignar_advertencias: {args: [Agente, Persona], def: "hacer constar en las diligencias las advertencias hechas al interesado"}
+  decidir_prueba: {args: [PersonalSanitario, Persona, TipoPrueba], def: "decidir las pruebas que se han de realizar"}
+  determinar_programa_control: {args: [Autoridad], def: "determinar los programas de controles preventivos de detección de sustancias"}
+  dejar_libre_mitad_calzada: {args: [Conductor, Calzada], def: "dejar completamente libre la mitad de la calzada correspondiente al sentido contrario"}
+
+enums_ampliar:
+  TipoAparato: [sistema_comunicacion, avisador_radar]
