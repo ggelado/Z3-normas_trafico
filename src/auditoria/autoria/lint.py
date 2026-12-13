@@ -301,14 +301,11 @@ def _extraer_regla(mensaje: str) -> tuple[str, str, str]:
             partes_contexto = posible_contexto.split("/")
             rule_id = f"{rule_id}-{partes_contexto[0]}" if rule_id == "V00" else rule_id
 
-    # Título: primera parte significativa
-    titulo = resto
-    if ": " in resto:
-        partes = resto.split(": ", 1)
-        titulo = partes[0]
-        descripcion = partes[1]
-    else:
-        descripcion = resto
+    # Título: usar el mensaje completo para que sea descriptivo
+    titulo = mensaje
+
+    # Descripción: el mensaje completo
+    descripcion = mensaje
 
     # Si el título es muy largo, acortar
     if len(titulo) > 100:
@@ -348,7 +345,8 @@ def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str] | None:
         m2 = re.match(r"(art-\d+)", mensaje)
         if m2:
             articulo = m2.group(1)
-            return (f"corpus/rgc/formalizacion/{articulo}.yaml", f"id: {id_disposicion}")
+            # Buscar con el patrón YAML de lista (- id: ap-YY) para ser más específicos
+            return (f"corpus/rgc/formalizacion/{articulo}.yaml", f"- id: {id_disposicion}")
 
     return None
 
