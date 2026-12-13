@@ -859,7 +859,7 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
             "id": rule_id,
             "shortDescription": {"text": info["titulo"]},
             "fullDescription": {"text": info["descripcion"]},
-            "help": info["ayuda"],
+            "help": {"text": info["ayuda"]},
             "helpUri": info["ayuda_uri"],
             "properties": {
                 "tags": info["tags"],
