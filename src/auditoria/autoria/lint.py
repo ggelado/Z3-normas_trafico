@@ -314,6 +314,54 @@ def _extraer_regla(mensaje: str) -> tuple[str, str, str]:
     return rule_id, titulo, descripcion
 
 
+def _buscar_bloque_disposicion(ruta_archivo: str, id_disposicion: str, campo: str | None = None) -> tuple[int, int]:
+    """Busca el bloque de una disposición dentro de un archivo YAML formalizado.
+    
+    Devuelve (start_line, end_line) del bloque de la disposición.
+    Si se especifica campo, intenta acotar el rango a partir de la línea de ese campo.
+    """
+    try:
+        with open(ruta_archivo, encoding="utf-8") as f:
+            lineas = f.readlines()
+    except (OSError, UnicodeDecodeError):
+        return (1, 1)
+
+    # Buscar la línea donde está definida la disposición: "- id: XXX"
+    patron_id = re.compile(rf"^\s*-\s+id:\s*{re.escape(id_disposicion)}\s*$")
+    inicio = None
+    indent_id = ""
+    for i, linea in enumerate(lineas, 1):
+        if patron_id.match(linea):
+            inicio = i
+            indent_id = lineas[i - 1][: len(lineas[i - 1]) - len(lineas[i - 1].lstrip())]
+            break
+
+    if inicio is None:
+        return (1, 1)
+
+    # Determinar el final del bloque: siguiente elemento de lista del mismo nivel
+    fin = len(lineas)
+    for j in range(inicio, len(lineas)):
+        if j + 1 == inicio:
+            continue
+        linea = lineas[j]
+        # Si llegamos a otro "- id:" del mismo nivel de indentación, el bloque termina antes
+        if re.match(rf"^{re.escape(indent_id)}-\s+id:\s", linea):
+            fin = j - 1
+            break
+
+    # Si se pide campo, buscar su línea dentro del bloque para acotar el inicio
+    start_line = inicio
+    if campo:
+        for j in range(inicio - 1, fin):
+            linea = lineas[j]
+            if re.match(rf"^\s+{re.escape(campo)}:\s", linea):
+                start_line = j + 1
+                break
+
+    return (start_line, fin)
+
+
 def _buscar_linea_en_archivo(ruta_archivo: str, texto_buscar: str) -> int:
     """Busca en un archivo la primera línea que contiene el texto dado."""
     try:
@@ -327,27 +375,35 @@ def _buscar_linea_en_archivo(ruta_archivo: str, texto_buscar: str) -> int:
     return 1
 
 
-def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str] | None:
-    """Extrae (ruta_archivo, texto_buscar) para encontrar la línea en el archivo.
+def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str, str | None] | None:
+    """Extrae (ruta_archivo, id_disposicion, campo) para encontrar la línea en el archivo.
     
     Devuelve None si no se puede determinar.
     """
+    import re
+
     # Caso: [VXX] nombre_simbolo (archivo): mensaje -> buscar en vocabulario/rgc.yaml
     m = re.search(r"\[(V\d{2})\].*?['\"]([^'\"]+)['\"]", mensaje)
     if m:
         nombre_simbolo = m.group(2)
-        return ("vocabulario/rgc.yaml", f"'{nombre_simbolo}'")
+        return ("vocabulario/rgc.yaml", nombre_simbolo, None)
 
     # Caso: art-XX/ap-YY/contexto: mensaje -> buscar id: ap-YY en el archivo YAML
+    # El contexto puede ser: supuesto, estado, accion, exc, etc.
     m = re.match(r"art-\d+/(\S+?)(?:/supuesto|/estado|/accion|/exc|\s*:)", mensaje)
     if m:
         id_disposicion = m.group(1)
-        # Extraer el número de artículo del mensaje para construir la ruta
-        m2 = re.match(r"(art-\d+)", mensaje)
+        # Extraer el campo del contexto (después del id, antes del siguiente /)
+        m2 = re.match(r"art-\d+/\S+?(/[^/]+)", mensaje)
+        campo = None
         if m2:
-            articulo = m2.group(1)
-            # Buscar con el patrón YAML de lista (- id: ap-YY) para ser más específicos
-            return (f"corpus/rgc/formalizacion/{articulo}.yaml", f"- id: {id_disposicion}")
+            campo_raw = m2.group(1)
+            campo = campo_raw.strip("/").split("/")[0]
+        # Extraer el número de artículo del mensaje para construir la ruta
+        m3 = re.match(r"(art-\d+)", mensaje)
+        if m3:
+            articulo = m3.group(1)
+            return (f"corpus/rgc/formalizacion/{articulo}.yaml", id_disposicion, campo)
 
     return None
 
@@ -364,17 +420,22 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
         reglas_vistas.setdefault(rule_id, titulo)
         archivo = r["archivo"].replace("\\", "/")
 
-        # Intentar encontrar la línea real en el archivo
-        linea = 1
+        # Intentar encontrar el rango de líneas real en el archivo
+        start_line = 1
+        end_line = 1
         busqueda = _extraer_texto_busqueda(mensaje)
         if busqueda:
-            ruta_buscar, texto_buscar = busqueda
+            ruta_buscar, id_disposicion, campo = busqueda
             # Si el mensaje especifica un archivo de vocabulario, usar ese; si no, usar el archivo del resultado
-            if busqueda[0] == "vocabulario/rgc.yaml":
+            if ruta_buscar == "vocabulario/rgc.yaml":
                 ruta_real = "vocabulario/rgc.yaml"
+                texto_simbolo = f"'{id_disposicion}'"
+                linea = _buscar_linea_en_archivo(ruta_real, texto_simbolo)
+                start_line = linea
+                end_line = linea
             else:
                 ruta_real = archivo
-            linea = _buscar_linea_en_archivo(ruta_real, texto_buscar)
+                start_line, end_line = _buscar_bloque_disposicion(ruta_real, id_disposicion, campo)
 
         sarif_results.append({
             "ruleId": rule_id,
@@ -383,7 +444,10 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
             "locations": [{
                 "physicalLocation": {
                     "artifactLocation": {"uri": archivo},
-                    "region": {"startLine": linea}
+                    "region": {
+                        "startLine": start_line,
+                        "endLine": end_line
+                    }
                 }
             }]
         })
