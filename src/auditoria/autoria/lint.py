@@ -855,12 +855,11 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
         archivo_rel = r.get("archivo")
         info = _extraer_regla(mensaje, archivo_rel)
         rule_id = info["rule_id"]
-        reglas_vistas[rule_id] = {
+        regla = {
             "id": rule_id,
             "shortDescription": {"text": info["titulo"]},
             "fullDescription": {"text": info["descripcion"]},
             "help": {"text": info["ayuda"]},
-            "helpUri": info["ayuda_uri"],
             "properties": {
                 "tags": info["tags"],
                 "category": info["categoria"],
@@ -869,6 +868,9 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
                 "valueSymbol": info["valor_simbolo"] or "",
             },
         }
+        if info["ayuda_uri"]:
+            regla["helpUri"] = info["ayuda_uri"]
+        reglas_vistas[rule_id] = regla
 
         # Construir location con rango de líneas preciso
         location = None
