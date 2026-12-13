@@ -380,8 +380,6 @@ def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str, str | None] | None:
     
     Devuelve None si no se puede determinar.
     """
-    import re
-
     # Caso: [VXX] nombre_simbolo (archivo): mensaje -> buscar en vocabulario/rgc.yaml
     m = re.search(r"\[(V\d{2})\].*?['\"]([^'\"]+)['\"]", mensaje)
     if m:
