@@ -965,7 +965,7 @@ def main(argv: list[str] | None = None) -> int:
     pend = set(unidades) - {f.stem for f in (raiz / "corpus/rgc/formalizacion").glob("*.yaml")}
     if not a.archivos and pend:
         avi.append(f"unidades sin formalizar: {len(pend)}")
-        resultados_sarif.append({"archivo": None, "mensaje": avi[-1], "nivel": "warning"})
+        resultados_sarif.append({"archivo": "corpus/rgc/fuente/unidades.json", "mensaje": avi[-1], "nivel": "warning"})
     if a.sarif:
         _exportar_sarif(resultados_sarif, Path(a.sarif))
     if not a.resumen:
