@@ -1,0 +1,224 @@
+# Art. 41 RGC — Carriles de utilización en sentido contrario al habitual.
+unidad: art-41
+disposiciones:
+  - id: ap1-habilitacion
+    parrafos: [0]
+    descripcion: "La autoridad puede habilitar carriles en sentido contrario al habitual por razones de fluidez, si hay más de un carril por sentido"
+    variables: {a: Autoridad, via: Via, calzada: Calzada, carril: Carril}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: esta_en, args: [calzada, via]}
+        - {pred: tiene_doble_sentido, args: [calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: ">", valor: 1}}
+        - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+        - {pred: esta_en, args: [carril, calzada]}
+    consecuencia: {accion: habilitar_carril, args: [a, carril]}
+    relaciones:
+      - {tipo: remision, destino: art-144, nota: "la señalización de estos carriles se regula en el art. 144"}
+  - id: ap1-permiso
+    parrafos: [1]
+    descripcion: "El carril en sentido contrario solo pueden usarlo motocicletas y turismos sin remolque"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, sentido_contrario]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+                - {not: {pred: tiene_remolque, args: [v]}}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+  - id: ap1-prohibicion
+    parrafos: [1]
+    descripcion: "El resto de vehículos, incluidos los turismos con remolque, no pueden usar el carril en sentido contrario"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, sentido_contrario]}
+        - not:
+            or:
+              - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+              - and:
+                  - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+                  - {not: {pred: tiene_remolque, args: [v]}}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+  - id: ap1-luz
+    parrafos: [1]
+    descripcion: "Los usuarios del carril en sentido contrario circulan con luz de corto alcance o de cruce, de día y de noche"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, sentido_contrario]}
+    consecuencia: {accion: encender_luz, args: [c, v, cruce]}
+  - id: ap1-velocidad
+    parrafos: [1]
+    descripcion: "En el carril en sentido contrario se circula entre 60 y 80 km/h, o menos si está señalizado"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, sentido_contrario]}
+    excepciones:
+      - id: e1
+        descripcion: "Límites inferiores establecidos o específicamente señalizados"
+        formula: {pred: hay_senal, args: [carril, r_301]}
+    consecuencia:
+      estado:
+        and:
+          - {cmp: {fn: velocidad, args: [v], op: ">=", valor: 60}}
+          - {cmp: {fn: velocidad, args: [v], op: "<=", valor: 80}}
+    hipotesis:
+      - "«O inferiores si así estuviera establecido o específicamente señalizado» se aproxima con la señal R-301 en el carril."
+  - id: ap1-no-invadir
+    parrafos: [1]
+    descripcion: "Los usuarios del carril en sentido contrario no pueden invadir lateralmente los carriles del sentido normal, ni para adelantar"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril, carril_normal: Carril}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, sentido_contrario]}
+        - {pred: es_carril_de_tipo, args: [carril_normal, normal]}
+    consecuencia: {accion: invadir_carril, args: [c, carril_normal]}
+  - id: ap2-no-invadir
+    parrafos: [2]
+    descripcion: "Los conductores de los carriles del sentido normal contiguos no pueden invadir los habilitados en sentido contrario"
+    variables: {c: Conductor, v: Vehiculo, carril_normal: Carril, carril_contrario: Carril}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril_normal]}
+        - {pred: es_carril_de_tipo, args: [carril_normal, normal]}
+        - {pred: es_carril_de_tipo, args: [carril_contrario, sentido_contrario]}
+    consecuencia: {accion: invadir_carril, args: [c, carril_contrario]}
+    hipotesis:
+      - "La contigüidad entre carriles no tiene predicado; se representa por la coexistencia de un carril normal y uno de sentido contrario."
+  - id: ap2-luz
+    parrafos: [2]
+    descripcion: "Los conductores de los carriles del sentido normal contiguos llevan encendida la luz de corto alcance o cruce"
+    variables: {c: Conductor, v: Vehiculo, carril_normal: Carril, carril_contrario: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril_normal]}
+        - {pred: es_carril_de_tipo, args: [carril_normal, normal]}
+        - {pred: es_carril_de_tipo, args: [carril_contrario, sentido_contrario]}
+    consecuencia: {accion: encender_luz, args: [c, v, cruce]}
+  - id: ap2-velocidad-un-carril
+    parrafos: [2]
+    descripcion: "Con un solo carril en su sentido, esos conductores circulan entre 60 y 80 km/h"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada, carril_normal: Carril, carril_contrario: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril_normal]}
+        - {pred: es_carril_de_tipo, args: [carril_normal, normal]}
+        - {pred: es_carril_de_tipo, args: [carril_contrario, sentido_contrario]}
+        - {pred: esta_en, args: [carril_normal, calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: "==", valor: 1}}
+    excepciones:
+      - id: e1
+        descripcion: "Límites inferiores establecidos o específicamente señalizados"
+        formula: {pred: hay_senal, args: [carril_normal, r_301]}
+    consecuencia:
+      estado:
+        and:
+          - {cmp: {fn: velocidad, args: [v], op: ">=", valor: 60}}
+          - {cmp: {fn: velocidad, args: [v], op: "<=", valor: 80}}
+  - id: ap2-velocidad-varios
+    parrafos: [2]
+    descripcion: "Con más de un carril en su sentido, esos conductores se atienen a los límites de los arts. 48.1.a, 49 y 50"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada, carril_normal: Carril, carril_contrario: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril_normal]}
+        - {pred: es_carril_de_tipo, args: [carril_normal, normal]}
+        - {pred: es_carril_de_tipo, args: [carril_contrario, sentido_contrario]}
+        - {pred: esta_en, args: [carril_normal, calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: ">", valor: 1}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", contra: {fn: limite_velocidad_general, args: [v]}}}}
+    relaciones:
+      - {tipo: remision, destino: art-48, nota: "límites máximos de velocidad del art. 48.1.a)"}
+      - {tipo: remision, destino: art-49, nota: "límites mínimos y velocidad anormalmente reducida"}
+      - {tipo: remision, destino: art-50, nota: "límites en poblado"}
+  - id: ap2-balizamiento
+    parrafos: [2]
+    descripcion: "Esos conductores ponen especial cuidado en no alterar los elementos de balizamiento"
+    variables: {c: Conductor, v: Vehiculo, via: Via, carril_normal: Carril, carril_contrario: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril_normal]}
+        - {pred: es_carril_de_tipo, args: [carril_normal, normal]}
+        - {pred: es_carril_de_tipo, args: [carril_contrario, sentido_contrario]}
+        - {pred: esta_en, args: [carril_normal, via]}
+    consecuencia: {accion: evitar_nuevo_peligro, args: [c, via]}
+    hipotesis:
+      - "«No alterar los elementos de balizamiento» se aproxima con el deber de evitar crear o aumentar el peligro en la vía."
+  - id: ap3-habilitacion
+    parrafos: [3]
+    descripcion: "La autoridad titular de la carretera puede habilitar carriles en sentido contrario cuando los trabajos en la calzada lo requieran"
+    variables: {a: Autoridad, via: Via, calzada: Calzada, carril: Carril}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: esta_en, args: [calzada, via]}
+        - {pred: hay_condicion_via, args: [via, obras]}
+        - {pred: esta_en, args: [carril, calzada]}
+    consecuencia: {accion: habilitar_carril, args: [a, carril]}
+    hipotesis:
+      - "«Autoridad titular de la carretera» se modela como autoridad competente sobre la vía; el acuerdo con la Jefatura se anota como trámite no formalizado."
+  - id: ap3-circulacion
+    parrafos: [3]
+    descripcion: "Durante los trabajos pueden circular por esos carriles todos los vehículos autorizados en la vía en obra, salvo prohibición expresa"
+    variables: {c: Conductor, v: Vehiculo, via: Via, carril: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, sentido_contrario]}
+        - {pred: hay_condicion_via, args: [via, obras]}
+        - {pred: esta_en, args: [carril, via]}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+    hipotesis:
+      - "«Salvo prohibición expresa» no se formaliza por falta de señal concreta identificada."
+  - id: ap4
+    parrafos: [4]
+    descripcion: "La circulación en sentido contrario y el exceso de velocidad son infracciones muy graves o graves (arts. 65.5.f, 65.4.c y 65.5.e del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

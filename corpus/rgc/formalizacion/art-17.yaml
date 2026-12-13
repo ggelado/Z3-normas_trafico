@@ -1,0 +1,57 @@
+# Art. 17 RGC — Control del vehículo o de animales.
+unidad: art-17
+disposiciones:
+  - id: ap1-vehiculos
+    parrafos: [0]
+    descripcion: "Los conductores deben estar en todo momento en condiciones de controlar sus vehículos"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: controlar_vehiculo, args: [c, v]}
+    hipotesis:
+      - "«En todo momento» se codifica como deber incondicional mientras se conduce (conduce(c, v) es el supuesto mínimo)."
+  - id: ap1-animales
+    parrafos: [0]
+    descripcion: "Los conductores de animales deben estar en condiciones de controlarlos"
+    variables: {c: Conductor, a: Animal}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: controlar_animal, args: [c, a]}
+    hipotesis:
+      - "El art. 17.1 incluye expresamente a los animales; se formaliza con una acción paralela a controlar_vehiculo."
+  - id: ap1-precauciones
+    parrafos: [1]
+    descripcion: "Al aproximarse a otros usuarios, adoptar las precauciones necesarias para su seguridad"
+    variables: {c: Conductor, v: Vehiculo, u: Usuario}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: se_aproxima_a, args: [v, u]}
+    consecuencia: {accion: conducir_con_diligencia, args: [c, v]}
+    hipotesis:
+      - "«Especialmente cuando se trate de niños, ancianos, invidentes u otras personas manifiestamente impedidas» es un énfasis, no una condición: no se introduce en el supuesto."
+      - "«Precauciones necesarias» es un concepto indeterminado; se aproxima con conducir_con_diligencia."
+  - id: ap2-corriendo
+    parrafos: [2]
+    descripcion: "Prohibido llevar caballerías, ganados y vehículos de tracción animal corriendo cerca de otros animales o de personas a pie"
+    variables: {c: Conductor, a: Animal, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: esta_en, args: [a, l]}
+        - or:
+            - {pred: hay_animales_en, args: [l]}
+            - {pred: hay_peatones_en, args: [l]}
+    consecuencia: {accion: hacer_correr_animal, args: [c, a]}
+    hipotesis:
+      - "«En las inmediaciones» se aproxima con la presencia de animales o peatones en el mismo lugar; la exigencia de «misma especie» no se distingue con el vocabulario actual."
+  - id: ap2-abandono
+    parrafos: [2]
+    descripcion: "Prohibido abandonar la conducción dejando marchar libremente al animal o detenerse en el camino"
+    variables: {c: Conductor, a: Animal}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: abandonar_conduccion_animal, args: [c, a]}

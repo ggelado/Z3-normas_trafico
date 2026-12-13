@@ -1,0 +1,162 @@
+# Art. 38 RGC — Circulación en autopistas, autovías y otras vías: prohibiciones y excepciones.
+unidad: art-38
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Prohibido circular por autopistas y autovías con vehículos de tracción animal, bicicletas, ciclomotores y vehículos para personas con movilidad reducida"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_traccion_animal]}
+            - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_reducida]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    relaciones:
+      - {tipo: concordancia, destino: art-36, nota: "el art. 36 obliga a estos vehículos a circular por el arcén donde no estén prohibidos"}
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Las bicicletas de mayores de 14 años pueden circular por los arcenes de las autovías salvo prohibición señalizada"
+    variables: {c: Conductor, v: Vehiculo, via: Via, arcen: Arcen}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+        - {cmp: {fn: edad, args: [c], op: ">", valor: 14}}
+        - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {pred: esta_en, args: [arcen, via]}
+    consecuencia: {accion: circular_por, args: [c, arcen]}
+    excepciones:
+      - id: e1
+        descripcion: "Prohibición justificada por seguridad vial mediante la señalización correspondiente"
+        formula: {pred: hay_senal, args: [arcen, r_114]}
+    hipotesis:
+      - "Se adopta la señal R-114 como prohibición de circulación de bicicletas; el código exacto debe verificarse contra el catálogo oficial."
+      - "El panel que informa del itinerario alternativo se recoge en la descripción y no se formaliza."
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Quien por emergencia circule por autopista o autovía a velocidad anormalmente reducida debe abandonarla por la primera salida"
+    variables: {c: Conductor, v: Vehiculo, via: Via, salida: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: circula_a_velocidad_anormalmente_reducida, args: [v]}
+    consecuencia: {accion: salir_de, args: [c, salida]}
+    relaciones:
+      - {tipo: remision, destino: art-49, nota: "la velocidad anormalmente reducida se define en el art. 49.1"}
+    hipotesis:
+      - "«La primera salida» se representa con la variable salida; la prioridad de salida no se formaliza."
+  - id: ap4-exceso
+    parrafos: [3]
+    descripcion: "Los vehículos especiales o de transporte especial que excedan masas o dimensiones pueden circular por autopistas y autovías con autorización complementaria"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+        - {pred: excede_limites_vehiculo, args: [v]}
+        - {pred: tiene_autorizacion, args: [v, complementaria_circulacion]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+  - id: ap4-sin-exceso
+    parrafos: [3]
+    descripcion: "Los que no excedan masas o dimensiones pueden circular si superan 60 km/h en llano y cumplen las condiciones del anexo III"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+        - {not: {pred: excede_limites_vehiculo, args: [v]}}
+        - {cmp: {fn: velocidad_posible_en_llano, args: [v], op: ">", valor: 60}}
+        - {pred: cumple_condiciones_vehiculo_especial, args: [v]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    relaciones:
+      - {tipo: remision, destino: anexo-3, nota: "las condiciones de los vehículos especiales se fijan en el anexo III"}
+  - id: ap4-a
+    parrafos: [4, 5]
+    descripcion: "Prohibido circular con vehículos de movilidad personal por autopistas y autovías"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_personal]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+  - id: ap4-b
+    parrafos: [4, 6]
+    descripcion: "Prohibido circular con vehículos de movilidad personal por travesías"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_personal]}
+        - {pred: tiene_tipo_via, args: [via, travesia]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+  - id: ap4-c
+    parrafos: [4, 7]
+    descripcion: "Prohibido circular con vehículos de movilidad personal por vías interurbanas y túneles urbanos, salvo vías ciclistas"
+    variables: {c: Conductor, v: Vehiculo, via: Via, t: Tunel}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_personal]}
+        - or:
+            - {not: {pred: esta_en_poblado, args: [via]}}
+            - and:
+                - {pred: esta_en, args: [t, via]}
+                - {pred: es_tipo_lugar, args: [t, tunel]}
+                - {pred: esta_en_poblado, args: [t]}
+    excepciones:
+      - id: e1
+        descripcion: "Vías ciclistas, carriles bici, pistas bici, sendas ciclables y vías con prohibición de circulación de vehículos de motor"
+        formula:
+          or:
+            - {pred: tiene_tipo_via, args: [via, via_ciclista]}
+            - {pred: es_zona_reservada_a, args: [via, bicicletas]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    hipotesis:
+      - "«Vías interurbanas» se aproxima con not esta_en_poblado(via)."
+      - "«Siempre que no esté prohibido por la señalización» no se formaliza por falta de señal concreta identificada."

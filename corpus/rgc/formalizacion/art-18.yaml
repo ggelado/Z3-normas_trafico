@@ -1,0 +1,220 @@
+# Art. 18 RGC — Otras obligaciones del conductor.
+# Atención permanente, aparatos incompatibles con la conducción, prohibiciones,
+# excepciones (apartados 2 y 3) y exención de agentes y Fuerzas Armadas.
+unidad: art-18
+disposiciones:
+  - id: ap1-atencion
+    parrafos: [0]
+    descripcion: "Mantener la libertad de movimientos, el campo de visión y la atención permanente a la conducción"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: mantener_atencion, args: [c, v]}
+    hipotesis:
+      - "«Posición adecuada» del conductor y de los pasajeros y «colocación de los objetos o animales transportados» se entienden como medios para la atención permanente y no generan átomos propios."
+  - id: ap1-pantalla
+    parrafos: [1]
+    descripcion: "Prohibido usar pantallas con acceso a internet con el vehículo en movimiento"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en_movimiento, args: [v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, pantalla_internet]}
+    excepciones:
+      - id: e1
+        descripcion: "Monitor a la vista del conductor necesario para la visión del acceso de peatones o de la cámara de maniobras traseras"
+        formula: {pred: permite_vision_acceso_peatones, args: [v]}
+    hipotesis:
+      - "«Cuya utilización sea necesaria» es un concepto indeterminado: se aproxima con permite_vision_acceso_peatones; la cámara de maniobras traseras se incluye en esa interpretación."
+  - id: ap1-television
+    parrafos: [1]
+    descripcion: "Prohibido usar monitores de televisión con el vehículo en movimiento"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en_movimiento, args: [v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, monitor_television]}
+    excepciones:
+      - id: e1
+        descripcion: "Monitor que asiste a la visión del acceso de peatones o de la maniobra trasera"
+        formula: {pred: permite_vision_acceso_peatones, args: [v]}
+    hipotesis:
+      - "La excepción se aplica a los monitores cuya utilización sea necesaria para la visión de acceso o bajada de peatones o de la cámara de maniobras traseras."
+  - id: ap1-video
+    parrafos: [1]
+    descripcion: "Prohibido usar reproductores de vídeo o DVD con el vehículo en movimiento"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en_movimiento, args: [v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, reproductor_video]}
+    excepciones:
+      - id: e1
+        descripcion: "Reproductor integrado en un monitor que asiste a la visión del acceso de peatones"
+        formula: {pred: permite_vision_acceso_peatones, args: [v]}
+    hipotesis:
+      - "La excepción de los monitores necesarios se extiende a los reproductores integrados en ellos."
+  - id: ap1-gps
+    parrafos: [1]
+    descripcion: "El dispositivo GPS está exceptuado de la incompatibilidad con la atención a la conducción"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en_movimiento, args: [v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, navegador]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-18, nota: "exceptúa el GPS de la prohibición de aparatos incompatibles del apartado 1"}
+    hipotesis:
+      - "El texto exceptúa expresamente el dispositivo GPS; se modela como permiso para reflejar la exclusión."
+  - id: ap2-auriculares
+    parrafos: [2]
+    descripcion: "Prohibido conducir utilizando auriculares o instrumentos similares"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, auricular]}
+    excepciones:
+      - id: e1
+        descripcion: "Durante la enseñanza y las pruebas de aptitud en circuito abierto cuando lo exija el Reglamento General de Conductores"
+        formula: {pred: esta_en_formacion_conduccion, args: [c]}
+    hipotesis:
+      - "«Correspondiente enseñanza» y «pruebas de aptitud» se agrupan en esta_en_formacion_conduccion."
+  - id: ap2-casco
+    parrafos: [2]
+    descripcion: "Prohibido conducir utilizando casco de audio o dispositivos similares"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, casco_audio]}
+    excepciones:
+      - id: e1
+        descripcion: "Durante la enseñanza y las pruebas de aptitud en circuito abierto"
+        formula: {pred: esta_en_formacion_conduccion, args: [c]}
+    hipotesis:
+      - "Misma excepción que para los auriculares: la formación reglada del conductor."
+  - id: ap3-telefono
+    parrafos: [3]
+    descripcion: "Prohibido utilizar dispositivos de telefonía móvil durante la conducción"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, telefono_movil]}
+  - id: ap3-comunicacion
+    parrafos: [3]
+    descripcion: "Prohibido utilizar cualquier otro medio o sistema de comunicación durante la conducción"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, sistema_comunicacion]}
+    hipotesis:
+      - "Se amplía TipoAparato con `sistema_comunicacion` para cubrir «cualquier otro medio o sistema de comunicación»."
+  - id: ap5-casco-integrado
+    parrafos: [4, 5]
+    descripcion: "Permitido usar dispositivos inalámbricos homologados integrados en el casco de motociclistas para intercomunicación o navegación"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+    consecuencia: {accion: utilizar_dispositivo_integrado_casco, args: [c, v]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-18, nota: "excepciona las prohibiciones de los apartados 2 y 3 para los dispositivos integrados en el casco"}
+    hipotesis:
+      - "Las condiciones «certificados u homologados» y «que no afecten a la seguridad de la conducción» no se codifican por falta de un objeto dispositivo con identidad propia; quedan como requisitos de la autorización."
+  - id: ap6-manos-libres
+    parrafos: [4, 6]
+    descripcion: "Permitido el uso de dispositivos cuando la comunicación no emplea las manos ni cascos o auriculares"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: usa_modo_manos_libres, args: [c]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, telefono_movil]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-18, nota: "excepciona la prohibición de uso de telefonía móvil del apartado 3"}
+    hipotesis:
+      - "«Sin emplear las manos ni usar cascos, auriculares o instrumentos similares» se modela con usa_modo_manos_libres."
+  - id: ap7-exencion
+    parrafos: [7]
+    descripcion: "Exentos de estas prohibiciones los agentes de la autoridad en servicio y los conductores de vehículos de las Fuerzas Armadas en convoy"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: exencion
+    sujeto: Persona
+    supuesto:
+      or:
+        - and:
+            - {pred: es_agente_de_trafico, args: [c]}
+            - {pred: esta_en_servicio, args: [c]}
+        - and:
+            - {pred: tiene_vinculo_fuerzas_armadas, args: [v]}
+            - {pred: circula_en_columna, args: [c]}
+    consecuencia: {accion: utilizar_aparato, args: [c, v, telefono_movil]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-18, nota: "exime de las prohibiciones de uso de aparatos de los apartados 2 y 3"}
+    hipotesis:
+      - "La exención alcanza a todas las prohibiciones del artículo; se formaliza sobre una acción representativa (uso de telefonía móvil) y no se duplica en cada una."
+      - "«Circulen en convoy» se aproxima con circula_en_columna."
+  - id: ap8-inhibidores
+    parrafos: [8]
+    descripcion: "Prohibido instalar o llevar inhibidores de radares o cinemómetros"
+    variables: {p: Persona, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: instalar_aparato, args: [p, v, inhibidor_radar]}
+  - id: ap8-detectores
+    parrafos: [8]
+    descripcion: "Prohibido llevar mecanismos de detección de radares o cinemómetros"
+    variables: {p: Persona, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: instalar_aparato, args: [p, v, detector_radar]}
+  - id: ap8-senales
+    parrafos: [8]
+    descripcion: "Prohibido emitir o hacer señales para eludir o interferir en los sistemas de vigilancia del tráfico"
+    variables: {p: Persona, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: emitir_senal_para_eludir_vigilancia, args: [p, v]}
+  - id: ap9-avisadores
+    parrafos: [9]
+    descripcion: "Excluidos de la prohibición los mecanismos de aviso que informan de la posición de los sistemas de vigilancia"
+    variables: {p: Persona, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Persona
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: instalar_aparato, args: [p, v, avisador_radar]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-18, nota: "excluye los avisadores de posición de la prohibición de detectores del apartado 3"}
+    hipotesis:
+      - "Se amplía TipoAparato con `avisador_radar` para distinguir el mecanismo de aviso del detector prohibido."
+  - id: ap10
+    parrafos: [10]
+    descripcion: "Las infracciones de este precepto son graves (art. 65.4.f y g del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

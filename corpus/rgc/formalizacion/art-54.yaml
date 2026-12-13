@@ -1,0 +1,122 @@
+# Art. 54 RGC — Distancias entre vehículos.
+unidad: art-54
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Todo conductor que circula detrás de otro debe dejar espacio libre para detenerse sin colisionar en caso de frenado brusco"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_detras_de, args: [v, v2]}
+    consecuencia: {accion: guardar_distancia, args: [c, v]}
+    hipotesis:
+      - "El «espacio libre que permita detenerse» es un concepto indeterminado que depende de la velocidad y de las condiciones de adherencia; se modela con la acción guardar_distancia y no con un umbral fijo."
+  - id: ap1-bicicletas
+    parrafos: [1]
+    descripcion: "Se exime a los ciclistas que circulan en grupo de mantener la separación del apartado 1"
+    variables: {c: Ciclista, v: Vehiculo}
+    modalidad: exencion
+    sujeto: Ciclista
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+        - {pred: circula_en_grupo, args: [c]}
+    consecuencia: {accion: guardar_distancia, args: [c, v]}
+    hipotesis:
+      - "La referencia es al art. 20.2 del texto articulado (LTSV), no al art. 20 del RGC. El mandato de extremar la atención no se formaliza como obligación separada."
+  - id: ap2-general
+    parrafos: [2]
+    descripcion: "Quien sigue a otro sin señalizar adelantamiento debe guardar separación que permita al que le sigue adelantar con seguridad"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, via: Via, cz: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_detras_de, args: [v, v2]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: forma_parte_de, args: [cz, via]}
+        - {not: {pred: senala_maniobra, args: [v, adelantamiento]}}
+    excepciones:
+      - id: e1
+        descripcion: "Ciclistas que circulan en grupo"
+        formula:
+          and:
+            - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+            - {pred: circula_en_grupo, args: [c]}
+      - id: e2
+        descripcion: "En poblado"
+        formula: {pred: esta_en_poblado, args: [via]}
+      - id: e3
+        descripcion: "Donde está prohibido el adelantamiento"
+        formula: {not: {pred: permite_adelantamiento, args: [via]}}
+      - id: e4
+        descripcion: "Donde hay más de un carril destinado a la circulación en el mismo sentido"
+        formula: {cmp: {fn: numero_carriles, args: [cz], op: ">", valor: 1}}
+      - id: e5
+        descripcion: "Circulación tan saturada que no permite el adelantamiento"
+        formula:
+          or:
+            - {pred: hay_condicion_via, args: [via, congestion]}
+            - {pred: hay_condicion_via, args: [via, retencion]}
+    consecuencia: {accion: guardar_distancia, args: [c, v]}
+    hipotesis:
+      - "«Sin señalar su propósito de adelantamiento» se modela con not senala_maniobra(v, adelantamiento)."
+      - "Los cuatro supuestos del apartado 3 se codifican como excepciones de esta regla y de ap2-50m (ver ap3)."
+  - id: ap2-50m
+    parrafos: [2]
+    descripcion: "Vehículos de más de 3.500 kg de MMA o más de 10 m de longitud deben guardar 50 m de separación"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, via: Via, cz: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_detras_de, args: [v, v2]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: forma_parte_de, args: [cz, via]}
+        - {not: {pred: senala_maniobra, args: [v, adelantamiento]}}
+        - or:
+            - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+            - {cmp: {fn: longitud, args: [v], op: ">", valor: 10}}
+    excepciones:
+      - id: e1
+        descripcion: "Ciclistas que circulan en grupo"
+        formula:
+          and:
+            - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+            - {pred: circula_en_grupo, args: [c]}
+      - id: e2
+        descripcion: "En poblado"
+        formula: {pred: esta_en_poblado, args: [via]}
+      - id: e3
+        descripcion: "Donde está prohibido el adelantamiento"
+        formula: {not: {pred: permite_adelantamiento, args: [via]}}
+      - id: e4
+        descripcion: "Donde hay más de un carril destinado a la circulación en el mismo sentido"
+        formula: {cmp: {fn: numero_carriles, args: [cz], op: ">", valor: 1}}
+      - id: e5
+        descripcion: "Circulación tan saturada que no permite el adelantamiento"
+        formula:
+          or:
+            - {pred: hay_condicion_via, args: [via, congestion]}
+            - {pred: hay_condicion_via, args: [via, retencion]}
+    consecuencia: {estado: {cmp: {fn: distancia_entre, args: [v, v2], op: ">=", valor: 50}}}
+    hipotesis:
+      - "«Vehículos y conjuntos de vehículos» se aproxima con los umbrales de MMA y longitud del vehículo que sigue. La separación se mide con distancia_entre entre ambos vehículos."
+  - id: ap3
+    parrafos: [3, 4, 5, 6, 7]
+    descripcion: "El apartado 2 no se aplica en poblado, donde está prohibido adelantar, con más de un carril por sentido o con circulación saturada"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    hipotesis:
+      - "Los supuestos a) a d) se han codificado como excepciones (e2-e5) de ap2-general y ap2-50m."
+  - id: ap4
+    parrafos: [8]
+    descripcion: "Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

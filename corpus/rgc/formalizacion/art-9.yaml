@@ -1,0 +1,61 @@
+# Art. 9 RGC — Transporte de personas.
+unidad: art-9
+disposiciones:
+  - id: ap1-plazas
+    parrafos: [0]
+    descripcion: "El número de personas transportadas no puede superar el de plazas autorizadas del vehículo"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia:
+      estado:
+        cmp: {fn: numero_ocupantes, args: [v], op: "<=", contra: {fn: numero_plazas_autorizadas, args: [v]}}
+    hipotesis:
+      - "numero_ocupantes incluye al conductor y numero_plazas_autorizadas no lo cuenta salvo indicación; se adopta la comparación literal y se advierte el posible desajuste de una plaza."
+      - "La exigencia de placa con las plazas en vehículos de servicio público y autobuses no se atomiza por falta de acción específica."
+  - id: ap1-masa
+    parrafos: [0]
+    descripcion: "Entre viajeros y equipaje no puede superarse la masa máxima autorizada del vehículo"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia:
+      estado:
+        cmp: {fn: masa_total, args: [v], op: "<=", contra: {fn: masa_maxima_autorizada, args: [v]}}
+    hipotesis:
+      - "masa_total representa la masa efectiva con ocupantes y equipaje; la comparación se hace con la masa máxima autorizada."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "El cómputo de personas en transporte escolar y de menores se remite a su normativa específica"
+    modalidad: ninguna
+    tipo_contenido: remision
+    hipotesis:
+      - "La normativa específica sobre transporte escolar no es una unidad del RGC."
+  - id: ap3-clasificacion
+    parrafos: [2]
+    descripcion: "La ocupación que aumente en un 50 por ciento las plazas autorizadas es infracción muy grave, salvo autobuses de líneas urbanas e interurbanas"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "La calificación se remite al artículo 65.5.e) del texto articulado de la Ley de tráfico."
+  - id: ap3-inmovilizacion
+    parrafos: [2]
+    descripcion: "Los agentes inmovilizan el vehículo con ocupación superior al 150 por ciento de las plazas, salvo autobuses de líneas urbanas e interurbanas"
+    variables: {a: Agente, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {cmp: {fn: porcentaje_ocupacion, args: [v], op: ">", valor: 150}}
+        - not:
+            and:
+              - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+              - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_servicio_publico]}
+    consecuencia: {accion: inmovilizar_vehiculo, args: [a, v, otro_procedimiento]}
+    hipotesis:
+      - "El 50 por ciento de aumento sobre las plazas autorizadas se expresa como porcentaje_ocupacion > 150."
+      - "La excepción de autobuses de líneas urbanas e interurbanas se aproxima con la concurrencia de los tipos autobus y vehiculo_servicio_publico."
+      - "El precepto no fija el procedimiento de inmovilización; se usa otro_procedimiento."
+      - "La duración «mientras subsista la causa» se recoge como condición de mantenimiento no atomizada."

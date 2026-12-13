@@ -1,0 +1,163 @@
+# Art. 37 RGC — Ordenación especial del tráfico: sentido, cierre, restricciones y comunicación de medidas.
+unidad: art-37
+disposiciones:
+  - id: ap1-sentido
+    parrafos: [0]
+    descripcion: "Por seguridad, fluidez o motivos medioambientales la autoridad puede ordenar otro sentido de circulación o el seguimiento de itinerarios"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+            - {pred: hay_motivo, args: [via, motivos_medioambientales]}
+    consecuencia: {accion: ordenar_sentido, args: [a, via]}
+    hipotesis:
+      - "«Seguimiento obligatorio de itinerarios concretos» no tiene acción propia; se aproxima con ordenar_sentido."
+  - id: ap1-cierre
+    parrafos: [0]
+    descripcion: "La autoridad puede prohibir total o parcialmente el acceso a partes de la vía y cerrar vías por seguridad, fluidez o medioambiente"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+            - {pred: hay_motivo, args: [via, motivos_medioambientales]}
+    consecuencia: {accion: ordenar_cierre, args: [a, via]}
+    hipotesis:
+      - "«Prohibición total o parcial de acceso» se modela con la acción ordenar_cierre, que comprende el cierre de la vía o de partes de ella."
+  - id: ap1-arcen
+    parrafos: [0]
+    descripcion: "La autoridad puede habilitar la utilización de arcenes o carriles en sentido opuesto al normalmente previsto"
+    variables: {a: Autoridad, via: Via, arcen: Arcen}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: esta_en, args: [arcen, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+            - {pred: hay_motivo, args: [via, motivos_medioambientales]}
+    consecuencia: {accion: habilitar_arcen, args: [a, arcen]}
+  - id: ap2-autorizacion
+    parrafos: [1]
+    descripcion: "El cierre de una vía solo se autoriza por la autoridad de tráfico y con carácter excepcional"
+    variables: {a: Autoridad, via: Via}
+    modalidad: competencia
+    sujeto: Autoridad
+    supuesto: {pred: es_competente_para, args: [a, via]}
+    excepciones:
+      - id: e1
+        descripcion: "Cierre motivado por deficiencias físicas de la infraestructura o por obras"
+        formula:
+          or:
+            - {pred: hay_condicion_via, args: [via, obras]}
+            - {pred: hay_condicion_via, args: [via, deficiencia_infraestructura]}
+    consecuencia: {accion: ordenar_cierre, args: [a, via]}
+    hipotesis:
+      - "«Carácter excepcional» se recoge en la descripción; no hay predicado de excepcionalidad."
+  - id: ap2-titular
+    parrafos: [1]
+    descripcion: "Si el cierre obedece a obras o deficiencias de la infraestructura, lo autoriza el titular de la vía"
+    variables: {a: Autoridad, via: Via}
+    modalidad: competencia
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_condicion_via, args: [via, obras]}
+            - {pred: hay_condicion_via, args: [via, deficiencia_infraestructura]}
+    consecuencia: {accion: ordenar_cierre, args: [a, via]}
+    relaciones:
+      - {tipo: especialidad, destino: art-37, nota: "regla especial de competencia frente a la autorización general de cierre"}
+    hipotesis:
+      - "«Titular de la vía» se modela como autoridad competente sobre la vía, único sort admitido por la acción de cierre."
+  - id: ap2-itinerario
+    parrafos: [1]
+    descripcion: "El titular debe habilitar y señalizar un itinerario alternativo cuando sea posible"
+    variables: {t: Titular, via: Via}
+    modalidad: obligacion
+    sujeto: Titular
+    supuesto:
+      and:
+        - {pred: es_titular_de, args: [t, via]}
+        - or:
+            - {pred: hay_condicion_via, args: [via, obras]}
+            - {pred: hay_condicion_via, args: [via, deficiencia_infraestructura]}
+    consecuencia: {accion: senalizar_via, args: [t, via]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-37, nota: "la señalización del itinerario alternativo solo se exige cuando sea posible"}
+    hipotesis:
+      - "«Siempre que sea posible» se recoge como relación de excepción; la imposibilidad material no tiene predicado."
+  - id: ap2-ejecucion
+    parrafos: [1]
+    descripcion: "El cierre y la apertura los ejecutan los agentes de vigilancia del tráfico o el personal habilitado"
+    variables: {ag: Agente, via: Via}
+    modalidad: competencia
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: esta_en_servicio, args: [ag]}
+        - {pred: es_agente_de_trafico, args: [ag]}
+    consecuencia: {accion: regular_circulacion, args: [ag, via]}
+    hipotesis:
+      - "«Personal dependiente o habilitado por la autoridad y personal de explotación del titular» no tiene sort propio; se modela solo el caso de los agentes."
+      - "El «salvo» del párrafo afecta a la autorización del cierre (ap2-autorizacion), no a la ejecución material regulada aquí."
+  - id: ap3-restriccion
+    parrafos: [2]
+    descripcion: "La autoridad y los titulares de las vías pueden imponer restricciones por seguridad vial o fluidez del tráfico"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+    consecuencia: {accion: establecer_limitacion, args: [a, via]}
+  - id: ap3-senalizacion
+    parrafos: [2]
+    descripcion: "El peticionario de la restricción queda obligado a señalizar el itinerario alternativo en todo su recorrido"
+    variables: {p: Titular, via: Via}
+    modalidad: obligacion
+    sujeto: Titular
+    supuesto:
+      and:
+        - {pred: es_titular_de, args: [p, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+    consecuencia: {accion: senalizar_via, args: [p, via]}
+    hipotesis:
+      - "El peticionario puede ser el titular de la vía o una sociedad concesionaria; se modela como Titular."
+  - id: ap4
+    parrafos: [3]
+    descripcion: "Las autoridades competentes comunican por medios electrónicos las medidas al Punto de Acceso Nacional"
+    variables: {a: Autoridad, via: Via}
+    modalidad: obligacion
+    sujeto: Autoridad
+    supuesto: {pred: es_competente_para, args: [a, via]}
+    consecuencia: {accion: publicar_medida, args: [a, via]}
+    hipotesis:
+      - "«Punto de Acceso Nacional en materia de tráfico y movilidad» se recoge en la definición de publicar_medida."
+  - id: ap5
+    parrafos: [4]
+    descripcion: "La circulación en sentido contrario al estipulado es infracción muy grave (art. 77.f del texto refundido)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+  - id: ap6
+    parrafos: [5]
+    descripcion: "Circular sin autorización por vías sujetas a restricciones es infracción muy grave (art. 77.l del texto refundido)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

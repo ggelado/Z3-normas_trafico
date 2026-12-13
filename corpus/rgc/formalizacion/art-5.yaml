@@ -1,0 +1,105 @@
+# Art. 5 RGC — Señalización de obstáculos y peligros y actuación de los servicios de asistencia.
+unidad: art-5
+disposiciones:
+  - id: ap1-retirar
+    parrafos: [0]
+    descripcion: "Quien haya creado un obstáculo o peligro en la vía debe hacerlo desaparecer lo antes posible"
+    variables: {p: Persona, o: Obstaculo, via: Via}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: causa, args: [p, o]}
+        - {pred: esta_en, args: [o, via]}
+    consecuencia: {accion: retirar_obstaculo, args: [p, o]}
+    hipotesis:
+      - "«Lo antes posible» es una exigencia temporal que no se traduce en un plazo numérico."
+  - id: ap1-3-senalizar
+    parrafos: [0, 2]
+    descripcion: "El causante debe señalizar eficazmente el obstáculo o peligro, de día y de noche, conforme a los arts. 130 y 148"
+    variables: {p: Persona, o: Obstaculo, via: Via}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: causa, args: [p, o]}
+        - {pred: esta_en, args: [o, via]}
+    consecuencia: {accion: senalizar_obstaculo, args: [p, o]}
+    relaciones:
+      - {tipo: remision, destino: art-130, nota: "señalización de obstáculos y peligros"}
+      - {tipo: remision, destino: art-148, nota: "señalización de obras y trabajos en la vía"}
+    hipotesis:
+      - "Se agrupan el deber de adoptar medidas para ser advertido (apartado 1) y la señalización eficaz (apartado 3) porque responden a la misma conducta."
+      - "El anexo XI del Reglamento General de Vehículos no es una unidad del RGC; no se formaliza."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Los resaltos en pasos de peatones y bandas transversales no se consideran obstáculos si cumplen la regulación básica y garantizan la seguridad vial"
+    modalidad: ninguna
+    tipo_contenido: definicion
+    hipotesis:
+      - "Es una exclusión del concepto de obstáculo; se clasifica como definición y no se le asocia una acción."
+  - id: ap4
+    parrafos: [3]
+    descripcion: "Los servicios de asistencia deben emplear recursos idóneos y estrictamente necesarios y la autoridad ordena la presencia y permanencia en la zona"
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    hipotesis:
+      - "El apartado combina un principio de actuación y una competencia organizativa; se clasifica como organizativo para no inventar acciones no previstas en el vocabulario."
+  - id: ap5
+    parrafos: [4]
+    descripcion: "Remisión al régimen de emergencias y de vehículos de servicio de urgencia de los arts. 67, 68, 69, 111, 112, 129 y 130"
+    modalidad: ninguna
+    tipo_contenido: remision
+    relaciones:
+      - {tipo: remision, destino: art-67, nota: "vehículos prioritarios"}
+      - {tipo: remision, destino: art-68, nota: "vehículos prioritarios y servicios de urgencia"}
+      - {tipo: remision, destino: art-69, nota: "comportamiento en caso de emergencia"}
+      - {tipo: remision, destino: art-111, nota: "advertencias de los vehículos de servicio de urgencia"}
+      - {tipo: remision, destino: art-112, nota: "señales de los vehículos de servicio de urgencia"}
+      - {tipo: remision, destino: art-129, nota: "obstáculos y accidentes"}
+      - {tipo: remision, destino: art-130, nota: "señalización de obstáculos y peligros"}
+  - id: ap6-peligro
+    parrafos: [5]
+    descripcion: "La detención, parada o estacionamiento de los vehículos de asistencia no debe crear un nuevo peligro"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_detenido, args: [v]}
+            - {pred: esta_parado, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+            - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+    consecuencia: {accion: evitar_nuevo_peligro, args: [c, via]}
+    hipotesis:
+      - "«Que no cree un nuevo peligro» se modela con evitar_nuevo_peligro; el lugar concreto de la detención se representa con la vía."
+  - id: ap6-obstaculo
+    parrafos: [5]
+    descripcion: "La detención, parada o estacionamiento debe hacerse donde cause menor obstáculo a la circulación"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_detenido, args: [v]}
+            - {pred: esta_parado, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+            - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+    consecuencia: {accion: obstaculizar_con_vehiculo, args: [c, v]}
+    hipotesis:
+      - "El deber de situarse donde cause menor obstáculo se formula como prohibición de obstaculizar con el vehículo."
+  - id: ap7
+    parrafos: [6]
+    descripcion: "La parada o estacionamiento en lugares distintos de los fijados por los agentes es infracción grave"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "La calificación se remite al artículo 65.4.d) del texto articulado de la Ley de tráfico."

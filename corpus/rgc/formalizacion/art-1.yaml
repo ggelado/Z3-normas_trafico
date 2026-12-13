@@ -1,0 +1,56 @@
+# Art. 1 RGC — Ámbito de aplicación. Predominan los contenidos declarativos de alcance;
+# solo el apartado 4 contiene una facultad de regulación privada.
+unidad: art-1
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Los preceptos obligan en todo el territorio nacional a titulares y usuarios de las vías y terrenos incluidos en el ámbito"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    hipotesis:
+      - "El párrafo fija la eficacia territorial y personal de la norma; no impone una conducta concreta y se clasifica como declarativo."
+  - id: ap2
+    parrafos: [1, 2, 3]
+    descripcion: "Destinatarios: titulares y usuarios de las vías, conductores u ocupantes de vehículos, peatones y personas afectadas"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    hipotesis:
+      - "Se agrupan el enunciado introductorio y las letras a) y su inciso final porque identifican conjuntamente los destinatarios."
+  - id: ap1-b
+    parrafos: [4]
+    descripcion: "También se aplican a los animales sueltos o en rebaño y a los vehículos incorporados al tráfico"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+  - id: ap1-c
+    parrafos: [5]
+    descripcion: "Relación de vías y terrenos incluidos: autopistas, autovías, convencionales, travesías, vías urbanas, caminos públicos y vías de uso común"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+  - id: ap1-c-exclusion
+    parrafos: [6]
+    descripcion: "Exclusión de caminos, terrenos, garajes y locales de fincas privadas sustraídos al uso público y de uso exclusivo de los propietarios"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    hipotesis:
+      - "La exclusión se formula como límite negativo del ámbito y no como exención de una conducta; no se le asocia una acción."
+  - id: ap3
+    parrafos: [7]
+    descripcion: "El desplazamiento ocasional por terrenos no aptos se somete al título I, al capítulo X del título II y al régimen de autorización previa"
+    modalidad: ninguna
+    tipo_contenido: remision
+    hipotesis:
+      - "La remisión es a títulos y capítulos del propio reglamento y a la Ley de tráfico; no se identifica una unidad concreta del corpus."
+  - id: ap4
+    parrafos: [8]
+    descripcion: "Los titulares de vías o terrenos privados no abiertos al uso público pueden regular la circulación exclusiva de sus titulares o clientes"
+    variables: {t: Titular, via: Via}
+    modalidad: facultad
+    sujeto: Titular
+    supuesto:
+      and:
+        - {pred: es_titular_de, args: [t, via]}
+        - {not: {pred: es_via_publica, args: [via]}}
+    consecuencia: {accion: regular_circulacion_privada, args: [t, via]}
+    hipotesis:
+      - "«En defecto de otras normas» y la colectividad indeterminada de usuarios se interpretan como límites de la facultad; se modela la vía privada como no pública."
+      - "La condición de que la regulación no desvirtúe ni induzca a confusión con las normas del reglamento se recoge como límite interpretativo, no como átomo."

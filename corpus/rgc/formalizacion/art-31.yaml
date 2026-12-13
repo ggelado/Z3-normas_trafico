@@ -1,0 +1,100 @@
+# Art. 31 RGC — Utilización de carriles fuera de poblado en calzadas con más de un carril
+# para el mismo sentido de marcha.
+unidad: art-31
+disposiciones:
+  - id: ap1-calzada
+    parrafos: [0]
+    descripcion: "El conductor de automóvil o vehículo especial de MMA superior a 3.500 kg circulará por la calzada"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_automovil, args: [v]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+    consecuencia: {accion: circular_por, args: [c, calzada]}
+    excepciones:
+      - id: e1
+        descripcion: "Razones de emergencia"
+        formula: {pred: hay_motivo, args: [v, emergencia]}
+  - id: ap1-derecha
+    parrafos: [0]
+    descripcion: "Fuera de poblado, en calzadas con más de un carril en su sentido, circulará normalmente por el situado más a la derecha"
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - {pred: forma_parte_de, args: [calzada, via]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: ">", valor: 1}}
+    consecuencia: {accion: circular_por_lado, args: [c, v, derecha]}
+    hipotesis:
+      - "«Normalmente» se codifica como regla general de posición; la excepción del uso de otros carriles se formaliza en la disposición siguiente."
+  - id: ap1-otros_carriles
+    parrafos: [0]
+    descripcion: "Puede utilizar los demás carriles del sentido si las circunstancias lo aconsejan y no entorpece al vehículo que le sigue"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, calzada: Calzada, ca: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: forma_parte_de, args: [ca, calzada]}
+        - {not: {pred: es_carril_extremo, args: [ca, derecha]}}
+        - {pred: hay_circunstancias_para_otro_carril, args: [v]}
+        - {pred: circula_detras_de, args: [v2, v]}
+        - {not: {pred: entorpece_marcha, args: [v, v2]}}
+    consecuencia: {accion: utilizar_carril, args: [c, ca]}
+    hipotesis:
+      - "«A condición de que no entorpezca la marcha de otro vehículo que le siga» se codifica con circula_detras_de y la negación de entorpece_marcha."
+      - "Las circunstancias del tráfico o de la vía se aproximan con hay_circunstancias_para_otro_carril."
+  - id: ap2-derecha
+    parrafos: [1]
+    descripcion: "Con tres o más carriles, camiones, furgones, vehículos especiales y conjuntos de más de siete metros circularán normalmente por el de la derecha"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: ">=", valor: 3}}
+        - or:
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, camion]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, furgon]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {not: {pred: tiene_uso_de_arcen, args: [v]}}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, conjunto_vehiculos]}
+                - {cmp: {fn: longitud, args: [v], op: ">", valor: 7}}
+    consecuencia: {accion: circular_por_lado, args: [c, v, derecha]}
+    hipotesis:
+      - "«Vehículos especiales que no estén obligados a circular por el arcén» se aproxima con la negación de tiene_uso_de_arcen."
+  - id: ap2-contiguo
+    parrafos: [1]
+    descripcion: "Pueden utilizar el carril inmediato con la misma condición y en las mismas circunstancias que en el apartado anterior"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, calzada: Calzada, ca: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: forma_parte_de, args: [ca, calzada]}
+        - {not: {pred: es_carril_extremo, args: [ca, derecha]}}
+        - {pred: hay_circunstancias_para_otro_carril, args: [v]}
+        - {pred: circula_detras_de, args: [v2, v]}
+        - {not: {pred: entorpece_marcha, args: [v, v2]}}
+    consecuencia: {accion: utilizar_carril, args: [c, ca]}
+    hipotesis:
+      - "Que el carril sea «el inmediato» al situado más a la derecha no se puede expresar con el vocabulario actual; se aproxima con la negación de es_carril_extremo."

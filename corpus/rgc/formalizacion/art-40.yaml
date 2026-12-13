@@ -1,0 +1,31 @@
+# Art. 40 RGC — Carriles reversibles.
+unidad: art-40
+disposiciones:
+  - id: ap1-definicion
+    parrafos: [0]
+    descripcion: "Las marcas dobles discontinuas que delimitan un carril por ambos lados indican que es reversible, regulado en uno u otro sentido"
+    modalidad: ninguna
+    tipo_contenido: definicion
+    hipotesis:
+      - "La definición no impone conducta; se formaliza sin fórmula y la obligación de alumbrado se recoge en ap1-luz."
+  - id: ap1-luz
+    parrafos: [0]
+    descripcion: "Quien circule por un carril reversible debe llevar al menos la luz de corto alcance o de cruce, de día y de noche"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_en, args: [carril, calzada]}
+        - {pred: es_carril_de_tipo, args: [carril, reversible]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: tiene_doble_sentido, args: [calzada]}
+    consecuencia: {accion: encender_luz, args: [c, v, cruce]}
+    relaciones:
+      - {tipo: remision, destino: art-104, nota: "el alumbrado de corto alcance se regula en el art. 104"}
+  - id: ap2
+    parrafos: [1]
+    descripcion: "La circulación en sentido contrario al estipulado en carriles reversibles es infracción muy grave (art. 65.5.f del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

@@ -1,0 +1,60 @@
+# Art. 10 RGC — Emplazamiento y acondicionamiento de las personas.
+unidad: art-10
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Prohibición de transportar personas en un emplazamiento distinto del destinado y acondicionado para ellas"
+    variables: {c: Conductor, v: Vehiculo, p: Pasajero}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: ocupa_emplazamiento_para_carga, args: [p, v]}
+    consecuencia: {accion: transportar_personas, args: [c, v]}
+    excepciones:
+      - id: e1
+        descripcion: "Vehículos de transporte de mercancías o cosas: las personas pueden viajar en el lugar reservado a la carga en las condiciones reglamentarias"
+        formula: {pred: transporta_carga, args: [v]}
+    hipotesis:
+      - "El emplazamiento distinto se concreta en el espacio reservado a la carga, que es el caso que el propio artículo exceptúa en el apartado 2."
+      - "La excepción queda sujeta a las condiciones de las disposiciones reguladoras de la materia, que no se detallan."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Permiso para que las personas viajen en el lugar reservado a la carga en vehículos de transporte de mercancías o cosas"
+    variables: {p: Pasajero, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Pasajero
+    supuesto:
+      and:
+        - {pred: transporta_carga, args: [v]}
+        - {pred: ocupa_emplazamiento_para_carga, args: [p, v]}
+    consecuencia: {accion: viajar_como_pasajero, args: [p, v]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-10, nota: "excepción a la prohibición general del apartado 1"}
+    hipotesis:
+      - "El permiso se condiciona a las disposiciones que regulan la materia, no formalizadas."
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Los vehículos que transporten simultáneamente personas y carga deben disponer de protección adecuada para la carga"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: transporta_personas, args: [v]}
+        - {pred: transporta_carga, args: [v]}
+    consecuencia: {estado: {pred: tiene_proteccion_carga, args: [v]}}
+    hipotesis:
+      - "«Protección adecuada» es un concepto jurídico indeterminado; se modela con tiene_proteccion_carga y se remite a la legislación reguladora de los vehículos."
+  - id: ap4
+    parrafos: [3]
+    descripcion: "La protección de la carga se ajusta a la legislación reguladora de los vehículos"
+    modalidad: ninguna
+    tipo_contenido: remision
+    hipotesis:
+      - "La legislación reguladora de los vehículos no es una unidad del RGC."
+  - id: ap5
+    parrafos: [4]
+    descripcion: "La falta de instalación de la protección se sanciona conforme al artículo 67.2 del texto articulado"
+    modalidad: ninguna
+    tipo_contenido: remision
+    hipotesis:
+      - "La remisión es al régimen sancionador del texto articulado de la Ley de tráfico."

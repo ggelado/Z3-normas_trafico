@@ -1,0 +1,115 @@
+# Art. 7 RGC — Emisión de perturbaciones y contaminantes.
+unidad: art-7
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Prohibición de circular con vehículos que emitan perturbaciones, ruido, gases o humos sobre los límites o con reforma de importancia no autorizada"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: emite_sobre_limite, args: [v, perturbacion_electromagnetica]}
+            - {pred: emite_sobre_limite, args: [v, ruido]}
+            - {pred: emite_sobre_limite, args: [v, gases]}
+            - {pred: emite_sobre_limite, args: [v, humos]}
+            - and:
+                - {pred: tiene_reforma_de_importancia, args: [v]}
+                - {not: {pred: tiene_autorizacion, args: [v, reforma_de_importancia]}}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    hipotesis:
+      - "«Reforma de importancia no autorizada» se modela como reforma de importancia sin autorización de ese tipo; el anexo I del Reglamento General de Vehículos no es unidad del RGC."
+  - id: ap1-colaborar
+    parrafos: [1]
+    descripcion: "Los conductores están obligados a colaborar en las pruebas de detección de las deficiencias de emisión"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: colaborar_en_prueba, args: [c, v]}
+  - id: ap2
+    parrafos: [2]
+    descripcion: "Prohibición de circular con escape libre o sin el preceptivo silenciador"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: tiene_escape_libre, args: [v]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    hipotesis:
+      - "tiene_escape_libre comprende el escape libre y el silenciador inadecuado, conforme a su definición en el vocabulario."
+  - id: ap3
+    parrafos: [3]
+    descripcion: "Prohibición de circular con silenciador incompleto o inadecuado, sin dispositivo de retención de combustible no quemado o con humos que dificulten la visibilidad"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - or:
+            - {pred: tiene_escape_libre, args: [v]}
+            - {pred: emite_sobre_limite, args: [v, humos]}
+            - {pred: emite_sobre_limite, args: [v, gases]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    hipotesis:
+      - "La proyección de combustible no quemado se aproxima con la emisión de gases sobre límite; el humo que dificulta la visibilidad se aproxima con la emisión de humos sobre límite."
+  - id: ap4
+    parrafos: [4]
+    descripcion: "Los agentes pueden inmovilizar el vehículo que supere los niveles de gases, humos o ruido"
+    variables: {a: Agente, v: Vehiculo}
+    modalidad: facultad
+    sujeto: Agente
+    supuesto:
+      or:
+        - {pred: emite_sobre_limite, args: [v, gases]}
+        - {pred: emite_sobre_limite, args: [v, humos]}
+        - {pred: emite_sobre_limite, args: [v, ruido]}
+    consecuencia: {accion: inmovilizar_vehiculo, args: [a, v, otro_procedimiento]}
+    hipotesis:
+      - "El precepto no determina el procedimiento de inmovilización; se usa el valor otro_procedimiento y se remite al artículo 70.2 del texto articulado."
+  - id: ap5
+    parrafos: [5]
+    descripcion: "Prohibición de emitir contaminantes por vehículos a motor por encima de las limitaciones reglamentarias"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - or:
+            - {pred: emite_sobre_limite, args: [v, gases]}
+            - {pred: emite_sobre_limite, args: [v, humos]}
+            - {pred: emite_sobre_limite, args: [v, ruido]}
+            - {pred: emite_sobre_limite, args: [v, perturbacion_electromagnetica]}
+    consecuencia: {accion: emitir_contaminantes, args: [c, v]}
+  - id: ap6
+    parrafos: [6]
+    descripcion: "Prohibición de emitir contaminantes desde focos distintos de los vehículos a motor por encima de los niveles establecidos"
+    variables: {p: Persona, f: Entidad}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: emitir_contaminantes, args: [p, f]}
+    hipotesis:
+      - "El foco emisor se representa como entidad y la prohibición se imputa a la persona responsable de su funcionamiento."
+  - id: ap7
+    parrafos: [7]
+    descripcion: "Prohibición de vertederos de basuras y residuos en la zona de afección de la carretera y fuera de ella cuando el humo pueda alcanzarla"
+    variables: {p: Persona, l: Lugar, via: Via}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto:
+      or:
+        - {pred: esta_en_zona_afeccion_carretera, args: [l, via]}
+        - {pred: hay_peligro_inminente, args: [via]}
+    consecuencia: {accion: arrojar_objeto, args: [p, via]}
+    hipotesis:
+      - "El vertedero se asimila a depositar objetos o materias en la vía o su entorno; la condición del humo que puede alcanzar la carretera se aproxima con hay_peligro_inminente."

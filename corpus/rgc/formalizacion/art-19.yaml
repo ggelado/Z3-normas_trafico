@@ -1,0 +1,83 @@
+# Art. 19 RGC — Visibilidad en el vehículo.
+unidad: art-19
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "La superficie acristalada debe permitir la visibilidad diáfana del conductor sobre toda la vía, sin láminas ni adhesivos"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+    consecuencia:
+      estado: {pred: permite_visibilidad_diafana, args: [v]}
+    hipotesis:
+      - "La prohibición de interferencias por láminas o adhesivos se subsume en el estado de visibilidad diáfana."
+  - id: ap1-laminas
+    parrafos: [1]
+    descripcion: "Solo se permite circular con láminas adhesivas contra el sol en las ventanillas posteriores si hay dos espejos retrovisores exteriores"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_retrovisores_exteriores, args: [v]}
+    consecuencia: {accion: llevar_elemento_en_cristales, args: [c, v, lamina_adhesiva]}
+    hipotesis:
+      - "La limitación a las ventanillas posteriores no se codifica: el vocabulario no distingue la posición del cristal; queda como condición de la autorización."
+      - "«Cumplan las especificaciones técnicas necesarias» se aproxima con tiene_retrovisores_exteriores."
+  - id: ap1-cortinillas
+    parrafos: [1]
+    descripcion: "Solo se permite circular con cortinillas contra el sol en las ventanillas posteriores si hay dos espejos retrovisores exteriores"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_retrovisores_exteriores, args: [v]}
+    consecuencia: {accion: llevar_elemento_en_cristales, args: [c, v, cortinilla]}
+    hipotesis:
+      - "Misma condición que para las láminas adhesivas; la posición posterior del cristal no se distingue."
+  - id: ap2
+    parrafos: [2]
+    descripcion: "La utilización de láminas adhesivas se permite en las condiciones de la reglamentación de vehículos"
+    modalidad: ninguna
+    tipo_contenido: remision
+    hipotesis:
+      - "La reglamentación de vehículos no forma parte de este corpus; la remisión queda abierta."
+  - id: ap3
+    parrafos: [3]
+    descripcion: "Colocar los distintivos de la legislación de transportes de forma que no impidan la correcta visión del conductor"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: llevar_elemento_en_cristales, args: [c, v, distintivo]}
+    excepciones:
+      - id: e1
+        descripcion: "La colocación impide la correcta visión del conductor"
+        formula: {not: {pred: permite_visibilidad_diafana, args: [v]}}
+    hipotesis:
+      - "«De forma que no impidan la visión» se codifica como excepción: la colocación que la impide queda fuera del permiso de llevar distintivos."
+  - id: ap4
+    parrafos: [4]
+    descripcion: "Prohibida la colocación de vidrios tintados o coloreados no homologados"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {not: {pred: tiene_cristales_homologados, args: [v]}}
+    consecuencia: {accion: llevar_elemento_en_cristales, args: [c, v, vidrio_tintado]}
+  - id: ap5
+    parrafos: [5]
+    descripcion: "Las infracciones de este precepto se sancionan conforme al art. 67.2 del texto articulado"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "La remisión es al texto articulado de la Ley, no a una unidad de este reglamento."

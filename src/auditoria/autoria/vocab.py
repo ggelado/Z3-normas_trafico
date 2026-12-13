@@ -22,6 +22,7 @@ class Vocab:
     acciones: dict[str, dict[str, Any]] = field(default_factory=dict)
     tipos_contenido: list[str] = field(default_factory=list)
     alias: dict[str, str] = field(default_factory=dict)
+    subsunciones: list[dict[str, Any]] = field(default_factory=list)
     origen: dict[tuple[str, str], str] = field(default_factory=dict)
     errores: list[str] = field(default_factory=list)
     avisos: list[str] = field(default_factory=list)
@@ -82,6 +83,11 @@ def _fusionar(v: Vocab, datos: dict[str, Any], origen: str) -> None:
             v.tipos_contenido.append(t)
     for k, val in (datos.get("alias") or {}).items():
         v.alias[k] = val
+    for definicion in datos.get("subsunciones") or []:
+        if isinstance(definicion, dict):
+            copia = dict(definicion)
+            copia["_origen"] = origen
+            v.subsunciones.append(copia)
 
 
 def cargar_vocab(raiz: Path, con_uso: bool = True) -> Vocab:
@@ -150,5 +156,9 @@ def lint_vocab(v: Vocab, uso: Counter[str] | None = None) -> None:
             continue
         vistos.add(clave)
         (v.errores if h.sev == "E" else v.avisos).append(h.texto())
+
+    from auditoria.formal.inferencia import validar_subsunciones
+
+    v.errores.extend(validar_subsunciones(v.subsunciones, v.enums, v.predicados))
 
     v.hallazgos = [h for h in analizar(v, v.origen, uso)]

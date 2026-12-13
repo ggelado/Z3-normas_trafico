@@ -11,10 +11,12 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 
 import z3
 
 from auditoria.errores import ErrorDeFormalizacion
+from auditoria.formal.inferencia import Subsuncion, cargar_subsunciones, cerrar_hechos
 from auditoria.formal.vocabulario import Vocabulario, vocabulario_desde_corpus
 from auditoria.modelo.entidades import Corpus, Disposicion, Escenario
 from auditoria.modelo.formula import Formula
@@ -62,15 +64,17 @@ class Accion:
 class ReglaFormal:
     disposicion: Disposicion
     acciones: tuple[Accion, ...]
+    subsunciones: tuple[Subsuncion, ...] = ()
 
     @property
     def id(self) -> str:
         return self.disposicion.id
 
     def aplicable(self, escenario: Escenario) -> bool:
-        return self.disposicion.guard(
-            escenario.conjunto_hechos(), escenario.constantes
-        )
+        hechos = escenario.conjunto_hechos()
+        if self.subsunciones:
+            hechos = cerrar_hechos(hechos, self.subsunciones)
+        return self.disposicion.guard(hechos, escenario.constantes)
 
 
 @dataclass(frozen=True)
@@ -179,6 +183,7 @@ class BaseFormal:
         fecha_corte: date,
         fecha_hechos: date | None = None,
         vocabulario: Vocabulario | None = None,
+        subsunciones: list[Subsuncion] | None = None,
     ) -> None:
         if corpus.universo is None:
             raise ErrorDeFormalizacion("El corpus no declara universo de escenarios")
@@ -186,6 +191,9 @@ class BaseFormal:
         self.fecha_corte = fecha_corte
         self.fecha_hechos = fecha_hechos or fecha_corte
         self.vocabulario = vocabulario or vocabulario_desde_corpus(corpus)
+        self.subsunciones = (
+            subsunciones if subsunciones is not None else _subsunciones_por_defecto()
+        )
         self.escenarios: list[Escenario] = corpus.universo.escenarios
         self._validar_vocabulario()
         self.reglas: list[ReglaFormal] = self._construir_reglas()
@@ -200,10 +208,11 @@ class BaseFormal:
 
     def _construir_reglas(self) -> list[ReglaFormal]:
         reglas: list[ReglaFormal] = []
+        subsunciones = tuple(self.subsunciones)
         for disposicion in self.corpus.disposiciones:
             accion = accion_de(disposicion)
             acciones = (accion,) if accion is not None else ()
-            reglas.append(ReglaFormal(disposicion, acciones))
+            reglas.append(ReglaFormal(disposicion, acciones, subsunciones))
         return reglas
 
     # ------------------------------------------------------------------
@@ -375,3 +384,15 @@ def rango_superior(a: str, b: str) -> bool:
         return ORDEN_RANGO.index(a) < ORDEN_RANGO.index(b)
     except ValueError:
         return False
+
+
+def _subsunciones_por_defecto() -> list[Subsuncion]:
+    """Carga las subsunciones del vocabulario del repositorio, si existe.
+
+    El vocabulario vive fuera del corpus (``vocabulario/``); en una instalación
+    sin repositorio simplemente no hay subsunciones declaradas.
+    """
+    raiz = Path(__file__).resolve().parents[3]
+    if not (raiz / "vocabulario" / "rgc.yaml").exists():
+        return []
+    return cargar_subsunciones(raiz)

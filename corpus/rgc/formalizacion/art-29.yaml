@@ -1,0 +1,47 @@
+# Art. 29 RGC — Norma general de posición en la calzada.
+unidad: art-29
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Los vehículos circularán por la derecha y lo más cerca posible del borde de la calzada, con separación lateral suficiente"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+    consecuencia: {accion: circular_por_lado, args: [c, v, derecha]}
+    hipotesis:
+      - "«Muy especialmente en las curvas y cambios de rasante de reducida visibilidad» es un énfasis, no una condición de aplicación."
+      - "«Separación lateral suficiente para el cruce con seguridad» es un concepto indeterminado que no se cuantifica."
+  - id: ap1-mitad_libre
+    parrafos: [1]
+    descripcion: "En cambios de rasante y curvas de reducida visibilidad, dejar libre la mitad de la calzada del sentido contrario"
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: forma_parte_de, args: [calzada, via]}
+        - or:
+            - {pred: es_tipo_lugar, args: [via, curva]}
+            - {pred: es_tipo_lugar, args: [via, cambio_rasante]}
+        - {pred: hay_visibilidad_reducida, args: [via]}
+    consecuencia: {accion: dejar_libre_mitad_calzada, args: [c, calzada]}
+    excepciones:
+      - id: e1
+        descripcion: "Rebasamiento previsto en el art. 88"
+        formula: {pred: intenta_maniobra, args: [v, adelantamiento]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-88, nota: "el rebasamiento del art. 88 permite invadir la mitad izquierda"}
+    hipotesis:
+      - "«Aun cuando no exista señalización expresa que los delimite» se anota como aclaración: la falta de señalización no excluye la obligación."
+      - "El rebasamiento del art. 88 se aproxima con intenta_maniobra(v, adelantamiento), único valor disponible en TipoManiobra."
+  - id: ap2
+    parrafos: [2]
+    descripcion: "La circulación por la izquierda en sentido contrario es infracción muy grave (art. 65.5.f del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

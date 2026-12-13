@@ -1,0 +1,82 @@
+# Art. 28 RGC — Pruebas para la detección de estupefacientes, psicotrópicos, estimulantes
+# u otras sustancias análogas.
+unidad: art-28
+disposiciones:
+  - id: ap1-a
+    parrafos: [0, 1]
+    descripcion: "Las pruebas consisten normalmente en reconocimiento médico y análisis clínicos que el facultativo estime adecuados"
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    hipotesis:
+      - "«Normalmente» y la elección del facultativo no permiten un mandato cerrado; se codifica como regla organizativa del procedimiento."
+  - id: ap1-a-contraste
+    parrafos: [2]
+    descripcion: "A petición del interesado o por orden judicial pueden repetirse las pruebas a efectos de contraste"
+    variables: {ag: Agente, x: Persona, p: Prueba, au: Autoridad}
+    modalidad: facultad
+    sujeto: Agente
+    supuesto:
+      or:
+        - {pred: se_ha_pedido_contraste, args: [p]}
+        - {pred: hay_orden_de_contraste, args: [au]}
+    consecuencia: {accion: practicar_prueba, args: [ag, x, contraste]}
+    hipotesis:
+      - "El contraste puede consistir en análisis de sangre, orina u otros análogos; se usa el valor `contraste` de TipoPrueba."
+  - id: ap1-b-obligacion
+    parrafos: [3]
+    descripcion: "Quien esté en una situación análoga a las del art. 21 está obligado a someterse a las pruebas"
+    variables: {x: Usuario, p: Prueba, ag: Agente}
+    modalidad: obligacion
+    sujeto: Usuario
+    supuesto:
+      or:
+        - {pred: ha_sufrido_accidente, args: [x]}
+        - {pred: presenta_sintomas, args: [x, estupefaciente]}
+        - {pred: ha_cometido_infraccion, args: [x]}
+        - {pred: es_requerido_por_agente, args: [x, ag]}
+    consecuencia: {accion: someterse_a_prueba, args: [x, p]}
+    relaciones:
+      - {tipo: remision, destino: art-21, nota: "las situaciones del art. 21 determinan las personas obligadas"}
+    hipotesis:
+      - "«Situación análoga a cualquiera de las enumeradas en el artículo 21» se aproxima con los mismos supuestos de hecho del art. 21."
+  - id: ap1-b-inmovilizacion
+    parrafos: [3]
+    descripcion: "En caso de negativa, el agente puede inmovilizar el vehículo conforme al art. 25"
+    variables: {ag: Agente, v: Vehiculo, x: Usuario, p: Prueba}
+    modalidad: facultad
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - {pred: se_niega_a, args: [x, p]}
+    consecuencia: {accion: inmovilizar_vehiculo, args: [ag, v, precinto]}
+    relaciones:
+      - {tipo: remision, destino: art-25, nota: "forma y efectos de la inmovilización"}
+  - id: ap1-c
+    parrafos: [4]
+    descripcion: "El agente que advierta síntomas se ajusta a la Ley de Enjuiciamiento Criminal y al procedimiento de las pruebas de alcoholemia"
+    variables: {x: Usuario}
+    modalidad: ninguna
+    tipo_contenido: remision
+    supuesto:
+      or:
+        - {pred: presenta_sintomas, args: [x, estupefaciente]}
+        - {pred: presenta_sintomas, args: [x, psicotropico]}
+        - {pred: presenta_sintomas, args: [x, estimulante]}
+    relaciones:
+      - {tipo: remision, destino: art-21, nota: "procedimiento de las pruebas de detección previsto para la alcoholemia"}
+    hipotesis:
+      - "La Ley de Enjuiciamiento Criminal no forma parte del corpus; queda como remisión externa."
+  - id: ap1-d
+    parrafos: [5]
+    descripcion: "La autoridad competente determina los programas de controles preventivos de detección de sustancias"
+    variables: {au: Autoridad}
+    modalidad: competencia
+    sujeto: Autoridad
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: determinar_programa_control, args: [au]}
+  - id: ap2
+    parrafos: [6]
+    descripcion: "Las infracciones de este precepto son muy graves (art. 65.5.a y b del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

@@ -1,0 +1,20 @@
+# Art. 6 RGC — Prevención de incendios.
+unidad: art-6
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Prohibición de arrojar a la vía o sus inmediaciones objetos que puedan provocar incendios o poner en peligro la seguridad vial"
+    variables: {p: Persona, via: Via, o: Entidad}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: puede_peligrar_seguridad_vial, args: [o, via]}
+    consecuencia: {accion: arrojar_objeto, args: [p, via]}
+    hipotesis:
+      - "La alternativa «dar lugar a la producción de incendios» y la cláusula general de peligro para la seguridad vial se agrupan en puede_peligrar_seguridad_vial; el riesgo de incendio se documenta como interpretación."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "La infracción de este precepto es grave conforme al artículo 65.4.b) del texto articulado"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "La remisión es al texto articulado de la Ley de tráfico, que no es una unidad del RGC."

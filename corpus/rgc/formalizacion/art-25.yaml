@@ -1,0 +1,76 @@
+# Art. 25 RGC — Inmovilización del vehículo.
+unidad: art-25
+disposiciones:
+  - id: ap1-inmovilizacion
+    parrafos: [0]
+    descripcion: "Con resultado positivo, el agente puede inmovilizar el vehículo mediante precinto u otro procedimiento efectivo"
+    variables: {ag: Agente, v: Vehiculo, p: Prueba}
+    modalidad: facultad
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - {pred: es_resultado_positivo, args: [p]}
+    consecuencia: {accion: inmovilizar_vehiculo, args: [ag, v, precinto]}
+    excepciones:
+      - id: e1
+        descripcion: "Otra persona debidamente habilitada puede hacerse cargo de la conducción"
+        formula: {pred: hay_otra_persona_habilitada, args: [v]}
+    hipotesis:
+      - "El precinto es el procedimiento que el texto menciona en primer lugar; «u otro procedimiento efectivo» no se distingue."
+  - id: ap1-seguridad
+    parrafos: [0]
+    descripcion: "El agente provee lo necesario para la seguridad de la circulación, de las personas transportadas, del vehículo y de su carga"
+    variables: {ag: Agente, v: Vehiculo, p: Prueba, l: Lugar}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - {pred: es_resultado_positivo, args: [p]}
+        - {pred: esta_en, args: [v, l]}
+    consecuencia: {accion: evitar_nuevo_peligro, args: [ag, l]}
+    hipotesis:
+      - "«Proveer cuanto fuese necesario en orden a la seguridad» se aproxima con evitar_nuevo_peligro en el lugar del vehículo, reutilizando el átomo del núcleo."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "También puede inmovilizarse el vehículo cuando el conductor se niega a las pruebas de detección alcohólica"
+    variables: {ag: Agente, v: Vehiculo, x: Conductor, p: Prueba}
+    modalidad: facultad
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - {pred: se_niega_a, args: [x, p]}
+    consecuencia: {accion: inmovilizar_vehiculo, args: [ag, v, precinto]}
+    hipotesis:
+      - "La remisión al art. 70 del texto articulado no se traduce en relación porque no es una unidad de este reglamento."
+  - id: ap3
+    parrafos: [2]
+    descripcion: "La inmovilización se deja sin efecto en cuanto desaparece la causa o hay otro conductor habilitado"
+    variables: {ag: Agente, v: Vehiculo, au: Autoridad}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - or:
+            - {pred: ha_desaparecido_causa_inmovilizacion, args: [v]}
+            - {pred: hay_otra_persona_habilitada, args: [v]}
+    consecuencia: {accion: levantar_inmovilizacion, args: [ag, v]}
+    excepciones:
+      - id: e1
+        descripcion: "La autoridad judicial ha ordenado el depósito o intervención del vehículo"
+        formula: {pred: hay_orden_judicial_deposito, args: [au, v]}
+    hipotesis:
+      - "«Que ofrezca garantía suficiente a los agentes» es un concepto indeterminado que no se codifica."
+  - id: ap4
+    parrafos: [3]
+    descripcion: "Los gastos de inmovilización, traslado y depósito son de cuenta del conductor o de quien legalmente deba responder"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: sufragar_gastos, args: [c, v]}
+    hipotesis:
+      - "«O de quien legalmente deba responder por él» no se codifica: el sujeto de la obligación se limita al conductor."

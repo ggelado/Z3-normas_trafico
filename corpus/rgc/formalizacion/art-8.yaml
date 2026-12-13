@@ -1,0 +1,18 @@
+# Art. 8 RGC — Carga de vehículos y transporte de personas y mercancías.
+unidad: art-8
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Prohibición de cargar vehículos o transportar personas, mercancías o cosas de forma distinta a la regulada en el capítulo"
+    modalidad: ninguna
+    tipo_contenido: remision
+    relaciones:
+      - {tipo: remision, destino: art-9, nota: "transporte de personas y límite de plazas"}
+      - {tipo: remision, destino: art-10, nota: "emplazamiento y acondicionamiento de las personas"}
+      - {tipo: remision, destino: art-11, nota: "transporte colectivo de personas"}
+      - {tipo: remision, destino: art-12, nota: "ciclomotores y motocicletas"}
+      - {tipo: remision, destino: art-13, nota: "dimensiones del vehículo y su carga"}
+      - {tipo: remision, destino: art-14, nota: "disposición de la carga"}
+      - {tipo: remision, destino: art-15, nota: "dimensiones de la carga"}
+    hipotesis:
+      - "El precepto es una cláusula residual de remisión al capítulo: la conducta prohibida se concreta en los arts. 9 a 15 y no se identifica con una acción única sin perder contenido."

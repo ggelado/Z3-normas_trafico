@@ -1,0 +1,44 @@
+# Art. 4 RGC — Actividades que afectan a la seguridad de la circulación.
+unidad: art-4
+disposiciones:
+  - id: ap1-autorizacion
+    parrafos: [0]
+    descripcion: "Las obras, instalaciones y elementos permanentes o provisionales en la vía requieren autorización previa del titular"
+    variables: {p: Persona, o: Obra}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: solicitar_autorizacion, args: [p, o, instalacion_en_via]}
+    hipotesis:
+      - "La autorización previa se modela como deber de solicitarla; el régimen sustantivo se remite a la legislación de carreteras y a las normas municipales."
+      - "La interrupción de obras a petición de la Jefatura Central de Tráfico se considera parte del mismo régimen de autorización y no se atomiza por separado."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Prohibición de arrojar, depositar o abandonar objetos o materias que puedan entorpecer la circulación o hacer peligrosa la vía"
+    variables: {p: Persona, via: Via, o: Entidad}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: puede_entorpecer_circulacion, args: [o, via]}
+    consecuencia: {accion: arrojar_objeto, args: [p, via]}
+    hipotesis:
+      - "El objeto o materia se representa con una variable de sort Entidad; la condición de que pueda entorpecer, hacer peligrosa o deteriorar la vía se aproxima con puede_entorpecer_circulacion."
+  - id: ap3-elementos
+    parrafos: [2]
+    descripcion: "Prohibición de instalar aparatos, instalaciones o construcciones en la vía que puedan entorpecer la circulación"
+    variables: {p: Persona, via: Via, e: Entidad}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: puede_entorpecer_circulacion, args: [e, via]}
+    consecuencia: {accion: colocar_elemento_en_via, args: [p, via]}
+    hipotesis:
+      - "La instalación se modela con colocar_elemento_en_via; la condición de potencial entorpecimiento se aplica al elemento instalado."
+  - id: ap3-actuaciones
+    parrafos: [2]
+    descripcion: "Prohibición de realizar rodajes, encuestas o ensayos en la vía que puedan entorpecer la circulación"
+    variables: {p: Persona, via: Via, e: Entidad}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: puede_entorpecer_circulacion, args: [e, via]}
+    consecuencia: {accion: realizar_actuacion_en_via, args: [p, via]}
+    hipotesis:
+      - "Las actuaciones temporales del precepto se agrupan en la acción realizar_actuacion_en_via; el elemento o actividad que entorpece se representa con la variable e."

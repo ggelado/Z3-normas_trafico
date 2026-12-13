@@ -1,0 +1,13 @@
+# Art. 34 RGC — Cómputo de carriles: no se cuentan los reservados a vehículos o maniobras.
+unidad: art-34
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Para el cómputo de carriles no se tienen en cuenta los reservados a determinados vehículos o a ciertas maniobras"
+    modalidad: ninguna
+    tipo_contenido: definicion
+    relaciones:
+      - {tipo: remision, destino: art-35, nota: "la determinación de los carriles reservados se remite al art. 35"}
+      - {tipo: concordancia, destino: art-33, nota: "regla de cómputo aplicable a los artículos anteriores sobre utilización de carriles"}
+    hipotesis:
+      - "El precepto no impone una conducta sino una regla interpretativa de cómputo; se formaliza como definición sin fórmula."

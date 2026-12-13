@@ -1,0 +1,45 @@
+# Art. 55 RGC — Pruebas deportivas, marchas ciclistas y otros eventos.
+unidad: art-55
+disposiciones:
+  - id: ap1-evento
+    parrafos: [0]
+    descripcion: "Pruebas deportivas, marchas ciclistas y otros eventos requieren autorización previa"
+    variables: {o: Organizador, e: Evento}
+    modalidad: obligacion
+    sujeto: Organizador
+    supuesto:
+      and:
+        - {pred: ocupa_via_publica, args: [e]}
+        - or:
+            - {pred: es_evento_de_tipo, args: [e, prueba_deportiva]}
+            - {pred: es_evento_de_tipo, args: [e, marcha_ciclista]}
+            - {pred: es_evento_de_tipo, args: [e, evento_recreativo]}
+            - {pred: es_evento_de_tipo, args: [e, evento_vehiculos_historicos]}
+    consecuencia: {accion: solicitar_autorizacion, args: [o, e, evento]}
+    hipotesis:
+      - "«Otros eventos» se modela con los restantes valores de TipoEvento. Las normas del anexo II no están en unidades.json y no se pueden referenciar como unidad."
+  - id: ap2-competicion
+    parrafos: [1]
+    descripcion: "Prohibido entablar competiciones de velocidad en vías públicas, salvo que la autoridad las haya acotado"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: es_via_publica, args: [via]}
+    excepciones:
+      - id: e1
+        descripcion: "Vía acotada excepcionalmente por la autoridad competente"
+        formula: {pred: tiene_autorizacion, args: [via, evento]}
+    consecuencia: {accion: entablar_competicion, args: [c, via]}
+    hipotesis:
+      - "«Acotada por la autoridad competente» se reutiliza como tiene_autorizacion(via, evento). La referencia al art. 20.5 es al texto articulado (LTSV), no al art. 20 del RGC."
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Las infracciones son muy graves (art. 65.5.g del texto articulado), sin perjuicio de las medidas de los agentes"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "Las medidas de los agentes para suspender, interrumpir o disolver pruebas no autorizadas no se formalizan aquí porque el texto las enuncia «sin perjuicio» de la clasificación."

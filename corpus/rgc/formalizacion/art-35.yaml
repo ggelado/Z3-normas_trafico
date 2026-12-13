@@ -1,0 +1,181 @@
+# Art. 35 RGC — Carriles en función de la velocidad y carriles reservados a VAO y a ciertas maniobras.
+unidad: art-35
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "La utilización de carriles según velocidad y reservados se ajusta a las señales correspondientes"
+    variables: {c: Conductor, v: Vehiculo, s: Senal, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: afecta_a, args: [s, carril]}
+    consecuencia: {accion: obedecer_senal, args: [c, s]}
+    relaciones:
+      - {tipo: remision, destino: art-142, nota: "las señales de utilización de carriles se regulan en el capítulo de señalización"}
+    hipotesis:
+      - "«Se ajustará a lo que indiquen las señales» se formaliza como deber de obedecer la señal que afecta al carril."
+  - id: ap2-definicion-vao
+    parrafos: [1]
+    descripcion: "Definición de vehículo con alta ocupación (VAO): automóvil de transporte de personas, MMA <= 3.500 kg, con la ocupación que fije cada tramo"
+    modalidad: ninguna
+    tipo_contenido: definicion
+    hipotesis:
+      - "La ocupación mínima se fija por tramo conforme al párrafo d); no se fija un número en el reglamento y por eso no se codifica un umbral."
+  - id: ap2-a-permiso
+    parrafos: [2]
+    descripcion: "El carril VAO solo puede usarlo motocicletas, turismos sin remolque y vehículos mixtos adaptables"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+                - {not: {pred: tiene_remolque, args: [v]}}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_mixto_adaptable]}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+  - id: ap2-a-prohibicion-vehiculos
+    parrafos: [2]
+    descripcion: "El resto de vehículos y conjuntos, incluidos los turismos con remolque, no pueden usar el carril VAO"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+        - not:
+            or:
+              - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+              - and:
+                  - {pred: tiene_tipo_vehiculo, args: [v, turismo]}
+                  - {not: {pred: tiene_remolque, args: [v]}}
+              - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_mixto_adaptable]}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+    hipotesis:
+      - "«El resto de los vehículos y conjuntos de vehículos» se modela como negación del conjunto de vehículos autorizados, incluido el turismo con remolque."
+  - id: ap2-a-prohibicion-peatones
+    parrafos: [2]
+    descripcion: "Los peatones no pueden utilizar el carril VAO"
+    variables: {p: Peaton, carril: Carril}
+    modalidad: prohibicion
+    sujeto: Peaton
+    supuesto: {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+    consecuencia: {accion: circular_a_pie_por, args: [p, carril]}
+  - id: ap2-a-prohibicion-animales
+    parrafos: [2]
+    descripcion: "Los animales no pueden circular por el carril VAO"
+    variables: {per: Persona, animal: Animal, carril: Carril}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto: {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+    consecuencia: {accion: conducir_animal, args: [per, animal, carril]}
+  - id: ap2-a2-ocupacion
+    parrafos: [3]
+    descripcion: "Pueden usar el carril VAO, aunque solo vaya el conductor, los vehículos con señal V-15 o tarjeta de estacionamiento PMR y los autobuses de MMA > 3.500 kg o articulados"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+        - or:
+            - {pred: muestra_senal, args: [v, v_15]}
+            - {pred: tiene_autorizacion, args: [v, tarjeta_estacionamiento]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, autobus]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_articulado]}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+    hipotesis:
+      - "«Aun cuando solo lo ocupe su conductor» aclara que no se exige ocupación mínima; no se añade condición de ocupación."
+  - id: ap2-b-habilitacion
+    parrafos: [4]
+    descripcion: "La autoridad competente puede habilitar o reservar carriles VAO con carácter permanente o temporal"
+    variables: {a: Autoridad, via: Via, carril: Carril}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: esta_en, args: [carril, via]}
+        - {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+    consecuencia: {accion: habilitar_carril, args: [a, carril]}
+    hipotesis:
+      - "El carácter permanente o temporal, con horario fijo o según el estado de la circulación, se recoge en la descripción; no hay predicado de temporalidad."
+  - id: ap2-b-excepcion
+    parrafos: [4]
+    descripcion: "En circunstancias no habituales y por seguridad o fluidez, la autoridad puede permitir a otros vehículos usar el carril reservado"
+    variables: {a: Autoridad, v: Vehiculo, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+    consecuencia: {accion: autorizar, args: [a, v, restriccion_excepcion]}
+    hipotesis:
+      - "«Permitir, recomendar u ordenar» se modela como autorización excepcional; la recomendación no genera permiso y se deja fuera."
+  - id: ap2-c
+    parrafos: [5]
+    descripcion: "Los vehículos de policía, incendios, protección civil, salvamento, asistencia sanitaria urgente y mantenimiento pueden usar los carriles reservados"
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+        - or:
+            - {pred: es_vehiculo_prioritario, args: [v]}
+            - {pred: presta_servicio_urgente, args: [v]}
+            - {pred: presta_servicio_mantenimiento, args: [v]}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+  - id: ap2-d-determinacion
+    parrafos: [6]
+    descripcion: "La autoridad determina los tramos con carril VAO y fija sus condiciones de utilización"
+    variables: {a: Autoridad, via: Via, carril: Carril}
+    modalidad: competencia
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: esta_en, args: [carril, via]}
+        - {pred: es_carril_de_tipo, args: [carril, alta_ocupacion]}
+    consecuencia: {accion: habilitar_carril, args: [a, carril]}
+    hipotesis:
+      - "«Previo informe vinculante del organismo titular de la carretera» no tiene predicado propio; se anota como trámite no formalizado."
+  - id: ap2-d-publicacion
+    parrafos: [6]
+    descripcion: "La autoridad publica la relación de tramos con carril VAO conforme al art. 39.4"
+    variables: {a: Autoridad, via: Via, tramo: Tramo}
+    modalidad: obligacion
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: esta_en, args: [tramo, via]}
+    consecuencia: {accion: publicar_medida, args: [a, tramo]}
+    relaciones:
+      - {tipo: remision, destino: art-39, nota: "la forma de publicación se regula en el art. 39.4"}
+  - id: ap3
+    parrafos: [7]
+    descripcion: "Las infracciones sobre utilización de carriles del apartado 2 son graves (art. 76.c del texto refundido)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "La remisión es al texto refundido de la Ley, no a un artículo de este reglamento."

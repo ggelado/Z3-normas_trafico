@@ -1,0 +1,98 @@
+# Art. 23 RGC — Práctica de las pruebas (segunda prueba, información de derechos, contraste y gastos).
+unidad: art-23
+disposiciones:
+  - id: ap1-segunda
+    parrafos: [0]
+    descripcion: "Con resultado superior a los límites o con síntomas, el agente somete al interesado a una segunda prueba por aire espirado"
+    variables: {ag: Agente, c: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - or:
+            - {cmp: {fn: tasa_alcohol_sangre, args: [c], op: ">", valor: 0.5}}
+            - {cmp: {fn: tasa_alcohol_aire, args: [c], op: ">", valor: 0.25}}
+            - {pred: presenta_sintomas, args: [c, alcohol]}
+    consecuencia: {accion: practicar_prueba, args: [ag, c, aire_espirado]}
+    relaciones:
+      - {tipo: remision, destino: art-20, nota: "los límites especiales de determinados conductores se fijan en el art. 20"}
+    hipotesis:
+      - "El carácter de «segunda» prueba no se puede expresar con el vocabulario actual; la disposición se refiere a la repetición prevista en este apartado."
+      - "Los límites del art. 20 para determinados conductores (0,3 g/l y 0,15 mg/l) se recogen en la remisión; no se duplican como disyunción para no crear reglas paralelas."
+  - id: ap1-informacion
+    parrafos: [0]
+    descripcion: "El agente debe informar previamente al interesado de la segunda prueba"
+    variables: {ag: Agente, c: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - or:
+            - {cmp: {fn: tasa_alcohol_sangre, args: [c], op: ">", valor: 0.5}}
+            - {cmp: {fn: tasa_alcohol_aire, args: [c], op: ">", valor: 0.25}}
+            - {pred: presenta_sintomas, args: [c, alcohol]}
+    consecuencia: {accion: advertir_derechos, args: [ag, c]}
+    hipotesis:
+      - "«De lo que habrá de informarle previamente» se modela con advertir_derechos."
+  - id: ap2-tiempo
+    parrafos: [1]
+    descripcion: "Advertir del derecho a controlar que entre la primera y la segunda prueba medien al menos 10 minutos"
+    variables: {ag: Agente, c: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: advertir_derechos, args: [ag, c]}
+    hipotesis:
+      - "El derecho de control se informa conforme al apartado 2; el contenido informado incluye el intervalo mínimo."
+  - id: ap2-intervalo
+    parrafos: [1]
+    descripcion: "Entre la primera y la segunda prueba debe mediar un tiempo mínimo de 10 minutos"
+    variables: {c: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto: {pred: tautologia, args: []}
+    consecuencia:
+      estado: {cmp: {fn: intervalo_pruebas, args: [c], op: ">=", valor: 10}}
+    hipotesis:
+      - "El texto reconoce el derecho a controlar el intervalo; se formaliza además como estado exigible (mínimo de 10 minutos)."
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Informar del derecho a formular alegaciones y a contrastar los resultados mediante análisis"
+    variables: {ag: Agente, c: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: advertir_derechos, args: [ag, c]}
+    hipotesis:
+      - "Los derechos de alegación y de contraste se agrupan en la acción advertir_derechos; las alegaciones se consignan por diligencia."
+  - id: ap4-traslado
+    parrafos: [3]
+    descripcion: "Si el interesado pide análisis, el agente adopta las medidas para trasladarlo al centro sanitario más próximo"
+    variables: {ag: Agente, x: Persona, p: Prueba}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto: {pred: se_ha_pedido_contraste, args: [p]}
+    consecuencia: {accion: trasladar_a_centro_sanitario, args: [ag, x]}
+  - id: ap4-facultativo
+    parrafos: [3]
+    descripcion: "Si el personal facultativo considera adecuadas las pruebas solicitadas, adopta las medidas para cumplir el art. 26"
+    modalidad: ninguna
+    tipo_contenido: remision
+    relaciones:
+      - {tipo: remision, destino: art-26, nota: "obtención de muestras y comunicación de resultados por el personal sanitario"}
+  - id: ap5-deposito
+    parrafos: [4]
+    descripcion: "El importe de los análisis se deposita previamente por el interesado"
+    variables: {x: Persona, p: Prueba}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: sufragar_gastos, args: [x, p]}
+    excepciones:
+      - id: e1
+        descripcion: "Resultado negativo: el importe corre a cargo de los órganos competentes y se devuelve el depósito"
+        formula: {not: {pred: es_resultado_positivo, args: [p]}}
+    hipotesis:
+      - "El depósito previo se aproxima con sufragar_gastos; la devolución del depósito se recoge en la excepción y no como obligación autónoma de la Administración."

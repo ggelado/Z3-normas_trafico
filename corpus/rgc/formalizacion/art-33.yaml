@@ -1,0 +1,64 @@
+# Art. 33 RGC — Elección de carril en poblado con varios carriles por sentido y deber de no abandonarlo.
+unidad: art-33
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "En calzada de poblado con al menos dos carriles por sentido delimitados por marcas, el conductor de automóvil o vehículo especial puede elegir carril si no obstaculiza"
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada, carril: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, calzada]}
+        - {pred: esta_en, args: [calzada, via]}
+        - {pred: esta_en_poblado, args: [calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: ">=", valor: 2}}
+        - {pred: esta_delimitado_por_marcas_longitudinales, args: [calzada]}
+        - or:
+            - {pred: es_automovil, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+        - {not: {pred: es_obstaculo_para_circulacion, args: [v, calzada]}}
+    consecuencia: {accion: utilizar_carril, args: [c, carril]}
+    excepciones:
+      - id: e1
+        descripcion: "Autopistas y autovías"
+        formula:
+          or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+    relaciones:
+      - {tipo: concordancia, destino: art-34, nota: "el cómputo de carriles excluye los reservados conforme al art. 34"}
+    hipotesis:
+      - "«El que mejor convenga a su destino» es un criterio de oportunidad no formalizable: se modela como permiso de utilizar cualquier carril comprendido en el supuesto."
+      - "«No sea un obstáculo a la circulación de los demás vehículos» se aproxima con es_obstaculo_para_circulacion(v, calzada)."
+  - id: ap2
+    parrafos: [0]
+    descripcion: "El mismo conductor no debe abandonar el carril elegido salvo para cambiar de dirección, adelantar, parar o estacionar"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada, carril: Carril}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, calzada]}
+        - {pred: esta_en_poblado, args: [calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: ">=", valor: 2}}
+        - {pred: esta_delimitado_por_marcas_longitudinales, args: [calzada]}
+        - or:
+            - {pred: es_automovil, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+    consecuencia: {accion: salir_de, args: [c, carril]}
+    excepciones:
+      - id: e1
+        descripcion: "Prepararse a cambiar de dirección, adelantar, parar o estacionar"
+        formula:
+          or:
+            - {pred: intenta_maniobra, args: [v, giro_derecha]}
+            - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+            - {pred: intenta_maniobra, args: [v, adelantamiento]}
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, estacionamiento]}
+    hipotesis:
+      - "«Abandonar el carril» se formaliza con la acción salir_de, definida en el núcleo como abandonar un lugar."
+      - "La excepción de autopistas y autovías del párrafo se aplica a toda la regla; se declara en ap1 y se omite aquí para no repetirla, pues ambas disposiciones comparten supuesto."

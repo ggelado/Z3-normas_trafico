@@ -1,0 +1,124 @@
+# Art. 39 RGC — Limitaciones a la circulación: establecimiento, publicación y autorizaciones especiales.
+unidad: art-39
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Se pueden establecer limitaciones temporales o permanentes por condiciones de seguridad o fluidez de la circulación"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+    consecuencia: {accion: establecer_limitacion, args: [a, via]}
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Restricciones a camiones >3.500 kg, furgones, conjuntos, articulados, especiales y vehículos lentos por festividades o elevadas intensidades de tráfico"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, afluencia_vehiculos]}
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+    consecuencia: {accion: establecer_limitacion, args: [a, via]}
+    hipotesis:
+      - "La restricción alcanza a camiones de MMA > 3.500 kg, furgones, conjuntos, articulados, especiales y vehículos que no alcancen la velocidad mínima; el acto concreto de restricción se adopta mediante señalización o resolución."
+  - id: ap2-peligrosidad
+    parrafos: [2]
+    descripcion: "Por razones de seguridad se pueden restringir vehículos cuya peligrosidad o la de su carga aconseje alejarlos de núcleos urbanos, zonas sensibles o tramos singulares"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: hay_motivo, args: [via, razones_seguridad]}
+    consecuencia: {accion: establecer_limitacion, args: [a, via]}
+    hipotesis:
+      - "La peligrosidad del vehículo o de su carga se recoge en la descripción; no se crea un predicado porque el texto no fija el criterio."
+  - id: ap3
+    parrafos: [3]
+    descripcion: "La competencia para establecer las restricciones corresponde a la Jefatura Central de Tráfico o a la autoridad autonómica"
+    variables: {a: Autoridad, via: Via}
+    modalidad: competencia
+    sujeto: Autoridad
+    supuesto: {pred: es_competente_para, args: [a, via]}
+    consecuencia: {accion: establecer_limitacion, args: [a, via]}
+  - id: ap4
+    parrafos: [4]
+    descripcion: "Las limitaciones se publican con una antelación mínima de ocho días hábiles en el BOE"
+    variables: {a: Autoridad, via: Via}
+    modalidad: obligacion
+    sujeto: Autoridad
+    supuesto: {pred: es_competente_para, args: [a, via]}
+    consecuencia: {estado: {cmp: {fn: plazo, args: [via], op: ">=", valor: 8}}}
+    hipotesis:
+      - "«Ocho días hábiles» se codifica como 8 días; el carácter hábil y la publicación facultativa en diarios autonómicos se anotan aquí."
+  - id: ap5
+    parrafos: [5]
+    descripcion: "En casos imprevistos o excepcionales la autoridad puede adoptar las medidas oportunas durante el tiempo necesario"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - or:
+            - {pred: hay_motivo, args: [via, emergencia]}
+            - {pred: hay_motivo, args: [via, razones_seguridad]}
+            - {pred: hay_motivo, args: [via, fluidez_circulacion]}
+    consecuencia: {accion: establecer_limitacion, args: [a, via]}
+    hipotesis:
+      - "«Durante el tiempo necesario» es un plazo indeterminado; no se codifica."
+  - id: ap6
+    parrafos: [6]
+    descripcion: "Las autoridades competentes comunican por medios electrónicos las medidas al Punto de Acceso Nacional"
+    variables: {a: Autoridad, via: Via}
+    modalidad: obligacion
+    sujeto: Autoridad
+    supuesto: {pred: es_competente_para, args: [a, via]}
+    consecuencia: {accion: publicar_medida, args: [a, via]}
+  - id: ap7
+    parrafos: [7]
+    descripcion: "En caso de urgencia reconocida pueden concederse autorizaciones especiales para circular por itinerarios y plazos restringidos"
+    variables: {a: Autoridad, v: Vehiculo, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: hay_motivo, args: [via, emergencia]}
+    consecuencia: {accion: autorizar, args: [a, v, restriccion_excepcion]}
+    hipotesis:
+      - "«Previa justificación de la necesidad ineludible» se recoge en la descripción; no hay predicado de justificación."
+  - id: ap8
+    parrafos: [8]
+    descripcion: "En la autorización especial se hacen constar matrícula, características del vehículo, mercancía, vías afectadas y condiciones"
+    modalidad: ninguna
+    tipo_contenido: organizativa
+    hipotesis:
+      - "Es una regla sobre el contenido documental de la autorización; no se formaliza como conducta."
+  - id: ap9
+    parrafos: [9]
+    descripcion: "Las autorizaciones las otorga la autoridad que estableció las restricciones"
+    variables: {a: Autoridad, v: Vehiculo, via: Via}
+    modalidad: competencia
+    sujeto: Autoridad
+    supuesto: {pred: es_competente_para, args: [a, via]}
+    consecuencia: {accion: autorizar, args: [a, v, restriccion_excepcion]}
+  - id: ap10
+    parrafos: [10]
+    descripcion: "Las restricciones de este artículo son independientes y no excluyen las de otras autoridades"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+  - id: ap11
+    parrafos: [11]
+    descripcion: "Circular por vías restringidas sin la autorización del apartado 5 se sanciona conforme al art. 67.2 del texto articulado"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

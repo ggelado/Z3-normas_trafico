@@ -1,0 +1,106 @@
+# Art. 57 RGC — Intersecciones sin señalizar.
+unidad: art-57
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "En defecto de señal, el conductor debe ceder el paso a los vehículos que se aproximan por su derecha"
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion, v2: Vehiculo, via1: Via, via2: Via, g: Glorieta}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: se_aproxima_a, args: [v, i]}
+        - {pred: es_tipo_lugar, args: [i, interseccion]}
+        - {not: {pred: esta_senalizada, args: [i]}}
+        - {pred: se_aproxima_por_lado, args: [v2, derecha]}
+    excepciones:
+      - id: e1
+        descripcion: "Vía pavimentada frente a otra sin pavimentar"
+        formula:
+          and:
+            - {pred: circula_por, args: [v, via1]}
+            - {pred: esta_pavimentada, args: [via1]}
+            - {pred: circula_por, args: [v2, via2]}
+            - {not: {pred: esta_pavimentada, args: [via2]}}
+      - id: e2
+        descripcion: "Vehículos que circulan por raíles"
+        formula: {pred: circula_por_railes, args: [v]}
+      - id: e3
+        descripcion: "Vehículos que ya están dentro de la glorieta"
+        formula:
+          and:
+            - {pred: es_tipo_lugar, args: [g, glorieta]}
+            - {pred: esta_en, args: [v, g]}
+            - {pred: intenta_maniobra, args: [v2, incorporacion]}
+      - id: e4
+        descripcion: "Vehículos que circulan por autopista o autovía frente a los que acceden"
+        formula:
+          and:
+            - {pred: circula_por, args: [v, via1]}
+            - or:
+                - {pred: tiene_tipo_via, args: [via1, autopista]}
+                - {pred: tiene_tipo_via, args: [via1, autovia]}
+            - {pred: intenta_maniobra, args: [v2, incorporacion]}
+    consecuencia: {accion: ceder_paso, args: [c, v2]}
+    hipotesis:
+      - "«Se aproximen por su derecha» se modela con se_aproxima_por_lado(v2, derecha), evaluado respecto del vehículo del supuesto."
+      - "«En defecto de señal» se modela como not esta_senalizada de la intersección."
+  - id: ap1-a-pavimentada
+    parrafos: [1]
+    descripcion: "Tienen preferencia los vehículos que circulan por una vía pavimentada frente a los de otra sin pavimentar"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, via1: Via, via2: Via}
+    modalidad: derecho
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via1]}
+        - {pred: esta_pavimentada, args: [via1]}
+        - {pred: circula_por, args: [v2, via2]}
+        - {not: {pred: esta_pavimentada, args: [via2]}}
+    consecuencia: {estado: {pred: tiene_preferencia_de_paso, args: [v, v2]}}
+  - id: ap1-b-railes
+    parrafos: [2]
+    descripcion: "Los vehículos que circulan por raíles tienen prioridad de paso sobre los demás usuarios"
+    variables: {c: Conductor, v: Vehiculo, u: Usuario}
+    modalidad: derecho
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por_railes, args: [v]}
+    consecuencia: {estado: {pred: tiene_prioridad_sobre, args: [c, u]}}
+  - id: ap1-c-glorieta
+    parrafos: [3]
+    descripcion: "En las glorietas, los que están dentro tienen preferencia sobre los que pretenden acceder"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, g: Glorieta}
+    modalidad: derecho
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_tipo_lugar, args: [g, glorieta]}
+        - {pred: esta_en, args: [v, g]}
+        - {pred: intenta_maniobra, args: [v2, incorporacion]}
+    consecuencia: {estado: {pred: tiene_preferencia_de_paso, args: [v, v2]}}
+  - id: ap1-d-autopista
+    parrafos: [4]
+    descripcion: "Los que circulan por autopista o autovía tienen preferencia sobre los que pretenden acceder"
+    variables: {c: Conductor, v: Vehiculo, via: Via, v2: Vehiculo}
+    modalidad: derecho
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {pred: intenta_maniobra, args: [v2, incorporacion]}
+    consecuencia: {estado: {pred: tiene_preferencia_de_paso, args: [v, v2]}}
+  - id: ap2
+    parrafos: [5]
+    descripcion: "Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

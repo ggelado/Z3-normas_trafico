@@ -598,3 +598,97 @@ tipos_contenido:
   - clasificacion_infraccion
   - descripcion_senal
   - habilitacion_normativa
+
+# ============================================================================
+# 7. SUBSUNCIONES (general ↔ particular). Permiten que una norma general se
+#    aplique a un hecho que satisface un concepto más específico, y que un
+#    predicado específico active el predicado general del que depende.
+#    `tipo: valor` expande el valor de enum a TODOS los predicados que lo
+#    clasifican (p. ej. tiene_tipo_via). `tipo: predicado` relaciona átomos.
+#    Toda subsunción es una hipótesis: estado inicial `propuesta_ia`.
+# ============================================================================
+subsunciones:
+  # --- Vías: autopista y autovía son vías para automóviles (anexo RGC) ---
+  - id: S-VIA-AUTOPISTA
+    tipo: valor
+    enum: TipoVia
+    particular: autopista
+    general: via_para_automoviles
+    justificacion: "El anexo del RGC define la autopista como vía para automóviles."
+    estado: propuesta_ia
+  - id: S-VIA-AUTOVIA
+    tipo: valor
+    enum: TipoVia
+    particular: autovia
+    general: via_para_automoviles
+    justificacion: "El anexo del RGC define la autovía como vía para automóviles."
+    estado: propuesta_ia
+
+  # --- Vehículos: el autobús es vehículo de transporte colectivo (anexo) ---
+  - id: S-VEH-AUTOBUS
+    tipo: valor
+    enum: TipoVehiculo
+    particular: autobus
+    general: vehiculo_transporte_colectivo
+    justificacion: "El anexo del RGC define el autobús como vehículo de transporte colectivo de personas."
+    estado: propuesta_ia
+
+  # --- Lugares: la glorieta es una intersección (anexo) ---
+  - id: S-LUGAR-GLORIETA
+    tipo: valor
+    enum: TipoLugar
+    particular: glorieta
+    general: interseccion
+    justificacion: "La glorieta es una intersección giratoria según el anexo del RGC."
+    estado: propuesta_ia
+
+  # --- Predicados generales que engloban conceptos específicos ---
+  - id: S-PRED-AUTOMOVIL-MOTOR
+    tipo: predicado
+    variables: [v]
+    particular: {pred: es_automovil, args: [v]}
+    general: {pred: es_vehiculo_a_motor, args: [v]}
+    justificacion: "Todo automóvil es vehículo a motor (anexo del RGC)."
+    estado: propuesta_ia
+  - id: S-PRED-PRIORITARIO-URGENCIA
+    tipo: predicado
+    variables: [v]
+    particular: {pred: es_vehiculo_prioritario, args: [v]}
+    general: {pred: es_vehiculo_servicio_urgencia, args: [v]}
+    justificacion: "Los vehículos prioritarios del art. 68.2 pertenecen a los servicios de urgencia (hipótesis de subsunción)."
+    estado: propuesta_ia
+  - id: S-PRED-PASAJERO-OCUPANTE
+    tipo: predicado
+    variables: [p, v]
+    particular: {pred: es_pasajero_de, args: [p, v]}
+    general: {pred: es_ocupante_de, args: [p, v]}
+    justificacion: "El pasajero es ocupante del vehículo."
+    estado: propuesta_ia
+  - id: S-PRED-CONDUCTOR-OCUPANTE
+    tipo: predicado
+    variables: [c, v]
+    particular: {pred: conduce, args: [c, v]}
+    general: {pred: es_ocupante_de, args: [c, v]}
+    justificacion: "El conductor es ocupante del vehículo."
+    estado: propuesta_ia
+  - id: S-PRED-VAO-MOTOR
+    tipo: predicado
+    variables: [v]
+    particular: {pred: es_vehiculo_alta_ocupacion, args: [v]}
+    general: {pred: es_vehiculo_a_motor, args: [v]}
+    justificacion: "El vehículo de alta ocupación del art. 35.2 es un vehículo a motor."
+    estado: propuesta_ia
+  - id: S-PRED-CIRCUNSTANCIAL
+    tipo: predicado
+    variables: [s]
+    particular: {pred: es_senal_circunstancial, args: [s]}
+    general: {pred: es_senal_de_clase, args: [s, circunstancial]}
+    justificacion: "La señal circunstancial es una señal de la clase circunstancial (art. 133)."
+    estado: propuesta_ia
+  - id: S-PRED-CASCO
+    tipo: predicado
+    variables: [p]
+    particular: {pred: lleva_casco, args: [p]}
+    general: {pred: lleva_dispositivo, args: [p, casco]}
+    justificacion: "El casco es un dispositivo de seguridad pasiva del catálogo."
+    estado: propuesta_ia

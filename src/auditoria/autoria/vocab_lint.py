@@ -37,6 +37,7 @@ REGLAS: dict[str, tuple[str, str]] = {
     "V15": ("A", "aridad excesiva (>3 argumentos); >4 es error"),
     "V16": ("E", "símbolo de extensión sin uso en el corpus (o usado una sola vez: aviso)"),
     "V17": ("A", "extensión demasiado grande: señal de que no se consultó el núcleo"),
+    "V18": ("E", "subsunción inválida: referencia inexistente, variable no ligada o justificación ausente"),
 }
 
 NUM_PALABRAS = {"dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "veinte", "treinta",

@@ -1,0 +1,36 @@
+# Art. 22 RGC — Pruebas de detección alcohólica mediante el aire espirado.
+unidad: art-22
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Las pruebas las practican los agentes de vigilancia del tráfico y consisten normalmente en verificar el aire espirado con etilómetros"
+    variables: {ag: Agente, x: Persona}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto: {pred: es_agente_de_trafico, args: [ag]}
+    consecuencia: {accion: practicar_prueba, args: [ag, x, aire_espirado]}
+    hipotesis:
+      - "«Normalmente» y la exigencia de etilómetros oficialmente autorizados no se codifican: son condiciones del instrumento, no del mandato."
+  - id: ap1-contraste
+    parrafos: [1]
+    descripcion: "A petición del interesado o por orden judicial pueden repetirse las pruebas de contraste"
+    variables: {ag: Agente, x: Persona, p: Prueba, au: Autoridad}
+    modalidad: facultad
+    sujeto: Agente
+    supuesto:
+      or:
+        - {pred: se_ha_pedido_contraste, args: [p]}
+        - {pred: hay_orden_de_contraste, args: [au]}
+    consecuencia: {accion: practicar_prueba, args: [ag, x, contraste]}
+    hipotesis:
+      - "El contraste puede consistir en análisis de sangre, orina u otros análogos; se usa el valor `contraste` de TipoPrueba."
+  - id: ap2
+    parrafos: [2]
+    descripcion: "Si las lesiones impiden las pruebas, el personal facultativo del centro médico decide las que hay que realizar"
+    variables: {ps: PersonalSanitario, x: Persona}
+    modalidad: competencia
+    sujeto: PersonalSanitario
+    supuesto: {pred: tiene_lesion_que_impide_prueba, args: [x]}
+    consecuencia: {accion: decidir_prueba, args: [ps, x, sangre]}
+    hipotesis:
+      - "La prueba que decida el facultativo puede ser cualquiera de las previstas; se usa `sangre` como valor representativo."

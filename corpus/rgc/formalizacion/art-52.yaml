@@ -1,0 +1,63 @@
+# Art. 52 RGC — Velocidades prevalentes y señal de limitación de velocidad.
+unidad: art-52
+disposiciones:
+  - id: ap1-a-senales
+    parrafos: [0, 1]
+    descripcion: "Prevalecen sobre los límites de los artículos anteriores las velocidades fijadas mediante señales"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    relaciones:
+      - {tipo: especialidad, destino: art-48, nota: "la velocidad señalizada prevalece sobre el límite genérico del art. 48"}
+      - {tipo: especialidad, destino: art-50, nota: "la velocidad señalizada prevalece sobre los límites urbanos del art. 50"}
+    hipotesis:
+      - "El límite concreto es el de la señal (limite_velocidad_senalizado) y no se codifica aquí; se registra la relación de prevalencia."
+  - id: ap1-b-personales
+    parrafos: [0, 2]
+    descripcion: "Prevalecen las velocidades fijadas a determinados conductores por sus circunstancias personales"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    relaciones:
+      - {tipo: especialidad, destino: art-48, nota: "los límites personales prevalecen sobre los genéricos del art. 48"}
+    hipotesis:
+      - "Las «circunstancias personales» no se enumeran; el hecho se representa con tiene_restriccion_velocidad_personal en el apartado 2."
+  - id: ap1-c-noveles
+    parrafos: [0, 3]
+    descripcion: "Prevalecen las velocidades fijadas a los conductores noveles"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    relaciones:
+      - {tipo: especialidad, destino: art-48, nota: "los límites para noveles prevalecen sobre los genéricos del art. 48"}
+    hipotesis:
+      - "Los noveles disponen en el núcleo del predicado es_conductor_novel; el límite concreto lo fija la señal o la norma correspondiente."
+  - id: ap1-d-vehiculos
+    parrafos: [0, 4]
+    descripcion: "Prevalecen las velocidades fijadas a determinados vehículos o conjuntos por sus características o su carga"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    relaciones:
+      - {tipo: especialidad, destino: art-48, nota: "los límites por vehículo prevalecen sobre los genéricos del art. 48"}
+    hipotesis:
+      - "Las «especiales características» y la «naturaleza de la carga» no se enumeran; se remiten a los tipos de vehículo y de carga del vocabulario."
+  - id: ap2-senal-limitacion
+    parrafos: [5]
+    descripcion: "Obligatorio llevar visible en la parte posterior la señal de limitación de velocidad en los supuestos del apartado 1.b y del art. 48.1.c y d"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_restriccion_velocidad_personal, args: [c]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+    consecuencia: {accion: llevar_senal_limitacion_velocidad, args: [c, v]}
+    relaciones:
+      - {tipo: remision, destino: art-48, nota: "los supuestos c) y d) del art. 48.1 son vehículos especiales y de transporte especial"}
+    hipotesis:
+      - "El «párrafo b) del apartado anterior» se representa con tiene_restriccion_velocidad_personal. La señal del anexo XI del Reglamento General de Vehículos no está en el corpus."
+  - id: ap3
+    parrafos: [6]
+    descripcion: "Las infracciones son graves o muy graves según el exceso de velocidad (arts. 65.4.c y 65.5.e del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

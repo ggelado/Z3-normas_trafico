@@ -1,0 +1,26 @@
+# Art. 27 RGC — Estupefacientes, psicotrópicos, estimulantes u otras sustancias análogas.
+unidad: art-27
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Prohibido circular a los conductores que hayan ingerido psicotrópicos, estimulantes u otras sustancias análogas, incluidos los medicamentos que alteren el estado físico o mental"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_bajo_efectos, args: [c, estupefaciente]}
+            - {pred: esta_bajo_efectos, args: [c, psicotropico]}
+            - {pred: esta_bajo_efectos, args: [c, estimulante]}
+            - {pred: esta_bajo_efectos, args: [c, medicamento]}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    hipotesis:
+      - "«Otras sustancias análogas» se aproxima con los valores de TipoSustancia; el alcohol tiene regla propia en los arts. 20 y 21."
+      - "La exigencia de que la sustancia altere el estado físico o mental apropiado para circular sin peligro se entiende incluida en esta_bajo_efectos."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Las infracciones de este precepto son muy graves (art. 65.5.a del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

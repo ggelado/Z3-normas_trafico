@@ -1,0 +1,10 @@
+# Art. 51 RGC — Velocidades máximas en adelantamientos (texto consolidado: «Derogado»).
+unidad: art-51
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "El texto consolidado indica «(Derogado)»: se registra como contenido declarativo sin mandato"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    hipotesis:
+      - "El sistema no declara derogaciones (invariante 3). El estado del texto se transcribe como contenido declarativo y no se usa como fundamento de ninguna conducta."

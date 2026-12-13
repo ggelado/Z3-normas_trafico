@@ -81,6 +81,19 @@ supuesto: {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
 
 `tiene_tipo_vehiculo(v, camion)` en vez de `es_camion(v)`; `tiene_tipo_via(via, autopista)` en vez de `circula_por_autopista`. El valor debe estar en el enum; si falta, `enums_ampliar` en tu extensión.
 
+## 5 bis. General y particular: reutiliza y relaciona
+
+El objetivo del sistema es detectar incompatibilidades, y eso exige que los artículos **compartan átomos**. Dos reglas:
+
+1. **Mismo hecho, mismo predicado.** No crees `es_autopista(via)` si existe `tiene_tipo_via(via, autopista)`; no crees un sinónimo por artículo. Reutiliza el átomo más general que ya exista.
+2. **Lo específico debe implicar lo general.** Si una norma habla de «vías para automóviles» y otra de «autopistas», la segunda debe poder activar la primera. Esa relación se declara en `subsunciones` del vocabulario (guía 02 §8): la autopista es un valor particular de `via_para_automoviles`, y `es_automovil` implica `es_vehiculo_a_motor`.
+
+Reglas prácticas:
+
+- Si tu artículo regula un caso que **ya está englobado** por un concepto general usado en otro artículo, usa el predicado/enum existente y, si hace falta, añade la subsunción a tu extensión (`subsunciones:`), nunca un predicado nuevo.
+- Si tu artículo es el **general**, escribe el átomo general (`tiene_tipo_via(via, via_para_automoviles)`, `es_vehiculo_a_motor(v)`), no una lista de casos particulares.
+- Una subsunción es una **hipótesis jurídica**: lleva `justificacion` y `estado: propuesta_ia`. No la presentes como validada.
+
 ## 6. Grupos de vehículos o de casos
 
 Una tabla con varias filas/columnas genera **una disposición por celda** (o por grupo con el mismo mandato), todas apuntando a los mismos `parrafos`. «Resto de…» se formaliza como negación del resto de grupos y se explica en `hipotesis`.

@@ -1,0 +1,359 @@
+# Art. 36 RGC — Utilización de los arcenes: vehículos obligados, bicicletas en paralelo, uso extraordinario por motocicletas y vehículos de auxilio.
+unidad: art-36
+disposiciones:
+  - id: ap1-1-arcen
+    parrafos: [0]
+    descripcion: "Vehículos de tracción animal, especiales <=3.500 kg, ciclos, ciclomotores, PMR y seguimiento de ciclistas circulan por el arcén derecho si es transitable y suficiente"
+    variables: {c: Conductor, v: Vehiculo, via: Via, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_traccion_animal]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_reducida]}
+            - {pred: circula_siguiendo_a_ciclistas, args: [v]}
+        - {not: {pred: es_zona_reservada_a, args: [via, vehiculos_determinados]}}
+        - {pred: tiene_arcen_transitable, args: [via]}
+        - {pred: esta_en, args: [arcen, via]}
+    consecuencia: {accion: circular_por, args: [c, arcen]}
+    hipotesis:
+      - "«Arcén de su derecha» se representa con la variable arcen; no se añade condición de lado porque el arcén derecho es el único transitable en el sentido de la marcha."
+      - "«No exista vía o parte de ella que les esté especialmente destinada» se aproxima con not es_zona_reservada_a(via, vehiculos_determinados)."
+  - id: ap1-1-calzada
+    parrafos: [0]
+    descripcion: "Si el arcén no es transitable ni suficiente, los mismos vehículos usan la parte imprescindible de la calzada"
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_traccion_animal]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_reducida]}
+            - {pred: circula_siguiendo_a_ciclistas, args: [v]}
+        - {not: {pred: es_zona_reservada_a, args: [via, vehiculos_determinados]}}
+        - {not: {pred: tiene_arcen_transitable, args: [via]}}
+        - {pred: esta_en, args: [calzada, via]}
+    consecuencia: {accion: circular_por, args: [c, calzada]}
+    hipotesis:
+      - "«Parte imprescindible de la calzada» no se cuantifica; el motor no fija anchura."
+  - id: ap1-2-arcen
+    parrafos: [1]
+    descripcion: "Vehículos <=3.500 kg que por emergencia circulan a velocidad anormalmente reducida perturbando la circulación usan el arcén derecho si es transitable"
+    variables: {c: Conductor, v: Vehiculo, via: Via, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: circula_a_velocidad_anormalmente_reducida, args: [v]}
+        - {pred: tiene_arcen_transitable, args: [via]}
+        - {pred: esta_en, args: [arcen, via]}
+    consecuencia: {accion: circular_por, args: [c, arcen]}
+    hipotesis:
+      - "«Perturbando gravemente la circulación» se integra en el concepto de marcha anormalmente reducida; el predicado del núcleo lo presupone."
+  - id: ap1-2-calzada
+    parrafos: [1]
+    descripcion: "Si el arcén no es transitable, esos mismos vehículos usan la parte imprescindible de la calzada"
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: circula_a_velocidad_anormalmente_reducida, args: [v]}
+        - {not: {pred: tiene_arcen_transitable, args: [via]}}
+        - {pred: esta_en, args: [calzada, via]}
+    consecuencia: {accion: circular_por, args: [c, calzada]}
+    hipotesis:
+      - "«Transitable y suficiente» es un concepto indeterminado; se usa el predicado del núcleo tiene_arcen_transitable sin umbrales."
+  - id: ap1-3-permiso
+    parrafos: [2]
+    descripcion: "En descensos prolongados con curvas, si la seguridad lo permite, las bicicletas pueden dejar el arcén y circular por la parte derecha de la calzada"
+    variables: {c: Conductor, v: Vehiculo, via: Via, tramo: Tramo, calzada: Calzada}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+        - {pred: esta_en, args: [tramo, via]}
+        - {pred: es_tipo_lugar, args: [tramo, curva]}
+        - {cmp: {fn: pendiente, args: [tramo], op: "<", valor: 0}}
+        - {pred: hay_motivo, args: [tramo, razones_seguridad]}
+        - {pred: esta_en, args: [calzada, via]}
+    consecuencia: {accion: circular_por, args: [c, calzada]}
+    excepciones:
+      - id: e1
+        descripcion: "Autovías, en las que en todo caso circularán por el arcén"
+        formula: {pred: tiene_tipo_via, args: [via, autovia]}
+    hipotesis:
+      - "«Descensos prolongados con curvas» se modela como tramo en curva con pendiente negativa."
+      - "«La parte derecha de la calzada» se representa por la calzada; el lado derecho se anota y no se codifica."
+  - id: ap2-1
+    parrafos: [3]
+    descripcion: "Los conductores de los vehículos del apartado 1 no pueden circular en posición paralela"
+    variables: {c: Conductor, v: Vehiculo, otro: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_traccion_animal]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_reducida]}
+            - {pred: circula_siguiendo_a_ciclistas, args: [v]}
+    consecuencia: {accion: circular_en_paralelo, args: [c, otro]}
+  - id: ap2-4-a
+    parrafos: [4]
+    descripcion: "Las bicicletas pueden circular en columna de a dos por el arcén o por la parte imprescindible de la calzada"
+    variables: {c: Conductor, v: Vehiculo, otro: Vehiculo, arcen: Arcen, calzada: Calzada}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+        - or:
+            - {pred: circula_por, args: [v, arcen]}
+            - {pred: circula_por, args: [v, calzada]}
+    consecuencia: {accion: circular_en_paralelo, args: [c, otro]}
+    hipotesis:
+      - "«Columna de a dos» se formaliza como permiso de circular en paralelo; si el arcén no existe o no es transitable se aplica la misma permisión sobre la calzada."
+  - id: ap2-4-b
+    parrafos: [4]
+    descripcion: "Las bicicletas deben ir en hilera en tramos sin visibilidad, si afectan a la fluidez, de noche o con visibilidad disminuida"
+    variables: {c: Conductor, v: Vehiculo, otro: Vehiculo, via: Via, tramo: Tramo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+        - or:
+            - {pred: hay_visibilidad_reducida, args: [tramo]}
+            - {pred: entorpece_marcha, args: [v, otro]}
+            - {pred: es_de_noche, args: [via]}
+            - {pred: disminuye_visibilidad, args: [via]}
+    consecuencia: {accion: circular_en_paralelo, args: [c, otro]}
+    hipotesis:
+      - "«Colocarse en hilera» se formaliza como prohibición de circular en paralelo en esas circunstancias."
+  - id: ap3-5
+    parrafos: [5]
+    descripcion: "Se puede habilitar el uso extraordinario del arcén derecho por motocicletas en tramos acordados con la autoridad de tráfico"
+    variables: {a: Autoridad, via: Via, arcen: Arcen}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_competente_para, args: [a, via]}
+        - {pred: esta_en, args: [arcen, via]}
+    consecuencia: {accion: habilitar_arcen, args: [a, arcen]}
+    hipotesis:
+      - "«Tramos previamente acordados entre el titular de la vía y la autoridad» se recoge como competencia de la autoridad sobre la vía; el acuerdo previo no tiene predicado."
+  - id: ap3-6
+    parrafos: [6]
+    descripcion: "Los tramos habilitados estarán señalizados con señalización fija vertical y marcas viales"
+    variables: {t: Titular, via: Via, tramo: Tramo}
+    modalidad: obligacion
+    sujeto: Titular
+    supuesto:
+      and:
+        - {pred: es_titular_de, args: [t, via]}
+        - {pred: esta_en, args: [tramo, via]}
+    consecuencia: {accion: senalizar_via, args: [t, via]}
+  - id: ap3-7-velocidad
+    parrafos: [7]
+    descripcion: "En el uso extraordinario del arcén por motocicletas la velocidad máxima es 30 km/h"
+    variables: {c: Conductor, v: Vehiculo, via: Via, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+        - {pred: circula_por, args: [v, arcen]}
+        - {pred: esta_en, args: [arcen, via]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 30}}}
+  - id: ap3-7-columna
+    parrafos: [7]
+    descripcion: "En el uso extraordinario del arcén las motocicletas solo pueden circular en columna de a uno"
+    variables: {c: Conductor, v: Vehiculo, otro: Vehiculo, arcen: Arcen}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+        - {pred: circula_por, args: [v, arcen]}
+    consecuencia: {accion: circular_en_paralelo, args: [c, otro]}
+    hipotesis:
+      - "«Extremando la precaución» es un concepto indeterminado sin predicado; se anota como no formalizado."
+      - "El límite de 30 km/h del mismo párrafo se formaliza en la disposición ap3-7-velocidad, de ahí que aquí no haya cmp."
+  - id: ap3-8
+    parrafos: [8]
+    descripcion: "El uso del arcén por motocicletas solo está habilitado si los carriles están detenidos por congestión"
+    variables: {c: Conductor, v: Vehiculo, via: Via, arcen: Arcen}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+        - {pred: circula_por, args: [v, arcen]}
+        - {pred: esta_en, args: [arcen, via]}
+        - {not: {pred: hay_condicion_via, args: [via, congestion]}}
+    consecuencia: {accion: circular_por, args: [c, arcen]}
+    hipotesis:
+      - "La habilitación condicionada se formaliza como prohibición del uso del arcén fuera de la congestión."
+  - id: ap3-9-cuidado
+    parrafos: [9]
+    descripcion: "Los motoristas deben cerciorarse de no poner en riesgo a los usuarios obligados a circular por el arcén"
+    variables: {c: Conductor, v: Vehiculo, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+        - {pred: circula_por, args: [v, arcen]}
+    consecuencia: {accion: asegurarse_de_maniobra, args: [c, v]}
+    hipotesis:
+      - "«No poner en riesgo» se aproxima con el deber de cerciorarse de que la maniobra no crea peligro."
+  - id: ap3-9-abandonar
+    parrafos: [9]
+    descripcion: "Los motoristas deben abandonar el arcén si fuera preciso para no poner en riesgo a los demás"
+    variables: {c: Conductor, v: Vehiculo, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+        - {pred: circula_por, args: [v, arcen]}
+        - {pred: hay_peligro_inminente, args: [arcen]}
+    consecuencia: {accion: salir_de, args: [c, arcen]}
+  - id: ap4-10
+    parrafos: [10]
+    descripcion: "Prioritarios, mantenimiento y vehículos de auxilio pueden usar el arcén para un servicio urgente o para mantenimiento"
+    variables: {c: Conductor, v: Vehiculo, via: Via, arcen: Arcen}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_vehiculo_prioritario, args: [v]}
+            - {pred: presta_servicio_urgente, args: [v]}
+            - {pred: presta_servicio_mantenimiento, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+        - or:
+            - {pred: hay_motivo, args: [v, servicio_urgente]}
+            - {pred: presta_servicio_mantenimiento, args: [v]}
+        - {pred: esta_en, args: [arcen, via]}
+    consecuencia: {accion: circular_por, args: [c, arcen]}
+    hipotesis:
+      - "«Cuando sea necesario para el mantenimiento de las infraestructuras» se identifica con que el vehículo preste ese servicio."
+  - id: ap4-11
+    parrafos: [11]
+    descripcion: "Esos vehículos deben utilizar las señales V-1, V-2, V-23 o V-24 que correspondan"
+    variables: {c: Conductor, v: Vehiculo, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, arcen]}
+        - or:
+            - {pred: presta_servicio_mantenimiento, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+    consecuencia:
+      estado:
+        or:
+          - {pred: muestra_senal, args: [v, v_1]}
+          - {pred: muestra_senal, args: [v, v_2]}
+          - {pred: muestra_senal, args: [v, v_23]}
+          - {pred: muestra_senal, args: [v, v_24]}
+    hipotesis:
+      - "«Las que correspondan según la normativa específica» se modela como disyunción de las cuatro señales citadas; la elección concreta queda a la normativa de desarrollo."
+  - id: ap4-12
+    parrafos: [12]
+    descripcion: "Esos vehículos no circularán a más de 30 km/h, salvo los prioritarios en servicio de urgencia"
+    variables: {c: Conductor, v: Vehiculo, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, arcen]}
+        - or:
+            - {pred: presta_servicio_mantenimiento, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+    excepciones:
+      - id: e1
+        descripcion: "Vehículos prioritarios en servicio de urgencia"
+        formula:
+          and:
+            - {pred: es_vehiculo_prioritario, args: [v]}
+            - {pred: presta_servicio_urgente, args: [v]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 30}}}
+  - id: ap5
+    parrafos: [13]
+    descripcion: "Los vehículos del apartado 1, salvo bicicletas, no pueden adelantar si la marcha en paralelo supera 15 segundos o 200 metros"
+    variables: {c: Conductor, v: Vehiculo, otro: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_traccion_animal]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: "<=", valor: 3500}}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclo]}
+            - {pred: tiene_tipo_vehiculo, args: [v, ciclomotor]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_movilidad_reducida]}
+            - {pred: circula_siguiendo_a_ciclistas, args: [v]}
+        - or:
+            - {cmp: {fn: tiempo_marcha_paralela, args: [v], op: ">", valor: 15}}
+            - {cmp: {fn: distancia_marcha_paralela, args: [v], op: ">", valor: 200}}
+    excepciones:
+      - id: e1
+        descripcion: "Bicicletas"
+        formula: {pred: tiene_tipo_vehiculo, args: [v, bicicleta]}
+    consecuencia: {accion: adelantar, args: [c, otro]}
+  - id: ap6
+    parrafos: [14]
+    descripcion: "Los vehículos históricos se rigen por su reglamento específico"
+    modalidad: ninguna
+    tipo_contenido: remision
+    hipotesis:
+      - "La remisión es a un reglamento específico que no forma parte de este corpus."
+  - id: ap7
+    parrafos: [15]
+    descripcion: "Las infracciones del apartado 5 son graves (art. 76.c del texto refundido)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

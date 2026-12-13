@@ -59,6 +59,41 @@ Solo si **ningún** símbolo existente expresa el hecho:
 
 `vocabulario/alias.yaml` (`{sinonimo: canonico}`) sirve para fusionar símbolos equivalentes sin reescribir a mano: el linter **prohíbe** usar un alias dentro de una disposición y un script de reescritura sustituye por el canónico. Úsalo solo al consolidar extensiones.
 
-## 7. Estado del vocabulario núcleo
+## 8. Subsunciones (general ↔ particular)
+
+Una **subsunción** declara que un concepto particular es un caso del general. Sin ella, Z3 no ve que dos disposiciones hablan del mismo supuesto y no puede detectar incompatibilidades.
+
+Se declaran en la sección `subsunciones` de `vocabulario/rgc.yaml` o de una extensión:
+
+```yaml
+subsunciones:
+  # Un valor de enum es un caso de otro valor del mismo enum.
+  - id: S-VIA-AUTOPISTA
+    tipo: valor
+    enum: TipoVia
+    particular: autopista
+    general: via_para_automoviles
+    justificacion: "El anexo del RGC define la autopista como vía para automóviles."
+    estado: propuesta_ia
+
+  # Un predicado implica otro (pueden cambiar la aridad si las variables están ligadas).
+  - id: S-PRED-AUTOMOVIL-MOTOR
+    tipo: predicado
+    variables: [v]
+    particular: {pred: es_automovil, args: [v]}
+    general: {pred: es_vehiculo_a_motor, args: [v]}
+    justificacion: "Todo automóvil es vehículo a motor (anexo del RGC)."
+    estado: propuesta_ia
+```
+
+Reglas:
+
+- `tipo: valor` se expande automáticamente a todos los predicados que clasifican ese enum (`tiene_tipo_via`, etc.).
+- `tipo: predicado`: `variables` son los nombres variables; el resto de argumentos son constantes. Toda variable del general debe estar ligada en el particular.
+- `justificacion` es obligatoria; `estado` es `propuesta_ia` por defecto y requiere revisión humana.
+- El cierre se calcula por punto fijo, así que las cadenas (`a → b → c`) se propagan.
+- No declares una subsunción dudosa para «cuadrar» el modelo: es una hipótesis y se revisa.
+
+## 9. Estado del vocabulario núcleo
 
 La versión núcleo contiene los sorts, enums y símbolos transversales (vehículos, vías, localización, prioridad, luces, pruebas de alcohol, eventos). Las extensiones por bloque de artículos están en `vocabulario/extensiones/`. El recuento actualizado se imprime con `python -m auditoria.autoria.vocab_stats`.

@@ -1,0 +1,64 @@
+# Art. 53 RGC — Reducción de velocidad.
+unidad: art-53
+disposiciones:
+  - id: ap1-cerciorarse
+    parrafos: [0]
+    descripcion: "Antes de reducir considerablemente la velocidad, el conductor debe cerciorarse de que puede hacerlo sin riesgo para otros"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: intenta_maniobra, args: [v, reduccion_velocidad]}
+    excepciones:
+      - id: e1
+        descripcion: "Inminente peligro"
+        formula: {pred: hay_peligro_inminente, args: [via]}
+    consecuencia: {accion: asegurarse_de_maniobra, args: [c, v]}
+    hipotesis:
+      - "«Reducir considerablemente la velocidad» se modela con intenta_maniobra(v, reduccion_velocidad). «Sin riesgo para otros conductores» es un concepto indeterminado que se deja en el predicado de peligro."
+  - id: ap1-advertir
+    parrafos: [0]
+    descripcion: "El conductor debe advertir previamente la reducción de velocidad del modo previsto en el art. 109"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: intenta_maniobra, args: [v, reduccion_velocidad]}
+    excepciones:
+      - id: e1
+        descripcion: "Inminente peligro"
+        formula: {pred: hay_peligro_inminente, args: [via]}
+    consecuencia: {accion: advertir_maniobra, args: [c, v, reduccion_velocidad]}
+    relaciones:
+      - {tipo: remision, destino: art-109, nota: "la forma de advertir la maniobra se regula en el art. 109"}
+    hipotesis:
+      - "Se usa el valor de TipoManiobra reduccion_velocidad, añadido en la extensión del lote."
+  - id: ap1-brusco
+    parrafos: [0]
+    descripcion: "Prohibido reducir la velocidad de forma brusca para no provocar riesgo de colisión con los vehículos que circulan detrás"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: realiza_frenado_brusco, args: [v]}
+    excepciones:
+      - id: e1
+        descripcion: "Inminente peligro"
+        formula: {pred: hay_peligro_inminente, args: [via]}
+    consecuencia: {accion: reducir_velocidad, args: [c, v]}
+    hipotesis:
+      - "La forma brusca se codifica como hecho del supuesto (realiza_frenado_brusco) y la modalidad prohíbe la reducción en ese modo. Es una aproximación del «sin que pueda realizarlo de forma brusca»."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

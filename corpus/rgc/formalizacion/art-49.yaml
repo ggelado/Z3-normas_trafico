@@ -1,0 +1,113 @@
+# Art. 49 RGC — Velocidades mínimas. Prohibición de entorpecer, mínimos numéricos,
+# permiso de circular por debajo y luces de emergencia.
+unidad: art-49
+disposiciones:
+  - id: ap1-entorpecer
+    parrafos: [0]
+    descripcion: "Prohibido entorpecer la marcha de otro vehículo circulando sin causa justificada a velocidad anormalmente reducida"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_a_velocidad_anormalmente_reducida, args: [v]}
+        - {pred: circula_detras_de, args: [v2, v]}
+        - {not: {pred: tiene_causa_justificada, args: [v]}}
+    consecuencia: {accion: entorpecer_marcha, args: [c, v2]}
+    hipotesis:
+      - "«Velocidad anormalmente reducida» y «causa justificada» son conceptos indeterminados: se modelan con sus predicados y quedan pendientes de validación."
+      - "Esta prohibición no fija umbral numérico; los mínimos del párrafo se formalizan en ap1-min-autopista y ap1-min-resto."
+  - id: ap1-min-autopista
+    parrafos: [0]
+    descripcion: "Prohibido circular por autopista o autovía a menos de 60 km/h"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {cmp: {fn: velocidad, args: [v], op: "<", valor: 60}}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-49, nota: "el apartado 2 permite circular por debajo del mínimo en los casos tasados"}
+    hipotesis:
+      - "«Aunque no circulen otros vehículos» confirma que el mínimo se aplica sin necesidad de tráfico; no se modela como condición."
+  - id: ap1-min-resto
+    parrafos: [0]
+    descripcion: "Prohibido circular por las restantes vías por debajo de la mitad del límite genérico"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - not:
+            or:
+              - {pred: tiene_tipo_via, args: [via, autopista]}
+              - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {cmp: {fn: velocidad, args: [v], op: "<", contra: {fn: limite_velocidad_minimo_generico, args: [v]}}}
+    consecuencia: {accion: circular_por, args: [c, via]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-49, nota: "el apartado 2 permite circular por debajo del mínimo en los casos tasados"}
+    hipotesis:
+      - "El mínimo es la mitad del límite genérico del capítulo para la categoría del vehículo y la vía; se representa con la función limite_velocidad_minimo_generico."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Se permite circular por debajo de los mínimos a vehículos especiales, de transporte especial, con impedimento o de acompañamiento"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+            - {pred: hay_impedimento_velocidad, args: [v]}
+            - {pred: presta_acompanamiento, args: [v]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<", contra: {fn: limite_velocidad_minimo_generico, args: [v]}}}}
+    hipotesis:
+      - "«Circunstancias del tráfico, del vehículo o de la vía» se agrupan en hay_impedimento_velocidad; «protección o acompañamiento» en presta_acompanamiento. «Se adecuará la velocidad a la del vehículo acompañado» no fija umbral propio."
+  - id: ap2-senales
+    parrafos: [2]
+    descripcion: "Los vehículos de acompañamiento deben llevar en la parte superior las señales V-21 o V-22"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: presta_acompanamiento, args: [v]}
+    consecuencia:
+      estado:
+        or:
+          - {pred: muestra_senal, args: [v, v_21]}
+          - {pred: muestra_senal, args: [v, v_22]}
+    hipotesis:
+      - "Las señales V-21 y V-22 pertenecen al anexo XI del Reglamento General de Vehículos, que no forma parte del corpus; se codifican como valores de CodigoSenal."
+  - id: ap3
+    parrafos: [3]
+    descripcion: "Si no se alcanza el mínimo y existe peligro de alcance, deben usarse las luces de emergencia"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {cmp: {fn: velocidad, args: [v], op: "<", contra: {fn: limite_velocidad_minimo_generico, args: [v]}}}
+        - {pred: existe_peligro, args: [v]}
+    consecuencia: {accion: encender_luz, args: [c, v, emergencia]}
+    hipotesis:
+      - "«Peligro de alcance» se aproxima con el predicado genérico existe_peligro(v). «Luces indicadoras de dirección con señal de emergencia» se codifica con TipoLuz emergencia."
+  - id: ap4
+    parrafos: [4]
+    descripcion: "Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

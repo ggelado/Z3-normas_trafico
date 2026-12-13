@@ -1,0 +1,198 @@
+# Art. 50 RGC — Límites de velocidad en vías urbanas y travesías.
+unidad: art-50
+disposiciones:
+  - id: ap1-a-plataforma-unica
+    parrafos: [0, 1]
+    descripcion: "Límite genérico de 20 km/h en vías urbanas de plataforma única de calzada y acera"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+        - {pred: tiene_plataforma_unica, args: [via]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 20}}}
+  - id: ap1-b-un-carril
+    parrafos: [0, 2]
+    descripcion: "Límite genérico de 30 km/h en vías urbanas de un único carril por sentido"
+    variables: {c: Conductor, v: Vehiculo, via: Via, cz: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+        - {pred: forma_parte_de, args: [cz, via]}
+        - {cmp: {fn: numero_carriles, args: [cz], op: "==", valor: 1}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 30}}}
+    hipotesis:
+      - "numero_carriles(cz) se interpreta por sentido de circulación, conforme a la función del núcleo."
+  - id: ap1-c-dos-carriles
+    parrafos: [0, 3]
+    descripcion: "Límite genérico de 50 km/h en vías urbanas de dos o más carriles por sentido"
+    variables: {c: Conductor, v: Vehiculo, via: Via, cz: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+        - {pred: forma_parte_de, args: [cz, via]}
+        - {cmp: {fn: numero_carriles, args: [cz], op: ">=", valor: 2}}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 50}}}
+    hipotesis:
+      - "Los carriles reservados a usuarios determinados o a transporte público no se contabilizan (apartado dedicado del artículo)."
+  - id: ap1-reservados
+    parrafos: [4]
+    descripcion: "A efectos del cómputo de carriles no se cuentan los reservados a usuarios determinados ni los de uso exclusivo de transporte público"
+    modalidad: ninguna
+    tipo_contenido: definicion
+    hipotesis:
+      - "El motor no deriva automáticamente esta exclusión del cómputo: numero_carriles debe contener solo los carriles comunes. Un refinamiento exigiría es_carril_de_tipo o es_zona_reservada_a."
+  - id: ap2-rebajar
+    parrafos: [5]
+    descripcion: "La autoridad municipal puede rebajar los límites genéricos mediante señalización específica"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_autoridad_de_tipo, args: [a, municipal]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+    consecuencia: {accion: fijar_limite_velocidad, args: [a, via]}
+    hipotesis:
+      - "La rebaja se ejerce fijando un límite señalizado inferior al genérico; la relación numérica concreta queda en la señal."
+  - id: ap3-aumentar
+    parrafos: [6]
+    descripcion: "Excepcionalmente la autoridad municipal puede elevar hasta 50 km/h el límite en vías urbanas de un carril por sentido"
+    variables: {a: Autoridad, via: Via, cz: Calzada}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_autoridad_de_tipo, args: [a, municipal]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+        - {pred: forma_parte_de, args: [cz, via]}
+        - {cmp: {fn: numero_carriles, args: [cz], op: "==", valor: 1}}
+    consecuencia: {estado: {cmp: {fn: limite_velocidad_senalizado, args: [via], op: "<=", valor: 50}}}
+    hipotesis:
+      - "El carácter excepcional no se modela como condición; la facultad se limita con el techo numérico de 50 km/h."
+  - id: ap4-mercancias-peligrosas
+    parrafos: [7]
+    descripcion: "Mercancías peligrosas: máximo 40 km/h en vías urbanas de dos o más carriles por sentido y en travesías"
+    variables: {c: Conductor, v: Vehiculo, via: Via, cz: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: transporta_mercancias_peligrosas, args: [v]}
+        - or:
+            - and:
+                - {pred: tiene_tipo_via, args: [via, via_urbana]}
+                - {pred: forma_parte_de, args: [cz, via]}
+                - {cmp: {fn: numero_carriles, args: [cz], op: ">=", valor: 2}}
+            - {pred: tiene_tipo_via, args: [via, travesia]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 40}}}
+    hipotesis:
+      - "«Mercancías peligrosas» es una categoría reglada (transporta_mercancias_peligrosas), no el concepto indeterminado «peligro»."
+  - id: ap5-travesia
+    parrafos: [8]
+    descripcion: "Límite genérico de 50 km/h en travesías para todo tipo de vehículos"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: tiene_tipo_via, args: [via, travesia]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 50}}}
+  - id: ap5-rebajar
+    parrafos: [8]
+    descripcion: "La autoridad municipal, de acuerdo con el titular de la vía, puede rebajar el límite de travesía mediante señalización"
+    variables: {a: Autoridad, t: Titular, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_autoridad_de_tipo, args: [a, municipal]}
+        - {pred: es_titular_de, args: [t, via]}
+        - {pred: tiene_tipo_via, args: [via, travesia]}
+    consecuencia: {estado: {cmp: {fn: limite_velocidad_senalizado, args: [via], op: "<", valor: 50}}}
+    hipotesis:
+      - "«Por acuerdo con el titular» se modela exigiendo la titularidad de la vía; el acuerdo en sí no se representa."
+  - id: ap6-autopista-poblado
+    parrafos: [9]
+    descripcion: "Límite genérico de 80 km/h en autopistas y autovías dentro de poblado"
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {pred: esta_en_poblado, args: [via]}
+    consecuencia: {estado: {cmp: {fn: velocidad, args: [v], op: "<=", valor: 80}}}
+  - id: ap6-ampliar
+    parrafos: [9]
+    descripcion: "La autoridad municipal y el titular pueden ampliar el límite de autopistas y autovías urbanas sin superar el genérico de fuera de poblado"
+    variables: {a: Autoridad, t: Titular, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_autoridad_de_tipo, args: [a, municipal]}
+        - {pred: es_titular_de, args: [t, via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+        - {pred: esta_en_poblado, args: [via]}
+    consecuencia:
+      estado:
+        and:
+          - {cmp: {fn: limite_velocidad_senalizado, args: [via], op: ">", valor: 80}}
+          - {cmp: {fn: limite_velocidad_senalizado, args: [via], op: "<=", contra: {fn: limite_velocidad_fuera_poblado, args: [via]}}}
+    relaciones:
+      - {tipo: remision, destino: art-48, nota: "los límites genéricos fuera de poblado son los del art. 48"}
+    hipotesis:
+      - "La ampliación se limita superiormente por el límite genérico de la vía fuera de poblado, representado con limite_velocidad_fuera_poblado."
+  - id: ap7-autoridad
+    parrafos: [10]
+    descripcion: "Las autoridades municipales pueden adoptar medidas de calmado del tráfico"
+    variables: {a: Autoridad, via: Via}
+    modalidad: facultad
+    sujeto: Autoridad
+    supuesto:
+      and:
+        - {pred: es_autoridad_de_tipo, args: [a, municipal]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+    consecuencia: {accion: establecer_limitacion, args: [a, via]}
+    hipotesis:
+      - "«Medidas necesarias para el calmado del tráfico» es un concepto indeterminado: se aproxima con establecer_limitacion. «Facilitar la percepción de los límites» se aproxima con la señalización por el titular (ap7-titular)."
+  - id: ap7-titular
+    parrafos: [10]
+    descripcion: "Los titulares de la vía pueden adoptar medidas de calmado y señalización de los límites"
+    variables: {t: Titular, via: Via}
+    modalidad: facultad
+    sujeto: Titular
+    supuesto:
+      and:
+        - {pred: es_titular_de, args: [t, via]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+    consecuencia: {accion: senalizar_via, args: [t, via]}
+    hipotesis:
+      - "El párrafo atribuye la facultad a las autoridades municipales y a los titulares; se separan en dos disposiciones porque el sujeto de la acción es distinto."
+  - id: ap8
+    parrafos: [11]
+    descripcion: "Las infracciones son graves, salvo las muy graves por exceso de velocidad (arts. 76.a y 77.a del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

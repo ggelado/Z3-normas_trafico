@@ -1,0 +1,94 @@
+# Art. 56 RGC — Intersecciones señalizadas.
+unidad: art-56
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "La preferencia de paso en las intersecciones se ajusta a la señalización que la regula"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    relaciones:
+      - {tipo: remision, destino: anexo-1-a, nota: "la regulación concreta de las señales de preferencia está en el anexo I"}
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Ante una intersección regulada por agente, el conductor debe detenerse cuando este lo ordene"
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion, ag: Agente}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: se_aproxima_a, args: [v, i]}
+        - {pred: esta_regulado_por_agente, args: [i]}
+        - {pred: agente_hace_gesto, args: [ag, brazo_vertical]}
+    consecuencia: {accion: detener, args: [c, v]}
+    relaciones:
+      - {tipo: remision, destino: art-141, nota: "las señales de los agentes se regulan en el art. 141"}
+    hipotesis:
+      - "El gesto de detención se aproxima con agente_hace_gesto(ag, brazo_vertical); el repertorio del art. 141 y del anexo I no se detalla."
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Ante una intersección regulada por semáforos, el conductor debe actuar conforme al apartado 4 del anexo I"
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion, s: Semaforo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: se_aproxima_a, args: [v, i]}
+        - {pred: esta_regulado_por_semaforo, args: [i]}
+        - {pred: es_semaforo_de_tipo, args: [s, circular_vehiculos]}
+    consecuencia: {accion: obedecer_senal, args: [c, s]}
+    relaciones:
+      - {tipo: remision, destino: anexo-1-a, nota: "los semáforos circulares para vehículos se regulan en el apartado 4 del anexo I"}
+  - id: ap4
+    parrafos: [3]
+    descripcion: "Tienen prioridad de paso los que se aproximan a una intersección o circulan por una vía señalizada con prioridad"
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion, via: Via}
+    modalidad: derecho
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: se_aproxima_a, args: [v, i]}
+        - or:
+            - {pred: esta_senalizada, args: [i]}
+            - {pred: esta_senalizada, args: [via]}
+    consecuencia: {estado: {pred: tiene_prioridad_de_paso, args: [c, i]}}
+    hipotesis:
+      - "«Señal de intersección con prioridad» y «señal de calzada con prioridad» se aproximan con esta_senalizada, que el núcleo define como señalización que regula la prioridad."
+  - id: ap5-ceder
+    parrafos: [4]
+    descripcion: "Ante señales de ceda el paso o stop, el conductor debe ceder el paso a la vía preferente"
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion, v2: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: se_aproxima_a, args: [v, i]}
+        - or:
+            - {pred: hay_senal, args: [i, r_1]}
+            - {pred: hay_senal, args: [i, r_2]}
+    consecuencia: {accion: ceder_paso, args: [c, v2]}
+    hipotesis:
+      - "Las señales se codifican como R-1 (ceda el paso) y R-2 (stop). Las señales horizontales equivalentes no se distinguen con este vocabulario."
+  - id: ap5-detener
+    parrafos: [4]
+    descripcion: "Ante señal de detención obligatoria (stop), el conductor debe detener por completo su marcha"
+    variables: {c: Conductor, v: Vehiculo, i: Interseccion}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: se_aproxima_a, args: [v, i]}
+        - {pred: hay_senal, args: [i, r_2]}
+    consecuencia: {accion: detener, args: [c, v]}
+    hipotesis:
+      - "La detención «cuando sea preciso» no se modela como condición separada por ser un juicio de necesidad; la señal R-2 impone la detención en todo caso."
+  - id: ap6
+    parrafos: [5]
+    descripcion: "Las infracciones relativas a la preferencia de paso son graves (art. 76.c del texto refundido)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

@@ -1,0 +1,14 @@
+# Art. 2 RGC — Deber general de comportamiento de los usuarios.
+unidad: art-2
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Los usuarios deben comportarse sin entorpecer indebidamente la circulación ni causar peligro, perjuicios o molestias innecesarias"
+    variables: {u: Usuario, via: Via}
+    modalidad: prohibicion
+    sujeto: Usuario
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: entorpecer_circulacion, args: [u, via]}
+    hipotesis:
+      - "La conducta prohibida se expresa con entorpecer_circulacion, cuyo significado comprende entorpecer indebidamente la circulación y causar peligro o molestias; los daños a los bienes quedan como matiz no atomizado."
+      - "«Indebidamente» e «innecesarias» son conceptos jurídicos indeterminados que requieren valoración humana."

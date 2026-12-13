@@ -1,0 +1,30 @@
+# Art. 3 RGC — Diligencia y prohibición de conducción negligente o temeraria.
+unidad: art-3
+disposiciones:
+  - id: ap1-diligencia
+    parrafos: [0]
+    descripcion: "Obligación de conducir con la diligencia y precaución necesarias para evitar todo daño propio o ajeno"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: conducir_con_diligencia, args: [c, v]}
+    hipotesis:
+      - "«Diligencia y precaución necesarias» es un concepto jurídico indeterminado; se modela con la acción específica conducir_con_diligencia."
+  - id: ap1-prohibicion
+    parrafos: [0]
+    descripcion: "Prohibición terminante de conducir de modo negligente o temerario"
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto: {pred: conduce, args: [c, v]}
+    consecuencia: {accion: conducir_negligentemente, args: [c, v]}
+    hipotesis:
+      - "La acción conducir_negligentemente abarca la conducción negligente y la temeraria; el texto las menciona conjuntamente en este apartado."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "La conducción negligente es infracción grave y la temeraria, muy grave, conforme al texto articulado de la Ley de tráfico"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    hipotesis:
+      - "La calificación se remite a los artículos 65.4.a) y 65.5.c) del texto articulado, que no son unidades del RGC."

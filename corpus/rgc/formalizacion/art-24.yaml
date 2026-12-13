@@ -1,0 +1,51 @@
+# Art. 24 RGC — Diligencias del agente de la autoridad.
+unidad: art-24
+disposiciones:
+  - id: ap1-a
+    parrafos: [0, 1]
+    descripcion: "El agente describe con precisión en el boletín o atestado el procedimiento seguido y los instrumentos empleados"
+    variables: {ag: Agente, p: Prueba, x: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - or:
+            - {pred: es_resultado_positivo, args: [p]}
+            - {pred: presenta_sintomas, args: [x, alcohol]}
+            - {pred: hay_indicios_delictivos, args: [x]}
+    consecuencia: {accion: consignar_diligencia, args: [ag, p]}
+    hipotesis:
+      - "El supuesto agrupa los tres presupuestos del encabezamiento: segunda prueba o análisis positivo, síntomas evidentes y apariencia de conducta delictiva."
+  - id: ap1-b
+    parrafos: [0, 2]
+    descripcion: "El agente hace constar en las diligencias las advertencias hechas al interesado, en especial el derecho al contraste"
+    variables: {ag: Agente, p: Prueba, x: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - or:
+            - {pred: es_resultado_positivo, args: [p]}
+            - {pred: presenta_sintomas, args: [x, alcohol]}
+            - {pred: hay_indicios_delictivos, args: [x]}
+    consecuencia: {accion: consignar_advertencias, args: [ag, x]}
+    hipotesis:
+      - "«Acreditar las pruebas o análisis practicados en el centro sanitario» se entiende incluido en la diligencia del agente."
+  - id: ap1-c
+    parrafos: [0, 3]
+    descripcion: "El agente conduce ante el juzgado al examinado o al que se negó a la prueba cuando los hechos revisten caracteres delictivos"
+    variables: {ag: Agente, p: Prueba, x: Conductor}
+    modalidad: obligacion
+    sujeto: Agente
+    supuesto:
+      and:
+        - {pred: es_agente_de_trafico, args: [ag]}
+        - {pred: hay_indicios_delictivos, args: [x]}
+        - or:
+            - {pred: es_resultado_positivo, args: [p]}
+            - {pred: se_niega_a, args: [x, p]}
+    consecuencia: {accion: conducir_ante_juzgado, args: [ag, x]}
+    hipotesis:
+      - "La sujeción a la Ley de Enjuiciamiento Criminal se recoge en el supuesto como apariencia delictiva; la norma procesal no forma parte del corpus."

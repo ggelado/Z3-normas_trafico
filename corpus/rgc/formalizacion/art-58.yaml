@@ -1,0 +1,55 @@
+# Art. 58 RGC — Normas generales de prioridad de paso.
+unidad: art-58
+disposiciones:
+  - id: ap1-no-forzar
+    parrafos: [0]
+    descripcion: "Quien ha de ceder el paso no debe forzar al conductor prioritario a modificar bruscamente su trayectoria o velocidad"
+    variables: {c: Conductor, c2: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_prioridad_sobre, args: [c2, c]}
+    consecuencia: {accion: forzar_a_modificar_trayectoria, args: [c, c2]}
+    hipotesis:
+      - "«Iniciar, continuar o reemprender la marcha o la maniobra» describe el modo en que se produce el forzamiento; se codifica prohibiendo directamente forzar al conductor prioritario."
+  - id: ap1-asegurarse
+    parrafos: [0]
+    descripcion: "Quien ha de ceder el paso debe asegurarse de que no fuerza al prioritario antes de iniciar o continuar la marcha"
+    variables: {c: Conductor, c2: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_prioridad_sobre, args: [c2, c]}
+    consecuencia: {accion: asegurarse_de_maniobra, args: [c, v]}
+    hipotesis:
+      - "La obligación de cerciorarse se modela con asegurarse_de_maniobra, ya usado para las maniobras en el núcleo."
+  - id: ap1-mostrar
+    parrafos: [0]
+    descripcion: "Quien ha de ceder el paso debe mostrarlo con suficiente antelación mediante su forma de circular y la reducción paulatina de velocidad"
+    variables: {c: Conductor, c2: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_prioridad_sobre, args: [c2, c]}
+    consecuencia: {accion: advertir_maniobra, args: [c, v, cesion_paso]}
+    hipotesis:
+      - "«Suficiente antelación» es un concepto indeterminado. La reducción paulatina de velocidad y la forma de circular se agrupan en el valor cesion_paso de TipoManiobra, añadido en la extensión."
+  - id: ap2
+    parrafos: [1]
+    descripcion: "Las normas del apartado anterior se aplican a todos los preceptos del capítulo que regulan la prioridad de paso"
+    modalidad: ninguna
+    tipo_contenido: declarativa
+    relaciones:
+      - {tipo: concordancia, destino: art-56, nota: "las reglas de prioridad de las intersecciones señalizadas se interpretan con este apartado"}
+      - {tipo: concordancia, destino: art-57, nota: "las reglas de prioridad de las intersecciones sin señalizar se interpretan con este apartado"}
+  - id: ap3
+    parrafos: [2]
+    descripcion: "Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

@@ -1,0 +1,97 @@
+# Art. 16 RGC — Operaciones de carga y descarga.
+# Regla general (fuera de la vía), régimen excepcional en la vía y letras a)-d).
+unidad: art-16
+disposiciones:
+  - id: ap1
+    parrafos: [0]
+    descripcion: "Las operaciones de carga o descarga se efectuarán fuera de la vía"
+    variables: {l: Lugar, via: Via}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto: {pred: es_via_publica, args: [via]}
+    consecuencia:
+      estado: {not: {pred: esta_en, args: [l, via]}}
+    hipotesis:
+      - "El lugar `l` representa el punto donde se efectúa la operación; la obligación se codifica como estado: la operación no se realiza en la vía."
+  - id: ap1-regimen
+    parrafos: [1]
+    descripcion: "Cuando sea inexcusable operar en la vía, hacerlo sin peligro ni perturbación grave para los demás usuarios"
+    variables: {p: Persona, v: Vehiculo, l: Lugar, via: Via, u: Usuario}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: esta_en, args: [l, via]}
+        - {pred: hay_motivo, args: [v, fuerza_mayor]}
+    consecuencia: {accion: efectuar_carga_descarga, args: [p, v, l]}
+    excepciones:
+      - id: e1
+        descripcion: "La operación ocasionaría peligro o perturbación grave al tránsito de otros usuarios"
+        formula:
+          or:
+            - {pred: existe_peligro, args: [l]}
+            - {pred: entorpece_marcha, args: [p, u]}
+    relaciones:
+      - {tipo: excepcion_de, destino: art-16, nota: "excepciona la regla general de efectuar la operación fuera de la vía (ap1)"}
+    hipotesis:
+      - "«Sea inexcusable» se aproxima con hay_motivo(v, fuerza_mayor); el texto no enumera los motivos admisibles."
+  - id: ap2
+    parrafos: [2]
+    descripcion: "Respetar las normas sobre paradas y estacionamientos y, en poblado, las ordenanzas municipales sobre horas y lugares"
+    modalidad: ninguna
+    tipo_contenido: remision
+    relaciones:
+      - {tipo: remision, destino: art-90, nota: "las disposiciones sobre paradas y estacionamientos se desarrollan a partir del art. 90"}
+    hipotesis:
+      - "Las ordenanzas municipales sobre horas y lugares no forman parte del corpus; la remisión se limita al RGC."
+  - id: ap3
+    parrafos: [3]
+    descripcion: "Efectuar la carga o descarga por el lado del vehículo más próximo al borde de la calzada"
+    variables: {p: Persona, v: Vehiculo, l: Lugar, via: Via}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: esta_en, args: [l, via]}
+        - {pred: hay_motivo, args: [v, fuerza_mayor]}
+    consecuencia: {accion: efectuar_carga_descarga_por_lado, args: [p, v, derecha]}
+    hipotesis:
+      - "«El lado más próximo al borde de la calzada» es el lado derecho por la regla de circulación del art. 29; la letra b) se aplica al régimen excepcional del apartado 1, que se incorpora al supuesto."
+      - "«En lo posible» no se codifica: no altera el mandato, solo su alcance práctico."
+  - id: ap4-celeridad
+    parrafos: [4]
+    descripcion: "Realizar la operación con medios suficientes para la máxima celeridad, evitando ruidos y molestias innecesarias"
+    variables: {p: Persona, v: Vehiculo, l: Lugar, via: Via}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto: {pred: esta_en, args: [l, via]}
+    consecuencia: {accion: efectuar_carga_descarga, args: [p, v, l]}
+    excepciones:
+      - id: e1
+        descripcion: "La operación produce ruidos o molestias por encima de los límites admisibles"
+        formula: {pred: emite_sobre_limite, args: [v, ruido]}
+    hipotesis:
+      - "«Medios suficientes para la máxima celeridad» es un concepto indeterminado que se deja en la descripción; el exceso de ruido se modela como excepción."
+  - id: ap4-prohibicion
+    parrafos: [4]
+    descripcion: "Prohibido depositar la mercancía en la calzada, el arcén y las zonas peatonales"
+    variables: {p: Persona, d: Lugar}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto:
+      or:
+        - {pred: es_tipo_lugar, args: [d, calzada]}
+        - {pred: es_tipo_lugar, args: [d, arcen]}
+        - {pred: es_tipo_lugar, args: [d, zona_peatonal]}
+    consecuencia: {accion: depositar_mercancia, args: [p, d]}
+    hipotesis:
+      - "«Zonas peatonales» se identifica con el valor `zona_peatonal` de TipoLugar; la prohibición es incondicional dentro de esos lugares."
+  - id: ap5
+    parrafos: [5]
+    descripcion: "Las operaciones con mercancías peligrosas se rigen además por su normativa específica"
+    variables: {ca: Carga}
+    modalidad: ninguna
+    tipo_contenido: remision
+    supuesto: {pred: es_carga_peligrosa, args: [ca]}
+    hipotesis:
+      - "La normativa específica de mercancías peligrosas (ADR y reglamentación sectorial) no forma parte del corpus."

@@ -1,0 +1,38 @@
+# Art. 26 RGC — Obligaciones del personal sanitario.
+unidad: art-26
+disposiciones:
+  - id: ap1-muestras
+    parrafos: [0]
+    descripcion: "El personal sanitario obtiene muestras y las remite al laboratorio correspondiente"
+    variables: {ps: PersonalSanitario, x: Persona}
+    modalidad: obligacion
+    sujeto: PersonalSanitario
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: obtener_muestra, args: [ps, x]}
+    hipotesis:
+      - "La remisión al laboratorio correspondiente se entiende incluida en la acción obtener_muestra, que no distingue el destinatario."
+  - id: ap1-comunicacion
+    parrafos: [0]
+    descripcion: "El personal sanitario da cuenta del resultado a la autoridad judicial, a la Jefatura Central de Tráfico y, cuando proceda, a las autoridades municipales"
+    variables: {ps: PersonalSanitario, au: Autoridad}
+    modalidad: obligacion
+    sujeto: PersonalSanitario
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: comunicar_resultado, args: [ps, au]}
+    hipotesis:
+      - "El destinatario `au` representa cualquiera de las autoridades enumeradas; la norma impone la comunicación a todas las competentes."
+  - id: ap1-datos
+    parrafos: [1]
+    descripcion: "La comunicación incluye el sistema empleado, la hora de la toma, el método de conservación y el porcentaje de alcohol en sangre"
+    variables: {ps: PersonalSanitario, au: Autoridad}
+    modalidad: obligacion
+    sujeto: PersonalSanitario
+    supuesto: {pred: tautologia, args: []}
+    consecuencia: {accion: comunicar_resultado, args: [ps, au]}
+    hipotesis:
+      - "El detalle de los datos exigidos queda en la descripción; no se atomiza para no crear predicados de contenido procedimental."
+  - id: ap2
+    parrafos: [2]
+    descripcion: "Las infracciones de este capítulo sobre alcohol son muy graves (art. 65.5.a y b del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion

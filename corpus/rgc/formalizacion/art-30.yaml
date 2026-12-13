@@ -1,0 +1,118 @@
+# Art. 30 RGC — Utilización de los carriles en calzadas con doble sentido de circulación.
+unidad: art-30
+disposiciones:
+  - id: ap1-calzada
+    parrafos: [0]
+    descripcion: "El conductor de automóvil o vehículo especial de MMA superior a 3.500 kg circulará por la calzada"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_automovil, args: [v]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+    consecuencia: {accion: circular_por, args: [c, calzada]}
+    excepciones:
+      - id: e1
+        descripcion: "Razones de emergencia"
+        formula: {pred: hay_motivo, args: [v, emergencia]}
+  - id: ap1-arcen
+    parrafos: [0]
+    descripcion: "Prohibido circular por el arcén salvo por razones de emergencia"
+    variables: {c: Conductor, v: Vehiculo, ar: Arcen}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_automovil, args: [v]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+    consecuencia: {accion: circular_por, args: [c, ar]}
+    excepciones:
+      - id: e1
+        descripcion: "Razones de emergencia"
+        formula: {pred: hay_motivo, args: [v, emergencia]}
+    hipotesis:
+      - "«Y no por el arcén» se formaliza como prohibición autónoma de circular por el arcén."
+  - id: ap1-a
+    parrafos: [1]
+    descripcion: "En calzadas de doble sentido con dos carriles, circulará por el de su derecha"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_automovil, args: [v]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+        - {pred: tiene_doble_sentido, args: [calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: "==", valor: 2}}
+    consecuencia: {accion: circular_por_lado, args: [c, v, derecha]}
+    hipotesis:
+      - "«Separados o no por marcas viales» no altera la regla; no se añade condición sobre marcas."
+  - id: ap1-b-derecha
+    parrafos: [2]
+    descripcion: "En calzadas de doble sentido con tres carriles, circulará por el de su derecha"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_automovil, args: [v]}
+            - and:
+                - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+                - {cmp: {fn: masa_maxima_autorizada, args: [v], op: ">", valor: 3500}}
+        - {pred: tiene_doble_sentido, args: [calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: "==", valor: 3}}
+    consecuencia: {accion: circular_por_lado, args: [c, v, derecha]}
+    hipotesis:
+      - "«Tres carriles separados por marcas longitudinales discontinuas» se aproxima con número de carriles igual a 3; el tipo de marca no se codifica."
+  - id: ap1-b-izquierda
+    parrafos: [2]
+    descripcion: "En ningún caso circulará por el carril situado más a su izquierda"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada, izq: Carril}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_doble_sentido, args: [calzada]}
+        - {cmp: {fn: numero_carriles, args: [calzada], op: "==", valor: 3}}
+        - {pred: forma_parte_de, args: [izq, calzada]}
+        - {pred: es_carril_extremo, args: [izq, izquierda]}
+    consecuencia: {accion: utilizar_carril, args: [c, izq]}
+  - id: ap1-central
+    parrafos: [3]
+    descripcion: "El carril central solo se utiliza para adelantar y para cambiar de dirección a la izquierda"
+    variables: {c: Conductor, v: Vehiculo, calzada: Calzada, cen: Carril}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_doble_sentido, args: [calzada]}
+        - {pred: forma_parte_de, args: [cen, calzada]}
+        - {pred: es_carril_de_tipo, args: [cen, central]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, adelantamiento]}
+            - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+    consecuencia: {accion: utilizar_carril, args: [c, cen]}
+    hipotesis:
+      - "«Tan sólo» expresa exclusividad: el permiso se limita a los supuestos de adelantamiento y giro a la izquierda; los demás usos quedan vedados por el texto."
+  - id: ap2
+    parrafos: [4]
+    descripcion: "La circulación por la izquierda en sentido contrario es infracción muy grave (art. 65.5.f del texto articulado)"
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
