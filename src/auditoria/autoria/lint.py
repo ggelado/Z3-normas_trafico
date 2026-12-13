@@ -418,30 +418,29 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
         mensaje = r["mensaje"]
         rule_id, titulo, descripcion = _extraer_regla(mensaje)
         reglas_vistas.setdefault(rule_id, titulo)
-        archivo = r["archivo"].replace("\\", "/")
+        archivo = r["archivo"]
+        if archivo is not None:
+            archivo = archivo.replace("\\", "/")
 
         # Intentar encontrar el rango de líneas real en el archivo
         start_line = 1
         end_line = 1
-        busqueda = _extraer_texto_busqueda(mensaje)
-        if busqueda:
-            ruta_buscar, id_disposicion, campo = busqueda
-            # Si el mensaje especifica un archivo de vocabulario, usar ese; si no, usar el archivo del resultado
-            if ruta_buscar == "vocabulario/rgc.yaml":
-                ruta_real = "vocabulario/rgc.yaml"
-                texto_simbolo = f"'{id_disposicion}'"
-                linea = _buscar_linea_en_archivo(ruta_real, texto_simbolo)
-                start_line = linea
-                end_line = linea
-            else:
-                ruta_real = archivo
-                start_line, end_line = _buscar_bloque_disposicion(ruta_real, id_disposicion, campo)
-
-        sarif_results.append({
-            "ruleId": rule_id,
-            "level": nivel,
-            "message": {"text": descripcion},
-            "locations": [{
+        location = None
+        if archivo:
+            busqueda = _extraer_texto_busqueda(mensaje)
+            if busqueda:
+                ruta_buscar, id_disposicion, campo = busqueda
+                # Si el mensaje especifica un archivo de vocabulario, usar ese; si no, usar el archivo del resultado
+                if ruta_buscar == "vocabulario/rgc.yaml":
+                    ruta_real = "vocabulario/rgc.yaml"
+                    texto_simbolo = f"'{id_disposicion}'"
+                    linea = _buscar_linea_en_archivo(ruta_real, texto_simbolo)
+                    start_line = linea
+                    end_line = linea
+                else:
+                    ruta_real = archivo
+                    start_line, end_line = _buscar_bloque_disposicion(ruta_real, id_disposicion, campo)
+            location = {
                 "physicalLocation": {
                     "artifactLocation": {"uri": archivo},
                     "region": {
@@ -449,8 +448,16 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
                         "endLine": end_line
                     }
                 }
-            }]
-        })
+            }
+
+        resultado_sarif = {
+            "ruleId": rule_id,
+            "level": nivel,
+            "message": {"text": descripcion},
+        }
+        if location:
+            resultado_sarif["locations"] = [location]
+        sarif_results.append(resultado_sarif)
     sarif = {
         "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
         "version": "2.1.0",
@@ -499,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
     pend = set(unidades) - {f.stem for f in (raiz / "corpus/rgc/formalizacion").glob("*.yaml")}
     if not a.archivos and pend:
         avi.append(f"unidades sin formalizar: {len(pend)}")
-        resultados_sarif.append({"archivo": "general", "mensaje": avi[-1], "nivel": "warning"})
+        resultados_sarif.append({"archivo": None, "mensaje": avi[-1], "nivel": "warning"})
     if a.sarif:
         _exportar_sarif(resultados_sarif, Path(a.sarif))
     if not a.resumen:
