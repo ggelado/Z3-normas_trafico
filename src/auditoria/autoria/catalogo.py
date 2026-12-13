@@ -12,7 +12,7 @@ from auditoria.autoria.vocab_lint import REGLAS
 def generar(raiz: Path) -> str:
     v = cargar_vocab(raiz, con_uso=False)
     o: list[str] = ["# 04 · Catálogo del vocabulario (generado)", "",
-                    "> Generado por `python -m auditoria.autoria.catalogo`. No lo edites: cambia "
+                    "> Generado por `python -m auditoria.autoria.catalogo`. No lo edites: cambia " +
                     "`vocabulario/rgc.yaml`.",
                     "> Busca aquí ANTES de crear un símbolo. Si no existe, mira primero si es un valor de enum.", "",
                     f"Resumen: {len(v.sorts)} sorts · {len(v.enums)} enums · {len(v.funciones)} funciones · "
@@ -29,11 +29,14 @@ def generar(raiz: Path) -> str:
         vs = f"patrón `{val['patron']}`" if isinstance(val, dict) else ", ".join(f"`{x}`" for x in val)
         pr = ", ".join(f"`{p}`" for p in usado.get(e, [])) or "—"
         o += [f"### {e}", "", vs, "", f"Se usa en: {pr}", ""]
-    o += ["## 3. Funciones numéricas (solo dentro de `cmp`)", "", "| Función | Args | Unidad |",
-          "Significado |", "|---|---|---|---|"]
+    o += [
+        "## 3. Funciones numéricas (solo dentro de `cmp`)",
+        "",
+        "| Función | Args | Unidad | Significado |",
+        "|---|---|---|---|",
+    ]
     o += [f"| `{n}` | {', '.join(s['args'])} | {s['unidad']} | {s['def']} |" for n, s in v.funciones.items()]
-    o += ["", "## 4. Predicados de estado", "", "| Predicado | Args |",
-          "Significado |", "|---|---|---|"]
+    o += ["", "## 4. Predicados de estado", "", "| Predicado | Args | Significado |", "|---|---|---|"]
     o += [f"| `{n}` | {', '.join(s['args']) or '—'} | {s['def']} |" for n, s in v.predicados.items()]
     o += ["", "## 5. Acciones (objeto de la modalidad; 1.er arg = actor)", "",
           "| Acción | Args | Significado |",
