@@ -1,0 +1,172 @@
+# Extensión para obligaciones de emergencia del artículo 97.
+predicados:
+  ha_caido_carga_en:
+    args: [Carga, Lugar]
+    def: la carga ha caído dentro del lugar
+  ha_fallado_despeje_paso:
+    args: [Conductor, Lugar]
+    def: el despeje del paso ha resultado fallido
+  hay_zona_reservada_auxilio_en:
+    args: [Lugar]
+    def: existe una zona reservada para emergencia en el lugar
+  hay_poste_sos_en:
+    args: [Lugar]
+    def: existe un poste de socorro en el lugar
+  hay_zona_excluida_circulacion:
+    args: [Lugar]
+    def: existe una zona excluida a la circulación de vehículos
+  es_averia_con_marcha_posible:
+    args: [Vehiculo]
+    def: la avería permite que el vehículo continúe circulando
+  hay_incendio_en:
+    args: [Lugar]
+    def: existe un incendio en el lugar
+  existe_riesgo_deslumbramiento:
+    args: [Vehiculo, Usuario]
+    def: existe riesgo de que el alumbrado del vehículo deslumbre al usuario
+  ha_rebasado_posicion_de:
+    args: [Vehiculo, Vehiculo]
+    def: el vehículo ha rebasado la posición del otro vehículo durante el cruce
+  es_de_dia:
+    args: [Lugar]
+    def: el momento pertenece al periodo diurno
+  hay_sucesion_curvas_proximas:
+    args: [Lugar]
+    def: hay una sucesión de curvas próximas en el tramo
+  es_condicion_ambiental_especialmente_adversa:
+    args: [Lugar]
+    def: el estado ambiental alcanza un grado especialmente desfavorable
+  tiene_obligacion_alumbrado_especial:
+    args: [Vehiculo]
+    def: el vehículo está sujeto a una obligación de alumbrado derivada de otros preceptos
+  esta_en_linea:
+    args: [Vehiculo]
+    def: el vehículo está situado en línea junto al borde de la calzada
+  es_visible_a_distancia_suficiente:
+    args: [Vehiculo, Lugar]
+    def: el vehículo puede distinguirse a una distancia suficiente por otros usuarios
+  tiene_luces_posicion_en_lado:
+    args: [Vehiculo, Lado]
+    def: el vehículo tiene encendidas las luces de posición del lado indicado
+  hay_senalizacion_curvas_proximas:
+    args: [Lugar]
+    def: hay señalización que indica una sucesión de curvas próximas
+  esta_inutilizado_alumbrado:
+    args: [Vehiculo]
+    def: el alumbrado correspondiente ha quedado inutilizado durante el trayecto
+  es_averia_irreparable_alumbrado:
+    args: [Vehiculo]
+    def: la avería del alumbrado no puede repararse durante el trayecto
+  tiene_senalizacion_luminosa:
+    args: [Vehiculo]
+    def: el vehículo dispone de señalización luminosa para advertir maniobras
+  realiza_maniobra:
+    args: [Vehiculo]
+    def: el conductor ejecuta una maniobra con el vehículo
+  es_advertencia_brazo_perceptible:
+    args: [Conductor, Lugar]
+    def: la advertencia efectuada con el brazo puede ser percibida por los usuarios de la vía
+  ha_adoptado_nueva_trayectoria:
+    args: [Vehiculo]
+    def: el vehículo ha adoptado la nueva trayectoria prevista
+  es_senal_acustica_moderada:
+    args: [Vehiculo]
+    def: el sonido emitido por el vehículo presenta intensidad sonora moderada
+  hay_habilitacion_legal_aviso_acustico:
+    args: [Conductor, Vehiculo]
+    def: una norma de tráfico prevé el uso de la señal acústica en el supuesto
+  usa_senal_acustica_exageradamente:
+    args: [Conductor, Vehiculo]
+    def: el conductor utiliza la señal acústica de forma exagerada
+  hay_usuarios_en:
+    args: [Lugar]
+    def: hay usuarios de la vía presentes en el lugar
+  esta_destinado_a_obras:
+    args: [Vehiculo]
+    def: el vehículo está destinado a obras
+  esta_destinado_a_servicios:
+    args: [Vehiculo]
+    def: el vehículo está destinado a servicios
+  es_maquinaria_agricola:
+    args: [Vehiculo]
+    def: el vehículo es maquinaria agrícola
+acciones:
+  desalojar_ocupantes:
+    args: [Conductor, Vehiculo]
+    def: desalojar rápidamente a los ocupantes del vehículo
+  dejar_paso_expedito:
+    args: [Conductor, Lugar]
+    def: dejar expedito el paso en el menor tiempo posible
+  advertir_peligro:
+    args: [Conductor, Lugar]
+    def: advertir con antelación de la existencia del peligro a los usuarios que se aproximan
+  desplazar_a_zona_emergencia:
+    args: [Conductor, Vehiculo, Lugar]
+    def: dirigir el vehículo a la zona reservada para emergencia más próxima
+  colocar_dispositivo_presenalizacion:
+    args: [Conductor, Vehiculo]
+    def: colocar y activar el dispositivo luminoso de presenalizacion de peligro
+  solicitar_auxilio:
+    args: [Conductor, Lugar]
+    def: solicitar auxilio a través del poste de socorro
+  seguir_instrucciones_socorro:
+    args: [Conductor, Lugar]
+    def: seguir las instrucciones recibidas a través del poste de socorro
+  dirigirse_a_lugar_seguro:
+    args: [Persona, Lugar]
+    def: dirigirse rápidamente al refugio o salida más próximos
+  continuar_hasta:
+    args: [Conductor, Vehiculo, Lugar]
+    def: continuar la marcha hasta el lugar indicado
+  dejar_llave_puesta:
+    args: [Conductor, Vehiculo]
+    def: dejar la llave puesta en el vehículo
+  aproximar_a_derecha:
+    args: [Conductor, Vehiculo]
+    def: aproximar el vehículo todo lo posible hacia la derecha
+
+  abandonar_vehiculo:
+    args: [Persona, Vehiculo]
+    def: abandonar el vehículo
+  transitar_por_calzada:
+    args: [Persona, Calzada]
+    def: transitar a pie por la calzada
+
+  detener_detras_de:
+    args: [Conductor, Vehiculo, Vehiculo]
+    def: detener el vehículo lo más lejos posible del vehículo precedente
+  advertir_maniobra_general:
+    args: [Conductor, Vehiculo]
+    def: advertir a los demás usuarios la maniobra que va a efectuar el vehículo
+  advertir_maniobra_luminosa:
+    args: [Conductor, Vehiculo]
+    def: advertir la maniobra mediante la señalización luminosa del vehículo
+  advertir_maniobra_con_brazo:
+    args: [Conductor, Vehiculo]
+    def: advertir la maniobra mediante una señal con el brazo
+  anular_indicacion_optica_contradictoria:
+    args: [Conductor, Vehiculo]
+    def: dejar sin efecto cualquier indicación óptica contradictoria con la advertencia hecha con el brazo
+  advertir_maniobra_opticamente:
+    args: [Conductor, Vehiculo]
+    def: advertir ópticamente la maniobra que va a efectuar el vehículo
+  cesar_aviso_maniobra:
+    args: [Conductor, Vehiculo]
+    def: cesar la advertencia luminosa de la maniobra
+funciones:
+  distancia_detencion:
+    args: [Vehiculo]
+    unidad: m
+    def: distancia necesaria para detener el vehículo en las condiciones actuales
+  distancia_zona_iluminada:
+    args: [Lugar]
+    unidad: m
+    def: longitud de la zona iluminada disponible desde la posición del vehículo
+  intensidad_alumbrado_actual:
+    args: [Vehiculo]
+    unidad: nivel_alumbrado
+    def: intensidad del alumbrado disponible en el vehículo durante la avería
+  intensidad_alumbrado_requerida:
+    args: [Vehiculo]
+    unidad: nivel_alumbrado
+    def: intensidad de alumbrado que correspondería al vehículo en condiciones normales

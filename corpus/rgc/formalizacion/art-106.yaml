@@ -1,0 +1,111 @@
+# Artículo 106 RGC — Condiciones que disminuyen la visibilidad.
+unidad: art-106
+disposiciones:
+  - id: ap1-utilizar-alumbrado
+    parrafos: [0]
+    descripcion: Debe utilizarse el alumbrado cuando existan condiciones meteorológicas o ambientales que disminuyan sensiblemente la visibilidad.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - or:
+            - {pred: disminuye_visibilidad, args: [lugar]}
+            - {pred: hay_condicion_ambiental, args: [lugar, niebla]}
+            - {pred: hay_condicion_ambiental, args: [lugar, lluvia_intensa]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nevada]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nube_humo]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nube_polvo]}
+    consecuencia:
+      estado:
+        or:
+          - {pred: tiene_encendida_luz, args: [v, antiniebla_delantera]}
+          - {pred: tiene_encendida_luz, args: [v, cruce]}
+          - {pred: tiene_encendida_luz, args: [v, carretera]}
+    hipotesis:
+      - La obligación general de alumbrado se concreta en las alternativas del apartado 2; no se añade una cuarta modalidad de alumbrado.
+      - La cláusula de circunstancias análogas se representa mediante disminuye_visibilidad, sin enumerar circunstancias no incluidas en el vocabulario.
+
+  - id: ap2-uso-antiniebla-delantera
+    parrafos: [1, 2]
+    descripcion: En las condiciones del apartado 1 puede utilizarse la luz antiniebla delantera, aislada o simultáneamente con las luces de cruce o carretera.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - or:
+            - {pred: disminuye_visibilidad, args: [lugar]}
+            - {pred: hay_condicion_ambiental, args: [lugar, niebla]}
+            - {pred: hay_condicion_ambiental, args: [lugar, lluvia_intensa]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nevada]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nube_humo]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nube_polvo]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, antiniebla_delantera]
+    hipotesis:
+      - La autorización permite mantener simultáneamente encendidas las luces de cruce o carretera; no establece que la antiniebla delantera deba usarse de forma aislada.
+
+  - id: ap3-prohibicion-antiniebla-fuera-supuestos
+    parrafos: [3]
+    descripcion: Se prohíbe utilizar la luz antiniebla delantera fuera de las condiciones de visibilidad reducida o de los tramos estrechos con sucesión de curvas próximas debidamente señalizados.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, calzada: Calzada}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_encendida_luz, args: [v, antiniebla_delantera]}
+        - {pred: circula_por, args: [v, lugar]}
+        - not:
+            or:
+              - {pred: disminuye_visibilidad, args: [lugar]}
+              - {pred: hay_condicion_ambiental, args: [lugar, niebla]}
+              - {pred: hay_condicion_ambiental, args: [lugar, lluvia_intensa]}
+              - {pred: hay_condicion_ambiental, args: [lugar, nevada]}
+              - {pred: hay_condicion_ambiental, args: [lugar, nube_humo]}
+              - {pred: hay_condicion_ambiental, args: [lugar, nube_polvo]}
+              - and:
+                  - {cmp: {fn: anchura_calzada, args: [calzada], op: '<=', valor: 6.5}}
+                  - {pred: forma_parte_de, args: [calzada, lugar]}
+                  - {pred: hay_sucesion_curvas_proximas, args: [lugar]}
+                  - {pred: hay_senalizacion_curvas_proximas, args: [lugar]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, antiniebla_delantera]
+    hipotesis:
+      - La señalización se representa mediante esta_senalizada; el código concreto de la señal de sucesión de curvas no se presupone.
+
+  - id: ap4-prohibicion-antiniebla-trasera
+    parrafos: [4]
+    descripcion: La luz antiniebla trasera solo puede llevarse encendida cuando las condiciones meteorológicas o ambientales son especialmente desfavorables.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_encendida_luz, args: [v, antiniebla_trasera]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {not: {pred: es_condicion_ambiental_especialmente_adversa, args: [lugar]}}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, antiniebla_trasera]
+    hipotesis:
+      - El umbral «especialmente desfavorables» se conserva como predicado cualitativo, sin inventar umbrales de intensidad.
+
+  - id: ap5-clasificacion-infraccion
+    parrafos: [5]
+    descripcion: Circular sin alumbrado en situaciones de falta o disminución de visibilidad tiene la consideración de infracción grave.
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    supuesto: {pred: tautologia, args: []}
+    relaciones:
+      - {tipo: remision, destino: art-76, nota: La calificación de infracción grave se remite al artículo 76.e) del texto refundido citado en el precepto.}
+    hipotesis:
+      - Se conserva la referencia al artículo 76.e) tal como aparece en el texto fuente; no se sustituye por otra numeración.

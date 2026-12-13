@@ -1,0 +1,166 @@
+# Artículo 101 RGC — Alumbrado de corto alcance o de cruce.
+unidad: art-101
+disposiciones:
+  - id: ap1-posicion-noche-via
+    parrafos: [0]
+    descripcion: Los vehículos de motor y ciclomotores que circulan de noche por vías urbanas o interurbanas suficientemente iluminadas deben llevar encendidas las luces de posición.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: es_de_noche, args: [via]}
+        - {pred: esta_iluminada_suficientemente, args: [via]}
+        - or:
+            - {pred: tiene_tipo_via, args: [via, via_urbana]}
+            - {pred: tiene_tipo_via, args: [via, travesia]}
+            - {pred: tiene_tipo_via, args: [via, autopista]}
+            - {pred: tiene_tipo_via, args: [via, autovia]}
+            - {pred: tiene_tipo_via, args: [via, carretera_convencional]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+    hipotesis:
+      - La distinción urbana/interurbana se representa mediante la localización dentro o fuera de poblado; la disyunción es exhaustiva en el modelo.
+
+  - id: ap1-cruce-noche-via
+    parrafos: [0]
+    descripcion: Los vehículos de motor y ciclomotores que circulan de noche por vías urbanas o interurbanas suficientemente iluminadas deben llevar encendido el alumbrado de cruce.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: es_de_noche, args: [via]}
+        - {pred: esta_iluminada_suficientemente, args: [via]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap1-posicion-tunel
+    parrafos: [0]
+    descripcion: Los vehículos de motor y ciclomotores que circulan por túneles, pasos inferiores o tramos afectados por la señal de túnel deben llevar encendidas las luces de posición a cualquier hora.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: esta_iluminada_suficientemente, args: [lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+
+  - id: ap1-cruce-tunel
+    parrafos: [0]
+    descripcion: Los vehículos de motor y ciclomotores que circulan por túneles, pasos inferiores o tramos afectados por la señal de túnel deben llevar encendido el alumbrado de cruce a cualquier hora.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {pred: esta_iluminada_suficientemente, args: [lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap1-cruce-poblado-insuficiente
+    parrafos: [1]
+    descripcion: En poblado, cuando la vía está insuficientemente iluminada, los vehículos deben llevar encendido el alumbrado de cruce.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: esta_en_poblado, args: [via]}
+        - {not: {pred: esta_iluminada_suficientemente, args: [via]}}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap2-cruce-noche-interurbana
+    parrafos: [2, 3, 4, 5]
+    descripcion: Debe utilizarse el alumbrado de cruce de noche en vías interurbanas insuficientemente iluminadas cuando concurra alguna de las circunstancias previstas.
+    variables: {c: Conductor, v: Vehiculo, via: Via, u: Usuario}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: circula_por, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+        - {pred: es_de_noche, args: [via]}
+        - {not: {pred: esta_iluminada_suficientemente, args: [via]}}
+        - or:
+            - {not: {pred: tiene_luz_instalada, args: [v, carretera]}}
+            - and:
+                - {cmp: {fn: velocidad, args: [v], op: '<=', valor: 40}}
+                - {not: {pred: tiene_encendida_luz, args: [v, carretera]}}
+            - {pred: existe_riesgo_deslumbramiento, args: [v, u]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+    hipotesis:
+      - La posibilidad de deslumbramiento se representa mediante existe_riesgo_deslumbramiento; no se exige que el deslumbramiento ya se haya producido.
+
+  - id: ap2-cruce-tunel-insuficiente
+    parrafos: [2, 3, 4, 5]
+    descripcion: Debe utilizarse el alumbrado de cruce a cualquier hora en túneles, pasos inferiores y tramos afectados por la señal de túnel insuficientemente iluminados cuando concurra alguna de las circunstancias previstas.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, u: Usuario}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_a_motor, args: [v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {not: {pred: esta_iluminada_suficientemente, args: [lugar]}}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+        - or:
+            - {not: {pred: tiene_luz_instalada, args: [v, carretera]}}
+            - and:
+                - {cmp: {fn: velocidad, args: [v], op: '<=', valor: 40}}
+                - {not: {pred: tiene_encendida_luz, args: [v, carretera]}}
+            - {pred: existe_riesgo_deslumbramiento, args: [v, u]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+    hipotesis:
+      - La posibilidad de deslumbramiento se representa mediante existe_riesgo_deslumbramiento; no se exige que el deslumbramiento ya se haya producido.
+
+  - id: ap3-clasificacion-infraccion
+    parrafos: [6]
+    descripcion: Los supuestos de deslumbramiento y de circulación sin alumbrado con falta o disminución de visibilidad tienen la consideración de infracciones graves.
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    supuesto: {pred: tautologia, args: []}
+    relaciones:
+      - {tipo: remision, destino: art-65, nota: La calificación de infracción grave se remite al artículo 65.4.e) del texto articulado de la Ley.}
+    hipotesis:
+      - La clasificación se registra como remisión al precepto legal citado; no se infiere ni crea una sanción autónoma en el RGC.

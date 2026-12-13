@@ -1,0 +1,229 @@
+# Artículo 109 RGC — Advertencias ópticas.
+unidad: art-109
+disposiciones:
+  - id: ap1-advertir-maniobras-opticamente
+    parrafos: [0]
+    descripcion: El conductor debe advertir ópticamente los desplazamientos laterales o hacia atrás, la intención de inmovilizar el vehículo y el frenado considerable.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, cambio_carril]}
+            - {pred: intenta_maniobra, args: [v, giro_derecha]}
+            - {pred: intenta_maniobra, args: [v, giro_izquierda]}
+            - {pred: intenta_maniobra, args: [v, marcha_atras]}
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, estacionamiento]}
+            - {pred: intenta_maniobra, args: [v, frenado_brusco]}
+            - {pred: intenta_maniobra, args: [v, reduccion_velocidad]}
+    consecuencia:
+      accion: advertir_maniobra_opticamente
+      args: [c, v]
+    hipotesis:
+      - La antelación suficiente y la continuidad de la señal luminosa hasta el fin de la maniobra son condiciones temporales; se conservan como requisitos de ejecución sin fijar una duración numérica.
+
+  - id: ap1-antelacion-suficiente
+    parrafos: [0]
+    descripcion: La advertencia óptica debe realizarse con antelación suficiente a la iniciación de la maniobra.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: realiza_maniobra, args: [v]}
+    consecuencia:
+      accion: advertir_maniobra_opticamente
+      args: [c, v]
+    hipotesis:
+      - «Antelación suficiente» se mantiene como concepto jurídico indeterminado y no se convierte en un intervalo temporal inventado.
+
+  - id: ap2-desplazamiento-indicador
+    parrafos: [1, 2]
+    descripcion: El desplazamiento lateral debe advertirse con el indicador de dirección correspondiente cuando el vehículo disponga de él.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, cambio_carril]}
+        - {pred: tiene_luz_instalada, args: [v, indicador_direccion]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, indicador_direccion]
+
+  - id: ap2-desplazamiento-brazo
+    parrafos: [2]
+    descripcion: El desplazamiento lateral puede advertirse con el brazo cuando se utiliza la señal manual prevista para el lado correspondiente.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, cambio_carril]}
+    consecuencia:
+      accion: advertir_maniobra_con_brazo
+      args: [c, v]
+    hipotesis:
+      - La posición horizontal o doblada hacia arriba y la orientación de la palma se remiten a la descripción del apartado 2.a; el modelo no inventa una codificación gestual adicional.
+
+  - id: ap3-cesar-aviso-al-adoptar-trayectoria
+    parrafos: [3]
+    descripcion: En los desplazamientos laterales solo se advierte ese desplazamiento y la advertencia concluye cuando el vehículo adopta su nueva trayectoria.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, cambio_carril]}
+        - {pred: ha_adoptado_nueva_trayectoria, args: [v]}
+    consecuencia:
+      accion: cesar_aviso_maniobra
+      args: [c, v]
+
+  - id: ap4-marcha-atras-luz
+    parrafos: [4]
+    descripcion: La marcha atrás debe advertirse con la luz correspondiente cuando el vehículo disponga de ella.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+        - {pred: tiene_luz_instalada, args: [v, marcha_atras]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, luz_marcha_atras]
+
+  - id: ap4-marcha-atras-brazo
+    parrafos: [4]
+    descripcion: Si el vehículo no dispone de luz de marcha atrás, la maniobra debe advertirse extendiendo el brazo horizontalmente con la palma hacia atrás.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: intenta_maniobra, args: [v, marcha_atras]}
+        - {not: {pred: tiene_luz_instalada, args: [v, marcha_atras]}}
+    consecuencia:
+      accion: advertir_maniobra_con_brazo
+      args: [c, v]
+
+  - id: ap5-frenado-luz
+    parrafos: [5]
+    descripcion: La intención de inmovilizar el vehículo o frenar considerablemente debe advertirse, siempre que sea posible, mediante empleo reiterado de las luces de frenado.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, frenado_brusco]}
+            - {pred: intenta_maniobra, args: [v, reduccion_velocidad]}
+        - {pred: tiene_luz_instalada, args: [v, freno]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, luz_freno]
+
+  - id: ap5-frenado-brazo
+    parrafos: [5]
+    descripcion: La intención de inmovilizar el vehículo o frenar considerablemente puede advertirse moviendo el brazo alternativamente de arriba abajo cuando no sea posible utilizar las luces de frenado.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, frenado_brusco]}
+            - {pred: intenta_maniobra, args: [v, reduccion_velocidad]}
+        - {not: {pred: tiene_luz_instalada, args: [v, freno]}}
+    consecuencia:
+      accion: advertir_maniobra_con_brazo
+      args: [c, v]
+
+  - id: ap6-inmovilizacion-emergencia
+    parrafos: [6]
+    descripcion: La inmovilización en autopista o autovía, o en lugares con visibilidad sensiblemente reducida, debe señalizarse con la luz de emergencia si el vehículo dispone de ella.
+    variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: tiene_luz_instalada, args: [v, emergencia]}
+        - or:
+            - and:
+                - {pred: tiene_tipo_via, args: [via, autopista]}
+                - {pred: esta_en, args: [v, via]}
+            - and:
+                - {pred: tiene_tipo_via, args: [via, autovia]}
+                - {pred: esta_en, args: [v, via]}
+            - and:
+                - {pred: disminuye_visibilidad, args: [lugar]}
+                - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, luz_emergencia]
+
+  - id: ap6-luces-posicion-inmovilizacion
+    parrafos: [6]
+    descripcion: En la inmovilización indicada, deben utilizarse también las luces de posición cuando corresponda.
+    variables: {c: Conductor, v: Vehiculo, via: Via, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: tiene_luz_instalada, args: [v, posicion]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+
+  - id: ap7-indicador-parada-estacionamiento
+    parrafos: [7]
+    descripcion: Cuando la inmovilización se realiza para parar o estacionar, debe utilizarse además el indicador de dirección correspondiente si el vehículo dispone de él.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: intenta_maniobra, args: [v, parada]}
+            - {pred: intenta_maniobra, args: [v, estacionamiento]}
+        - {pred: tiene_luz_instalada, args: [v, indicador_direccion]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, indicador_direccion]
+
+  - id: ap8-advertencia-luminosa-sustitutiva
+    parrafos: [8]
+    descripcion: Para los mismos fines que las advertencias acústicas, pueden realizarse advertencias luminosas mediante destellos breves de las luces de cruce o carretera.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: realiza_maniobra, args: [v]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, destello_largas]
+    relaciones:
+      - {tipo: concordancia, destino: art-110, nota: Los fines y límites de las advertencias luminosas sustitutivas se vinculan a los supuestos de advertencia acústica del artículo 110.}
+    hipotesis:
+      - La alternancia de luces de cruce y carretera, los intervalos muy cortos y la evitación del deslumbramiento se conservan como condiciones técnicas de ejecución; el tipo de aviso destello_largas representa la señal luminosa intermitente.

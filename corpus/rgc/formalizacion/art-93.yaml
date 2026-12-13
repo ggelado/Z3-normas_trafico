@@ -1,0 +1,11 @@
+# Artículo 93 RGC — Ordenanzas municipales.
+unidad: art-93
+disposiciones:
+  - id: apartado-suprimido
+    parrafos: [0]
+    descripcion: El artículo figura como suprimido en el texto fuente.
+    modalidad: ninguna
+    tipo_contenido: suprimido
+    supuesto: {pred: tautologia, args: []}
+    hipotesis:
+      - Se registra la supresión como estado editorial del texto fuente; no se atribuye contenido normativo al apartado.

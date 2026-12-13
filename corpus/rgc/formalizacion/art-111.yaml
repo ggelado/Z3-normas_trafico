@@ -1,0 +1,41 @@
+# Artículo 111 RGC — Normas generales sobre señales de vehículos especiales y de urgencia.
+unidad: art-111
+disposiciones:
+  - id: permiso-senales-especiales-servicios-urgencia
+    parrafos: [0]
+    descripcion: Los vehículos de servicios de urgencia pueden utilizar otras señales ópticas y acústicas en los casos y condiciones regulados en los artículos siguientes.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+    consecuencia:
+      accion: usar_senal_especial
+      args: [c, v, luz_especial]
+    relaciones:
+      - {tipo: concordancia, destino: art-112, nota: Advertencias de los vehículos de servicios de urgencia.}
+      - {tipo: concordancia, destino: art-113, nota: Advertencias de otros vehículos.}
+    hipotesis:
+      - La autorización se limita a las señales y supuestos desarrollados en esta sección; no se interpreta como habilitación general para cualquier señal.
+
+  - id: permiso-senales-acusticas-especiales
+    parrafos: [0]
+    descripcion: Los vehículos comprendidos en el apartado pueden utilizar señales acústicas especiales en los casos y condiciones regulados en los artículos siguientes.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+    consecuencia:
+      accion: usar_senal_especial
+      args: [c, v, sirena]

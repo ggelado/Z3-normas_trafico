@@ -1,0 +1,102 @@
+# Artículo 102 RGC — Deslumbramiento.
+unidad: art-102
+disposiciones:
+  - id: ap1-sustituir-cruce-riesgo
+    parrafos: [0]
+    descripcion: El conductor debe sustituir la luz de carretera por la de cruce tan pronto como aprecie riesgo de deslumbramiento a otros usuarios.
+    variables: {c: Conductor, v: Vehiculo, u: Usuario}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_encendida_luz, args: [v, carretera]}
+        - {pred: existe_riesgo_deslumbramiento, args: [v, u]}
+    consecuencia:
+      accion: cambiar_a_luz
+      args: [c, v, cruce]
+    hipotesis:
+      - La apreciación del riesgo se representa mediante existe_riesgo_deslumbramiento; el momento «tan pronto como» no se cuantifica.
+
+  - id: ap1-especial-cruce-sentido-contrario
+    parrafos: [0]
+    descripcion: El deber de sustituir la luz de carretera se aplica especialmente cuando se aproximan conductores en sentido contrario, aunque estos incumplan la obligación de alumbrado.
+    variables: {c: Conductor, v: Vehiculo, c2: Conductor, v2: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_encendida_luz, args: [v, carretera]}
+        - {pred: conduce, args: [c2, v2]}
+        - {pred: se_cruza_con, args: [v, v2]}
+        - {pred: circula_en_sentido, args: [v2, contrario]}
+    consecuencia:
+      accion: cambiar_a_luz
+      args: [c, v, cruce]
+    hipotesis:
+      - La regla se aplica con independencia de que el conductor del vehículo que se aproxima cumpla su propia obligación de alumbrado.
+
+  - id: ap1-no-restablecer-antes-de-rebasar
+    parrafos: [0]
+    descripcion: No debe restablecerse la luz de carretera hasta rebasar, en el cruce, la posición del vehículo cruzado.
+    variables: {c: Conductor, v: Vehiculo, c2: Conductor, v2: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: conduce, args: [c2, v2]}
+        - {pred: se_cruza_con, args: [v, v2]}
+        - {not: {pred: ha_rebasado_posicion_de, args: [v, v2]}}
+    consecuencia:
+      accion: cambiar_a_luz
+      args: [c, v, carretera]
+
+  - id: ap2-sustituir-cruce-mismo-sentido
+    parrafos: [1]
+    descripcion: El conductor debe adoptar la misma precaución respecto de vehículos que circulan en el mismo sentido cuando sus conductores pueden ser deslumbrados por el retrovisor.
+    variables: {c: Conductor, v: Vehiculo, c2: Conductor, v2: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: conduce, args: [c2, v2]}
+        - {pred: tiene_encendida_luz, args: [v, carretera]}
+        - {pred: circula_detras_de, args: [v, v2]}
+        - {pred: existe_riesgo_deslumbramiento, args: [v, c2]}
+    consecuencia:
+      accion: cambiar_a_luz
+      args: [c, v, cruce]
+
+  - id: ap3-reducir-velocidad-deslumbrado
+    parrafos: [2]
+    descripcion: El conductor que sufre deslumbramiento debe reducir la velocidad lo necesario para evitar alcanzar a vehículos o peatones que circulan en el mismo sentido.
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_deslumbrado, args: [c]}
+        - {pred: circula_por, args: [v, lugar]}
+        - or:
+            - {pred: circula_detras_de, args: [v, v2]}
+            - {pred: hay_peatones_en, args: [lugar]}
+    consecuencia:
+      accion: reducir_velocidad
+      args: [c, v]
+    hipotesis:
+      - «Lo necesario» y la posibilidad de detenerse totalmente se conservan como criterio dependiente del riesgo concreto; no se fija una velocidad numérica.
+
+  - id: ap4-clasificacion-infraccion
+    parrafos: [3]
+    descripcion: Las infracciones a las normas del artículo tienen la consideración de graves.
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    supuesto: {pred: tautologia, args: []}
+    relaciones:
+      - {tipo: remision, destino: art-65, nota: La calificación de infracción grave se remite al artículo 65.4.e) del texto articulado de la Ley.}
+    hipotesis:
+      - La clasificación se registra como remisión al precepto legal citado; no se infiere una sanción autónoma en el RGC.

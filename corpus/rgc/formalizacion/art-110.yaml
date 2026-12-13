@@ -1,0 +1,108 @@
+# Artículo 110 RGC — Advertencias acústicas.
+unidad: art-110
+disposiciones:
+  - id: ap1-permiso-aviso-acustico
+    parrafos: [0]
+    descripcion: Excepcionalmente o cuando una norma de tráfico lo prevea, pueden emplearse señales acústicas de sonido no estridente.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_senal_acustica_moderada, args: [v]}
+        - or:
+            - {pred: hay_motivo, args: [v, emergencia]}
+            - {pred: hay_motivo, args: [v, razones_seguridad]}
+            - {pred: hay_habilitacion_legal_aviso_acustico, args: [c, v]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, bocina]
+    hipotesis:
+      - La excepción se aproxima mediante motivos de emergencia o seguridad; los supuestos expresamente previstos en otras normas se representan mediante hay_habilitacion_legal_aviso_acustico.
+      - es_senal_acustica_moderada aproxima el requisito legal «sonido no estridente» mediante una intensidad sonora moderada; la equivalencia requiere validación humana.
+
+  - id: ap1-prohibicion-uso-inmotivado
+    parrafos: [0]
+    descripcion: Se prohíbe el uso inmotivado de señales acústicas.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {not: {pred: hay_habilitacion_legal_aviso_acustico, args: [c, v]}}
+        - {not: {pred: hay_motivo, args: [v, emergencia]}}
+        - {not: {pred: hay_motivo, args: [v, razones_seguridad]}}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, bocina]
+
+  - id: ap1-prohibicion-uso-exagerado
+    parrafos: [0]
+    descripcion: Se prohíbe el uso exagerado de señales acústicas.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: usa_senal_acustica_exageradamente, args: [c, v]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, bocina]
+
+  - id: ap2-evitar-accidente
+    parrafos: [1, 2]
+    descripcion: Los conductores de vehículos no prioritarios pueden emplear señales acústicas para evitar un posible accidente, especialmente en vías estrechas con muchas curvas.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+        - {pred: hay_peligro_inminente, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, bocina]
+    hipotesis:
+      - La mención especial a vías estrechas con muchas curvas refuerza el supuesto de riesgo; no se convierte en requisito exclusivo para evitar accidentes.
+
+  - id: ap2-advertir-adelantamiento
+    parrafos: [1, 3]
+    descripcion: Los conductores de vehículos no prioritarios pueden advertir fuera de poblado al conductor de otro vehículo su propósito de adelantarlo mediante señal acústica.
+    variables: {c: Conductor, v: Vehiculo, c2: Conductor, v2: Vehiculo, via: Via}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+        - {pred: conduce, args: [c2, v2]}
+        - {pred: circula_detras_de, args: [v, v2]}
+        - {pred: intenta_maniobra, args: [v, adelantamiento]}
+        - {pred: esta_en, args: [v, via]}
+        - {not: {pred: esta_en_poblado, args: [via]}}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, bocina]
+
+  - id: ap2-advertir-presencia
+    parrafos: [1, 4]
+    descripcion: Los conductores de vehículos no prioritarios pueden advertir su presencia a los demás usuarios conforme al artículo 70.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: permiso
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {not: {pred: es_vehiculo_prioritario, args: [v]}}
+        - {pred: hay_usuarios_en, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, bocina]
+    relaciones:
+      - {tipo: remision, destino: art-70, nota: La advertencia de presencia se somete a las condiciones del artículo 70.}

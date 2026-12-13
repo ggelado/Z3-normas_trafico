@@ -1,0 +1,118 @@
+# Artículo 105 RGC — Inmovilizaciones.
+unidad: art-105
+disposiciones:
+  - id: ap1-luces-posicion-inmovilizado
+    parrafos: [0]
+    descripcion: Todo vehículo inmovilizado de noche o bajo condiciones que disminuyen sensiblemente la visibilidad en calzada o arcén debe llevar encendidas las luces de posición.
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - or:
+            - {pred: es_de_noche, args: [via]}
+            - {pred: disminuye_visibilidad, args: [via]}
+        - or:
+            - and:
+                - {pred: esta_en, args: [v, calzada]}
+                - {pred: forma_parte_de, args: [calzada, via]}
+            - and:
+                - {pred: esta_en, args: [v, arcen]}
+                - {pred: forma_parte_de, args: [arcen, via]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+
+  - id: ap1-luces-gabarito-si-corresponde
+    parrafos: [0]
+    descripcion: Cuando corresponda, el vehículo inmovilizado debe llevar también encendidas las luces de gálibo.
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: tiene_luz_instalada, args: [v, gabarito]}
+        - or:
+            - {pred: es_de_noche, args: [via]}
+            - {pred: disminuye_visibilidad, args: [via]}
+        - or:
+            - and:
+                - {pred: esta_en, args: [v, calzada]}
+                - {pred: forma_parte_de, args: [calzada, via]}
+            - and:
+                - {pred: esta_en, args: [v, arcen]}
+                - {pred: forma_parte_de, args: [arcen, via]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, gabarito]
+
+  - id: ap2-luces-travesia
+    parrafos: [1]
+    descripcion: Los vehículos parados o estacionados de noche en calzada o arcén de una travesía insuficientemente iluminada deben llevar encendidas las luces de posición, con las sustituciones previstas en el apartado.
+    variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada, arcen: Arcen}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_parado, args: [v]}
+            - {pred: esta_estacionado, args: [v]}
+        - {pred: tiene_tipo_via, args: [via, travesia]}
+        - {pred: es_de_noche, args: [via]}
+        - {not: {pred: esta_iluminada_suficientemente, args: [via]}}
+        - or:
+            - and:
+                - {pred: esta_en, args: [v, calzada]}
+                - {pred: forma_parte_de, args: [calzada, via]}
+            - and:
+                - {pred: esta_en, args: [v, arcen]}
+                - {pred: forma_parte_de, args: [arcen, via]}
+    consecuencia:
+      estado:
+        or:
+          - {pred: tiene_encendida_luz, args: [v, posicion]}
+          - {pred: tiene_encendida_luz, args: [v, estacionamiento]}
+          - and:
+              - {pred: esta_estacionado, args: [v]}
+              - {pred: esta_en_linea, args: [v]}
+              - or:
+                  - {pred: tiene_luces_posicion_en_lado, args: [v, derecha]}
+                  - {pred: tiene_luces_posicion_en_lado, args: [v, izquierda]}
+    hipotesis:
+      - La alternativa de las dos luces de posición del lado correspondiente se representa mediante el valor lado, que debe instanciarse con el lado contiguo a la calzada.
+
+  - id: ap3-exencion-estacionados-via-urbana
+    parrafos: [2]
+    descripcion: En vías urbanas que no sean travesías, los vehículos estacionados quedan exentos de encender las luces de posición cuando la iluminación permite distinguirlos a distancia suficiente.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: exencion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_estacionado, args: [v]}
+        - {pred: tiene_tipo_via, args: [via, via_urbana]}
+        - {not: {pred: tiene_tipo_via, args: [via, travesia]}}
+        - {pred: esta_en, args: [v, via]}
+        - {pred: es_visible_a_distancia_suficiente, args: [v, via]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+    relaciones:
+      - {tipo: excepcion_de, destino: art-105, nota: Excepción a la obligación general de luces de posición para vehículos inmovilizados en condiciones de visibilidad reducida o de noche.}
+
+  - id: ap4-clasificacion-infraccion
+    parrafos: [3]
+    descripcion: La inmovilización, parada o estacionamiento sin alumbrado en situaciones de falta o disminución de visibilidad constituye infracción grave.
+    modalidad: ninguna
+    tipo_contenido: clasificacion_infraccion
+    supuesto: {pred: tautologia, args: []}
+    relaciones:
+      - {tipo: remision, destino: art-65, nota: La calificación de infracción grave se remite al artículo 65.4.e) del texto articulado de la Ley.}
+    hipotesis:
+      - La clasificación se registra como remisión al precepto legal citado; no se infiere una sanción autónoma en el RGC.

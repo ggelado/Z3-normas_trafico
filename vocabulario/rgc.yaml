@@ -152,7 +152,7 @@ enums:
   Sentido: [habitual, contrario]
   TipoManiobra: [giro_derecha, giro_izquierda, cambio_carril, adelantamiento, parada, estacionamiento, marcha_atras, media_vuelta, incorporacion, salida_via, frenado_brusco, reduccion_velocidad, cesion_paso]
   TipoAviso: [indicador_direccion, luz_emergencia, luz_especial, sirena, bocina, brazo, destello_largas, luz_marcha_atras, luz_freno]
-  TipoLuz: [posicion, gabarito, cruce, carretera, antiniebla_delantera, antiniebla_trasera, marcha_atras, emergencia, placa_matricula, diurna, indicador_direccion, freno]
+  TipoLuz: [posicion, estacionamiento, gabarito, cruce, carretera, antiniebla_delantera, antiniebla_trasera, marcha_atras, emergencia, placa_matricula, diurna, indicador_direccion, freno]
   ColorLuz: [roja, blanca, amarilla, azul, verde]
   ColorSemaforo: [rojo, amarillo, verde, amarillo_intermitente, rojo_intermitente, flecha_verde, flecha_negra]
   TipoSemaforo: [peatones, circular_vehiculos, cuadrado_carril, vehiculos_determinados]
@@ -174,7 +174,7 @@ enums:
   TipoAutoridad: [municipal, autonomica, estatal, jefatura_trafico, titular_via, judicial, ministerio_interior, ministerio_fomento, ayuntamiento_localidad]
   TipoAutorizacion: [evento, circulacion_especial, ensayo, complementaria_circulacion, instalacion_en_via, tarjeta_estacionamiento, restriccion_excepcion, vehiculo_prioritario_aviso, reforma_de_importancia]
   TipoNorma: [semaforo, prioridad, velocidad, sentido_circulacion, parada_estacionamiento, senal_agente, adelantamiento, carril, luces]
-  TipoMotivo: [emergencia, fuerza_mayor, averia, accidente, servicio_urgente, razones_seguridad, fluidez_circulacion, motivos_medioambientales, obra, afluencia_vehiculos]
+  TipoMotivo: [emergencia, fuerza_mayor, averia, accidente, servicio_urgente, razones_seguridad, fluidez_circulacion, motivos_medioambientales, obra, afluencia_vehiculos, necesidades_circulacion]
   TipoIdioma: [castellano, lengua_cooficial, otro]
   CategoriaPreferencia: [especial_excedido, conjunto, traccion_animal, turismo_remolque_ligero, transporte_colectivo, camion_furgon, turismo, especial_no_excedido, tres_ruedas, motocicleta_ciclo]
   UsoReservado: [personas_movilidad_reducida, carga_descarga, transporte_publico, bicicletas, vehiculos_determinados, estacionamiento_limitado, servicio_determinados_usuarios]
@@ -330,7 +330,7 @@ predicados:
   hay_accidente_en:             {args: [Lugar], def: "ha ocurrido un accidente en el lugar", lint_ok: "V07 se mantiene como predicado de estado del lugar; hay_motivo(TipoMotivo) no cubre la ocurrencia del accidente y las formalizaciones existentes lo usan"}
   hay_obras_en:                 {args: [Lugar], def: "se realizan obras en el lugar", lint_ok: "V07 se mantiene como estado del lugar; hay_condicion_via exige un valor de enum y las formalizaciones existentes usan hay_obras_en"}
   esta_cerrado_a_circulacion:   {args: [Lugar], def: "el lugar está cerrado al tráfico"}
-  tiene_barrera_cerrada:        {args: [PasoNivel], def: "la barrera del paso a nivel está cerrada"}
+  tiene_barrera_cerrada:        {args: [Lugar], def: "la barrera situada en el lugar está cerrada"}
   se_aproxima_tren:             {args: [PasoNivel], def: "se acerca un tren al paso a nivel"}
   permite_adelantamiento:       {args: [Lugar], def: "el lugar permite adelantar (no prohibido, visibilidad, espacio)"}
   es_zona_peatonal:             {args: [Zona], def: "zona destinada preferentemente al tránsito de peatones"}
@@ -646,6 +646,7 @@ tipos_contenido:
   - clasificacion_infraccion
   - descripcion_senal
   - habilitacion_normativa
+  - suprimido
 
 # ============================================================================
 # 7. SUBSUNCIONES (general ↔ particular). Permiten que una norma general se
@@ -745,6 +746,7 @@ subsunciones:
     general: {pred: lleva_dispositivo, args: [p, casco]}
     justificacion: "El casco es un dispositivo de seguridad pasiva del catálogo."
     estado: propuesta_ia
+
 
 # Enums cuyos valores comparten palabras pero NO son género-especie (no se derivan entre sí)
 lint_ok_enums:

@@ -1,0 +1,83 @@
+# Artículo 104 RGC — Uso del alumbrado durante el día.
+unidad: art-104
+disposiciones:
+  - id: ap1-motocicletas-dia
+    parrafos: [0, 1]
+    descripcion: Las motocicletas que circulan durante el día por cualquier vía deben llevar encendida la luz de corto alcance o de cruce.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
+        - {pred: circula_por, args: [v, via]}
+        - {pred: es_de_dia, args: [via]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap2-carril-reversible-dia
+    parrafos: [0, 2]
+    descripcion: Los vehículos que circulan de día por un carril reversible deben llevar encendida la luz de corto alcance o de cruce.
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, reversible]}
+        - {pred: es_de_dia, args: [carril]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap2-carril-adicional-dia
+    parrafos: [0, 2]
+    descripcion: Los vehículos que circulan de día por un carril adicional circunstancial deben llevar encendida la luz de corto alcance o de cruce.
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, adicional_circunstancial]}
+        - {pred: es_de_dia, args: [carril]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap2-carril-sentido-contrario-dia
+    parrafos: [0, 2]
+    descripcion: Los vehículos que circulan de día por un carril habilitado en sentido contrario al habitual deben llevar encendida la luz de corto alcance o de cruce.
+    variables: {c: Conductor, v: Vehiculo, carril: Carril}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, carril]}
+        - {pred: es_carril_de_tipo, args: [carril, sentido_contrario]}
+        - {pred: es_de_dia, args: [carril]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+
+  - id: ap2-obligacion-articulos-41-42
+    parrafos: [0, 2]
+    descripcion: Los vehículos obligados por los artículos 41 y 42 deben llevar encendida durante el día la luz de corto alcance o de cruce.
+    variables: {c: Conductor, v: Vehiculo, via: Via}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: tiene_obligacion_alumbrado_especial, args: [v]}
+        - {pred: es_de_dia, args: [via]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, cruce]
+    hipotesis:
+      - La obligación derivada de los artículos 41 y 42 se mantiene como hecho externo explícito; no se reconstruye aquí el supuesto de esos preceptos.

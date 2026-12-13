@@ -1,0 +1,31 @@
+# Artículo 103 RGC — Alumbrado de placa de matrícula.
+unidad: art-103
+disposiciones:
+  - id: iluminacion-placa-posterior
+    parrafos: [0]
+    descripcion: Todo vehículo que se encuentre en las circunstancias de los artículos 99 o 106 debe llevar siempre iluminada la placa posterior de matrícula.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_de_noche, args: [lugar]}
+            - {pred: hay_visibilidad_reducida, args: [lugar]}
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+            - {pred: hay_senal, args: [lugar, s_5]}
+            - {pred: disminuye_visibilidad, args: [lugar]}
+            - {pred: hay_condicion_ambiental, args: [lugar, niebla]}
+            - {pred: hay_condicion_ambiental, args: [lugar, lluvia_intensa]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nevada]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nube_humo]}
+            - {pred: hay_condicion_ambiental, args: [lugar, nube_polvo]}
+        - {pred: circula_por, args: [v, lugar]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, placa_matricula]
+    hipotesis:
+      - Las circunstancias de los artículos 99 y 106 se desarrollan mediante los estados de noche, visibilidad reducida, túnel, señal S-5 y condiciones ambientales expresamente enumeradas en el vocabulario.
+      - La obligación relativa a otras placas o distintivos iluminados reglamentariamente exigibles queda pendiente de un símbolo que identifique cada dispositivo adicional; no se presume que todos los vehículos dispongan de ellos.

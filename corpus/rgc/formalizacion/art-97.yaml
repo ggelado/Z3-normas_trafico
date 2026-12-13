@@ -1,0 +1,512 @@
+# Artículo 97 RGC — Detención de un vehículo en paso a nivel, puente móvil o túnel.
+unidad: art-97
+disposiciones:
+  - id: ap1-desalojar-ocupantes
+    parrafos: [0]
+    descripcion: Ante la inmovilización por fuerza mayor en un paso a nivel o la caída de carga en él, el conductor debe desalojar rápidamente a los ocupantes.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, carga: Carga}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+            - {pred: es_tipo_lugar, args: [lugar, puente]}
+        - or:
+            - and:
+                - {pred: esta_inmovilizado, args: [v]}
+                - {pred: hay_motivo, args: [v, fuerza_mayor]}
+            - {pred: ha_caido_carga_en, args: [carga, lugar]}
+    consecuencia:
+      accion: desalojar_ocupantes
+      args: [c, v]
+    hipotesis:
+      - La referencia a fuerza mayor se aplica expresamente a la inmovilización; la caída de carga se representa como supuesto alternativo independiente.
+
+  - id: ap1-dejar-paso-expedito
+    parrafos: [0]
+    descripcion: El conductor debe dejar expedito el paso en el menor tiempo posible.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, carga: Carga}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+            - {pred: es_tipo_lugar, args: [lugar, puente]}
+        - or:
+            - and:
+                - {pred: esta_inmovilizado, args: [v]}
+                - {pred: hay_motivo, args: [v, fuerza_mayor]}
+            - {pred: ha_caido_carga_en, args: [carga, lugar]}
+    consecuencia:
+      accion: dejar_paso_expedito
+      args: [c, lugar]
+    hipotesis:
+      - «En el menor tiempo posible» se conserva como criterio de diligencia; no se introduce un plazo numérico no previsto en el texto.
+
+  - id: ap1-advertir-peligro
+    parrafos: [0]
+    descripcion: Si no consigue dejar expedito el paso, el conductor debe advertir con suficiente antelación de la existencia del peligro.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, carga: Carga}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, paso_nivel]}
+            - {pred: es_tipo_lugar, args: [lugar, puente]}
+        - {pred: ha_fallado_despeje_paso, args: [c, lugar]}
+        - or:
+            - {pred: esta_inmovilizado, args: [v]}
+            - {pred: ha_caido_carga_en, args: [carga, lugar]}
+    consecuencia:
+      accion: advertir_peligro
+      args: [c, lugar]
+    hipotesis:
+      - La suficiente antelación depende de la distancia de aproximación y de las condiciones de circulación; no se fija un umbral cuantitativo en este artículo.
+
+  - id: ap2-aplicacion-puente-movil
+    parrafos: [1]
+    descripcion: El apartado extiende al puente móvil las obligaciones del apartado 1.
+    modalidad: ninguna
+    tipo_contenido: remision
+    supuesto: {pred: tautologia, args: []}
+    hipotesis:
+      - La extensión operativa al puente móvil está incorporada en los supuestos de las tres disposiciones del apartado 1.
+
+  - id: ap3-parar-motor
+    parrafos: [2, 3]
+    descripcion: Si el vehículo queda inmovilizado por emergencia dentro de un túnel o paso inferior, el conductor debe apagar el motor.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: parar_motor
+      args: [c, v]
+
+  - id: ap3-senal-emergencia
+    parrafos: [2, 3]
+    descripcion: El conductor debe conectar la señal de emergencia.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, luz_emergencia]
+
+  - id: ap3-luces-posicion
+    parrafos: [2, 3]
+    descripcion: El conductor debe mantener encendidas las luces de posición.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+
+  - id: ap3-dirigir-zona-emergencia
+    parrafos: [2, 4]
+    descripcion: Si es posible, el conductor debe dirigir el vehículo a la zona reservada para emergencia más próxima en el sentido de la marcha.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, zona: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {pred: hay_zona_reservada_auxilio_en, args: [zona]}
+    consecuencia:
+      accion: desplazar_a_zona_emergencia
+      args: [c, v, zona]
+
+  - id: ap3-situar-borde-derecho
+    parrafos: [2, 4]
+    descripcion: Si no existe zona reservada para emergencia, el conductor debe inmovilizar el vehículo lo más cerca posible del borde derecho de la calzada.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {not: {pred: hay_zona_reservada_auxilio_en, args: [lugar]}}
+    consecuencia:
+      accion: situarse_en_borde
+      args: [c, v, derecha]
+    hipotesis:
+      - La inexistencia de zona de emergencia se evalúa en el tramo en que se encuentra el vehículo.
+
+  - id: ap3-dispositivo-presenalizacion
+    parrafos: [2, 5]
+    descripcion: El conductor debe colocar y activar el dispositivo luminoso de preseñalización de peligro.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: colocar_dispositivo_presenalizacion
+      args: [c, v]
+    hipotesis:
+      - Se conserva la exigencia de carácter luminoso del dispositivo; la identificación técnica concreta depende de la regulación aplicable.
+
+  - id: ap3-solicitar-auxilio-sos
+    parrafos: [2, 6]
+    descripcion: Si existe poste SOS, el conductor debe solicitar auxilio sin demora a través del más próximo.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, poste: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {pred: hay_poste_sos_en, args: [poste]}
+    consecuencia:
+      accion: solicitar_auxilio
+      args: [c, poste]
+
+  - id: ap3-seguir-instrucciones-sos
+    parrafos: [2, 6]
+    descripcion: El conductor debe seguir las instrucciones recibidas a través del poste de socorro.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, poste: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+        - {pred: hay_poste_sos_en, args: [poste]}
+    consecuencia:
+      accion: seguir_instrucciones_socorro
+      args: [c, poste]
+
+  - id: ap3-salir-vehiculo
+    parrafos: [2, 7]
+    descripcion: El conductor y los ocupantes deben abandonar el vehículo.
+    variables: {p: Persona, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: es_ocupante_de, args: [p, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: abandonar_vehiculo
+      args: [p, v]
+
+  - id: ap3-abandonar-vehiculo
+    parrafos: [2, 7]
+    descripcion: El conductor y los demás ocupantes deben abandonar el vehículo y dirigirse al refugio o salida más próximos.
+    variables: {p: Persona, v: Vehiculo, lugar: Lugar, destino: Lugar}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: es_ocupante_de, args: [p, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, emergencia]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: dirigirse_a_lugar_seguro
+      args: [p, destino]
+    hipotesis:
+      - La acción de dirigirse al refugio o salida presupone el abandono previo del vehículo; el destino concreto se representa como variable de lugar seguro.
+
+  - id: ap3-prohibicion-calzada-excluida
+    parrafos: [2, 7]
+    descripcion: Se prohíbe transitar por la calzada cuando existen zonas excluidas a la circulación de vehículos.
+    variables: {p: Persona, v: Vehiculo, calzada: Calzada}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: es_ocupante_de, args: [p, v]}
+        - {pred: esta_en, args: [v, calzada]}
+        - {pred: hay_zona_excluida_circulacion, args: [calzada]}
+    consecuencia:
+      accion: transitar_por_calzada
+      args: [p, calzada]
+
+  - id: ap3-continuar-por-averia
+    parrafos: [2, 8]
+    descripcion: Si la avería permite la marcha, el conductor debe continuar hasta la salida o, si no es posible, hasta una zona reservada para emergencia.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar, destino: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, averia]}
+        - {pred: es_averia_con_marcha_posible, args: [v]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: continuar_hasta
+      args: [c, v, destino]
+    hipotesis:
+      - La alternativa entre salida y zona reservada se representa mediante el destino concreto, que debe ser instanciado en cada caso.
+
+  - id: ap4-incendio-aproximar-derecha
+    parrafos: [2, 9]
+    descripcion: En caso de incendio, el conductor debe aproximar el vehículo todo lo posible hacia su derecha para no obstruir el paso de los vehículos de emergencia.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_incendio_en, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: aproximar_a_derecha
+      args: [c, v]
+
+  - id: ap4-incendio-parar-motor
+    parrafos: [2, 9]
+    descripcion: En caso de incendio, el conductor debe apagar el motor.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_incendio_en, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: parar_motor
+      args: [c, v]
+
+  - id: ap4-incendio-llave-puesta
+    parrafos: [2, 9]
+    descripcion: En caso de incendio, el conductor debe dejar la llave puesta.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_incendio_en, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: dejar_llave_puesta
+      args: [c, v]
+
+  - id: ap4-incendio-puertas-abiertas
+    parrafos: [2, 9]
+    descripcion: En caso de incendio, el conductor debe dejar abiertas las puertas.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_incendio_en, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: abrir_puerta
+      args: [c, v]
+
+  - id: ap4-incendio-salir-vehiculo
+    parrafos: [2, 9]
+    descripcion: En caso de incendio, los ocupantes deben abandonar el vehículo.
+    variables: {p: Persona, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: es_ocupante_de, args: [p, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_incendio_en, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: abandonar_vehiculo
+      args: [p, v]
+
+  - id: ap4-incendio-abandonar
+    parrafos: [2, 9]
+    descripcion: En caso de incendio, los ocupantes deben abandonar el vehículo y dirigirse al refugio o salida más próximos en sentido contrario al fuego.
+    variables: {p: Persona, v: Vehiculo, lugar: Lugar, destino: Lugar}
+    modalidad: obligacion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: es_ocupante_de, args: [p, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_incendio_en, args: [lugar]}
+        - {pred: esta_en, args: [v, lugar]}
+    consecuencia:
+      accion: dirigirse_a_lugar_seguro
+      args: [p, destino]
+    hipotesis:
+      - El sentido contrario al fuego se deja como restricción de selección del destino, no como una relación espacial todavía disponible en el vocabulario.
+
+  - id: ap5-no-abandonar-por-circulacion
+    parrafos: [2, 10]
+    descripcion: Cuando la inmovilización obedece a necesidades de la circulación, el conductor y los pasajeros no deben abandonar el vehículo.
+    variables: {p: Persona, v: Vehiculo, lugar: Lugar}
+    modalidad: prohibicion
+    sujeto: Persona
+    supuesto:
+      and:
+        - {pred: es_ocupante_de, args: [p, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, necesidades_circulacion]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: abandonar_vehiculo
+      args: [p, v]
+
+  - id: ap5-senal-emergencia
+    parrafos: [2, 10]
+    descripcion: En la inmovilización por necesidades de la circulación, debe conectarse temporalmente la señal de emergencia.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, necesidades_circulacion]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: emitir_aviso
+      args: [c, v, luz_emergencia]
+
+  - id: ap5-apagar-motor
+    parrafos: [2, 10]
+    descripcion: En la inmovilización por necesidades de la circulación, el conductor debe apagar el motor.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, necesidades_circulacion]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: parar_motor
+      args: [c, v]
+
+  - id: ap5-luces-posicion
+    parrafos: [2, 10]
+    descripcion: En la inmovilización por necesidades de la circulación, deben mantenerse encendidas las luces de posición.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, necesidades_circulacion]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: encender_luz
+      args: [c, v, posicion]
+
+  - id: ap5-distancia-precedente
+    parrafos: [2, 10]
+    descripcion: El vehículo debe detenerse lo más lejos posible del vehículo que le precede.
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: esta_inmovilizado, args: [v]}
+        - {pred: hay_motivo, args: [v, necesidades_circulacion]}
+        - {pred: circula_detras_de, args: [v, v2]}
+        - {pred: esta_en, args: [v, lugar]}
+        - or:
+            - {pred: es_tipo_lugar, args: [lugar, tunel]}
+            - {pred: es_tipo_lugar, args: [lugar, paso_inferior]}
+    consecuencia:
+      accion: detener_detras_de
+      args: [c, v, v2]
+    hipotesis:
+      - «Lo más lejos posible» se conserva como criterio cualitativo; no se introduce un umbral numérico ausente del precepto.

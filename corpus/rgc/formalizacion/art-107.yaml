@@ -1,0 +1,29 @@
+# Artículo 107 RGC — Inutilización o avería del alumbrado.
+unidad: art-107
+disposiciones:
+  - id: reducir-velocidad-averia-alumbrado
+    parrafos: [0]
+    descripcion: Cuando la inutilización o avería irreparable del alumbrado obliga a circular con intensidad inferior, debe reducirse la velocidad hasta permitir detener el vehículo dentro de la zona iluminada.
+    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: circula_por, args: [v, lugar]}
+        - {cmp: {fn: intensidad_alumbrado_actual, args: [v], op: '<', contra: {fn: intensidad_alumbrado_requerida, args: [v]}}}
+        - or:
+            - {pred: esta_inutilizado_alumbrado, args: [v]}
+            - {pred: es_averia_irreparable_alumbrado, args: [v]}
+    consecuencia:
+      estado:
+        cmp:
+          fn: distancia_detencion
+          args: [v]
+          op: <=
+          contra:
+            fn: distancia_zona_iluminada
+            args: [lugar]
+    hipotesis:
+      - La distancia de detención se calcula con la velocidad y condiciones concurrentes; no se introduce una velocidad máxima fija.
+      - La zona iluminada disponible se mide desde la posición actual del vehículo hasta el límite de iluminación útil.

@@ -1,0 +1,29 @@
+# Artículo 113 RGC — Advertencias de otros vehículos.
+unidad: art-113
+disposiciones:
+  - id: advertir-presencia-senal-v2
+    parrafos: [0]
+    descripcion: Los vehículos destinados a obras o servicios, tractores y maquinaria agrícola, vehículos de transporte especial y vehículos de auxilio en vías públicas deben advertir su presencia mediante la señal luminosa V-2.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - or:
+            - {pred: esta_destinado_a_obras, args: [v]}
+            - {pred: esta_destinado_a_servicios, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, tractor]}
+            - {pred: tiene_tipo_vehiculo, args: [v, motocultor]}
+            - {pred: es_maquinaria_agricola, args: [v]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_especial]}
+            - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_auxilio_en_via]}
+    consecuencia:
+      accion: usar_senal_especial
+      args: [c, v, luz_especial]
+    relaciones:
+      - {tipo: remision, destino: art-71, nota: El régimen de advertencias de estos vehículos se coordina con el artículo 71 del texto articulado.}
+    hipotesis:
+      - La señal luminosa especial se identifica con la señal V-2 descrita en el anexo XI del Reglamento General de Vehículos.
+      - La expresión «demás vehículos» se concreta con las categorías expresamente disponibles en el vocabulario; no se amplía a vehículos no identificados en el precepto o en su desarrollo.

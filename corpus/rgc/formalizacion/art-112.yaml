@@ -1,0 +1,18 @@
+# Artículo 112 RGC — Advertencias de los vehículos de servicios de urgencia.
+unidad: art-112
+disposiciones:
+  - id: remision-advertencias-servicios-urgencia
+    parrafos: [0]
+    descripcion: Los conductores de vehículos de policía, extinción de incendios, protección civil y salvamento, y asistencia sanitaria pública o privada, cuando circulen en servicio urgente, deben advertir su presencia conforme al artículo 68.2.
+    variables: {c: Conductor, v: Vehiculo}
+    modalidad: ninguna
+    tipo_contenido: remision
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: es_vehiculo_servicio_urgencia, args: [v]}
+        - {pred: esta_en_servicio, args: [c]}
+    relaciones:
+      - {tipo: remision, destino: art-68, nota: El régimen de advertencias de los vehículos prioritarios se remite al artículo 68.2 del texto articulado.}
+    hipotesis:
+      - La enumeración de servicios se representa mediante la clasificación general es_vehiculo_servicio_urgencia; la determinación de cada categoría concreta requiere los datos de adscripción del vehículo.
