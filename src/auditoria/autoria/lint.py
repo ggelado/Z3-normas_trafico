@@ -314,6 +314,44 @@ def _extraer_regla(mensaje: str) -> tuple[str, str, str]:
     return rule_id, titulo, descripcion
 
 
+def _buscar_linea_en_archivo(ruta_archivo: str, texto_buscar: str) -> int:
+    """Busca en un archivo la primera línea que contiene el texto dado."""
+    try:
+        with open(ruta_archivo, encoding="utf-8") as f:
+            for i, linea in enumerate(f, 1):
+                if texto_buscar in linea:
+                    return i
+    except Exception:
+        pass
+    return 1
+
+
+def _extraer_texto_busqueda(mensaje: str) -> tuple[str, str] | None:
+    """Extrae (ruta_archivo, texto_buscar) para encontrar la línea en el archivo.
+    
+    Devuelve None si no se puede determinar.
+    """
+    import re
+
+    # Caso: [VXX] nombre_simbolo (archivo): mensaje -> buscar en vocabulario/rgc.yaml
+    m = re.search(r"\[(V\d{2})\].*?['\"]([^'\"]+)['\"]", mensaje)
+    if m:
+        nombre_simbolo = m.group(2)
+        return ("vocabulario/rgc.yaml", f"'{nombre_simbolo}'")
+
+    # Caso: art-XX/ap-YY/contexto: mensaje -> buscar id: ap-YY en el archivo YAML
+    m = re.match(r"art-\d+/(\S+?)(?:/supuesto|/estado|/accion|/exc|\s*:)", mensaje)
+    if m:
+        id_disposicion = m.group(1)
+        # Extraer el número de artículo del mensaje para construir la ruta
+        m2 = re.match(r"(art-\d+)", mensaje)
+        if m2:
+            articulo = m2.group(1)
+            return (f"corpus/rgc/formalizacion/{articulo}.yaml", f"id: {id_disposicion}")
+
+    return None
+
+
 def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
     import json
 
@@ -325,6 +363,19 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
         rule_id, titulo, descripcion = _extraer_regla(mensaje)
         reglas_vistas.setdefault(rule_id, titulo)
         archivo = r["archivo"].replace("\\", "/")
+
+        # Intentar encontrar la línea real en el archivo
+        linea = 1
+        busqueda = _extraer_texto_busqueda(mensaje)
+        if busqueda:
+            ruta_buscar, texto_buscar = busqueda
+            # Si el mensaje especifica un archivo de vocabulario, usar ese; si no, usar el archivo del resultado
+            if busqueda[0] == "vocabulario/rgc.yaml":
+                ruta_real = "vocabulario/rgc.yaml"
+            else:
+                ruta_real = archivo
+            linea = _buscar_linea_en_archivo(ruta_real, texto_buscar)
+
         sarif_results.append({
             "ruleId": rule_id,
             "level": nivel,
@@ -332,7 +383,7 @@ def _exportar_sarif(resultados: list[dict], ruta_sarif: Path) -> None:
             "locations": [{
                 "physicalLocation": {
                     "artifactLocation": {"uri": archivo},
-                    "region": {"startLine": 1}
+                    "region": {"startLine": linea}
                 }
             }]
         })
