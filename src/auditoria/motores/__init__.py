@@ -22,6 +22,7 @@ __all__ = [
     "MotorH",
     "MotorI",
     "MotorT",
+    "MOTORES_POR_ID",
 ]
 
 MOTORES_POR_ID = {

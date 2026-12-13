@@ -139,8 +139,8 @@ class MotorI:
             },
             limitaciones=[
                 "Los estados de autorización siguen el modelo "
-                "solicitada → expedida → vigente → prorrogada / suspendida / "
-                "pérdida de vigencia / nula.",
+                + "solicitada → expedida → vigente → prorrogada / suspendida / "
+                + "pérdida de vigencia / nula.",
                 "Las alertas son de revisión, nunca declaración de nulidad.",
             ],
         )

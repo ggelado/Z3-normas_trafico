@@ -140,7 +140,9 @@ def lint_vocab(v: Vocab, uso: Counter[str] | None = None) -> None:
                 if not v.sort_existe(a):
                     v.errores.append(f"{tipo} '{nombre}': sort/enum '{a}' no declarado")
             if "lint_ok" in spec and not re.search(r"V\d{2}\s+\S", str(spec["lint_ok"])):
-                v.errores.append(f"{tipo} '{nombre}': lint_ok necesita código y motivo (p. ej. 'V04 lo define la norma')")
+                v.errores.append(
+                    f"{tipo} '{nombre}': lint_ok necesita código y motivo "
+                    f"(p. ej. 'V04 lo define la norma')")
     for nombre, spec in v.funciones.items():
         if "unidad" not in spec:
             v.errores.append(f"funcion '{nombre}': falta 'unidad'")

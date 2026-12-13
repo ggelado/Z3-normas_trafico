@@ -12,7 +12,6 @@ from typing import Any
 import yaml
 
 from auditoria.autoria.fuente import cargar_unidades
-from auditoria.autoria.vocab import cargar_vocab
 from auditoria.modelo.entidades import Disposicion
 
 URL_BOE = "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514"
@@ -57,7 +56,8 @@ def expandir(slug: str, u: dict[str, Any], d: dict[str, Any], hoy: date) -> dict
     ]
     hip.append({
         "id": f"H-{slug}-{d['id']}-00",
-        "descripcion": "Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación jurídica humana.",
+        "descripcion": ("Formalización propuesta por IA sobre el texto consolidado del BOE; "
+                        "pendiente de validación jurídica humana."),
         "estado": "propuesta",
     })
     out: dict[str, Any] = {

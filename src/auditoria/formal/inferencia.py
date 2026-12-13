@@ -67,7 +67,7 @@ class Subsuncion:
         if nombre != nombre_p or len(args) != len(args_p):
             return None
         entorno: dict[str, str] = {}
-        for patron, valor in zip(args_p, args):
+        for patron, valor in zip(args_p, args, strict=True):
             if patron in self.variables:
                 anterior = entorno.get(patron)
                 if anterior is not None and anterior != valor:

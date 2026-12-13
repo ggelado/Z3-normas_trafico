@@ -12,7 +12,6 @@ class MotorE:
     def evaluar(self, base: BaseFormal) -> ResultadoMotor:
         escenarios = sorted(base.escenarios, key=lambda e: e.id)
         hallazgos = []
-        indice = 0
 
         cubiertos: set[str] = set()
         vacios: set[str] = set()

@@ -57,8 +57,8 @@ MODAL_ERROR = {"debe", "deben", "puede", "pueden", "podra", "procede", "obligato
                "aconseja", "aconsejan", "exige", "exigen", "requiere", "requieren"}
 MODAL_AVISO = {"permite", "permiten", "necesario", "necesaria"}
 STOP = {"el", "la", "los", "las", "de", "del", "en", "a", "al", "por", "con", "para", "un", "una", "unos", "unas",
-        "que", "se", "su", "sus", "lo", "como", "es", "esta", "esta", "son", "estan", "otro", "otra", "otros", "otras"}
-GENERICAS = {"es", "esta", "tiene", "hay", "lleva", "tienen", "son", "estan", "hay", "ha", "han"}
+        "que", "se", "su", "sus", "lo", "como", "es", "esta", "son", "estan", "otro", "otra", "otros", "otras"}
+GENERICAS = {"es", "esta", "tiene", "hay", "lleva", "tienen", "son", "estan", "ha", "han"}
 PREFIJOS_NEUTROS = GENERICAS | {"de", "en", "por", "a", "un", "una", "el", "la", "para", "con", "tipo", "clase"}
 # Verbos/prefijos aceptados como primer término de un predicado de estado.
 INICIOS_BASE = {"es", "esta", "tiene", "hay", "lleva", "usa", "circula", "conduce", "ha", "se", "existe", "cumple",
@@ -149,8 +149,8 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
         spec = getattr(v, {"predicado": "predicados", "accion": "acciones", "funcion": "funciones"}[tipo])[nombre]
         if regla in _silenciadas(spec):
             return
-        hall.append(Hallazgo(regla, sev or REGLAS[regla][0], tipo, nombre, origen.get(
-            ({"predicado": "predicados", "accion": "acciones", "funcion": "funciones"}[tipo], nombre), "rgc.yaml"), msg))
+        clave = ({"predicado": "predicados", "accion": "acciones", "funcion": "funciones"}[tipo], nombre)
+        hall.append(Hallazgo(regla, sev or REGLAS[regla][0], tipo, nombre, origen.get(clave, "rgc.yaml"), msg))
 
     # -- reglas por símbolo -----------------------------------------------------------------
     for tipo, cat in (("predicado", v.predicados), ("accion", v.acciones), ("funcion", v.funciones)):
@@ -180,7 +180,8 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
                 m_err = sorted(set(toks_n) & MODAL_ERROR)
                 m_av = sorted(set(toks_n) & MODAL_AVISO)
                 if m_err:
-                    add("V05", tipo, nombre, f"modalidad en el nombre ({', '.join(m_err)}): la deóntica va en `modalidad`")
+                    add("V05", tipo, nombre,
+                        f"modalidad en el nombre ({', '.join(m_err)}): la deóntica va en `modalidad`")
                 elif m_av:
                     add("V05", tipo, nombre, f"posible modalidad en el nombre ({', '.join(m_av)})", "A")
                 if len(toks) >= 2 and toks_n[0] not in inicios_nucleo and toks_n[0] not in INICIOS_BASE:
@@ -217,7 +218,8 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
                                 a0 = spec["args"][0]
                                 if not (v.es_subsort(a0, c0) or v.es_subsort(c0, a0)):
                                     continue  # el enum clasifica otra cosa (p. ej. TipoSemaforo vs Lugar)
-                            tip = f"usa {pred_cls}(x, {clave})" if pred_cls else f"añade un predicado de clasificación sobre {e}"
+                            tip = (f"usa {pred_cls}(x, {clave})" if pred_cls
+                                   else f"añade un predicado de clasificación sobre {e}")
                             add("V07", tipo, nombre, f"es el valor {e}.{clave}; {tip}")
                             break
             # -- definición --
@@ -250,7 +252,7 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
         for k in range(2, len(t)):
             grupos[("suf", sig, tuple(t[-k:]))].add(n)
     avisados: set[frozenset[str]] = set()
-    for (modo, sig, parte), miembros in sorted(grupos.items(), key=lambda kv: -len(kv[0][2])):
+    for (modo, _sig, parte), miembros in sorted(grupos.items(), key=lambda kv: -len(kv[0][2])):
         umbral = 4 if len(parte) == 2 else 3
         if len(miembros) < umbral or frozenset(miembros) in avisados:
             continue
@@ -270,7 +272,8 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
         nom = frozenset(_stem(t) for t in _tokens(n) if _sin_acentos(t) not in STOP | GENERICAS)
         dfn = frozenset(_stem(t) for t in re.findall(r"[a-z]+", _norm_def(str(spec.get("def", "")))) if
                         t not in STOP and len(t) > 2)
-        info[n] = (tuple(spec.get("args", [])), nom, dfn, re.sub(r"\s+", " ", _norm_def(str(spec.get("def", "")))).strip())
+        defi = re.sub(r"\s+", " ", _norm_def(str(spec.get("def", "")))).strip()
+        info[n] = (tuple(spec.get("args", [])), nom, dfn, defi)
     nombres = sorted(info)
     for i, a in enumerate(nombres):
         sa, na, da, ta = info[a]
@@ -292,8 +295,8 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
     for o, lst in por_ext.items():
         if len(lst) > 12:
             hall.append(Hallazgo("V17", "A", "extension", o, o,
-                                 f"[V17] extensión '{o}' con {len(lst)} símbolos (>12): revisa el catálogo antes de ampliar"
-                                 .replace("[V17] ", "")))
+                                 (f"[V17] extensión '{o}' con {len(lst)} símbolos (>12): "
+                                  "revisa el catálogo antes de ampliar").replace("[V17] ", "")))
     if uso is not None:
         for (cat, n), o in origen.items():
             if o == "rgc.yaml" or cat not in ("predicados", "acciones", "funciones"):
