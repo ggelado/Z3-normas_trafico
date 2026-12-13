@@ -202,15 +202,15 @@ funciones:
   masa_en_vacio:                {args: [Vehiculo], unidad: kg, def: "masa en vacío del vehículo"}
   masa_total:                   {args: [Vehiculo], unidad: kg, def: "masa efectiva (vehículo + carga + ocupantes)"}
   longitud:                     {args: [Entidad], unidad: m, def: "longitud total del vehículo o de la carga"}
-  anchura:                      {args: [Entidad], unidad: m, def: "anchura total"}
-  altura:                       {args: [Entidad], unidad: m, def: "altura total"}
+  anchura:                      {args: [Entidad], unidad: m, def: "anchura total del vehículo en metros"}
+  altura:                       {args: [Entidad], unidad: m, def: "altura total del vehículo en metros"}
   saliente_carga_anterior:      {args: [Vehiculo], unidad: m, def: "saliente de la carga por la parte delantera"}
   saliente_carga_posterior:     {args: [Vehiculo], unidad: m, def: "saliente de la carga por la parte trasera"}
   saliente_carga_lateral:       {args: [Vehiculo], unidad: m, def: "saliente lateral de la carga a cada lado"}
   anchura_libre:                {args: [Lugar], unidad: m, def: "anchura libre que queda en la calzada o el paso"}
   # --- ocupación ---
   numero_ocupantes:             {args: [Vehiculo], unidad: unidades, def: "número de ocupantes incluido el conductor"}
-  numero_plazas_autorizadas:    {args: [Vehiculo], unidad: unidades, def: "plazas autorizadas, sin contar la del conductor salvo que se indique"}
+  numero_plazas_autorizadas:    {args: [Vehiculo], unidad: unidades, def: "plazas autorizadas que figuran en la documentación del vehículo"}
   numero_viajeros_de_pie:       {args: [Vehiculo], unidad: unidades, def: "viajeros de pie en el autobús"}
   numero_participantes:         {args: [Evento], unidad: unidades, def: "número de participantes"}
   # --- vía ---
@@ -219,7 +219,7 @@ funciones:
   anchura_calzada:              {args: [Calzada], unidad: m, def: "anchura de la calzada"}
   # --- personas ---
   edad:                         {args: [Persona], unidad: anios, def: "edad en años"}
-  estatura:                     {args: [Persona], unidad: cm, def: "estatura"}
+  estatura:                     {args: [Persona], unidad: cm, def: "estatura de la persona en centímetros"}
   antiguedad_permiso:           {args: [Conductor], unidad: anios, def: "años desde la obtención del permiso o licencia"}
   tasa_alcohol_aire:            {args: [Conductor], unidad: mg/l, def: "alcohol por litro de aire espirado"}
   tasa_alcohol_sangre:          {args: [Conductor], unidad: g/l, def: "alcohol por litro de sangre"}
@@ -240,10 +240,10 @@ predicados:
   # ---------- 4.1 Relaciones básicas entre entidades ----------
   conduce:                      {args: [Conductor, Vehiculo], def: "la persona conduce el vehículo (también bicicletas)"}
   es_ocupante_de:               {args: [Persona, Vehiculo], def: "la persona viaja en el vehículo (conductor o pasajero)"}
-  es_pasajero_de:               {args: [Pasajero, Vehiculo], def: "la persona viaja en el vehículo sin conducirlo"}
-  es_titular_de:                {args: [Titular, Entidad], def: "titularidad de una vía, vehículo, autorización o instalación"}
+  es_pasajero_de:               {args: [Pasajero, Vehiculo], def: "la persona viaja en el vehículo ocupando la plaza de pasajero"}
+  es_titular_de:                {args: [Titular, Entidad], def: "ostenta la titularidad jurídica de una entidad"}
   es_responsable_de:            {args: [Persona, Entidad], def: "responsabilidad sobre una entidad (vía, evento, vehículo, obra)"}
-  causa:                        {args: [Persona, Entidad], def: "la persona ha creado el obstáculo, peligro o situación"}
+  causa:                        {args: [Persona, Entidad], def: "la persona ha creado la situación dañosa"}
   forma_parte_de:               {args: [Entidad, Entidad], def: "una entidad es parte de otra (carril de calzada, arcén de vía, remolque de conjunto)"}
   arrastra:                     {args: [Vehiculo, Remolque], def: "el vehículo arrastra el remolque"}
   lleva_carga:                  {args: [Vehiculo, Carga], def: "el vehículo transporta la carga"}
@@ -252,8 +252,8 @@ predicados:
   # ---------- 4.2 Clasificación (enums) ----------
   tiene_tipo_vehiculo:          {args: [Vehiculo, TipoVehiculo], def: "clasificación del vehículo; admite varios valores (p. ej. autobus y vehiculo_servicio_publico)"}
   tiene_tipo_via:               {args: [Via, TipoVia], def: "clasificación de la vía"}
-  es_tipo_lugar:                {args: [Lugar, TipoLugar], def: "naturaleza del lugar: curva, túnel, paso a nivel, intersección, acera…"}
-  es_carril_de_tipo:            {args: [Carril, TipoCarril], def: "función del carril: aceleración, emergencia, VAO, reversible…"}
+  es_tipo_lugar:                {args: [Lugar, TipoLugar], def: "clasifica el lugar con un valor de tipo (curva, túnel, intersección)"}
+  es_carril_de_tipo:            {args: [Carril, TipoCarril], def: "clasifica el carril con un valor de tipo (aceleración, emergencia, reversible)"}
   es_carril_extremo:            {args: [Carril, Lado], def: "el carril es el situado más a ese lado de la calzada, en el sentido de la marcha"}
   es_animal_de_tipo:            {args: [Animal, TipoAnimal], def: "clase de animal"}
   es_evento_de_tipo:            {args: [Evento, TipoEvento], def: "clase de evento en vía pública"}
@@ -268,20 +268,20 @@ predicados:
   esta_en:                      {args: [Entidad, Lugar], def: "la entidad se encuentra en el lugar (también dentro de un vehículo: usa es_ocupante_de)"}
   esta_en_poblado:              {args: [Lugar], def: "el lugar está dentro de poblado; fuera de poblado es `not esta_en_poblado`"}
   esta_en_movimiento:           {args: [Vehiculo], def: "el vehículo está en marcha"}
-  esta_detenido:                {args: [Vehiculo], def: "detención: inmovilizado por exigencias del tráfico o fuerza mayor"}
-  esta_parado:                  {args: [Vehiculo], def: "parada: inmovilización de menos de dos minutos sin abandono (art. 90)"}
-  esta_estacionado:             {args: [Vehiculo], def: "estacionamiento: inmovilizado más de dos minutos o con abandono"}
-  esta_inmovilizado:            {args: [Vehiculo], def: "no puede moverse (avería, accidente) o está inmovilizado por la autoridad"}
+  esta_detenido:                {args: [Vehiculo], def: "detención: inmovilización por exigencias del tráfico"}
+  esta_parado:                  {args: [Vehiculo], def: "parada: inmovilización de menos de dos minutos con el conductor presente (art. 90)"}
+  esta_estacionado:             {args: [Vehiculo], def: "estacionamiento: inmovilización con abandono del vehículo"}
+  esta_inmovilizado:            {args: [Vehiculo], def: "el vehículo permanece inmóvil por una causa que impide su desplazamiento"}
   circula_por_lado:             {args: [Vehiculo, Lado], def: "posición lateral del vehículo en la calzada"}
   circula_en_sentido:           {args: [Vehiculo, Sentido], def: "sentido respecto del habitual"}
-  se_aproxima_a:                {args: [Vehiculo, Entidad], def: "el vehículo se acerca a un lugar o a otra entidad"}
-  se_aproxima_por_lado:         {args: [Vehiculo, Lado], def: "un vehículo viene por la derecha o izquierda de otro (se evalúa respecto del vehículo de referencia del supuesto)"}
+  se_aproxima_a:                {args: [Vehiculo, Entidad], def: "el vehículo se acerca a una entidad"}
+  se_aproxima_por_lado:         {args: [Vehiculo, Lado], def: "un vehículo se aproxima lateralmente a otro"}
   circula_detras_de:            {args: [Vehiculo, Vehiculo], def: "el primero sigue al segundo en el mismo carril"}
   circula_en_grupo:             {args: [Usuario], def: "el usuario circula en grupo"}
   circula_en_columna:           {args: [Usuario], def: "circulan en columna (de uno o de a dos, anótalo en hipotesis)"}
   circula_a_paso_de_peaton:     {args: [Vehiculo], def: "circula a velocidad de peatón por retención"}
   circula_por_railes:           {args: [Vehiculo], def: "el vehículo circula sobre raíles (tranvía)"}
-  invade:                       {args: [Vehiculo, Lugar], def: "el vehículo ocupa total o parcialmente el lugar (carril contrario, arcén…)"}
+  invade:                       {args: [Vehiculo, Lugar], def: "el vehículo ocupa el lugar de otro usuario"}
   se_cruza_con:                 {args: [Vehiculo, Vehiculo], def: "dos vehículos se cruzan en sentido contrario"}
   trayectorias_se_cortan:       {args: [Entidad, Entidad], def: "las trayectorias de ambos se cortan"}
   es_adelantado_por:            {args: [Vehiculo, Vehiculo], def: "el primero está siendo adelantado por el segundo"}
@@ -293,154 +293,154 @@ predicados:
   esta_senalizada:              {args: [Lugar], def: "el lugar tiene señalización que regula la prioridad"}
   tiene_calzada_unica:          {args: [Via], def: "una sola calzada"}
   tiene_doble_sentido:          {args: [Calzada], def: "la calzada admite los dos sentidos"}
-  tiene_arcen_transitable:      {args: [Via], def: "dispone de arcén transitable y suficiente"}
+  tiene_arcen_transitable:      {args: [Via], def: "dispone de arcén transitable con anchura suficiente"}
   tiene_separacion_fisica_sentidos: {args: [Via], def: "separación física entre los dos sentidos"}
   tiene_acera:                  {args: [Via], def: "la vía dispone de acera"}
-  tiene_plataforma_unica:       {args: [Via], def: "plataforma única de calzada y acera"}
+  tiene_plataforma_unica:       {args: [Via], def: "plataforma única que integra la calzada con la acera"}
   tiene_marca_vial:             {args: [Lugar, CodigoSenal], def: "marca vial vigente (códigos m_*) en el lugar"}
   hay_senal:                    {args: [Lugar, CodigoSenal], def: "hay vigente una señal vertical con ese código en el lugar"}
   esta_regulado_por_semaforo:   {args: [Lugar], def: "el lugar está regulado por semáforo"}
   esta_regulado_por_agente:     {args: [Lugar], def: "un agente regula la circulación en el lugar"}
   semaforo_muestra:             {args: [Semaforo, ColorSemaforo], def: "el semáforo muestra ese color"}
-  agente_hace_gesto:            {args: [Agente, GestoAgente], def: "el agente ejecuta esa señal manual o con luz"}
-  hay_condicion_ambiental:      {args: [Lugar, CondicionAmbiental], def: "niebla, lluvia intensa, nevada, nubes de polvo o humo en el lugar"}
+  agente_hace_gesto:            {args: [Agente, GestoAgente], def: "el agente ejecuta esa señal reglamentaria (manual o con luz)"}
+  hay_condicion_ambiental:      {args: [Lugar, CondicionAmbiental], def: "concurre una condición ambiental en el lugar (niebla, lluvia intensa, nevada, humo)"}
   hay_condicion_via:            {args: [Lugar, CondicionVia], def: "estado de la vía (nieve, hielo, pavimento deslizante, obras, retención…)"}
   disminuye_visibilidad:        {args: [Lugar], def: "las condiciones del lugar disminuyen sensiblemente la visibilidad"}
-  es_de_noche:                  {args: [Lugar], def: "entre la puesta y la salida del sol; de día es `not es_de_noche`"}
+  es_de_noche:                  {args: [Lugar], def: "periodo nocturno desde el ocaso hasta el amanecer"}
   esta_iluminada_suficientemente: {args: [Lugar], def: "vía suficientemente iluminada (art. 100.3: placa legible a 10 m y vehículo oscuro a 50 m)"}
-  hay_visibilidad_reducida:     {args: [Lugar], def: "visibilidad reducida por curva, rasante, edificios u otra causa del trazado"}
-  es_zona_reservada_a:          {args: [Lugar, UsoReservado], def: "carril, zona o plaza reservada exclusivamente a ese uso (señalizada)"}
-  esta_habilitado_para_parada:  {args: [Lugar], def: "zona habilitada para parar o estacionar"}
-  esta_en_doble_fila:           {args: [Vehiculo], def: "el vehículo está parado o estacionado en doble fila"}
+  hay_visibilidad_reducida:     {args: [Lugar], def: "presencia de obstáculos que limitan la visibilidad del trazado", lint_ok: "V04 «reducida» es un grado cualitativo del trazado, no un umbral numérico; la magnitud se mide con la función de visibilidad y cmp"}
+  es_zona_reservada_a:          {args: [Lugar, UsoReservado], def: "espacio con reserva exclusiva para ese uso (señalizado)"}
+  esta_habilitado_para_parada:  {args: [Lugar], def: "zona habilitada para la parada de vehículos"}
+  esta_en_doble_fila:           {args: [Vehiculo], def: "el vehículo ocupa una segunda fila junto a otros estacionados"}
   dificulta_giro:               {args: [Vehiculo, Lugar], def: "el vehículo dificulta el giro de otros en el lugar"}
   impide_visibilidad_senal:     {args: [Vehiculo], def: "el vehículo impide ver la señalización a quienes les afecta"}
   tiene_distintivo_estacionamiento: {args: [Vehiculo], def: "exhibe el distintivo que autoriza el estacionamiento limitado"}
   hay_edificios_junto_a:        {args: [Lugar], def: "edificios de inmediato acceso a la parte de vía utilizada"}
-  hay_peatones_en:              {args: [Lugar], def: "hay peatones o puede preverse racionalmente su irrupción"}
-  hay_animales_en:              {args: [Lugar], def: "hay animales o puede preverse su irrupción"}
+  hay_peatones_en:              {args: [Lugar], def: "hay presencia de peatones en el lugar"}
+  hay_animales_en:              {args: [Lugar], def: "hay presencia de animales en el lugar"}
   hay_ciclos_en:                {args: [Lugar], def: "circulan ciclos por el lugar"}
-  hay_vehiculo_inmovilizado_en: {args: [Lugar], def: "hay un vehículo inmovilizado por avería o accidente"}
+  hay_vehiculo_inmovilizado_en: {args: [Lugar], def: "hay un vehículo inmovilizado en el lugar"}
   hay_obstaculo_en:             {args: [Lugar], def: "hay un obstáculo en el lugar"}
-  hay_accidente_en:             {args: [Lugar], def: "ha ocurrido un accidente en el lugar"}
-  hay_obras_en:                 {args: [Lugar], def: "se realizan obras en el lugar"}
+  hay_accidente_en:             {args: [Lugar], def: "ha ocurrido un accidente en el lugar", lint_ok: "V07 se mantiene como predicado de estado del lugar; hay_motivo(TipoMotivo) no cubre la ocurrencia del accidente y las formalizaciones existentes lo usan"}
+  hay_obras_en:                 {args: [Lugar], def: "se realizan obras en el lugar", lint_ok: "V07 se mantiene como estado del lugar; hay_condicion_via exige un valor de enum y las formalizaciones existentes usan hay_obras_en"}
   esta_cerrado_a_circulacion:   {args: [Lugar], def: "el lugar está cerrado al tráfico"}
-  tiene_barrera_cerrada:        {args: [PasoNivel], def: "barreras o semibarreras atravesadas"}
-  se_aproxima_tren:             {args: [PasoNivel], def: "se acerca un tren o se oyen señales de tren"}
+  tiene_barrera_cerrada:        {args: [PasoNivel], def: "la barrera del paso a nivel está cerrada"}
+  se_aproxima_tren:             {args: [PasoNivel], def: "se acerca un tren al paso a nivel"}
   permite_adelantamiento:       {args: [Lugar], def: "el lugar permite adelantar (no prohibido, visibilidad, espacio)"}
-  es_zona_peatonal:             {args: [Zona], def: "zona reservada o habilitada para peatones"}
+  es_zona_peatonal:             {args: [Zona], def: "zona destinada preferentemente al tránsito de peatones"}
   tiene_zona_peatonal:          {args: [Via], def: "existe zona peatonal practicable"}
 
   # ---------- 4.5 Vehículos ----------
   es_automovil:                 {args: [Vehiculo], def: "automóvil (vehículo a motor con al menos cuatro ruedas, salvo excepciones del anexo de la ley)"}
-  es_vehiculo_a_motor:          {args: [Vehiculo], def: "vehículo de motor, incluidos ciclomotores y motocicletas"}
-  es_vehiculo_prioritario:      {args: [Vehiculo], def: "vehículo prioritario según art. 68.2 (policía, bomberos, protección civil, sanitario)"}
+  es_vehiculo_a_motor:          {args: [Vehiculo], def: "vehículo impulsado por motor (incluidos ciclomotores y motocicletas)", lint_ok: "V09 la familia es_vehiculo_* son categorías jurídicas distintas (a motor, prioritario, urgencia, VAO) que las formalizaciones usan como predicados; unificarlas en un enum rompería firmas existentes"}
+  es_vehiculo_prioritario:      {args: [Vehiculo], def: "vehículo prioritario según art. 68.2 (policía, bomberos, protección civil, sanitario)", lint_ok: "V09 la familia es_vehiculo_* son categorías jurídicas distintas (a motor, prioritario, urgencia, VAO) que las formalizaciones usan como predicados; unificarlas en un enum rompería firmas existentes"}
   presta_servicio_urgente:      {args: [Vehiculo], def: "el vehículo está en servicio urgente con los avisos reglamentarios"}
-  es_vehiculo_servicio_urgencia: {args: [Vehiculo], def: "vehículo de servicio de urgencia, público o privado"}
-  es_vehiculo_alta_ocupacion:   {args: [Vehiculo], def: "VAO conforme al art. 35.2 (ocupación mínima exigida)"}
-  tiene_remolque:               {args: [Vehiculo], def: "arrastra un remolque o semirremolque"}
+  es_vehiculo_servicio_urgencia: {args: [Vehiculo], def: "vehículo adscrito a un servicio de urgencia (público o privado)", lint_ok: "V09 la familia es_vehiculo_* son categorías jurídicas distintas (a motor, prioritario, urgencia, VAO) que las formalizaciones usan como predicados; unificarlas en un enum rompería firmas existentes"}
+  es_vehiculo_alta_ocupacion:   {args: [Vehiculo], def: "VAO conforme al art. 35.2 (ocupación mínima exigida)", lint_ok: "V04 VAO es una categoría jurídica (art. 35.2), no un umbral numérico simple; V09 la familia es_vehiculo_* son categorías jurídicas distintas que las formalizaciones usan como predicados y unificarlas rompería firmas existentes"}
+  tiene_remolque:               {args: [Vehiculo], def: "el vehículo arrastra un remolque"}
   tiene_cinturon:               {args: [Vehiculo], def: "dotado de cinturones de seguridad en la plaza considerada"}
   tiene_senalizacion_frenado:   {args: [Vehiculo], def: "dispone de señalización de frenado"}
   tiene_retrovisores_exteriores: {args: [Vehiculo], def: "lleva los dos espejos retrovisores exteriores exigibles"}
-  transporta_mercancias_peligrosas: {args: [Vehiculo], def: "transporta mercancías peligrosas"}
-  transporta_escolares:         {args: [Vehiculo], def: "transporte escolar o de menores"}
-  transporta_personas:          {args: [Vehiculo], def: "el vehículo transporta personas además del conductor"}
+  transporta_mercancias_peligrosas: {args: [Vehiculo], def: "el vehículo lleva mercancías clasificadas como peligrosas"}
+  transporta_escolares:         {args: [Vehiculo], def: "el vehículo transporta escolares"}
+  transporta_personas:          {args: [Vehiculo], def: "el vehículo transporta personas distintas del conductor"}
   transporta_carga:             {args: [Vehiculo], def: "el vehículo lleva carga"}
-  muestra_senal:                {args: [Entidad, CodigoSenal], def: "el vehículo, la carga o la persona exhibe esa señal (v_1, v_2, v_15, v_20…)"}
+  muestra_senal:                {args: [Entidad, CodigoSenal], def: "una entidad exhibe esa señal (v_1, v_2, v_15, v_20)"}
   lleva_luz_de_color:           {args: [Entidad, ColorLuz], def: "lleva encendida una luz de ese color (señalización de carga, emergencia)"}
   tiene_encendida_luz:          {args: [Vehiculo, TipoLuz], def: "tiene encendida esa luz"}
   tiene_luz_instalada:          {args: [Vehiculo, TipoLuz], def: "el vehículo está equipado con esa luz"}
-  tiene_averiada_luz:           {args: [Vehiculo, TipoLuz], def: "esa luz está inutilizada o averiada"}
-  tiene_elemento_en_cristales:  {args: [Vehiculo, TipoElementoCristal], def: "láminas, cortinillas, vidrios tintados o distintivos en los cristales"}
-  es_elemento_homologado:       {args: [Entidad], def: "casco, SRI, lámina, vidrio… homologado conforme a la reglamentación"}
-  emite_sobre_limite:           {args: [Vehiculo, TipoEmision], def: "supera los límites de ruido, gases, humos o perturbaciones"}
-  tiene_escape_libre:           {args: [Vehiculo], def: "circula con escape libre o silenciador inadecuado"}
+  tiene_averiada_luz:           {args: [Vehiculo, TipoLuz], def: "esa luz presenta una avería"}
+  tiene_elemento_en_cristales:  {args: [Vehiculo, TipoElementoCristal], def: "los cristales llevan un elemento adicional (láminas, cortinillas, vidrios tintados)"}
+  es_elemento_homologado:       {args: [Entidad], def: "elemento homologado conforme a la reglamentación (casco, SRI, lámina, vidrio)"}
+  emite_sobre_limite:           {args: [Vehiculo, TipoEmision], def: "el vehículo emite por encima del límite (ruido, gases, humos)", lint_ok: "V04 el límite pertenece a la emisión medida; el predicado expresa la superación de cualquier límite legal, no un valor concreto"}
+  tiene_escape_libre:           {args: [Vehiculo], def: "circula con el escape libre"}
   tiene_motor_en_marcha:        {args: [Vehiculo], def: "el motor está en marcha"}
   tiene_puerta_abierta:         {args: [Vehiculo], def: "alguna puerta del vehículo está abierta"}
   tiene_autorizacion:           {args: [Entidad, TipoAutorizacion], def: "la entidad (persona, vehículo, evento) cuenta con esa clase de autorización"}
   circula_por_itinerario_fijado: {args: [Vehiculo], def: "circula dentro del itinerario fijado en su autorización"}
   cumple_condiciones_vehiculo_especial: {args: [Vehiculo], def: "cumple las condiciones de las normas reguladoras de vehículos para velocidad superior"}
-  excede_limites_vehiculo:   {args: [Vehiculo], def: "excede masas o dimensiones de las normas reguladoras de vehículos"}
+  excede_limites_vehiculo:   {args: [Vehiculo], def: "excede las magnitudes admitidas por la normativa de vehículos", lint_ok: "V04 la superación se calcula con funciones de masa y dimensiones más cmp; el predicado recoge el hecho jurídico de exceder los límites del vehículo"}
 
   # ---------- 4.6 Carga ----------
-  es_carga_indivisible:         {args: [Carga], def: "carga indivisible"}
-  esta_sujeta:                  {args: [Carga], def: "la carga está sujeta o acondicionada de modo que no se desplaza"}
-  esta_cubierta:                {args: [Carga], def: "la carga está cubierta total y eficazmente"}
+  es_carga_indivisible:         {args: [Carga], def: "la carga constituye una pieza unitaria de transporte"}
+  esta_sujeta:                  {args: [Carga], def: "la carga permanece firme durante la marcha"}
+  esta_cubierta:                {args: [Carga], def: "la carga está cubierta de forma eficaz"}
   sobresale_de_proyeccion:      {args: [Carga], def: "la carga sobresale de la proyección en planta del vehículo"}
-  oculta_dispositivos:          {args: [Carga], def: "la carga oculta luces, placas o señales del vehículo"}
-  es_carga_peligrosa:           {args: [Carga], def: "carga molesta, nociva, insalubre o peligrosa"}
+  oculta_dispositivos:          {args: [Carga], def: "la carga oculta un dispositivo del vehículo (luces, placas, señales)"}
+  es_carga_peligrosa:           {args: [Carga], def: "la carga resulta nociva para las personas (molesta, insalubre o peligrosa)"}
 
   # ---------- 4.7 Personas y estados ----------
   es_conductor_novel:           {args: [Conductor], def: "conductor dentro del periodo de noveles (usa cmp antiguedad_permiso si el texto da años)"}
-  es_conductor_profesional:     {args: [Conductor], def: "conduce vehículo de servicio público, transporte o equivalente"}
-  es_menor_de_edad:             {args: [Persona], def: "menor de 18 años (si hay otra edad, usa cmp edad)"}
-  esta_bajo_efectos:            {args: [Conductor, TipoSustancia], def: "ha ingerido o incorporado esa sustancia"}
+  es_conductor_profesional:     {args: [Conductor], def: "conduce un vehículo de servicio público"}
+  es_menor_de_edad:             {args: [Persona], def: "menor de 18 años (si hay otra edad, usa cmp edad)", lint_ok: "V04 la edad es una magnitud con función edad y cmp; el predicado recoge la condición jurídica de menor de edad (18 años por defecto)"}
+  esta_bajo_efectos:            {args: [Conductor, TipoSustancia], def: "ha ingerido esa sustancia", lint_ok: "V04 «bajo» describe la influencia de la sustancia, no un umbral; la tasa se modela con funciones de alcohol o drogas y cmp"}
   presenta_sintomas:            {args: [Persona, TipoSustancia], def: "presenta síntomas evidentes de influencia de esa sustancia"}
   es_agente_de_trafico:         {args: [Persona], def: "agente de la autoridad encargado de la vigilancia del tráfico"}
-  tiene_movilidad_reducida:     {args: [Persona], def: "persona con movilidad reducida o discapacidad"}
+  tiene_movilidad_reducida:     {args: [Persona], def: "presenta una limitación de movilidad reconocida", lint_ok: "V04 es una condición personal reconocida (cualitativa), no un umbral medido"}
   es_invidente:                 {args: [Persona], def: "persona con discapacidad visual"}
   esta_impedido:                {args: [Persona], def: "manifiestamente impedido (niños, ancianos, invidentes u otros: usa es_invidente / cmp edad si procede)"}
-  lleva_casco:                  {args: [Persona], def: "lleva puesto casco de protección homologado"}
+  lleva_casco:                  {args: [Persona], def: "lleva puesto casco de protección homologado", lint_ok: "V07 se mantiene por compatibilidad: las formalizaciones usan lleva_casco en vez de lleva_dispositivo(x, casco)"}
   lleva_cinturon_abrochado:     {args: [Persona], def: "utiliza el cinturón debidamente abrochado"}
   lleva_dispositivo:            {args: [Persona, TipoDispositivo], def: "utiliza ese dispositivo de seguridad"}
   ocupa_plaza_delantera:        {args: [Persona], def: "ocupa un asiento delantero"}
   usa_aparato:                  {args: [Conductor, TipoAparato], def: "está utilizando ese aparato durante la conducción"}
-  es_participante_de:           {args: [Persona, Evento], def: "participa en el evento"}
+  es_participante_de:           {args: [Persona, Evento], def: "participa en el evento", lint_ok: "V07 no existe predicado de clasificación sobre RolEvento y las formalizaciones usan es_participante_de; ejerce_rol_en cubre el rol concreto"}
   ejerce_rol_en:                {args: [Persona, Evento, RolEvento], def: "ejerce ese papel en el evento"}
-  es_peaton_en_grupo:           {args: [Peaton], def: "peatón que transita en grupo, fila o comitiva organizada"}
+  es_peaton_en_grupo:           {args: [Peaton], def: "el peatón transita en una comitiva organizada"}
   esta_cruzando:                {args: [Usuario, Lugar], def: "el usuario está cruzando el lugar"}
-  esta_en_servicio:             {args: [Persona], def: "el agente, conductor o personal está en ejercicio de sus funciones"}
+  esta_en_servicio:             {args: [Persona], def: "la persona está en ejercicio de su función"}
   ha_cometido_infraccion:       {args: [Persona], def: "ha cometido una infracción de tráfico"}
   ha_sufrido_accidente:         {args: [Persona], def: "implicado en un accidente de tráfico"}
   es_requerido_por_agente:      {args: [Persona, Agente], def: "el agente requiere a la persona"}
-  es_resultado_positivo:        {args: [Prueba], def: "el resultado de la prueba supera el límite o detecta la sustancia"}
+  es_resultado_positivo:        {args: [Prueba], def: "el resultado de la prueba arroja presencia de la sustancia"}
   se_niega_a:                   {args: [Persona, Prueba], def: "la persona se niega a someterse a la prueba"}
   se_ha_pedido_contraste:       {args: [Prueba], def: "el interesado pide pruebas de contraste"}
   hay_heridos:                  {args: [Entidad], def: "hay personas heridas"}
   hay_peligro_inminente:        {args: [Lugar], def: "peligro inminente que justifica una conducta excepcional"}
   existe_peligro:               {args: [Entidad], def: "la situación entraña peligro para la entidad (concepto indeterminado: anota hipotesis)"}
   entorpece_marcha:             {args: [Entidad, Entidad], def: "la primera entidad entorpece la marcha de la segunda"}
-  circula_a_velocidad_anormalmente_reducida: {args: [Vehiculo], def: "marcha a velocidad anormalmente reducida sin causa justificada"}
+  circula_a_velocidad_anormalmente_reducida: {args: [Vehiculo], def: "marcha a velocidad anormalmente baja para las condiciones de la vía", lint_ok: "V04 la velocidad anormalmente reducida es un concepto jurídico indeterminado, no un umbral numérico"}
   tiene_causa_justificada:      {args: [Entidad], def: "existe causa justificada para la conducta"}
 
   # ---------- 4.8 Prioridad y maniobras (estado) ----------
   tiene_prioridad_de_paso:      {args: [Usuario, Lugar], def: "el usuario goza de prioridad de paso en el lugar"}
-  tiene_prioridad_sobre:        {args: [Usuario, Entidad], def: "el usuario tiene prioridad respecto de otro usuario, vehículo o animal"}
+  tiene_prioridad_sobre:        {args: [Usuario, Entidad], def: "el usuario tiene prioridad de paso respecto de otro usuario"}
   tiene_preferencia_de_paso:    {args: [Vehiculo, Vehiculo], def: "el primero tiene preferencia de paso sobre el segundo (estrechamientos, pendiente, art. 62)"}
   quedara_detenido_previsiblemente: {args: [Vehiculo, Lugar], def: "previsiblemente el vehículo quedará detenido en el lugar"}
-  obstruye_circulacion_transversal: {args: [Vehiculo, Lugar], def: "impide u obstruye la circulación transversal"}
+  obstruye_circulacion_transversal: {args: [Vehiculo, Lugar], def: "el vehículo obstruye la circulación transversal"}
   es_obstaculo_para_circulacion: {args: [Entidad, Lugar], def: "la entidad constituye obstáculo para la circulación en el lugar"}
-  fuerza_a_modificar_trayectoria: {args: [Vehiculo, Vehiculo], def: "la maniobra del primero obliga al segundo a variar su trayectoria o velocidad"}
+  fuerza_a_modificar_trayectoria: {args: [Vehiculo, Vehiculo], def: "la maniobra del primero obliga al segundo a variar su trayectoria"}
   intenta_maniobra:             {args: [Vehiculo, TipoManiobra], def: "el conductor pretende realizar esa maniobra"}
   senala_maniobra:              {args: [Vehiculo, TipoManiobra], def: "el vehículo advierte esa maniobra con la señal reglamentaria"}
   hay_espacio_suficiente:       {args: [Lugar], def: "espacio suficiente para la maniobra (concepto indeterminado)"}
-  tiene_mayor_dificultad_maniobra: {args: [Vehiculo, Vehiculo], def: "el primero tiene más dificultad de maniobra que el segundo"}
-  es_maniobra_complementaria:   {args: [Maniobra], def: "maniobra complementaria de parada, estacionamiento o incorporación"}
-  supera_masa_aceptable:        {args: [Vehiculo], def: "supera la masa o dimensiones admitidas para el paso (puentes, túneles)"}
+  tiene_mayor_dificultad_maniobra: {args: [Vehiculo, Vehiculo], def: "el primero tiene más dificultad de maniobra que el segundo", lint_ok: "V04 es una comparación cualitativa entre dos vehículos, no una magnitud numérica"}
+  es_maniobra_complementaria:   {args: [Maniobra], def: "maniobra auxiliar de la maniobra principal"}
+  supera_masa_aceptable:        {args: [Vehiculo], def: "supera la masa admitida para el paso (puentes, túneles)", lint_ok: "V04 la masa admitida depende de cada paso y se compara con funciones de masa y cmp; el predicado expresa el hecho de superarla"}
   esta_deslumbrado:             {args: [Conductor], def: "el conductor está deslumbrado"}
   deslumbra_a:                  {args: [Vehiculo, Conductor], def: "las luces del vehículo deslumbran al conductor"}
 
   # ---------- 4.9 Señalización ----------
   tiene_codigo:                 {args: [Senal, CodigoSenal], def: "la señal tiene ese código del catálogo"}
-  afecta_a:                     {args: [Senal, Entidad], def: "la señal rige para ese usuario, vehículo o lugar"}
-  esta_vigente:                 {args: [Senal], def: "la señal está implantada y es válida"}
-  es_visible:                   {args: [Senal], def: "la señal es visible y legible"}
+  afecta_a:                     {args: [Senal, Entidad], def: "la señal rige para esa entidad"}
+  esta_vigente:                 {args: [Senal], def: "la señal está implantada con validez jurídica"}
+  es_visible:                   {args: [Senal], def: "la señal resulta perceptible para el conductor"}
   tiene_material_retrorreflectante: {args: [Senal], def: "dotada de material reflectante para visibilidad nocturna"}
   esta_escrita_en_idioma:       {args: [Senal, TipoIdioma], def: "las indicaciones están en ese idioma"}
   tiene_inscripcion:            {args: [Senal], def: "lleva inscripción en panel complementario"}
   prevalece_clase_senal:        {args: [ClaseSenal, ClaseSenal], def: "la primera clase de señal prevalece sobre la segunda (art. 133)"}
-  es_senal_circunstancial:      {args: [Senal], def: "señal colocada para circunstancias cambiantes (obras, accidentes, eventos)"}
+  es_senal_circunstancial:      {args: [Senal], def: "señal colocada para circunstancias cambiantes (obras, accidentes, eventos)", lint_ok: "V07 se mantiene por compatibilidad con las formalizaciones que lo usan; es_senal_de_clase(x, circunstancial) sería el equivalente canónico"}
 
   # ---------- 4.10 Administración, eventos, procedimiento ----------
-  es_competente_para:           {args: [Autoridad, Lugar], def: "la autoridad tiene competencia sobre el lugar o vía"}
+  es_competente_para:           {args: [Autoridad, Lugar], def: "la autoridad tiene competencia sobre el lugar"}
   hay_motivo:                   {args: [Entidad, TipoMotivo], def: "concurre ese motivo (emergencia, razones de seguridad, fluidez, medioambiente…)"}
   se_desarrolla_con_trafico_cerrado: {args: [Evento], def: "el evento se celebra con tráfico cerrado a usuarios ajenos"}
   se_desarrolla_con_trafico_abierto: {args: [Evento], def: "el evento se celebra con tráfico abierto"}
-  ocupa_via_publica:            {args: [Evento], def: "el evento ocupa vía pública o de uso público"}
+  ocupa_via_publica:            {args: [Evento], def: "el evento ocupa la vía pública"}
   tiene_seguro_responsabilidad: {args: [Persona, Evento], def: "cubierto por seguro de responsabilidad civil del evento"}
   ha_sido_comunicado_a:         {args: [Evento, Autoridad], def: "el evento ha sido comunicado a esa autoridad"}
-  es_via_publica:               {args: [Via], def: "vía pública o de uso público"}
+  es_via_publica:               {args: [Via], def: "vía abierta al uso público"}
   es_cumplimiento_de_orden:     {args: [Persona, Agente], def: "la persona actúa por orden de un agente"}
-  es_proporcionado:             {args: [Entidad], def: "medida estrictamente necesaria y proporcionada (concepto indeterminado)"}
+  es_proporcionado:             {args: [Entidad], def: "medida adecuada al fin perseguido (concepto indeterminado)"}
   esta_publicado_en_boe:        {args: [Entidad], def: "publicado en el BOE con la antelación exigida"}
 
 # ============================================================================
@@ -457,7 +457,7 @@ acciones:
   mantener_atencion:            {args: [Conductor, Vehiculo], def: "mantener libertad de movimientos, campo de visión y atención permanente"}
   utilizar_aparato:             {args: [Conductor, Vehiculo, TipoAparato], def: "utilizar teléfono, auriculares, pantallas u otros aparatos durante la conducción"}
   instalar_aparato:             {args: [Persona, Vehiculo, TipoAparato], def: "instalar o llevar inhibidores de radar u otros aparatos"}
-  moderar_velocidad:            {args: [Conductor, Vehiculo], def: "circular a velocidad moderada y detenerse si es preciso"}
+  moderar_velocidad:            {args: [Conductor, Vehiculo], def: "circular a velocidad moderada con detención ante imprevisto"}
   reducir_velocidad:            {args: [Conductor, Vehiculo], def: "reducir la velocidad del vehículo"}
   aumentar_velocidad:           {args: [Conductor, Vehiculo], def: "aumentar la velocidad del vehículo"}
   guardar_distancia:            {args: [Conductor, Vehiculo], def: "guardar la separación de seguridad respecto del vehículo precedente (usa cmp distancia_entre)"}
