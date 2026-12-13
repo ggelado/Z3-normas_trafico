@@ -273,6 +273,58 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
     return rep
 
 
+def _exportar_sarif(err: list[str], avi: list[str], ruta_sarif: Path) -> None:
+    import json
+    results = []
+    for m in err:
+        parts = m.split(":", 1)
+        file_path = parts[0].strip() if len(parts) > 1 else "general"
+        msg = parts[1].strip() if len(parts) > 1 else m
+        results.append({
+            "ruleId": "VOCAB_LINT_ERROR",
+            "level": "error",
+            "message": {"text": msg},
+            "locations": [{
+                "physicalLocation": {
+                    "artifactLocation": {"uri": file_path},
+                    "region": {"startLine": 1}
+                }
+            }]
+        })
+    for m in avi:
+        parts = m.split(":", 1)
+        file_path = parts[0].strip() if len(parts) > 1 else "general"
+        msg = parts[1].strip() if len(parts) > 1 else m
+        results.append({
+            "ruleId": "VOCAB_LINT_WARNING",
+            "level": "warning",
+            "message": {"text": msg},
+            "locations": [{
+                "physicalLocation": {
+                    "artifactLocation": {"uri": file_path},
+                    "region": {"startLine": 1}
+                }
+            }]
+        })
+    sarif = {
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [{
+            "tool": {
+                "driver": {
+                    "name": "Vocab & Formalizations Linter",
+                    "rules": [
+                        {"id": "VOCAB_LINT_ERROR", "shortDescription": {"text": "Error de vocabulario o formalización"}},
+                        {"id": "VOCAB_LINT_WARNING", "shortDescription": {"text": "Aviso de vocabulario o formalización"}}
+                    ]
+                }
+            },
+            "results": results
+        }]
+    }
+    ruta_sarif.write_text(json.dumps(sarif, indent=2), encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
@@ -281,6 +333,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raiz", default=".")
     ap.add_argument("--solo-errores", action="store_true")
     ap.add_argument("--resumen", action="store_true")
+    ap.add_argument("--sarif", help="Ruta para exportar los resultados en formato SARIF")
     a = ap.parse_args(argv)
     raiz = Path(a.raiz)
     v = cargar_vocab(raiz)
@@ -296,6 +349,8 @@ def main(argv: list[str] | None = None) -> int:
     pend = set(unidades) - {f.stem for f in (raiz / "corpus/rgc/formalizacion").glob("*.yaml")}
     if not a.archivos and pend:
         avi.append(f"unidades sin formalizar: {len(pend)}")
+    if a.sarif:
+        _exportar_sarif(err, avi, Path(a.sarif))
     if not a.resumen:
         for m in err:
             print("ERROR", m)

@@ -1,0 +1,102 @@
+id: RGC-art-35-ap2-a2-ocupacion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Los carriles para VAO podrán ser utilizados por los vehículos autorizados de acuerdo con
+  el párrafo anterior, aun cuando sólo lo ocupe su conductor, si el vehículo ostenta la señal V-15 o la
+  tarjeta de estacionamiento de vehículos automóviles para personas con discapacidad que presenten movilidad
+  reducida, por autobuses con masa máxima autorizada superior a 3.500 kilogramos y autobuses articulados,
+  con independencia de su número de ocupantes, en las mismas condiciones de circulación establecidas para
+  los VAO, de forma simultánea si así se indica en la relación de tramos a que se refiere el párrafo d).
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Pueden usar el carril VAO, aunque solo vaya el conductor, los vehículos con señal V-15
+    o tarjeta de estacionamiento PMR y los autobuses de MMA > 3.500 kg o articulados
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - carril
+    - pred: es_carril_de_tipo
+      args:
+      - carril
+      - alta_ocupacion
+    - or:
+      - pred: muestra_senal
+        args:
+        - v
+        - v_15
+      - pred: tiene_autorizacion
+        args:
+        - v
+        - tarjeta_estacionamiento
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - autobus
+        - cmp:
+            fn: masa_maxima_autorizada
+            args:
+            - v
+            op: '>'
+            valor: 3500
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_articulado
+condiciones: []
+consecuencia:
+  descripcion: Pueden usar el carril VAO, aunque solo vaya el conductor, los vehículos con señal V-15
+    o tarjeta de estacionamiento PMR y los autobuses de MMA > 3.500 kg o articulados
+  accion: utilizar_carril
+  formula:
+    pred: utilizar_carril
+    args:
+    - c
+    - carril
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-35-ap2-a2-ocupacion-01
+  descripcion: «Aun cuando solo lo ocupe su conductor» aclara que no se exige ocupación mínima; no se
+    añade condición de ocupación.
+  estado: propuesta
+- id: H-art-35-ap2-a2-ocupacion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 35. Utilización de los carriles en función de la velocidad señalizada y de los reservados
+    a determinados vehículos y a ciertas maniobras. · párrafos [3]
+  hash_texto: sha256:3586de10a485aeef2fc79812b14be05fe6df2038412a4d755dddb5645cdb7991

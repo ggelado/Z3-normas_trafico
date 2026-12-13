@@ -1,0 +1,62 @@
+id: RGC-art-1-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '2. En concreto, tales preceptos serán aplicables:
+
+  a) A los titulares de las vías públicas o privadas, comprendidas en el párrafo c), y a sus usuarios,
+  ya lo sean en concepto de titulares, propietarios, conductores u ocupantes de vehículos o en concepto
+  de peatones, y tanto si circulan individualmente como en grupo.
+
+  Asimismo, son aplicables a todas aquellas personas físicas o jurídicas que, sin estar comprendidas en
+  el inciso anterior, resulten afectadas por dichos preceptos.'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: 'Destinatarios: titulares y usuarios de las vías, conductores u ocupantes de vehículos,
+    peatones y personas afectadas'
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: 'Destinatarios: titulares y usuarios de las vías, conductores u ocupantes de vehículos,
+    peatones y personas afectadas'
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-1-ap2-01
+  descripcion: Se agrupan el enunciado introductorio y las letras a) y su inciso final porque identifican
+    conjuntamente los destinatarios.
+  estado: propuesta
+- id: H-art-1-ap2-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 1. Ámbito de aplicación. · párrafos [1, 2, 3]
+  hash_texto: sha256:e07d711245b3154e038d0e934e498a6f5b28ac4632e15b24a703b27194217096

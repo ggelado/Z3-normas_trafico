@@ -1,0 +1,84 @@
+id: RGC-art-5-ap6-peligro
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 6. La detención, parada o estacionamiento de los vehículos destinados a los servicios
+  citados deberá efectuarse de forma que no cree un nuevo peligro, y donde cause menor obstáculo a la
+  circulación.
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: La detención, parada o estacionamiento de los vehículos de asistencia no debe crear un
+    nuevo peligro
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: esta_detenido
+        args:
+        - v
+      - pred: esta_parado
+        args:
+        - v
+      - pred: esta_estacionado
+        args:
+        - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_auxilio_en_via
+      - pred: es_vehiculo_servicio_urgencia
+        args:
+        - v
+condiciones: []
+consecuencia:
+  descripcion: La detención, parada o estacionamiento de los vehículos de asistencia no debe crear un
+    nuevo peligro
+  accion: evitar_nuevo_peligro
+  formula:
+    pred: evitar_nuevo_peligro
+    args:
+    - c
+    - via
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-5-ap6-peligro-01
+  descripcion: «Que no cree un nuevo peligro» se modela con evitar_nuevo_peligro; el lugar concreto de
+    la detención se representa con la vía.
+  estado: propuesta
+- id: H-art-5-ap6-peligro-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 5. Señalización de obstáculos y peligros. · párrafos [5]
+  hash_texto: sha256:339af02c822c999de5f5647df4fd2cfd1f7c5a706ecfc746b3349f58f1cb564c

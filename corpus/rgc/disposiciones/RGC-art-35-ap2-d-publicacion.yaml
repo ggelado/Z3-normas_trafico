@@ -1,0 +1,70 @@
+id: RGC-art-35-ap2-d-publicacion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: d) El organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica
+  o local responsable de la regulación del tráfico, previo informe vinculante del organismo titular de
+  la carretera, determinará los tramos de la red viaria en los que funcionarán carriles reservados para
+  VAO, fijará las condiciones de utilización y publicará, en la forma prevista en el artículo 39.4, la
+  relación de tramos de la red viaria en los que se habiliten dichos carriles.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: La autoridad publica la relación de tramos con carril VAO conforme al art. 39.4
+  formula:
+    and:
+    - pred: es_competente_para
+      args:
+      - a
+      - via
+    - pred: esta_en
+      args:
+      - tramo
+      - via
+condiciones: []
+consecuencia:
+  descripcion: La autoridad publica la relación de tramos con carril VAO conforme al art. 39.4
+  accion: publicar_medida
+  formula:
+    pred: publicar_medida
+    args:
+    - a
+    - tramo
+modalidad: obligacion
+excepciones: []
+relaciones:
+- tipo: remision
+  destino: RGC-art-39
+  nota: la forma de publicación se regula en el art. 39.4
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-35-ap2-d-publicacion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 35. Utilización de los carriles en función de la velocidad señalizada y de los reservados
+    a determinados vehículos y a ciertas maniobras. · párrafos [6]
+  hash_texto: sha256:bd61f6f975b816bdf602d814cb77cceec68c6f1d738079da517cd8947005136f

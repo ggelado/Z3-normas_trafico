@@ -1,0 +1,62 @@
+id: RGC-art-26-ap1-muestras
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. El personal sanitario vendrá obligado, en todo caso, a proceder a la obtención de muestras
+  y remitirlas al laboratorio correspondiente, y a dar cuenta, del resultado de las pruebas que se realicen,
+  a la autoridad judicial, a los órganos periféricos del organismo autónomo Jefatura Central de Tráfico
+  y, cuando proceda, a las autoridades municipales competentes (artículo 12.2, párrafo tercero, del texto
+  articulado).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: PersonalSanitario
+  descripcion: PersonalSanitario
+supuesto:
+  descripcion: El personal sanitario obtiene muestras y las remite al laboratorio correspondiente
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: El personal sanitario obtiene muestras y las remite al laboratorio correspondiente
+  accion: obtener_muestra
+  formula:
+    pred: obtener_muestra
+    args:
+    - ps
+    - x
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-26-ap1-muestras-01
+  descripcion: La remisión al laboratorio correspondiente se entiende incluida en la acción obtener_muestra,
+    que no distingue el destinatario.
+  estado: propuesta
+- id: H-art-26-ap1-muestras-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 26. Obligaciones del personal sanitario. · párrafos [0]
+  hash_texto: sha256:2387bd20a2bddb01302423e0e419851c2a724ffbbc100d7de7416a8d61bd59dd

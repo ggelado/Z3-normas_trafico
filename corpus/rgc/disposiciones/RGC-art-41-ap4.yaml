@@ -1,0 +1,54 @@
+id: RGC-art-41-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Los supuestos de circulación en sentido contrario al estipulado o con vulneración de
+  los límites de velocidad tendrán la consideración de infracciones muy graves, en el primer caso, y de
+  infracciones graves o muy graves, según corresponda, por el exceso de velocidad, conforme se prevé en
+  los artículos 65.5.f), 65.4.c) y 65.5.e), respectivamente, todos ellos del texto articulado.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: La circulación en sentido contrario y el exceso de velocidad son infracciones muy graves
+    o graves (arts. 65.5.f, 65.4.c y 65.5.e del texto articulado)
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: La circulación en sentido contrario y el exceso de velocidad son infracciones muy graves
+    o graves (arts. 65.5.f, 65.4.c y 65.5.e del texto articulado)
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-41-ap4-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 41. Carriles de utilización en sentido contrario al habitual. · párrafos [4]
+  hash_texto: sha256:1f4b263841877ee05caca3afa91f2a1345d1f8bd5a91904b16068d10488c2309

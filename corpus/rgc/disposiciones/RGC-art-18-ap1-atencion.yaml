@@ -1,0 +1,67 @@
+id: RGC-art-18-ap1-atencion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. El conductor de un vehículo está obligado a mantener su propia libertad de movimientos,
+  el campo necesario de visión y la atención permanente a la conducción, que garanticen su propia seguridad,
+  la del resto de los ocupantes del vehículo y la de los demás usuarios de la vía. A estos efectos, deberá
+  cuidar especialmente de mantener la posición adecuada y que la mantengan el resto de los pasajeros,
+  y la adecuada colocación de los objetos o animales transportados para que no haya interferencia entre
+  el conductor y cualquiera de ellos (artículo 11.2 del texto articulado).
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Mantener la libertad de movimientos, el campo de visión y la atención permanente a la conducción
+  formula:
+    pred: conduce
+    args:
+    - c
+    - v
+condiciones: []
+consecuencia:
+  descripcion: Mantener la libertad de movimientos, el campo de visión y la atención permanente a la conducción
+  accion: mantener_atencion
+  formula:
+    pred: mantener_atencion
+    args:
+    - c
+    - v
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-18-ap1-atencion-01
+  descripcion: «Posición adecuada» del conductor y de los pasajeros y «colocación de los objetos o animales
+    transportados» se entienden como medios para la atención permanente y no generan átomos propios.
+  estado: propuesta
+- id: H-art-18-ap1-atencion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 18. Otras obligaciones del conductor. · párrafos [0]
+  hash_texto: sha256:6549ae0929e25eb7dffc5be3f6af263858479d1e783b822c1fecb88d0f35a024

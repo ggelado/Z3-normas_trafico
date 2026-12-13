@@ -1,0 +1,57 @@
+id: RGC-art-50-ap1-reservados
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: A estos efectos, los carriles reservados para la circulación de determinados usuarios
+  o uso exclusivo de transporte público no serán contabilizados.
+version:
+  version_id: v-20210511
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2021-05-11'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: A efectos del cómputo de carriles no se cuentan los reservados a usuarios determinados
+    ni los de uso exclusivo de transporte público
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: A efectos del cómputo de carriles no se cuentan los reservados a usuarios determinados
+    ni los de uso exclusivo de transporte público
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-50-ap1-reservados-01
+  descripcion: 'El motor no deriva automáticamente esta exclusión del cómputo: numero_carriles debe contener
+    solo los carriles comunes. Un refinamiento exigiría es_carril_de_tipo o es_zona_reservada_a.'
+  estado: propuesta
+- id: H-art-50-ap1-reservados-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: definicion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 50. Límites de velocidad en vías urbanas y travesías. · párrafos [4]
+  hash_texto: sha256:024707470fbfee41f85368ec3c7a3bf6715d683dbcc3e47d29b7062c811404b8

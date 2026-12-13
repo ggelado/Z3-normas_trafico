@@ -1,0 +1,65 @@
+id: RGC-art-22-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Las pruebas para detectar la posible intoxicación por alcohol se practicarán por los
+  agentes encargados de la vigilancia de tráfico y consistirán, normalmente, en la verificación del aire
+  espirado mediante etilómetros que, oficialmente autorizados, determinarán de forma cuantitativa el grado
+  de impregnación alcohólica de los interesados.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: Las pruebas las practican los agentes de vigilancia del tráfico y consisten normalmente
+    en verificar el aire espirado con etilómetros
+  formula:
+    pred: es_agente_de_trafico
+    args:
+    - ag
+condiciones: []
+consecuencia:
+  descripcion: Las pruebas las practican los agentes de vigilancia del tráfico y consisten normalmente
+    en verificar el aire espirado con etilómetros
+  accion: practicar_prueba
+  formula:
+    pred: practicar_prueba
+    args:
+    - ag
+    - x
+    - aire_espirado
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-22-ap1-01
+  descripcion: '«Normalmente» y la exigencia de etilómetros oficialmente autorizados no se codifican:
+    son condiciones del instrumento, no del mandato.'
+  estado: propuesta
+- id: H-art-22-ap1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 22. Pruebas de detección alcohólica mediante el aire espirado. · párrafos [0]
+  hash_texto: sha256:8c8b4bf0a52e7008da5397162dc2611cac02cf02f05f62271d07f6a8ed9ea72a

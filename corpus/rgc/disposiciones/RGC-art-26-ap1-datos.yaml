@@ -1,0 +1,63 @@
+id: RGC-art-26-ap1-datos
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Entre los datos que comunique el personal sanitario a las mencionadas autoridades u órganos
+  figurarán, en su caso, el sistema empleado en la investigación de la alcoholemia, la hora exacta en
+  que se tomó la muestra, el método utilizado para su conservación y el porcentaje de alcohol en sangre
+  que presente el individuo examinado.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: PersonalSanitario
+  descripcion: PersonalSanitario
+supuesto:
+  descripcion: La comunicación incluye el sistema empleado, la hora de la toma, el método de conservación
+    y el porcentaje de alcohol en sangre
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: La comunicación incluye el sistema empleado, la hora de la toma, el método de conservación
+    y el porcentaje de alcohol en sangre
+  accion: comunicar_resultado
+  formula:
+    pred: comunicar_resultado
+    args:
+    - ps
+    - au
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-26-ap1-datos-01
+  descripcion: El detalle de los datos exigidos queda en la descripción; no se atomiza para no crear predicados
+    de contenido procedimental.
+  estado: propuesta
+- id: H-art-26-ap1-datos-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 26. Obligaciones del personal sanitario. · párrafos [1]
+  hash_texto: sha256:49e22d2053bca735724f86dc8f025dd8239c220e6d60936a7c930a9f31ca740c

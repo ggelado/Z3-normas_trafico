@@ -1,0 +1,72 @@
+id: RGC-art-50-ap1-a-plataforma-unica
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. El límite genérico de velocidad en vías urbanas será de:
+
+  a) 20 km/h en vías que dispongan de plataforma única de calzada y acera.'
+version:
+  version_id: v-20210511
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2021-05-11'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Límite genérico de 20 km/h en vías urbanas de plataforma única de calzada y acera
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - via_urbana
+    - pred: tiene_plataforma_unica
+      args:
+      - via
+condiciones: []
+consecuencia:
+  descripcion: Límite genérico de 20 km/h en vías urbanas de plataforma única de calzada y acera
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      valor: 20
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-50-ap1-a-plataforma-unica-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 50. Límites de velocidad en vías urbanas y travesías. · párrafos [0, 1]
+  hash_texto: sha256:60b9b541ab8b1be4b337513ce5cb3bd43c5fa45a743ef456f1d5f0a4e2193346

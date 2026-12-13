@@ -1,0 +1,60 @@
+id: RGC-art-52-ap1-b-personales
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. Sobre las velocidades máximas indicadas en los artículos anteriores prevalecerán las
+  que se fijen:
+
+  b) A determinados conductores en razón a sus circunstancias personales.'
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Prevalecen las velocidades fijadas a determinados conductores por sus circunstancias personales
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Prevalecen las velocidades fijadas a determinados conductores por sus circunstancias personales
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones:
+- tipo: especialidad
+  destino: RGC-art-48
+  nota: los límites personales prevalecen sobre los genéricos del art. 48
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-52-ap1-b-personales-01
+  descripcion: Las «circunstancias personales» no se enumeran; el hecho se representa con tiene_restriccion_velocidad_personal
+    en el apartado 2.
+  estado: propuesta
+- id: H-art-52-ap1-b-personales-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 52. Velocidades prevalentes. · párrafos [0, 2]
+  hash_texto: sha256:b62065440c41a8a304db9020cab8c51207cb9c0ad8aceda4972bc2caa7710494

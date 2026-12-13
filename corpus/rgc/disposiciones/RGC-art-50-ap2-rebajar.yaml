@@ -1,0 +1,67 @@
+id: RGC-art-50-ap2-rebajar
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Las velocidades genéricas establecidas podrán ser rebajadas previa señalización específica,
+  por la Autoridad municipal.
+version:
+  version_id: v-20210511
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2021-05-11'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: La autoridad municipal puede rebajar los límites genéricos mediante señalización específica
+  formula:
+    and:
+    - pred: es_autoridad_de_tipo
+      args:
+      - a
+      - municipal
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - via_urbana
+condiciones: []
+consecuencia:
+  descripcion: La autoridad municipal puede rebajar los límites genéricos mediante señalización específica
+  accion: fijar_limite_velocidad
+  formula:
+    pred: fijar_limite_velocidad
+    args:
+    - a
+    - via
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-50-ap2-rebajar-01
+  descripcion: La rebaja se ejerce fijando un límite señalizado inferior al genérico; la relación numérica
+    concreta queda en la señal.
+  estado: propuesta
+- id: H-art-50-ap2-rebajar-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 50. Límites de velocidad en vías urbanas y travesías. · párrafos [5]
+  hash_texto: sha256:c360c9dff3042596c3d519fbc5501ad73387c8e468b79199a1bf5bb8ab048047

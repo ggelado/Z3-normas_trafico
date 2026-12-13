@@ -1,0 +1,75 @@
+id: RGC-art-21-ap2-d
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Los agentes de la autoridad encargados de la vigilancia del tráfico podrán someter a
+  dichas pruebas:
+
+  d) A los que, con ocasión de conducir un vehículo, sean requeridos al efecto por la autoridad o sus
+  agentes dentro de los programas de controles preventivos de alcoholemia ordenados por dicha autoridad.'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: Los agentes pueden someter a las pruebas a los conductores requeridos en controles preventivos
+    ordenados por la autoridad
+  formula:
+    and:
+    - pred: es_agente_de_trafico
+      args:
+      - ag
+    - pred: conduce
+      args:
+      - x
+      - v
+    - pred: es_requerido_por_agente
+      args:
+      - x
+      - ag
+condiciones: []
+consecuencia:
+  descripcion: Los agentes pueden someter a las pruebas a los conductores requeridos en controles preventivos
+    ordenados por la autoridad
+  accion: practicar_prueba
+  formula:
+    pred: practicar_prueba
+    args:
+    - ag
+    - x
+    - aire_espirado
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-21-ap2-d-01
+  descripcion: 'El programa de controles preventivos ordenado por la autoridad no tiene símbolo propio:
+    se aproxima con el requerimiento del agente.'
+  estado: propuesta
+- id: H-art-21-ap2-d-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 21. Investigación de la alcoholemia. Personas obligadas. · párrafos [1, 5]
+  hash_texto: sha256:444a4164ae5c1c9c918cd2e7eb77ee2cd1742c38de4570301c60476c4fd06ed9

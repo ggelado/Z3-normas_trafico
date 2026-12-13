@@ -1,0 +1,61 @@
+id: RGC-art-23-ap4-traslado
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 4. En el caso de que el interesado decida la realización de dichos análisis, el agente
+  de la autoridad adoptará las medidas más adecuadas para su traslado al centro sanitario más próximo
+  al lugar de los hechos. Si el personal facultativo del centro apreciara que las pruebas solicitadas
+  por el interesado son las adecuadas, adoptará las medidas tendentes a cumplir lo dispuesto en el artículo
+  26.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: Si el interesado pide análisis, el agente adopta las medidas para trasladarlo al centro
+    sanitario más próximo
+  formula:
+    pred: se_ha_pedido_contraste
+    args:
+    - p
+condiciones: []
+consecuencia:
+  descripcion: Si el interesado pide análisis, el agente adopta las medidas para trasladarlo al centro
+    sanitario más próximo
+  accion: trasladar_a_centro_sanitario
+  formula:
+    pred: trasladar_a_centro_sanitario
+    args:
+    - ag
+    - x
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-23-ap4-traslado-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 23. Práctica de las pruebas. · párrafos [3]
+  hash_texto: sha256:971ff0f44adf57774a0ef287925d742d13755e73a634af5591189c5f0ef183f0

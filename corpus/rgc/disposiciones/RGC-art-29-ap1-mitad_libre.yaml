@@ -1,0 +1,101 @@
+id: RGC-art-29-ap1-mitad_libre
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Aun cuando no exista señalización expresa que los delimite, en los cambios de rasante
+  y curvas de reducida visibilidad, todo conductor, salvo en los supuestos de rebasamiento previstos en
+  el artículo 88, debe dejar completamente libre la mitad de la calzada que corresponda a los que puedan
+  circular en sentido contrario.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: En cambios de rasante y curvas de reducida visibilidad, dejar libre la mitad de la calzada
+    del sentido contrario
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: forma_parte_de
+      args:
+      - calzada
+      - via
+    - or:
+      - pred: es_tipo_lugar
+        args:
+        - via
+        - curva
+      - pred: es_tipo_lugar
+        args:
+        - via
+        - cambio_rasante
+    - pred: hay_visibilidad_reducida
+      args:
+      - via
+condiciones: []
+consecuencia:
+  descripcion: En cambios de rasante y curvas de reducida visibilidad, dejar libre la mitad de la calzada
+    del sentido contrario
+  accion: dejar_libre_mitad_calzada
+  formula:
+    pred: dejar_libre_mitad_calzada
+    args:
+    - c
+    - calzada
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: Rebasamiento previsto en el art. 88
+  formula:
+    pred: intenta_maniobra
+    args:
+    - v
+    - adelantamiento
+  fuente: Artículo 29. Norma general.
+relaciones:
+- tipo: excepcion_de
+  destino: RGC-art-88
+  nota: el rebasamiento del art. 88 permite invadir la mitad izquierda
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-29-ap1-mitad_libre-01
+  descripcion: '«Aun cuando no exista señalización expresa que los delimite» se anota como aclaración:
+    la falta de señalización no excluye la obligación.'
+  estado: propuesta
+- id: H-art-29-ap1-mitad_libre-02
+  descripcion: El rebasamiento del art. 88 se aproxima con intenta_maniobra(v, adelantamiento), único
+    valor disponible en TipoManiobra.
+  estado: propuesta
+- id: H-art-29-ap1-mitad_libre-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 29. Norma general. · párrafos [1]
+  hash_texto: sha256:6226e8dad99aa36d5041aa37e066243f256b64f524d394a836da7b9f25807143

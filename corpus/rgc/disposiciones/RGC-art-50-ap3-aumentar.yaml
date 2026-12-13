@@ -1,0 +1,80 @@
+id: RGC-art-50-ap3-aumentar
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. Excepcionalmente, la Autoridad Municipal podrá aumentar la velocidad en vías de un
+  único carril por sentido hasta una velocidad máxima de 50 km/h, previa señalización específica.
+version:
+  version_id: v-20210511
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2021-05-11'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: Excepcionalmente la autoridad municipal puede elevar hasta 50 km/h el límite en vías urbanas
+    de un carril por sentido
+  formula:
+    and:
+    - pred: es_autoridad_de_tipo
+      args:
+      - a
+      - municipal
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - via_urbana
+    - pred: forma_parte_de
+      args:
+      - cz
+      - via
+    - cmp:
+        fn: numero_carriles
+        args:
+        - cz
+        op: ==
+        valor: 1
+condiciones: []
+consecuencia:
+  descripcion: Excepcionalmente la autoridad municipal puede elevar hasta 50 km/h el límite en vías urbanas
+    de un carril por sentido
+  formula:
+    cmp:
+      fn: limite_velocidad_senalizado
+      args:
+      - via
+      op: <=
+      valor: 50
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-50-ap3-aumentar-01
+  descripcion: El carácter excepcional no se modela como condición; la facultad se limita con el techo
+    numérico de 50 km/h.
+  estado: propuesta
+- id: H-art-50-ap3-aumentar-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 50. Límites de velocidad en vías urbanas y travesías. · párrafos [6]
+  hash_texto: sha256:fdc97d4f9d6ce5c7b577e9528f2e8f7d142378265bdeaff237ef95e12eb1dbf9

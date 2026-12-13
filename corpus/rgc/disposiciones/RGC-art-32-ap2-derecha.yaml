@@ -1,0 +1,84 @@
+id: RGC-art-32-ap2-derecha
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: En las autopistas y autovías que tengan tres o más carriles en el mismo sentido, el carril
+  de emergencia deberá formarse entre el carril situado más a la izquierda y el carril contiguo a él.
+  Los vehículos que circulen en el carril situado más a la izquierda deberán moverse lo más a la izquierda
+  posible y los vehículos que circulen en los demás carriles deberán moverse lo más a la derecha posible.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Los que circulen en los demás carriles deben moverse lo más a la derecha posible
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - or:
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autopista
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autovia
+    - pred: circula_por
+      args:
+      - v
+      - ca
+    - not:
+        pred: es_carril_extremo
+        args:
+        - ca
+        - izquierda
+condiciones: []
+consecuencia:
+  descripcion: Los que circulen en los demás carriles deben moverse lo más a la derecha posible
+  accion: situarse_en_borde
+  formula:
+    pred: situarse_en_borde
+    args:
+    - c
+    - v
+    - derecha
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-32-ap2-derecha-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 32. Carriles de emergencia. · párrafos [2]
+  hash_texto: sha256:853abbb44e188cd4e2a8e9e1e082a214182c4889d19050c26fd013a6e1ee57e5

@@ -1,0 +1,59 @@
+id: RGC-art-16-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Las operaciones de carga o descarga deberán llevarse a cabo fuera de la vía.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Las operaciones de carga o descarga se efectuarán fuera de la vía
+  formula:
+    pred: es_via_publica
+    args:
+    - via
+condiciones: []
+consecuencia:
+  descripcion: Las operaciones de carga o descarga se efectuarán fuera de la vía
+  formula:
+    not:
+      pred: esta_en
+      args:
+      - l
+      - via
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-16-ap1-01
+  descripcion: 'El lugar `l` representa el punto donde se efectúa la operación; la obligación se codifica
+    como estado: la operación no se realiza en la vía.'
+  estado: propuesta
+- id: H-art-16-ap1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 16. Operaciones de carga y descarga. · párrafos [0]
+  hash_texto: sha256:4dc7490ce01e3af2f1b35512e57da14700a07f0fbd52792fe4209f5fbe98437e

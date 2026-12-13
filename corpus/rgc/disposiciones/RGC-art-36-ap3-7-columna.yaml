@@ -1,0 +1,77 @@
+id: RGC-art-36-ap3-7-columna
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: La velocidad estará limitada a 30 km/h y únicamente se podrá circular en columna de a
+  uno extremando la precaución.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: En el uso extraordinario del arcén las motocicletas solo pueden circular en columna de
+    a uno
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: tiene_tipo_vehiculo
+      args:
+      - v
+      - motocicleta
+    - pred: circula_por
+      args:
+      - v
+      - arcen
+condiciones: []
+consecuencia:
+  descripcion: En el uso extraordinario del arcén las motocicletas solo pueden circular en columna de
+    a uno
+  accion: circular_en_paralelo
+  formula:
+    pred: circular_en_paralelo
+    args:
+    - c
+    - otro
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-36-ap3-7-columna-01
+  descripcion: «Extremando la precaución» es un concepto indeterminado sin predicado; se anota como no
+    formalizado.
+  estado: propuesta
+- id: H-art-36-ap3-7-columna-02
+  descripcion: El límite de 30 km/h del mismo párrafo se formaliza en la disposición ap3-7-velocidad,
+    de ahí que aquí no haya cmp.
+  estado: propuesta
+- id: H-art-36-ap3-7-columna-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 36. Utilización de los arcenes. · párrafos [7]
+  hash_texto: sha256:862f04967f3cfa7864efafc0904308ce205f9ab2397a1fb613fca16f63671b8d

@@ -1,0 +1,51 @@
+id: RGC-art-36-ap7
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 7. Las infracciones a lo dispuesto en el apartado 5 tendrán la consideración de graves,
+  conforme a lo dispuesto en el artículo 76.c) del texto refundido.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Las infracciones del apartado 5 son graves (art. 76.c del texto refundido)
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Las infracciones del apartado 5 son graves (art. 76.c del texto refundido)
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-36-ap7-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 36. Utilización de los arcenes. · párrafos [15]
+  hash_texto: sha256:ca054caeb1e70c15c6b5a47374c94b3b30cd79fa5dd61b16498b026245bcd8a0

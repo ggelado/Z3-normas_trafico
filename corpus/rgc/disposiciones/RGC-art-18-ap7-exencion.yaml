@@ -1,0 +1,84 @@
+id: RGC-art-18-ap7-exencion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Quedan exentos de estas prohibiciones los agentes de la autoridad en el ejercicio de las
+  funciones que tengan encomendadas, así como los conductores de los vehículos de las Fuerzas Armadas
+  que circulen en convoy.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2026-13889
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Exentos de estas prohibiciones los agentes de la autoridad en servicio y los conductores
+    de vehículos de las Fuerzas Armadas en convoy
+  formula:
+    or:
+    - and:
+      - pred: es_agente_de_trafico
+        args:
+        - c
+      - pred: esta_en_servicio
+        args:
+        - c
+    - and:
+      - pred: tiene_vinculo_fuerzas_armadas
+        args:
+        - v
+      - pred: circula_en_columna
+        args:
+        - c
+condiciones: []
+consecuencia:
+  descripcion: Exentos de estas prohibiciones los agentes de la autoridad en servicio y los conductores
+    de vehículos de las Fuerzas Armadas en convoy
+  accion: utilizar_aparato
+  formula:
+    pred: utilizar_aparato
+    args:
+    - c
+    - v
+    - telefono_movil
+modalidad: exencion
+excepciones: []
+relaciones:
+- tipo: excepcion_de
+  destino: RGC-art-18
+  nota: exime de las prohibiciones de uso de aparatos de los apartados 2 y 3
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-18-ap7-exencion-01
+  descripcion: La exención alcanza a todas las prohibiciones del artículo; se formaliza sobre una acción
+    representativa (uso de telefonía móvil) y no se duplica en cada una.
+  estado: propuesta
+- id: H-art-18-ap7-exencion-02
+  descripcion: «Circulen en convoy» se aproxima con circula_en_columna.
+  estado: propuesta
+- id: H-art-18-ap7-exencion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 18. Otras obligaciones del conductor. · párrafos [7]
+  hash_texto: sha256:d65a32f160ddd6b13c58cb2863a71085f35f75a15ce8aec239881dda68501a7b

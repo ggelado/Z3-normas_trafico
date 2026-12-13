@@ -1,0 +1,51 @@
+id: RGC-art-49-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 4. Las infracciones a las normas de este precepto tendrán la consideración de graves,
+  conforme se prevé en los artículos 65.4.c) del texto articulado.
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Las infracciones a este precepto son graves (art. 65.4.c del texto articulado)
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-49-ap4-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 49. Velocidades mínimas en poblado y fuera de poblado. · párrafos [4]
+  hash_texto: sha256:1a2492fd4c7b3244f5eff9f15761158a34d6e41b22ff4b00e614e8b30a7ecf3c

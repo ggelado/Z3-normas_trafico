@@ -1,0 +1,71 @@
+id: RGC-art-39-ap2-peligrosidad
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Asimismo por razones de seguridad podrán establecerse restricciones temporales o permanentes
+  a la circulación de vehículos en los que su propia peligrosidad o la de su carga aconsejen su alejamiento
+  de núcleos urbanos, de zonas ambientalmente sensibles o de tramos singulares como puentes o túneles,
+  o su tránsito fuera de horas de gran intensidad de circulación.
+version:
+  version_id: v-20260606
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-06-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-12035
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: Por razones de seguridad se pueden restringir vehículos cuya peligrosidad o la de su carga
+    aconseje alejarlos de núcleos urbanos, zonas sensibles o tramos singulares
+  formula:
+    and:
+    - pred: es_competente_para
+      args:
+      - a
+      - via
+    - pred: hay_motivo
+      args:
+      - via
+      - razones_seguridad
+condiciones: []
+consecuencia:
+  descripcion: Por razones de seguridad se pueden restringir vehículos cuya peligrosidad o la de su carga
+    aconseje alejarlos de núcleos urbanos, zonas sensibles o tramos singulares
+  accion: establecer_limitacion
+  formula:
+    pred: establecer_limitacion
+    args:
+    - a
+    - via
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-39-ap2-peligrosidad-01
+  descripcion: La peligrosidad del vehículo o de su carga se recoge en la descripción; no se crea un predicado
+    porque el texto no fija el criterio.
+  estado: propuesta
+- id: H-art-39-ap2-peligrosidad-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 39. Limitaciones a la circulación. · párrafos [2]
+  hash_texto: sha256:b5296689160c82d3a1227b1aa7277ffe55d1b987ac13838d216bcff570d7160b

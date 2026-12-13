@@ -1,0 +1,58 @@
+id: RGC-art-5-ap7
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 7. Los supuestos de parada o estacionamiento en lugares distintos de los fijados por los
+  agentes de la autoridad responsable del tráfico tendrán la consideración de infracción grave de acuerdo
+  con lo dispuesto en el artículo 65.4.d) del texto articulado de la Ley sobre tráfico, circulación de
+  vehículos a motor y seguridad vial.
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: La parada o estacionamiento en lugares distintos de los fijados por los agentes es infracción
+    grave
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: La parada o estacionamiento en lugares distintos de los fijados por los agentes es infracción
+    grave
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-5-ap7-01
+  descripcion: La calificación se remite al artículo 65.4.d) del texto articulado de la Ley de tráfico.
+  estado: propuesta
+- id: H-art-5-ap7-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 5. Señalización de obstáculos y peligros. · párrafos [6]
+  hash_texto: sha256:a3d2bdb5cb6cd242a21c4429fa1b8cc6f19516d76d438cb4bda3a02dd9a95500

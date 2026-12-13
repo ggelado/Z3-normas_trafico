@@ -1,0 +1,78 @@
+id: RGC-art-8-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: Se prohíbe cargar los vehículos o transportar en ellos personas, mercancías o cosas de
+  forma distinta a la que se determina en este capítulo.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Prohibición de cargar vehículos o transportar personas, mercancías o cosas de forma distinta
+    a la regulada en el capítulo
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Prohibición de cargar vehículos o transportar personas, mercancías o cosas de forma distinta
+    a la regulada en el capítulo
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones:
+- tipo: remision
+  destino: RGC-art-9
+  nota: transporte de personas y límite de plazas
+- tipo: remision
+  destino: RGC-art-10
+  nota: emplazamiento y acondicionamiento de las personas
+- tipo: remision
+  destino: RGC-art-11
+  nota: transporte colectivo de personas
+- tipo: remision
+  destino: RGC-art-12
+  nota: ciclomotores y motocicletas
+- tipo: remision
+  destino: RGC-art-13
+  nota: dimensiones del vehículo y su carga
+- tipo: remision
+  destino: RGC-art-14
+  nota: disposición de la carga
+- tipo: remision
+  destino: RGC-art-15
+  nota: dimensiones de la carga
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-8-ap1-01
+  descripcion: 'El precepto es una cláusula residual de remisión al capítulo: la conducta prohibida se
+    concreta en los arts. 9 a 15 y no se identifica con una acción única sin perder contenido.'
+  estado: propuesta
+- id: H-art-8-ap1-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: remision.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 8. Carga de vehículos y transporte de personas y mercancías o cosas. · párrafos
+    [0]
+  hash_texto: sha256:43de6a650e17a529aef7545ab66118fa010cec910922e6253d2fc6154ebc0d3d

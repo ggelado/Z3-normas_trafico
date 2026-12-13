@@ -1,0 +1,122 @@
+id: RGC-art-33-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: Cuando se circule por calzadas de poblados con al menos dos carriles reservados para el
+  mismo sentido, delimitados por marcas longitudinales, excepto si se trata de autopistas o autovías,
+  el conductor de un automóvil o de un vehículo especial podrá utilizar el que mejor convenga a su destino,
+  siempre que no sea un obstáculo a la circulación de los demás vehículos, y no deberá abandonarlo más
+  que para prepararse a cambiar de dirección, adelantar, parar o estacionar.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: El mismo conductor no debe abandonar el carril elegido salvo para cambiar de dirección,
+    adelantar, parar o estacionar
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - calzada
+    - pred: esta_en_poblado
+      args:
+      - calzada
+    - cmp:
+        fn: numero_carriles
+        args:
+        - calzada
+        op: '>='
+        valor: 2
+    - pred: esta_delimitado_por_marcas_longitudinales
+      args:
+      - calzada
+    - or:
+      - pred: es_automovil
+        args:
+        - v
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_especial
+condiciones: []
+consecuencia:
+  descripcion: El mismo conductor no debe abandonar el carril elegido salvo para cambiar de dirección,
+    adelantar, parar o estacionar
+  accion: salir_de
+  formula:
+    pred: salir_de
+    args:
+    - c
+    - carril
+modalidad: prohibicion
+excepciones:
+- id: e1
+  descripcion: Prepararse a cambiar de dirección, adelantar, parar o estacionar
+  formula:
+    or:
+    - pred: intenta_maniobra
+      args:
+      - v
+      - giro_derecha
+    - pred: intenta_maniobra
+      args:
+      - v
+      - giro_izquierda
+    - pred: intenta_maniobra
+      args:
+      - v
+      - adelantamiento
+    - pred: intenta_maniobra
+      args:
+      - v
+      - parada
+    - pred: intenta_maniobra
+      args:
+      - v
+      - estacionamiento
+  fuente: Artículo 33. Utilización de los carriles, en poblado, en calzadas con más de un carril reservado
+    para el mismo sentido de marcha.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-33-ap2-01
+  descripcion: «Abandonar el carril» se formaliza con la acción salir_de, definida en el núcleo como abandonar
+    un lugar.
+  estado: propuesta
+- id: H-art-33-ap2-02
+  descripcion: La excepción de autopistas y autovías del párrafo se aplica a toda la regla; se declara
+    en ap1 y se omite aquí para no repetirla, pues ambas disposiciones comparten supuesto.
+  estado: propuesta
+- id: H-art-33-ap2-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 33. Utilización de los carriles, en poblado, en calzadas con más de un carril reservado
+    para el mismo sentido de marcha. · párrafos [0]
+  hash_texto: sha256:6fb9b3dc6247e0c8564238bd77b9eb2800ec43e7e8c3b863fe8bd9767b83f10f

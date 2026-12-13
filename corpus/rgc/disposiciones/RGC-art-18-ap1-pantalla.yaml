@@ -1,0 +1,80 @@
+id: RGC-art-18-ap1-pantalla
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Se considera incompatible con la obligatoria atención permanente a la conducción el uso
+  por el conductor con el vehículo en movimiento de dispositivos tales como pantallas con acceso a internet,
+  monitores de televisión y reproductores de vídeo o DVD. Se exceptúan, a estos efectos, el uso de monitores
+  que estén a la vista del conductor y cuya utilización sea necesaria para la visión de acceso o bajada
+  de peatones o para la visión en vehículos con cámara de maniobras traseras, así como el dispositivo
+  GPS.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido usar pantallas con acceso a internet con el vehículo en movimiento
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: esta_en_movimiento
+      args:
+      - v
+condiciones: []
+consecuencia:
+  descripcion: Prohibido usar pantallas con acceso a internet con el vehículo en movimiento
+  accion: utilizar_aparato
+  formula:
+    pred: utilizar_aparato
+    args:
+    - c
+    - v
+    - pantalla_internet
+modalidad: prohibicion
+excepciones:
+- id: e1
+  descripcion: Monitor a la vista del conductor necesario para la visión del acceso de peatones o de la
+    cámara de maniobras traseras
+  formula:
+    pred: permite_vision_acceso_peatones
+    args:
+    - v
+  fuente: Artículo 18. Otras obligaciones del conductor.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-18-ap1-pantalla-01
+  descripcion: '«Cuya utilización sea necesaria» es un concepto indeterminado: se aproxima con permite_vision_acceso_peatones;
+    la cámara de maniobras traseras se incluye en esa interpretación.'
+  estado: propuesta
+- id: H-art-18-ap1-pantalla-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 18. Otras obligaciones del conductor. · párrafos [1]
+  hash_texto: sha256:397a6e15eb97b43536598d31c45b1cc969856e51df968d89a49ec7f91b99c249

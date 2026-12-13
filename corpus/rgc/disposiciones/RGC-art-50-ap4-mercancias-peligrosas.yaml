@@ -1,0 +1,93 @@
+id: RGC-art-50-ap4-mercancias-peligrosas
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 4. En las vías urbanas a las que se refiere el apartado 1 c) y en travesías, los vehículos
+  que transporten mercancías peligrosas circularán como máximo a 40 km/h.
+version:
+  version_id: v-20210511
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2021-05-11'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: 'Mercancías peligrosas: máximo 40 km/h en vías urbanas de dos o más carriles por sentido
+    y en travesías'
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: transporta_mercancias_peligrosas
+      args:
+      - v
+    - or:
+      - and:
+        - pred: tiene_tipo_via
+          args:
+          - via
+          - via_urbana
+        - pred: forma_parte_de
+          args:
+          - cz
+          - via
+        - cmp:
+            fn: numero_carriles
+            args:
+            - cz
+            op: '>='
+            valor: 2
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - travesia
+condiciones: []
+consecuencia:
+  descripcion: 'Mercancías peligrosas: máximo 40 km/h en vías urbanas de dos o más carriles por sentido
+    y en travesías'
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      valor: 40
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-50-ap4-mercancias-peligrosas-01
+  descripcion: «Mercancías peligrosas» es una categoría reglada (transporta_mercancias_peligrosas), no
+    el concepto indeterminado «peligro».
+  estado: propuesta
+- id: H-art-50-ap4-mercancias-peligrosas-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 50. Límites de velocidad en vías urbanas y travesías. · párrafos [7]
+  hash_texto: sha256:ab98cb82cab59440c90637e44c93ef442c53fb883ee31c7d4e8df168c92f49a9

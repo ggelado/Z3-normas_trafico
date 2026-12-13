@@ -1,0 +1,81 @@
+id: RGC-art-35-ap2-b-excepcion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: b) La habilitación o reserva de uno o varios carriles para la circulación de VAO podrá
+  ser permanente o temporal, con horario fijo o en función del estado de la circulación, según lo establezca
+  el organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica o local responsable
+  de la regulación del tráfico, quien, en circunstancias no habituales y por razones de seguridad vial
+  o fluidez de la circulación, podrá permitir, recomendar u ordenar a otros vehículos la utilización del
+  carril reservado para aquellos, todo ello sin perjuicio de las competencias de los organismos titulares
+  de las carreteras y, en su caso, de las sociedades concesionarias de aquéllas.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: En circunstancias no habituales y por seguridad o fluidez, la autoridad puede permitir
+    a otros vehículos usar el carril reservado
+  formula:
+    and:
+    - pred: es_competente_para
+      args:
+      - a
+      - via
+    - or:
+      - pred: hay_motivo
+        args:
+        - via
+        - razones_seguridad
+      - pred: hay_motivo
+        args:
+        - via
+        - fluidez_circulacion
+condiciones: []
+consecuencia:
+  descripcion: En circunstancias no habituales y por seguridad o fluidez, la autoridad puede permitir
+    a otros vehículos usar el carril reservado
+  accion: autorizar
+  formula:
+    pred: autorizar
+    args:
+    - a
+    - v
+    - restriccion_excepcion
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-35-ap2-b-excepcion-01
+  descripcion: «Permitir, recomendar u ordenar» se modela como autorización excepcional; la recomendación
+    no genera permiso y se deja fuera.
+  estado: propuesta
+- id: H-art-35-ap2-b-excepcion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 35. Utilización de los carriles en función de la velocidad señalizada y de los reservados
+    a determinados vehículos y a ciertas maniobras. · párrafos [4]
+  hash_texto: sha256:77e7ee4cbf7fd2b811f2d5a5d191f0a9e78c655e55e1b872c6164999fcc82693

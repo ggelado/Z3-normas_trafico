@@ -1,0 +1,82 @@
+id: RGC-art-18-ap5-casco-integrado
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Se exceptúa de lo dispuesto en los párrafos anteriores:
+
+  a) la utilización de dispositivos inalámbricos certificados u homologados integrados en el casco de
+  protección de los conductores de motocicletas y ciclomotores, exclusivamente con fines de intercomunicación
+  o navegación, y siempre que no afecten a la seguridad de la conducción.'
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Permitido usar dispositivos inalámbricos homologados integrados en el casco de motociclistas
+    para intercomunicación o navegación
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - motocicleta
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclomotor
+condiciones: []
+consecuencia:
+  descripcion: Permitido usar dispositivos inalámbricos homologados integrados en el casco de motociclistas
+    para intercomunicación o navegación
+  accion: utilizar_dispositivo_integrado_casco
+  formula:
+    pred: utilizar_dispositivo_integrado_casco
+    args:
+    - c
+    - v
+modalidad: permiso
+excepciones: []
+relaciones:
+- tipo: excepcion_de
+  destino: RGC-art-18
+  nota: excepciona las prohibiciones de los apartados 2 y 3 para los dispositivos integrados en el casco
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-18-ap5-casco-integrado-01
+  descripcion: Las condiciones «certificados u homologados» y «que no afecten a la seguridad de la conducción»
+    no se codifican por falta de un objeto dispositivo con identidad propia; quedan como requisitos de
+    la autorización.
+  estado: propuesta
+- id: H-art-18-ap5-casco-integrado-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 18. Otras obligaciones del conductor. · párrafos [4, 5]
+  hash_texto: sha256:af135739cde454b798dd1a52571cdf067dcdec910a3eac677e9c5945abddabc4

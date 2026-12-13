@@ -1,0 +1,66 @@
+id: RGC-art-37-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 4. Las autoridades competentes a que se ha hecho referencia para autorizar cualquier medida
+  que implique una ordenación especial del tráfico en los términos indicados anteriormente, comunicarán
+  por medios electrónicos las medidas acordadas al Punto de Acceso Nacional en materia de tráfico y movilidad.
+version:
+  version_id: v-20260606
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-06-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-12035
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: Las autoridades competentes comunican por medios electrónicos las medidas al Punto de Acceso
+    Nacional
+  formula:
+    pred: es_competente_para
+    args:
+    - a
+    - via
+condiciones: []
+consecuencia:
+  descripcion: Las autoridades competentes comunican por medios electrónicos las medidas al Punto de Acceso
+    Nacional
+  accion: publicar_medida
+  formula:
+    pred: publicar_medida
+    args:
+    - a
+    - via
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-37-ap4-01
+  descripcion: «Punto de Acceso Nacional en materia de tráfico y movilidad» se recoge en la definición
+    de publicar_medida.
+  estado: propuesta
+- id: H-art-37-ap4-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 37. Ordenación especial del tráfico por razones de seguridad o fluidez de la circulación
+    o por motivos medio ambientales. · párrafos [3]
+  hash_texto: sha256:0ca7a7a1952c46c66365e81c257c587c301468715fea6772d40383bb3baef875

@@ -1,0 +1,61 @@
+id: RGC-art-39-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. Corresponde establecer las aludidas restricciones al organismo autónomo Jefatura Central
+  de Tráfico o, en su caso, a la autoridad de tráfico de la comunidad autónoma que tenga transferida la
+  ejecución de la referida competencia.
+version:
+  version_id: v-20260606
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-06-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-12035
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: La competencia para establecer las restricciones corresponde a la Jefatura Central de Tráfico
+    o a la autoridad autonómica
+  formula:
+    pred: es_competente_para
+    args:
+    - a
+    - via
+condiciones: []
+consecuencia:
+  descripcion: La competencia para establecer las restricciones corresponde a la Jefatura Central de Tráfico
+    o a la autoridad autonómica
+  accion: establecer_limitacion
+  formula:
+    pred: establecer_limitacion
+    args:
+    - a
+    - via
+modalidad: competencia
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-39-ap3-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 39. Limitaciones a la circulación. · párrafos [3]
+  hash_texto: sha256:9577903ccb7c1b7403f61fd5326dc8a89fa22f1121b67e2c82dfe354352e50ea

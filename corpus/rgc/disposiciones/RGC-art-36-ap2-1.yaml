@@ -1,0 +1,90 @@
+id: RGC-art-36-ap2-1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Se prohíbe que los conductores de los vehículos enumerados en el párrafo primero del
+  apartado anterior circulen en posición paralela.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Los conductores de los vehículos del apartado 1 no pueden circular en posición paralela
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_traccion_animal
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - vehiculo_especial
+        - cmp:
+            fn: masa_maxima_autorizada
+            args:
+            - v
+            op: <=
+            valor: 3500
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclo
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclomotor
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_movilidad_reducida
+      - pred: circula_siguiendo_a_ciclistas
+        args:
+        - v
+condiciones: []
+consecuencia:
+  descripcion: Los conductores de los vehículos del apartado 1 no pueden circular en posición paralela
+  accion: circular_en_paralelo
+  formula:
+    pred: circular_en_paralelo
+    args:
+    - c
+    - otro
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-36-ap2-1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 36. Utilización de los arcenes. · párrafos [3]
+  hash_texto: sha256:5b4c861d1f6d3f2eb6ffc661b9b2b1e891043215f607575e9f0c82ddeef998eb

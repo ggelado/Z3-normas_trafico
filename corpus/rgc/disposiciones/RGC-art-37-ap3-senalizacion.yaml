@@ -1,0 +1,79 @@
+id: RGC-art-37-ap3-senalizacion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. El organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica
+  o local responsable de la regulación del tráfico, así como los organismos titulares de las vías, podrán
+  imponer restricciones o limitaciones a la circulación por razones de seguridad vial o fluidez del tráfico,
+  a petición del titular de la vía o de otras entidades, como las sociedades concesionarias de autopistas
+  de peaje, y quedará obligado el peticionario a la señalización del correspondiente itinerario alternativo
+  fijado por la autoridad de tráfico, en todo su recorrido.
+version:
+  version_id: v-20260606
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-06-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-12035
+sujeto:
+- rol: Titular
+  descripcion: Titular
+supuesto:
+  descripcion: El peticionario de la restricción queda obligado a señalizar el itinerario alternativo
+    en todo su recorrido
+  formula:
+    and:
+    - pred: es_titular_de
+      args:
+      - p
+      - via
+    - or:
+      - pred: hay_motivo
+        args:
+        - via
+        - razones_seguridad
+      - pred: hay_motivo
+        args:
+        - via
+        - fluidez_circulacion
+condiciones: []
+consecuencia:
+  descripcion: El peticionario de la restricción queda obligado a señalizar el itinerario alternativo
+    en todo su recorrido
+  accion: senalizar_via
+  formula:
+    pred: senalizar_via
+    args:
+    - p
+    - via
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-37-ap3-senalizacion-01
+  descripcion: El peticionario puede ser el titular de la vía o una sociedad concesionaria; se modela
+    como Titular.
+  estado: propuesta
+- id: H-art-37-ap3-senalizacion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 37. Ordenación especial del tráfico por razones de seguridad o fluidez de la circulación
+    o por motivos medio ambientales. · párrafos [2]
+  hash_texto: sha256:abb4d291b253beb66d8a35ac4ca7de9e4c1b9f1c62febfa9c622259138b59e59

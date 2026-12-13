@@ -1,0 +1,83 @@
+id: RGC-art-50-ap1-c-dos-carriles
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. El límite genérico de velocidad en vías urbanas será de:
+
+  c) 50 km/h en vías de dos o más carriles por sentido de circulación.'
+version:
+  version_id: v-20210511
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2021-05-11'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Límite genérico de 50 km/h en vías urbanas de dos o más carriles por sentido
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - via_urbana
+    - pred: forma_parte_de
+      args:
+      - cz
+      - via
+    - cmp:
+        fn: numero_carriles
+        args:
+        - cz
+        op: '>='
+        valor: 2
+condiciones: []
+consecuencia:
+  descripcion: Límite genérico de 50 km/h en vías urbanas de dos o más carriles por sentido
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      valor: 50
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-50-ap1-c-dos-carriles-01
+  descripcion: Los carriles reservados a usuarios determinados o a transporte público no se contabilizan
+    (apartado dedicado del artículo).
+  estado: propuesta
+- id: H-art-50-ap1-c-dos-carriles-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 50. Límites de velocidad en vías urbanas y travesías. · párrafos [0, 3]
+  hash_texto: sha256:e0aa61373530db0a4b3ee6072da277ccfd62615697800b8dd10347f9fbf05e94

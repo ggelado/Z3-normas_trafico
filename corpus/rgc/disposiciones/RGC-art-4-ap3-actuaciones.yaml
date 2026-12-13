@@ -1,0 +1,65 @@
+id: RGC-art-4-ap3-actuaciones
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. No se instalará en vías o terrenos objeto del ámbito de aplicación de la legislación
+  sobre tráfico, circulación de vehículos a motor y seguridad vial ningún aparato, instalación o construcción,
+  ni se realizarán actuaciones como rodajes, encuestas o ensayos, aunque sea con carácter provisional
+  o temporal, que pueda entorpecer la circulación.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Prohibición de realizar rodajes, encuestas o ensayos en la vía que puedan entorpecer la
+    circulación
+  formula:
+    pred: puede_entorpecer_circulacion
+    args:
+    - e
+    - via
+condiciones: []
+consecuencia:
+  descripcion: Prohibición de realizar rodajes, encuestas o ensayos en la vía que puedan entorpecer la
+    circulación
+  accion: realizar_actuacion_en_via
+  formula:
+    pred: realizar_actuacion_en_via
+    args:
+    - p
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-4-ap3-actuaciones-01
+  descripcion: Las actuaciones temporales del precepto se agrupan en la acción realizar_actuacion_en_via;
+    el elemento o actividad que entorpece se representa con la variable e.
+  estado: propuesta
+- id: H-art-4-ap3-actuaciones-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 4. Actividades que afectan a la seguridad de la circulación. · párrafos [2]
+  hash_texto: sha256:43067417c7e4169ae53549660b0bd8e967b01fdba9572219bcd51605ca704819

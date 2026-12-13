@@ -1,0 +1,60 @@
+id: RGC-art-1-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Los preceptos de la Ley sobre tráfico, circulación de vehículos a motor y seguridad
+  vial, los de este reglamento y los de las demás disposiciones que la desarrollen serán aplicables en
+  todo el territorio nacional y obligarán a los titulares y usuarios de las vías y terrenos públicos aptos
+  para la circulación, tanto urbanos como interurbanos, a los de las vías y terrenos que, sin tener tal
+  aptitud, sean de uso común y, en defecto de otras normas, a los de las vías y terrenos privados que
+  sean utilizados por una colectividad indeterminada de usuarios.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Los preceptos obligan en todo el territorio nacional a titulares y usuarios de las vías
+    y terrenos incluidos en el ámbito
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Los preceptos obligan en todo el territorio nacional a titulares y usuarios de las vías
+    y terrenos incluidos en el ámbito
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-1-ap1-01
+  descripcion: El párrafo fija la eficacia territorial y personal de la norma; no impone una conducta
+    concreta y se clasifica como declarativo.
+  estado: propuesta
+- id: H-art-1-ap1-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 1. Ámbito de aplicación. · párrafos [0]
+  hash_texto: sha256:49726bb3160776dd3d9f9645395cfae00e3397a4aba184334cdcd9264210ada0

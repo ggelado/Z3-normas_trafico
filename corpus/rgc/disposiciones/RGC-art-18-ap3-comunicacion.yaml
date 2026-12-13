@@ -1,0 +1,64 @@
+id: RGC-art-18-ap3-comunicacion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Se prohíbe la utilización durante la conducción de dispositivos de telefonía móvil y cualquier
+  otro medio o sistema de comunicación.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido utilizar cualquier otro medio o sistema de comunicación durante la conducción
+  formula:
+    pred: conduce
+    args:
+    - c
+    - v
+condiciones: []
+consecuencia:
+  descripcion: Prohibido utilizar cualquier otro medio o sistema de comunicación durante la conducción
+  accion: utilizar_aparato
+  formula:
+    pred: utilizar_aparato
+    args:
+    - c
+    - v
+    - sistema_comunicacion
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-18-ap3-comunicacion-01
+  descripcion: Se amplía TipoAparato con `sistema_comunicacion` para cubrir «cualquier otro medio o sistema
+    de comunicación».
+  estado: propuesta
+- id: H-art-18-ap3-comunicacion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 18. Otras obligaciones del conductor. · párrafos [3]
+  hash_texto: sha256:da8f646879791bbac6866824766febfc2e2614b4fb644a97e921a91fcbe4e545

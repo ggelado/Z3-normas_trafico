@@ -1,0 +1,85 @@
+id: RGC-art-30-ap1-calzada
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. El conductor de un automóvil o de un vehículo especial con masa máxima autorizada
+  superior a 3.500 kilogramos circulará por la calzada y no por el arcén, salvo por razones de emergencia.
+  Además, deberá atenerse a las reglas siguientes:'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: El conductor de automóvil o vehículo especial de MMA superior a 3.500 kg circulará por
+    la calzada
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: es_automovil
+        args:
+        - v
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - vehiculo_especial
+        - cmp:
+            fn: masa_maxima_autorizada
+            args:
+            - v
+            op: '>'
+            valor: 3500
+condiciones: []
+consecuencia:
+  descripcion: El conductor de automóvil o vehículo especial de MMA superior a 3.500 kg circulará por
+    la calzada
+  accion: circular_por
+  formula:
+    pred: circular_por
+    args:
+    - c
+    - calzada
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: Razones de emergencia
+  formula:
+    pred: hay_motivo
+    args:
+    - v
+    - emergencia
+  fuente: Artículo 30. Utilización de los carriles en calzadas con doble sentido de circulación.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-30-ap1-calzada-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 30. Utilización de los carriles en calzadas con doble sentido de circulación. ·
+    párrafos [0]
+  hash_texto: sha256:497fe264a00f076238a234e4fe157ef491f4e46762da733c6b5aeb03190a5f5d

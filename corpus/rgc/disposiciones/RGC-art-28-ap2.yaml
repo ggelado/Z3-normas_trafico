@@ -1,0 +1,53 @@
+id: RGC-art-28-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Las infracciones a este precepto relativas a la conducción bajo los efectos de estupefacientes,
+  psicotrópicos, estimulantes u otras sustancias análogas, así como la infracción de la obligación de
+  someterse a las pruebas para su detección, tendrán la consideración de infracciones muy graves, conforme
+  se prevé en el artículo 65.5.a) y b) del texto articulado.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Las infracciones de este precepto son muy graves (art. 65.5.a y b del texto articulado)
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Las infracciones de este precepto son muy graves (art. 65.5.a y b del texto articulado)
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-28-ap2-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 28. Pruebas para la detección de sustancias estupefacientes, psicotrópicos, estimulantes
+    u otras sustancias análogas. · párrafos [6]
+  hash_texto: sha256:7bfc929a79640b1035ff5df7c17ed7619c15dce5be812ebcf2415ed37c74fb33

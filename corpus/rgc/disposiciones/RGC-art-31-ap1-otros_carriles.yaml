@@ -1,0 +1,94 @@
+id: RGC-art-31-ap1-otros_carriles
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. El conductor de un automóvil o de un vehículo especial con masa máxima autorizada superior
+  a 3.500 kilogramos circulará por la calzada y no por el arcén, salvo por razones de emergencia. Además,
+  fuera de poblado, en las calzadas con más de un carril reservado para su sentido de marcha, circulará
+  normalmente por el situado más a su derecha, si bien podrá utilizar el resto de los de dicho sentido
+  cuando las circunstancias del tráfico o de la vía lo aconsejen, a condición de que no entorpezca la
+  marcha de otro vehículo que le siga.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Puede utilizar los demás carriles del sentido si las circunstancias lo aconsejan y no entorpece
+    al vehículo que le sigue
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: forma_parte_de
+      args:
+      - ca
+      - calzada
+    - not:
+        pred: es_carril_extremo
+        args:
+        - ca
+        - derecha
+    - pred: hay_circunstancias_para_otro_carril
+      args:
+      - v
+    - pred: circula_detras_de
+      args:
+      - v2
+      - v
+    - not:
+        pred: entorpece_marcha
+        args:
+        - v
+        - v2
+condiciones: []
+consecuencia:
+  descripcion: Puede utilizar los demás carriles del sentido si las circunstancias lo aconsejan y no entorpece
+    al vehículo que le sigue
+  accion: utilizar_carril
+  formula:
+    pred: utilizar_carril
+    args:
+    - c
+    - ca
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-31-ap1-otros_carriles-01
+  descripcion: «A condición de que no entorpezca la marcha de otro vehículo que le siga» se codifica con
+    circula_detras_de y la negación de entorpece_marcha.
+  estado: propuesta
+- id: H-art-31-ap1-otros_carriles-02
+  descripcion: Las circunstancias del tráfico o de la vía se aproximan con hay_circunstancias_para_otro_carril.
+  estado: propuesta
+- id: H-art-31-ap1-otros_carriles-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 31. Utilización de los carriles, fuera de poblado, en calzadas con más de un carril
+    para el mismo sentido de marcha. · párrafos [0]
+  hash_texto: sha256:91ec0f4282c2abb0d145f2bb0e1c0339599a5adc69e026b1e84ec88e7f980a6f

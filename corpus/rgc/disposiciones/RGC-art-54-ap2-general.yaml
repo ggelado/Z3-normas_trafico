@@ -1,0 +1,138 @@
+id: RGC-art-54-ap2-general
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Además de lo dispuesto en el apartado anterior, la separación que debe guardar todo
+  conductor de vehículo que circule detrás de otro sin señalar su propósito de adelantamiento deberá ser
+  tal que permita al que a su vez le siga adelantarlo con seguridad, excepto si se trata de ciclistas
+  que circulan en grupo. Los vehículos con masa máxima autorizada superior a 3.500 kilogramos y los vehículos
+  y conjuntos de vehículos de más de 10 metros de longitud total deberán guardar, a estos efectos, una
+  separación mínima de 50 metros (artículo 20.3 del texto articulado).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Quien sigue a otro sin señalizar adelantamiento debe guardar separación que permita al
+    que le sigue adelantar con seguridad
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_detras_de
+      args:
+      - v
+      - v2
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: forma_parte_de
+      args:
+      - cz
+      - via
+    - not:
+        pred: senala_maniobra
+        args:
+        - v
+        - adelantamiento
+condiciones: []
+consecuencia:
+  descripcion: Quien sigue a otro sin señalizar adelantamiento debe guardar separación que permita al
+    que le sigue adelantar con seguridad
+  accion: guardar_distancia
+  formula:
+    pred: guardar_distancia
+    args:
+    - c
+    - v
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: Ciclistas que circulan en grupo
+  formula:
+    and:
+    - pred: tiene_tipo_vehiculo
+      args:
+      - v
+      - bicicleta
+    - pred: circula_en_grupo
+      args:
+      - c
+  fuente: Artículo 54. Distancias entre vehículos.
+- id: e2
+  descripcion: En poblado
+  formula:
+    pred: esta_en_poblado
+    args:
+    - via
+  fuente: Artículo 54. Distancias entre vehículos.
+- id: e3
+  descripcion: Donde está prohibido el adelantamiento
+  formula:
+    not:
+      pred: permite_adelantamiento
+      args:
+      - via
+  fuente: Artículo 54. Distancias entre vehículos.
+- id: e4
+  descripcion: Donde hay más de un carril destinado a la circulación en el mismo sentido
+  formula:
+    cmp:
+      fn: numero_carriles
+      args:
+      - cz
+      op: '>'
+      valor: 1
+  fuente: Artículo 54. Distancias entre vehículos.
+- id: e5
+  descripcion: Circulación tan saturada que no permite el adelantamiento
+  formula:
+    or:
+    - pred: hay_condicion_via
+      args:
+      - via
+      - congestion
+    - pred: hay_condicion_via
+      args:
+      - via
+      - retencion
+  fuente: Artículo 54. Distancias entre vehículos.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-54-ap2-general-01
+  descripcion: «Sin señalar su propósito de adelantamiento» se modela con not senala_maniobra(v, adelantamiento).
+  estado: propuesta
+- id: H-art-54-ap2-general-02
+  descripcion: Los cuatro supuestos del apartado 3 se codifican como excepciones de esta regla y de ap2-50m
+    (ver ap3).
+  estado: propuesta
+- id: H-art-54-ap2-general-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 54. Distancias entre vehículos. · párrafos [2]
+  hash_texto: sha256:dc3e76eae42355eb221da2dc447bca1970631652dea0f74f9a9d1704f10c5f7e

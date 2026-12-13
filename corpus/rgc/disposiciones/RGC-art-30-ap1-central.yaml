@@ -1,0 +1,83 @@
+id: RGC-art-30-ap1-central
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: En dichas calzadas, el carril central tan sólo se utilizará para efectuar los adelantamientos
+  precisos y para cambiar de dirección hacia la izquierda.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: El carril central solo se utiliza para adelantar y para cambiar de dirección a la izquierda
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: tiene_doble_sentido
+      args:
+      - calzada
+    - pred: forma_parte_de
+      args:
+      - cen
+      - calzada
+    - pred: es_carril_de_tipo
+      args:
+      - cen
+      - central
+    - or:
+      - pred: intenta_maniobra
+        args:
+        - v
+        - adelantamiento
+      - pred: intenta_maniobra
+        args:
+        - v
+        - giro_izquierda
+condiciones: []
+consecuencia:
+  descripcion: El carril central solo se utiliza para adelantar y para cambiar de dirección a la izquierda
+  accion: utilizar_carril
+  formula:
+    pred: utilizar_carril
+    args:
+    - c
+    - cen
+modalidad: permiso
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-30-ap1-central-01
+  descripcion: '«Tan sólo» expresa exclusividad: el permiso se limita a los supuestos de adelantamiento
+    y giro a la izquierda; los demás usos quedan vedados por el texto.'
+  estado: propuesta
+- id: H-art-30-ap1-central-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 30. Utilización de los carriles en calzadas con doble sentido de circulación. ·
+    párrafos [3]
+  hash_texto: sha256:ecda5f95aa88815fba52f196274be8c889e3dcdfc615023ed7d07fbab2c9d1f3

@@ -1,0 +1,54 @@
+id: RGC-art-51-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: (Derogado).
+version:
+  version_id: v-20220321
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2022-03-21'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2021-21006
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: 'El texto consolidado indica «(Derogado)»: se registra como contenido declarativo sin mandato'
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: 'El texto consolidado indica «(Derogado)»: se registra como contenido declarativo sin mandato'
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-51-ap1-01
+  descripcion: El sistema no declara derogaciones (invariante 3). El estado del texto se transcribe como
+    contenido declarativo y no se usa como fundamento de ninguna conducta.
+  estado: propuesta
+- id: H-art-51-ap1-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 51. Velocidades máximas en adelantamientos. · párrafos [0]
+  hash_texto: sha256:3beea9dc55ea513d00787554b96abf193b00b1f5a19675893729ec5e1b0574ea

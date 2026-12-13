@@ -1,0 +1,60 @@
+id: RGC-art-9-ap3-clasificacion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. Las infracciones a este precepto en cuanto impliquen una ocupación excesiva del vehículo
+  que suponga aumentar en un 50 por ciento el número de plazas autorizadas, excluida la del conductor,
+  con excepción de los autobuses de líneas urbanas e interurbanas, tendrán la consideración de muy graves,
+  de acuerdo con lo estipulado en el artículo 65.5. e) del texto articulado de la Ley sobre tráfico, circulación
+  de vehículos a motor y seguridad vial, y se procederá a la inmovilización del vehículo por los agentes
+  de la autoridad, que lo mantendrán inmovilizado mientras subsista la causa de la infracción.
+version:
+  version_id: v-20060906
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2006-09-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2006-15406
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: La ocupación que aumente en un 50 por ciento las plazas autorizadas es infracción muy grave,
+    salvo autobuses de líneas urbanas e interurbanas
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: La ocupación que aumente en un 50 por ciento las plazas autorizadas es infracción muy grave,
+    salvo autobuses de líneas urbanas e interurbanas
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-9-ap3-clasificacion-01
+  descripcion: La calificación se remite al artículo 65.5.e) del texto articulado de la Ley de tráfico.
+  estado: propuesta
+- id: H-art-9-ap3-clasificacion-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 9. Del transporte de personas. · párrafos [2]
+  hash_texto: sha256:6d5291ac00a453915a292bc9df57946e2ad90447cdb821af76068f3154b62402

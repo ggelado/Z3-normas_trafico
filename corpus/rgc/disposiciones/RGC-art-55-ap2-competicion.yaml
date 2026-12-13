@@ -1,0 +1,80 @@
+id: RGC-art-55-ap2-competicion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Se prohíbe entablar competiciones de velocidad en las vías públicas o de uso público,
+  salvo que, con carácter excepcional, se hubieran acotado para ello por la autoridad competente (artículo
+  20.5 del texto articulado).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido entablar competiciones de velocidad en vías públicas, salvo que la autoridad
+    las haya acotado
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: es_via_publica
+      args:
+      - via
+condiciones: []
+consecuencia:
+  descripcion: Prohibido entablar competiciones de velocidad en vías públicas, salvo que la autoridad
+    las haya acotado
+  accion: entablar_competicion
+  formula:
+    pred: entablar_competicion
+    args:
+    - c
+    - via
+modalidad: prohibicion
+excepciones:
+- id: e1
+  descripcion: Vía acotada excepcionalmente por la autoridad competente
+  formula:
+    pred: tiene_autorizacion
+    args:
+    - via
+    - evento
+  fuente: Artículo 55. Pruebas deportivas, marchas ciclistas y otros eventos.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-55-ap2-competicion-01
+  descripcion: «Acotada por la autoridad competente» se reutiliza como tiene_autorizacion(via, evento).
+    La referencia al art. 20.5 es al texto articulado (LTSV), no al art. 20 del RGC.
+  estado: propuesta
+- id: H-art-55-ap2-competicion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 55. Pruebas deportivas, marchas ciclistas y otros eventos. · párrafos [1]
+  hash_texto: sha256:9a3dfbf1948f878c1fe34a4b5442bbefabbd543380e7f35734bfacc9d5250198

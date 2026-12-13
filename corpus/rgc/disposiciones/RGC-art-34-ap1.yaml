@@ -1,0 +1,63 @@
+id: RGC-art-34-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: articulo
+texto_original: Para el cómputo de carriles, a efectos de lo dispuesto en los artículos anteriores, no
+  se tendrán en cuenta los reservados a determinados vehículos o a ciertas maniobras de acuerdo con lo
+  dispuesto en el artículo siguiente.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Para el cómputo de carriles no se tienen en cuenta los reservados a determinados vehículos
+    o a ciertas maniobras
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Para el cómputo de carriles no se tienen en cuenta los reservados a determinados vehículos
+    o a ciertas maniobras
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones:
+- tipo: remision
+  destino: RGC-art-35
+  nota: la determinación de los carriles reservados se remite al art. 35
+- tipo: concordancia
+  destino: RGC-art-33
+  nota: regla de cómputo aplicable a los artículos anteriores sobre utilización de carriles
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-34-ap1-01
+  descripcion: El precepto no impone una conducta sino una regla interpretativa de cómputo; se formaliza
+    como definición sin fórmula.
+  estado: propuesta
+- id: H-art-34-ap1-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: definicion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 34. Cómputo de carriles. · párrafos [0]
+  hash_texto: sha256:6469db1be739b50a8d75e1e19226ac1b240e83bd7502ac2defd20f03d8eee0d6

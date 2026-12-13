@@ -1,0 +1,76 @@
+id: RGC-art-35-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. La utilización de los carriles en función de la velocidad y de los reservados a determinados
+  vehículos y a ciertas maniobras se ajustará a lo que indiquen las señales correspondientes reguladas
+  en este reglamento.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: La utilización de carriles según velocidad y reservados se ajusta a las señales correspondientes
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - carril
+    - pred: afecta_a
+      args:
+      - s
+      - carril
+condiciones: []
+consecuencia:
+  descripcion: La utilización de carriles según velocidad y reservados se ajusta a las señales correspondientes
+  accion: obedecer_senal
+  formula:
+    pred: obedecer_senal
+    args:
+    - c
+    - s
+modalidad: obligacion
+excepciones: []
+relaciones:
+- tipo: remision
+  destino: RGC-art-142
+  nota: las señales de utilización de carriles se regulan en el capítulo de señalización
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-35-ap1-01
+  descripcion: «Se ajustará a lo que indiquen las señales» se formaliza como deber de obedecer la señal
+    que afecta al carril.
+  estado: propuesta
+- id: H-art-35-ap1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 35. Utilización de los carriles en función de la velocidad señalizada y de los reservados
+    a determinados vehículos y a ciertas maniobras. · párrafos [0]
+  hash_texto: sha256:49c2e1c9b3b77dfae53db2c2c325082b7b895592c9fc86442020e988f70fab64

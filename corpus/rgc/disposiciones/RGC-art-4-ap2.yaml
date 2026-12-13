@@ -1,0 +1,65 @@
+id: RGC-art-4-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Se prohíbe arrojar, depositar o abandonar sobre la vía objetos o materias que puedan
+  entorpecer la libre circulación, parada o estacionamiento, hacerlos peligrosos o deteriorar aquélla
+  o sus instalaciones, o producir en ella o en sus inmediaciones efectos que modifiquen las condiciones
+  apropiadas para circular, parar o estacionar (artículo 10.2 del texto articulado).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Prohibición de arrojar, depositar o abandonar objetos o materias que puedan entorpecer
+    la circulación o hacer peligrosa la vía
+  formula:
+    pred: puede_entorpecer_circulacion
+    args:
+    - o
+    - via
+condiciones: []
+consecuencia:
+  descripcion: Prohibición de arrojar, depositar o abandonar objetos o materias que puedan entorpecer
+    la circulación o hacer peligrosa la vía
+  accion: arrojar_objeto
+  formula:
+    pred: arrojar_objeto
+    args:
+    - p
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-4-ap2-01
+  descripcion: El objeto o materia se representa con una variable de sort Entidad; la condición de que
+    pueda entorpecer, hacer peligrosa o deteriorar la vía se aproxima con puede_entorpecer_circulacion.
+  estado: propuesta
+- id: H-art-4-ap2-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 4. Actividades que afectan a la seguridad de la circulación. · párrafos [1]
+  hash_texto: sha256:1ed615e7caebd8eed3af2fb8eaae2a4f1090b679162c25c04484bd73518a0672

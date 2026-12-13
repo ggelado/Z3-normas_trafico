@@ -1,0 +1,58 @@
+id: RGC-art-58-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. En todos los preceptos de este capítulo que regulan la prioridad de paso deberán tenerse
+  en cuenta, en su caso, las normas previstas en el apartado anterior.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Las normas del apartado anterior se aplican a todos los preceptos del capítulo que regulan
+    la prioridad de paso
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Las normas del apartado anterior se aplican a todos los preceptos del capítulo que regulan
+    la prioridad de paso
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones:
+- tipo: concordancia
+  destino: RGC-art-56
+  nota: las reglas de prioridad de las intersecciones señalizadas se interpretan con este apartado
+- tipo: concordancia
+  destino: RGC-art-57
+  nota: las reglas de prioridad de las intersecciones sin señalizar se interpretan con este apartado
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-58-ap2-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 58. Normas generales. · párrafos [1]
+  hash_texto: sha256:3a0380497a525c1f573043259890698ba73d924bf8319928b165ba3b8b97c0de

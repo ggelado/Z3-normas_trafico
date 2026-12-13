@@ -1,0 +1,61 @@
+id: RGC-art-23-ap2-intervalo
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. De la misma forma advertirá a la persona sometida a examen del derecho que tiene a
+  controlar, por sí o por cualquiera de sus acompañantes o testigos presentes, que entre la realización
+  de la primera y de la segunda prueba medie un tiempo mínimo de 10 minutos.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: Entre la primera y la segunda prueba debe mediar un tiempo mínimo de 10 minutos
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Entre la primera y la segunda prueba debe mediar un tiempo mínimo de 10 minutos
+  formula:
+    cmp:
+      fn: intervalo_pruebas
+      args:
+      - c
+      op: '>='
+      valor: 10
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-23-ap2-intervalo-01
+  descripcion: El texto reconoce el derecho a controlar el intervalo; se formaliza además como estado
+    exigible (mínimo de 10 minutos).
+  estado: propuesta
+- id: H-art-23-ap2-intervalo-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 23. Práctica de las pruebas. · párrafos [1]
+  hash_texto: sha256:52f3a2d47224fc847186be99686dc9d585ee9d855af42ca7e453b6cdfaa5dd08

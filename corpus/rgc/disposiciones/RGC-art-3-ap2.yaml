@@ -1,0 +1,58 @@
+id: RGC-art-3-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Las conductas referidas a la conducción negligente tendrán la consideración de infracciones
+  graves y las referidas a la conducción temeraria tendrán la consideración de infracciones muy graves,
+  de acuerdo con lo dispuesto en el artículo 65.4.a) y 5.c) del texto articulado de la Ley sobre tráfico,
+  circulación de vehículos a motor y seguridad vial, respectivamente
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: La conducción negligente es infracción grave y la temeraria, muy grave, conforme al texto
+    articulado de la Ley de tráfico
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: La conducción negligente es infracción grave y la temeraria, muy grave, conforme al texto
+    articulado de la Ley de tráfico
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-3-ap2-01
+  descripcion: La calificación se remite a los artículos 65.4.a) y 65.5.c) del texto articulado, que no
+    son unidades del RGC.
+  estado: propuesta
+- id: H-art-3-ap2-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 3. Conductores. · párrafos [1]
+  hash_texto: sha256:be0fdccb41c67170d8cebc9452d7ff0fc7e8fd564acb2f8bfefa95b2fcaff765

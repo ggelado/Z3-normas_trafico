@@ -1,0 +1,74 @@
+id: RGC-art-21-ap2-c
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Los agentes de la autoridad encargados de la vigilancia del tráfico podrán someter a
+  dichas pruebas:
+
+  c) A los conductores que sean denunciados por la comisión de alguna de las infracciones a las normas
+  contenidas en este reglamento.'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: Los agentes pueden someter a las pruebas a los conductores denunciados por infracción de
+    este reglamento
+  formula:
+    and:
+    - pred: es_agente_de_trafico
+      args:
+      - ag
+    - pred: conduce
+      args:
+      - x
+      - v
+    - pred: ha_cometido_infraccion
+      args:
+      - x
+condiciones: []
+consecuencia:
+  descripcion: Los agentes pueden someter a las pruebas a los conductores denunciados por infracción de
+    este reglamento
+  accion: practicar_prueba
+  formula:
+    pred: practicar_prueba
+    args:
+    - ag
+    - x
+    - aire_espirado
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-21-ap2-c-01
+  descripcion: '«Denunciados» se aproxima con ha_cometido_infraccion: la denuncia es el acto administrativo
+    que la formaliza.'
+  estado: propuesta
+- id: H-art-21-ap2-c-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 21. Investigación de la alcoholemia. Personas obligadas. · párrafos [1, 4]
+  hash_texto: sha256:8f5b42c60f294f0023ed8673b9282508e8d8dcc074c079f47f9805c5be296f71

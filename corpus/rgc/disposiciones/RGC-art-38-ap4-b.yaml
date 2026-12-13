@@ -1,0 +1,73 @@
+id: RGC-art-38-ap4-b
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '4. Se prohíbe circular con vehículos de movilidad personal:
+
+  b) Por travesías.'
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido circular con vehículos de movilidad personal por travesías
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: tiene_tipo_vehiculo
+      args:
+      - v
+      - vehiculo_movilidad_personal
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - travesia
+condiciones: []
+consecuencia:
+  descripcion: Prohibido circular con vehículos de movilidad personal por travesías
+  accion: circular_por
+  formula:
+    pred: circular_por
+    args:
+    - c
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-38-ap4-b-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 38. Circulación en autopistas, autovías y otras vías. · párrafos [4, 6]
+  hash_texto: sha256:041228e67540ae973faa9a783df34dfce186a3e2d2d54afc15d561cc93952bf4

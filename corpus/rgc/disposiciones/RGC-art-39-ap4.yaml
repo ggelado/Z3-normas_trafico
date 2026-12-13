@@ -1,0 +1,64 @@
+id: RGC-art-39-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 4. Las limitaciones serán publicadas, en todo caso, con una antelación mínima de ocho
+  días hábiles en el “Boletín Oficial del Estado” y, facultativamente, en los diarios oficiales de las
+  comunidades autónomas citadas en el apartado anterior.
+version:
+  version_id: v-20260606
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-06-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-12035
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: Las limitaciones se publican con una antelación mínima de ocho días hábiles en el BOE
+  formula:
+    pred: es_competente_para
+    args:
+    - a
+    - via
+condiciones: []
+consecuencia:
+  descripcion: Las limitaciones se publican con una antelación mínima de ocho días hábiles en el BOE
+  formula:
+    cmp:
+      fn: plazo
+      args:
+      - via
+      op: '>='
+      valor: 8
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-39-ap4-01
+  descripcion: «Ocho días hábiles» se codifica como 8 días; el carácter hábil y la publicación facultativa
+    en diarios autonómicos se anotan aquí.
+  estado: propuesta
+- id: H-art-39-ap4-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 39. Limitaciones a la circulación. · párrafos [4]
+  hash_texto: sha256:48bd44604b1f21481e8110fd78f3f4328145277ae45482bf18b5ab4b312d2fc0

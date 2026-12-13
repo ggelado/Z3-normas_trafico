@@ -1,0 +1,65 @@
+id: RGC-art-17-ap1-precauciones
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Al aproximarse a otros usuarios de la vía, deberán adoptar las precauciones necesarias
+  para su seguridad, especialmente cuando se trate de niños, ancianos, invidentes u otras personas manifiestamente
+  impedidas (artículo 11.1 del texto articulado).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Al aproximarse a otros usuarios, adoptar las precauciones necesarias para su seguridad
+  formula:
+    pred: se_aproxima_a
+    args:
+    - v
+    - u
+condiciones: []
+consecuencia:
+  descripcion: Al aproximarse a otros usuarios, adoptar las precauciones necesarias para su seguridad
+  accion: conducir_con_diligencia
+  formula:
+    pred: conducir_con_diligencia
+    args:
+    - c
+    - v
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-17-ap1-precauciones-01
+  descripcion: '«Especialmente cuando se trate de niños, ancianos, invidentes u otras personas manifiestamente
+    impedidas» es un énfasis, no una condición: no se introduce en el supuesto.'
+  estado: propuesta
+- id: H-art-17-ap1-precauciones-02
+  descripcion: «Precauciones necesarias» es un concepto indeterminado; se aproxima con conducir_con_diligencia.
+  estado: propuesta
+- id: H-art-17-ap1-precauciones-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 17. Control del vehículo o de animales. · párrafos [1]
+  hash_texto: sha256:b941863c7bd863f06e9d25ff4bf0bc52fb354cfc4b2bf791a318e86c9f5a5234

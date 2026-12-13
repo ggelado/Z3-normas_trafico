@@ -1,0 +1,57 @@
+id: RGC-art-1-ap1-c
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: c) A las autopistas, autovías, carreteras convencionales, a las áreas y zonas de descanso
+  y de servicio, sitas y afectas a dichas vías, calzadas de servicio y a las zonas de parada o estacionamiento
+  de cualquier clase de vehículos; a las travesías, a las plazas, calles o vías urbanas; a los caminos
+  de dominio público; a las pistas y terrenos públicos aptos para la circulación; a los caminos de servicio
+  construidos como elementos auxiliares o complementarios de las actividades de sus titulares y a los
+  construidos con finalidades análogas, siempre que estén abiertos al uso público, y, en general, a todas
+  las vías de uso común públicas o privadas.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: 'Relación de vías y terrenos incluidos: autopistas, autovías, convencionales, travesías,
+    vías urbanas, caminos públicos y vías de uso común'
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: 'Relación de vías y terrenos incluidos: autopistas, autovías, convencionales, travesías,
+    vías urbanas, caminos públicos y vías de uso común'
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-1-ap1-c-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 1. Ámbito de aplicación. · párrafos [5]
+  hash_texto: sha256:0d5b94e8808f23e86469de0e46ff929ac42c8d05c4e663f76e388db08f06ac37

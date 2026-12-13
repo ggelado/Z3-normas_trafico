@@ -1,0 +1,62 @@
+id: RGC-art-28-ap1-a
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. Las pruebas para la detección de estupefacientes, psicotrópicos, estimulantes u otras
+  sustancias análogas, así como las personas obligadas a su realización, se ajustarán a lo dispuesto en
+  los párrafos siguientes:
+
+  a) Las pruebas consistirán normalmente en el reconocimiento médico de la persona obligada y en los análisis
+  clínicos que el médico forense u otro titular experimentado, o personal facultativo del centro sanitario
+  o instituto médico al que sea trasladada aquélla, estimen más adecuados.'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Las pruebas consisten normalmente en reconocimiento médico y análisis clínicos que el facultativo
+    estime adecuados
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Las pruebas consisten normalmente en reconocimiento médico y análisis clínicos que el facultativo
+    estime adecuados
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-28-ap1-a-01
+  descripcion: «Normalmente» y la elección del facultativo no permiten un mandato cerrado; se codifica
+    como regla organizativa del procedimiento.
+  estado: propuesta
+- id: H-art-28-ap1-a-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: organizativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 28. Pruebas para la detección de sustancias estupefacientes, psicotrópicos, estimulantes
+    u otras sustancias análogas. · párrafos [0, 1]
+  hash_texto: sha256:ae6736731db5a8f61db8e20d0359ef57bb226991fd279cbe6dbe08627c352e06

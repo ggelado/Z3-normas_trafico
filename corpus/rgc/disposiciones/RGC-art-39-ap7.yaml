@@ -1,0 +1,72 @@
+id: RGC-art-39-ap7
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 5. En caso de reconocida urgencia podrán concederse autorizaciones especiales para la
+  circulación de vehículos dentro de los itinerarios y plazos objeto de las restricciones impuestas conforme
+  a lo establecido en los apartados anteriores, previa justificación de la necesidad ineludible de efectuar
+  el desplazamiento por esos itinerarios y en los períodos objeto de restricción.
+version:
+  version_id: v-20260606
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-06-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-12035
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: En caso de urgencia reconocida pueden concederse autorizaciones especiales para circular
+    por itinerarios y plazos restringidos
+  formula:
+    and:
+    - pred: es_competente_para
+      args:
+      - a
+      - via
+    - pred: hay_motivo
+      args:
+      - via
+      - emergencia
+condiciones: []
+consecuencia:
+  descripcion: En caso de urgencia reconocida pueden concederse autorizaciones especiales para circular
+    por itinerarios y plazos restringidos
+  accion: autorizar
+  formula:
+    pred: autorizar
+    args:
+    - a
+    - v
+    - restriccion_excepcion
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-39-ap7-01
+  descripcion: «Previa justificación de la necesidad ineludible» se recoge en la descripción; no hay predicado
+    de justificación.
+  estado: propuesta
+- id: H-art-39-ap7-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 39. Limitaciones a la circulación. · párrafos [7]
+  hash_texto: sha256:ca4e53fc74ec789996c8608cbec188818a359f29e83a35b9b2692587cf4b410f

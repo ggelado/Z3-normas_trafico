@@ -1,0 +1,73 @@
+id: RGC-art-7-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Los agentes de la autoridad podrán inmovilizar el vehículo en el caso de que supere los
+  niveles de gases, humos y ruidos permitidos reglamentariamente, según el tipo de vehículo, conforme
+  al artículo 70.2 del texto articulado de la Ley sobre tráfico, circulación de vehículos a motor y seguridad
+  vial.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: Los agentes pueden inmovilizar el vehículo que supere los niveles de gases, humos o ruido
+  formula:
+    or:
+    - pred: emite_sobre_limite
+      args:
+      - v
+      - gases
+    - pred: emite_sobre_limite
+      args:
+      - v
+      - humos
+    - pred: emite_sobre_limite
+      args:
+      - v
+      - ruido
+condiciones: []
+consecuencia:
+  descripcion: Los agentes pueden inmovilizar el vehículo que supere los niveles de gases, humos o ruido
+  accion: inmovilizar_vehiculo
+  formula:
+    pred: inmovilizar_vehiculo
+    args:
+    - a
+    - v
+    - otro_procedimiento
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-7-ap4-01
+  descripcion: El precepto no determina el procedimiento de inmovilización; se usa el valor otro_procedimiento
+    y se remite al artículo 70.2 del texto articulado.
+  estado: propuesta
+- id: H-art-7-ap4-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 7. Emisión de perturbaciones y contaminantes. · párrafos [4]
+  hash_texto: sha256:e2199583cac01e05ef08bdc565de4720943d9eb58817d1733158854d1f18b998

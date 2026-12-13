@@ -1,0 +1,73 @@
+id: RGC-art-16-ap4-celeridad
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: c) Se llevarán a cabo con medios suficientes para conseguir la máxima celeridad, y procurando
+  evitar ruidos y molestias innecesarias. Queda prohibido depositar la mercancía en la calzada, arcén
+  y zonas peatonales.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Realizar la operación con medios suficientes para la máxima celeridad, evitando ruidos
+    y molestias innecesarias
+  formula:
+    pred: esta_en
+    args:
+    - l
+    - via
+condiciones: []
+consecuencia:
+  descripcion: Realizar la operación con medios suficientes para la máxima celeridad, evitando ruidos
+    y molestias innecesarias
+  accion: efectuar_carga_descarga
+  formula:
+    pred: efectuar_carga_descarga
+    args:
+    - p
+    - v
+    - l
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: La operación produce ruidos o molestias por encima de los límites admisibles
+  formula:
+    pred: emite_sobre_limite
+    args:
+    - v
+    - ruido
+  fuente: Artículo 16. Operaciones de carga y descarga.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-16-ap4-celeridad-01
+  descripcion: «Medios suficientes para la máxima celeridad» es un concepto indeterminado que se deja
+    en la descripción; el exceso de ruido se modela como excepción.
+  estado: propuesta
+- id: H-art-16-ap4-celeridad-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 16. Operaciones de carga y descarga. · párrafos [4]
+  hash_texto: sha256:bdaf354ea40732e112e72b824a2df69339628ca3ece09256a85c53314242ee6d

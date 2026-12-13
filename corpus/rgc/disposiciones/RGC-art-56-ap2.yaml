@@ -1,0 +1,78 @@
+id: RGC-art-56-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Los conductores de vehículos que se aproximen a una intersección regulada por un agente
+  de la circulación deberán detener sus vehículos cuando así lo ordene este mediante las señales previstas
+  en el artículo 141, desarrolladas en el apartado 1 del anexo I.
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Ante una intersección regulada por agente, el conductor debe detenerse cuando este lo ordene
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: se_aproxima_a
+      args:
+      - v
+      - i
+    - pred: esta_regulado_por_agente
+      args:
+      - i
+    - pred: agente_hace_gesto
+      args:
+      - ag
+      - brazo_vertical
+condiciones: []
+consecuencia:
+  descripcion: Ante una intersección regulada por agente, el conductor debe detenerse cuando este lo ordene
+  accion: detener
+  formula:
+    pred: detener
+    args:
+    - c
+    - v
+modalidad: obligacion
+excepciones: []
+relaciones:
+- tipo: remision
+  destino: RGC-art-141
+  nota: las señales de los agentes se regulan en el art. 141
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-56-ap2-01
+  descripcion: El gesto de detención se aproxima con agente_hace_gesto(ag, brazo_vertical); el repertorio
+    del art. 141 y del anexo I no se detalla.
+  estado: propuesta
+- id: H-art-56-ap2-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 56. Intersecciones señalizadas. · párrafos [1]
+  hash_texto: sha256:90c3c16bd12b98913063d790165ca44e3f27bd81976f810eb74af146bd17db63

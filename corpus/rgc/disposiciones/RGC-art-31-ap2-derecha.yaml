@@ -1,0 +1,119 @@
+id: RGC-art-31-ap2-derecha
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Cuando una de dichas calzadas tenga tres o más carriles en el sentido de su marcha,
+  los conductores de camiones o furgones con masa máxima autorizada superior a 3.500 kilogramos, los de
+  vehículos especiales que no estén obligados a circular por el arcén y los de conjuntos de vehículos
+  de más de siete metros de longitud circularán normalmente por el situado más a la derecha, y podrán
+  utilizar el inmediato con igual condición y en las mismas circunstancias citadas en el apartado anterior.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Con tres o más carriles, camiones, furgones, vehículos especiales y conjuntos de más de
+    siete metros circularán normalmente por el de la derecha
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - cmp:
+        fn: numero_carriles
+        args:
+        - calzada
+        op: '>='
+        valor: 3
+    - or:
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - camion
+        - cmp:
+            fn: masa_maxima_autorizada
+            args:
+            - v
+            op: '>'
+            valor: 3500
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - furgon
+        - cmp:
+            fn: masa_maxima_autorizada
+            args:
+            - v
+            op: '>'
+            valor: 3500
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - vehiculo_especial
+        - not:
+            pred: tiene_uso_de_arcen
+            args:
+            - v
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - conjunto_vehiculos
+        - cmp:
+            fn: longitud
+            args:
+            - v
+            op: '>'
+            valor: 7
+condiciones: []
+consecuencia:
+  descripcion: Con tres o más carriles, camiones, furgones, vehículos especiales y conjuntos de más de
+    siete metros circularán normalmente por el de la derecha
+  accion: circular_por_lado
+  formula:
+    pred: circular_por_lado
+    args:
+    - c
+    - v
+    - derecha
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-31-ap2-derecha-01
+  descripcion: «Vehículos especiales que no estén obligados a circular por el arcén» se aproxima con la
+    negación de tiene_uso_de_arcen.
+  estado: propuesta
+- id: H-art-31-ap2-derecha-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 31. Utilización de los carriles, fuera de poblado, en calzadas con más de un carril
+    para el mismo sentido de marcha. · párrafos [1]
+  hash_texto: sha256:bdd6abcc6dc3f0cf41f4a29276bb2ce5e39c8376767b095ae0a853c3539a0000

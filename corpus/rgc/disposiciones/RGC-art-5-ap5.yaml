@@ -1,0 +1,80 @@
+id: RGC-art-5-ap5
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 5. La actuación de los equipos de los servicios de urgencia, así como la de los de asistencia
+  mecánica y de conservación de carreteras, deberá procurar en todo momento la menor afectación posible
+  sobre el resto de la circulación, ocupando el mínimo posible de la calzada y siguiendo en todo momento
+  las instrucciones que imparta el organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad
+  autonómica o local responsable de la regulación del tráfico, o sus agentes. El comportamiento de los
+  conductores y usuarios en caso de emergencia se ajustará a lo establecido en los artículos 69, 129 y
+  130 y, en particular, el de los conductores de los vehículos de servicio de urgencia, a lo dispuesto
+  en los artículos 67, 68, 111 y 112.
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Remisión al régimen de emergencias y de vehículos de servicio de urgencia de los arts.
+    67, 68, 69, 111, 112, 129 y 130
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Remisión al régimen de emergencias y de vehículos de servicio de urgencia de los arts.
+    67, 68, 69, 111, 112, 129 y 130
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones:
+- tipo: remision
+  destino: RGC-art-67
+  nota: vehículos prioritarios
+- tipo: remision
+  destino: RGC-art-68
+  nota: vehículos prioritarios y servicios de urgencia
+- tipo: remision
+  destino: RGC-art-69
+  nota: comportamiento en caso de emergencia
+- tipo: remision
+  destino: RGC-art-111
+  nota: advertencias de los vehículos de servicio de urgencia
+- tipo: remision
+  destino: RGC-art-112
+  nota: señales de los vehículos de servicio de urgencia
+- tipo: remision
+  destino: RGC-art-129
+  nota: obstáculos y accidentes
+- tipo: remision
+  destino: RGC-art-130
+  nota: señalización de obstáculos y peligros
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-5-ap5-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: remision.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 5. Señalización de obstáculos y peligros. · párrafos [4]
+  hash_texto: sha256:2edcb1cef82e293bf600e7f15961eb555fb1c9ec65279e385cef3eb6ed724b66

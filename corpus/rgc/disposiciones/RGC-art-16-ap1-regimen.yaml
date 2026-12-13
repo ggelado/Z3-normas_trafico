@@ -1,0 +1,85 @@
+id: RGC-art-16-ap1-regimen
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Excepcionalmente, cuando sea inexcusable efectuarlas en ésta, deberán realizarse sin
+  ocasionar peligros ni perturbaciones graves al tránsito de otros usuarios y teniendo en cuenta las normas
+  siguientes:'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Cuando sea inexcusable operar en la vía, hacerlo sin peligro ni perturbación grave para
+    los demás usuarios
+  formula:
+    and:
+    - pred: esta_en
+      args:
+      - l
+      - via
+    - pred: hay_motivo
+      args:
+      - v
+      - fuerza_mayor
+condiciones: []
+consecuencia:
+  descripcion: Cuando sea inexcusable operar en la vía, hacerlo sin peligro ni perturbación grave para
+    los demás usuarios
+  accion: efectuar_carga_descarga
+  formula:
+    pred: efectuar_carga_descarga
+    args:
+    - p
+    - v
+    - l
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: La operación ocasionaría peligro o perturbación grave al tránsito de otros usuarios
+  formula:
+    or:
+    - pred: existe_peligro
+      args:
+      - l
+    - pred: entorpece_marcha
+      args:
+      - p
+      - u
+  fuente: Artículo 16. Operaciones de carga y descarga.
+relaciones:
+- tipo: excepcion_de
+  destino: RGC-art-16
+  nota: excepciona la regla general de efectuar la operación fuera de la vía (ap1)
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-16-ap1-regimen-01
+  descripcion: «Sea inexcusable» se aproxima con hay_motivo(v, fuerza_mayor); el texto no enumera los
+    motivos admisibles.
+  estado: propuesta
+- id: H-art-16-ap1-regimen-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 16. Operaciones de carga y descarga. · párrafos [1]
+  hash_texto: sha256:e8fe0c1e5a2cd400fe8e183f4abc00fc61a5eec1c32f55c6c9a3d2391ddf71d0

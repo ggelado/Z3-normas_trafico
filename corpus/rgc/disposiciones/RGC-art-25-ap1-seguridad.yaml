@@ -1,0 +1,74 @@
+id: RGC-art-25-ap1-seguridad
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. En el supuesto de que el resultado de las pruebas y de los análisis, en su caso, fuera
+  positivo, el agente podrá proceder, además, a la inmediata inmovilización del vehículo, mediante su
+  precinto u otro procedimiento efectivo que impida su circulación, a no ser que pueda hacerse cargo de
+  su conducción otra persona debidamente habilitada, y proveerá cuanto fuese necesario en orden a la seguridad
+  de la circulación, la de las personas transportadas en general, especialmente si se trata de niños,
+  ancianos, enfermos o inválidos, la del propio vehículo y la de su carga.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: El agente provee lo necesario para la seguridad de la circulación, de las personas transportadas,
+    del vehículo y de su carga
+  formula:
+    and:
+    - pred: es_agente_de_trafico
+      args:
+      - ag
+    - pred: es_resultado_positivo
+      args:
+      - p
+    - pred: esta_en
+      args:
+      - v
+      - l
+condiciones: []
+consecuencia:
+  descripcion: El agente provee lo necesario para la seguridad de la circulación, de las personas transportadas,
+    del vehículo y de su carga
+  accion: evitar_nuevo_peligro
+  formula:
+    pred: evitar_nuevo_peligro
+    args:
+    - ag
+    - l
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-25-ap1-seguridad-01
+  descripcion: «Proveer cuanto fuese necesario en orden a la seguridad» se aproxima con evitar_nuevo_peligro
+    en el lugar del vehículo, reutilizando el átomo del núcleo.
+  estado: propuesta
+- id: H-art-25-ap1-seguridad-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 25. Inmovilización del vehículo. · párrafos [0]
+  hash_texto: sha256:3a51749360ca496216c44f538b1d802a82a64c58c1bd5710994a4a365c651c30

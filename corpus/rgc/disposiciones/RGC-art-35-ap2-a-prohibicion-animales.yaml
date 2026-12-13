@@ -1,0 +1,62 @@
+id: RGC-art-35-ap2-a-prohibicion-animales
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: a) La utilización del carril habilitado para VAO queda limitada a motocicletas, turismos
+  y vehículos mixtos adaptables, y está prohibida, por tanto, al resto de los vehículos y conjuntos de
+  vehículos, incluidos los turismos con remolque, así como a peatones, ciclos, ciclomotores, vehículos
+  de movilidad personal, vehículos de tracción animal y animales.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Los animales no pueden circular por el carril VAO
+  formula:
+    pred: es_carril_de_tipo
+    args:
+    - carril
+    - alta_ocupacion
+condiciones: []
+consecuencia:
+  descripcion: Los animales no pueden circular por el carril VAO
+  accion: conducir_animal
+  formula:
+    pred: conducir_animal
+    args:
+    - per
+    - animal
+    - carril
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-35-ap2-a-prohibicion-animales-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 35. Utilización de los carriles en función de la velocidad señalizada y de los reservados
+    a determinados vehículos y a ciertas maniobras. · párrafos [2]
+  hash_texto: sha256:f8f6e588688bb96a29cb61917625308ab0f6c330e2858bb828d5bbea59f94563

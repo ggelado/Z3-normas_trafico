@@ -1,0 +1,70 @@
+id: RGC-art-10-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. No obstante lo dispuesto en el apartado anterior, en los vehículos de transporte de
+  mercancías o cosas podrán viajar personas en el lugar reservado a la carga, en las condiciones que se
+  establecen en las disposiciones que regulan la materia.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Pasajero
+  descripcion: Pasajero
+supuesto:
+  descripcion: Permiso para que las personas viajen en el lugar reservado a la carga en vehículos de transporte
+    de mercancías o cosas
+  formula:
+    and:
+    - pred: transporta_carga
+      args:
+      - v
+    - pred: ocupa_emplazamiento_para_carga
+      args:
+      - p
+      - v
+condiciones: []
+consecuencia:
+  descripcion: Permiso para que las personas viajen en el lugar reservado a la carga en vehículos de transporte
+    de mercancías o cosas
+  accion: viajar_como_pasajero
+  formula:
+    pred: viajar_como_pasajero
+    args:
+    - p
+    - v
+modalidad: permiso
+excepciones: []
+relaciones:
+- tipo: excepcion_de
+  destino: RGC-art-10
+  nota: excepción a la prohibición general del apartado 1
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-10-ap2-01
+  descripcion: El permiso se condiciona a las disposiciones que regulan la materia, no formalizadas.
+  estado: propuesta
+- id: H-art-10-ap2-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 10. Emplazamiento y acondicionamiento de las personas. · párrafos [1]
+  hash_texto: sha256:0dc8f16affff6c5c0d41d3f4798d01d35f73d23da088ef1ac3b4f6c54066f32a

@@ -1,0 +1,95 @@
+id: RGC-art-38-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Se prohíbe circular por autopistas y autovías con vehículos de tracción animal, bicicletas,
+  ciclomotores y vehículos para personas de movilidad reducida (artículo 18.1 del texto articulado).
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido circular por autopistas y autovías con vehículos de tracción animal, bicicletas,
+    ciclomotores y vehículos para personas con movilidad reducida
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - or:
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autopista
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autovia
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_traccion_animal
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - bicicleta
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclomotor
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_movilidad_reducida
+condiciones: []
+consecuencia:
+  descripcion: Prohibido circular por autopistas y autovías con vehículos de tracción animal, bicicletas,
+    ciclomotores y vehículos para personas con movilidad reducida
+  accion: circular_por
+  formula:
+    pred: circular_por
+    args:
+    - c
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones:
+- tipo: concordancia
+  destino: RGC-art-36
+  nota: el art. 36 obliga a estos vehículos a circular por el arcén donde no estén prohibidos
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-38-ap1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 38. Circulación en autopistas, autovías y otras vías. · párrafos [0]
+  hash_texto: sha256:c38c9f78ada69879ba0a767582cc6b506cea2f440ceeec99ab6eb875fa6166d3

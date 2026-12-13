@@ -1,0 +1,61 @@
+id: RGC-art-25-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 4. Los gastos que pudieran ocasionarse por la inmovilización, traslado y depósito del
+  vehículo serán de cuenta del conductor o de quien legalmente deba responder por él.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Los gastos de inmovilización, traslado y depósito son de cuenta del conductor o de quien
+    legalmente deba responder
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Los gastos de inmovilización, traslado y depósito son de cuenta del conductor o de quien
+    legalmente deba responder
+  accion: sufragar_gastos
+  formula:
+    pred: sufragar_gastos
+    args:
+    - c
+    - v
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-25-ap4-01
+  descripcion: '«O de quien legalmente deba responder por él» no se codifica: el sujeto de la obligación
+    se limita al conductor.'
+  estado: propuesta
+- id: H-art-25-ap4-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 25. Inmovilización del vehículo. · párrafos [3]
+  hash_texto: sha256:74ef9b311d7f78216ac5d3d873572bcfb59216535231e0244be6ff0a2b898ca6

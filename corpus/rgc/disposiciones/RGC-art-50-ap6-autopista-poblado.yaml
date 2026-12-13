@@ -1,0 +1,78 @@
+id: RGC-art-50-ap6-autopista-poblado
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 6. El límite genérico de velocidad en autopistas y autovías que transcurren dentro de
+  poblado será de 80 km/h, no obstante podrá ser ampliados por acuerdo de la Autoridad Municipal y el
+  titular de la vía, previa señalización específica, sin rebasar en ningún caso los límites genéricos
+  establecidos para dichas vías fuera de poblado.
+version:
+  version_id: v-20210511
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2021-05-11'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Límite genérico de 80 km/h en autopistas y autovías dentro de poblado
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - or:
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autopista
+      - pred: tiene_tipo_via
+        args:
+        - via
+        - autovia
+    - pred: esta_en_poblado
+      args:
+      - via
+condiciones: []
+consecuencia:
+  descripcion: Límite genérico de 80 km/h en autopistas y autovías dentro de poblado
+  formula:
+    cmp:
+      fn: velocidad
+      args:
+      - v
+      op: <=
+      valor: 80
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-50-ap6-autopista-poblado-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 50. Límites de velocidad en vías urbanas y travesías. · párrafos [9]
+  hash_texto: sha256:b100108854f9a7a8546b44abb40c6db6bc0415a3eec3e27ef77895748df37188

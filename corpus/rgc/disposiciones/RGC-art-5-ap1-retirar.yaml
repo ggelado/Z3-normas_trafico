@@ -1,0 +1,67 @@
+id: RGC-art-5-ap1-retirar
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Quienes hubieran creado sobre la vía algún obstáculo o peligro deberán hacerlo desaparecer
+  lo antes posible, y adoptarán entre tanto las medidas necesarias para que pueda ser advertido por los
+  demás usuarios y para que no se dificulte la circulación (artículo 10.3 del texto articulado).
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Quien haya creado un obstáculo o peligro en la vía debe hacerlo desaparecer lo antes posible
+  formula:
+    and:
+    - pred: causa
+      args:
+      - p
+      - o
+    - pred: esta_en
+      args:
+      - o
+      - via
+condiciones: []
+consecuencia:
+  descripcion: Quien haya creado un obstáculo o peligro en la vía debe hacerlo desaparecer lo antes posible
+  accion: retirar_obstaculo
+  formula:
+    pred: retirar_obstaculo
+    args:
+    - p
+    - o
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-5-ap1-retirar-01
+  descripcion: «Lo antes posible» es una exigencia temporal que no se traduce en un plazo numérico.
+  estado: propuesta
+- id: H-art-5-ap1-retirar-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 5. Señalización de obstáculos y peligros. · párrafos [0]
+  hash_texto: sha256:918e327797fe7417ed8a4cc78bdf4b09a6419122c6ad0f14dbacc51f7c01e54f

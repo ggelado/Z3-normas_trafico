@@ -1,0 +1,111 @@
+id: RGC-art-38-ap4-c
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '4. Se prohíbe circular con vehículos de movilidad personal:
+
+  c) Por vías interurbanas y por túneles urbanos, salvo que se trate de vías ciclistas, carriles bici,
+  carriles bici protegidos, pistas bici, sendas ciclables y vías en las que esté prohibida la circulación
+  de vehículos de motor, siempre que no esté prohibido por la señalización.'
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2020-13969
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Prohibido circular con vehículos de movilidad personal por vías interurbanas y túneles
+    urbanos, salvo vías ciclistas
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - via
+    - pred: tiene_tipo_vehiculo
+      args:
+      - v
+      - vehiculo_movilidad_personal
+    - or:
+      - not:
+          pred: esta_en_poblado
+          args:
+          - via
+      - and:
+        - pred: esta_en
+          args:
+          - t
+          - via
+        - pred: es_tipo_lugar
+          args:
+          - t
+          - tunel
+        - pred: esta_en_poblado
+          args:
+          - t
+condiciones: []
+consecuencia:
+  descripcion: Prohibido circular con vehículos de movilidad personal por vías interurbanas y túneles
+    urbanos, salvo vías ciclistas
+  accion: circular_por
+  formula:
+    pred: circular_por
+    args:
+    - c
+    - via
+modalidad: prohibicion
+excepciones:
+- id: e1
+  descripcion: Vías ciclistas, carriles bici, pistas bici, sendas ciclables y vías con prohibición de
+    circulación de vehículos de motor
+  formula:
+    or:
+    - pred: tiene_tipo_via
+      args:
+      - via
+      - via_ciclista
+    - pred: es_zona_reservada_a
+      args:
+      - via
+      - bicicletas
+  fuente: Artículo 38. Circulación en autopistas, autovías y otras vías.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-38-ap4-c-01
+  descripcion: «Vías interurbanas» se aproxima con not esta_en_poblado(via).
+  estado: propuesta
+- id: H-art-38-ap4-c-02
+  descripcion: «Siempre que no esté prohibido por la señalización» no se formaliza por falta de señal
+    concreta identificada.
+  estado: propuesta
+- id: H-art-38-ap4-c-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 38. Circulación en autopistas, autovías y otras vías. · párrafos [4, 7]
+  hash_texto: sha256:553d453995b598c93aa83ffcf9a3108d71ad1923edef58a1c97f8ad49ce3868f

@@ -1,0 +1,83 @@
+id: RGC-art-41-ap2-no-invadir
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Los conductores de los vehículos que circulen por carriles destinados al sentido normal
+  de circulación, contiguos al habilitado para circulación en sentido contrario al habitual, tampoco podrán
+  desplazarse lateralmente invadiendo los habilitados para ser utilizados en sentido contrario al habitual;
+  llevarán encendida la luz de corto alcance o cruce, al menos, tanto de día como de noche; y, además,
+  si disponen de un solo carril en su sentido de circulación, lo harán a una velocidad máxima de 80 kilómetros
+  por hora y a una mínima de 60, o inferiores si así estuviera establecido o específicamente señalizado,
+  y si disponen de más de un carril en su sentido de circulación, lo harán a las velocidades que se establecen
+  en los artículos 48.1.a).1.ª y 2.a, 49 y 50. Dichos usuarios y conductores pondrán especial cuidado
+  en evitar alterar los elementos de balizamiento permanentes o móviles.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Los conductores de los carriles del sentido normal contiguos no pueden invadir los habilitados
+    en sentido contrario
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - pred: circula_por
+      args:
+      - v
+      - carril_normal
+    - pred: es_carril_de_tipo
+      args:
+      - carril_normal
+      - normal
+    - pred: es_carril_de_tipo
+      args:
+      - carril_contrario
+      - sentido_contrario
+condiciones: []
+consecuencia:
+  descripcion: Los conductores de los carriles del sentido normal contiguos no pueden invadir los habilitados
+    en sentido contrario
+  accion: invadir_carril
+  formula:
+    pred: invadir_carril
+    args:
+    - c
+    - carril_contrario
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-41-ap2-no-invadir-01
+  descripcion: La contigüidad entre carriles no tiene predicado; se representa por la coexistencia de
+    un carril normal y uno de sentido contrario.
+  estado: propuesta
+- id: H-art-41-ap2-no-invadir-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 41. Carriles de utilización en sentido contrario al habitual. · párrafos [2]
+  hash_texto: sha256:fb18281f6004e3666b96bcca10f7337ece1a6e869dd7ad57f09253be85bd5ae8

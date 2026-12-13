@@ -1,0 +1,111 @@
+id: RGC-art-36-ap1-1-calzada
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Los conductores de vehículos de tracción animal, vehículos especiales con masa máxima
+  autorizada no superior a 3.500 kilogramos, ciclos, ciclomotores, vehículos para personas de movilidad
+  reducida o vehículos en seguimiento de ciclistas, en el caso de que no exista vía o parte de ella que
+  les esté especialmente destinada, circularán por el arcén de su derecha, si fuera transitable y suficiente
+  para cada uno de éstos, y, si no lo fuera, utilizarán la parte imprescindible de la calzada.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Si el arcén no es transitable ni suficiente, los mismos vehículos usan la parte imprescindible
+    de la calzada
+  formula:
+    and:
+    - pred: conduce
+      args:
+      - c
+      - v
+    - or:
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_traccion_animal
+      - and:
+        - pred: tiene_tipo_vehiculo
+          args:
+          - v
+          - vehiculo_especial
+        - cmp:
+            fn: masa_maxima_autorizada
+            args:
+            - v
+            op: <=
+            valor: 3500
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclo
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - ciclomotor
+      - pred: tiene_tipo_vehiculo
+        args:
+        - v
+        - vehiculo_movilidad_reducida
+      - pred: circula_siguiendo_a_ciclistas
+        args:
+        - v
+    - not:
+        pred: es_zona_reservada_a
+        args:
+        - via
+        - vehiculos_determinados
+    - not:
+        pred: tiene_arcen_transitable
+        args:
+        - via
+    - pred: esta_en
+      args:
+      - calzada
+      - via
+condiciones: []
+consecuencia:
+  descripcion: Si el arcén no es transitable ni suficiente, los mismos vehículos usan la parte imprescindible
+    de la calzada
+  accion: circular_por
+  formula:
+    pred: circular_por
+    args:
+    - c
+    - calzada
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-36-ap1-1-calzada-01
+  descripcion: «Parte imprescindible de la calzada» no se cuantifica; el motor no fija anchura.
+  estado: propuesta
+- id: H-art-36-ap1-1-calzada-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 36. Utilización de los arcenes. · párrafos [0]
+  hash_texto: sha256:08b8a923c4a675b53289548f799045319155b64904b1bc6558dba487f25f510f

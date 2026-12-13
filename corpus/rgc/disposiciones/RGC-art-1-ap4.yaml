@@ -1,0 +1,75 @@
+id: RGC-art-1-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 4. En defecto de otras normas, los titulares de vías o terrenos privados no abiertos al
+  uso público, situados en urbanizaciones, hoteles, clubes y otros lugares de recreo, podrán regular,
+  dentro de sus respectivas vías o recintos, la circulación exclusiva de los propios titulares o sus clientes
+  cuando constituyan una colectividad indeterminada de personas, siempre que lo hagan de manera que no
+  desvirtúen las normas de este reglamento, ni induzcan a confusión con ellas.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Titular
+  descripcion: Titular
+supuesto:
+  descripcion: Los titulares de vías o terrenos privados no abiertos al uso público pueden regular la
+    circulación exclusiva de sus titulares o clientes
+  formula:
+    and:
+    - pred: es_titular_de
+      args:
+      - t
+      - via
+    - not:
+        pred: es_via_publica
+        args:
+        - via
+condiciones: []
+consecuencia:
+  descripcion: Los titulares de vías o terrenos privados no abiertos al uso público pueden regular la
+    circulación exclusiva de sus titulares o clientes
+  accion: regular_circulacion_privada
+  formula:
+    pred: regular_circulacion_privada
+    args:
+    - t
+    - via
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-1-ap4-01
+  descripcion: «En defecto de otras normas» y la colectividad indeterminada de usuarios se interpretan
+    como límites de la facultad; se modela la vía privada como no pública.
+  estado: propuesta
+- id: H-art-1-ap4-02
+  descripcion: La condición de que la regulación no desvirtúe ni induzca a confusión con las normas del
+    reglamento se recoge como límite interpretativo, no como átomo.
+  estado: propuesta
+- id: H-art-1-ap4-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 1. Ámbito de aplicación. · párrafos [8]
+  hash_texto: sha256:186865e8b0d57167d4e3758e727245be9d560c3897ca726153c9da5819b80c29

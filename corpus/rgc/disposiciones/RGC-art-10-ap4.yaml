@@ -1,0 +1,52 @@
+id: RGC-art-10-ap4
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: Dicha protección se ajustará a lo previsto en la legislación reguladora de los vehículos.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: La protección de la carga se ajusta a la legislación reguladora de los vehículos
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: La protección de la carga se ajusta a la legislación reguladora de los vehículos
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-10-ap4-01
+  descripcion: La legislación reguladora de los vehículos no es una unidad del RGC.
+  estado: propuesta
+- id: H-art-10-ap4-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: remision.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 10. Emplazamiento y acondicionamiento de las personas. · párrafos [3]
+  hash_texto: sha256:31c554906df113a4a544b14b87e5cd667c22a7c09c6f364891b1eb9e779da56c

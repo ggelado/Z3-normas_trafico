@@ -1,0 +1,60 @@
+id: RGC-art-52-ap1-c-noveles
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: '1. Sobre las velocidades máximas indicadas en los artículos anteriores prevalecerán las
+  que se fijen:
+
+  c) A los conductores noveles.'
+version:
+  version_id: v-20250701
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2025-07-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2025-12199
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Prevalecen las velocidades fijadas a los conductores noveles
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Prevalecen las velocidades fijadas a los conductores noveles
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones:
+- tipo: especialidad
+  destino: RGC-art-48
+  nota: los límites para noveles prevalecen sobre los genéricos del art. 48
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-52-ap1-c-noveles-01
+  descripcion: Los noveles disponen en el núcleo del predicado es_conductor_novel; el límite concreto
+    lo fija la señal o la norma correspondiente.
+  estado: propuesta
+- id: H-art-52-ap1-c-noveles-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 52. Velocidades prevalentes. · párrafos [0, 3]
+  hash_texto: sha256:85c79a246d4f75b26768ec7990f711408f9898004d92ddea55815a636476d5e3

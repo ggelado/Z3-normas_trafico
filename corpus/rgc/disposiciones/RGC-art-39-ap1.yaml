@@ -1,0 +1,72 @@
+id: RGC-art-39-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Con sujeción a lo dispuesto en los apartados siguientes, se podrán establecer limitaciones
+  de circulación, temporales o permanentes, en las vías objeto de la legislación sobre tráfico, circulación
+  de vehículos a motor y seguridad vial, cuando así lo exijan las condiciones de seguridad o fluidez de
+  la circulación.
+version:
+  version_id: v-20260606
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-06-06'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-12035
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: Se pueden establecer limitaciones temporales o permanentes por condiciones de seguridad
+    o fluidez de la circulación
+  formula:
+    and:
+    - pred: es_competente_para
+      args:
+      - a
+      - via
+    - or:
+      - pred: hay_motivo
+        args:
+        - via
+        - razones_seguridad
+      - pred: hay_motivo
+        args:
+        - via
+        - fluidez_circulacion
+condiciones: []
+consecuencia:
+  descripcion: Se pueden establecer limitaciones temporales o permanentes por condiciones de seguridad
+    o fluidez de la circulación
+  accion: establecer_limitacion
+  formula:
+    pred: establecer_limitacion
+    args:
+    - a
+    - via
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-39-ap1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 39. Limitaciones a la circulación. · párrafos [0]
+  hash_texto: sha256:bd0a017ad7009881ff150360396c9697a8eeeaae2e04d41a495230e5dd4bc157

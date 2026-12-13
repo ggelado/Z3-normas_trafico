@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      security-events: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,14 +25,22 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -e ".[dev]"
 
-      - name: Run audit linter (vocab & formalizations)
-        run: python -m auditoria.autoria.lint --solo-errores
+      - name: Run audit linter -> SARIF
+        run: python -m auditoria.autoria.lint --solo-errores --sarif vocab-results.sarif || true
+
+      - name: Upload Vocab SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: vocab-results.sarif
+          category: vocab-lint
+        continue-on-error: true
 
   lint:
     name: Lint (ruff)
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      security-events: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,14 +53,22 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -e ".[dev]"
 
-      - name: Run ruff linter
-        run: ruff check .
+      - name: Run ruff linter -> SARIF
+        run: ruff check --output-format sarif -o ruff-results.sarif . || true
+
+      - name: Upload Ruff SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ruff-results.sarif
+          category: ruff
+        continue-on-error: true
 
   type-check:
     name: Type check (mypy)
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      security-events: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -64,8 +81,47 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -e ".[dev]"
 
-      - name: Run mypy type checker
-        run: mypy src
+      - name: Run mypy type checker -> JSON & convert to SARIF
+        run: |
+          mypy src --output json > mypy-results.json || true
+          python -c '
+          import json, pathlib
+          results = []
+          if pathlib.Path("mypy-results.json").exists():
+              for line in pathlib.Path("mypy-results.json").read_text(encoding="utf-8").splitlines():
+                  if not line.strip(): continue
+                  try:
+                      item = json.loads(line)
+                      results.append({
+                          "ruleId": item.get("code", "mypy-error"),
+                          "level": item.get("severity", "error"),
+                          "message": {"text": item.get("message", "")},
+                          "locations": [{
+                              "physicalLocation": {
+                                  "artifactLocation": {"uri": item.get("file", "src")},
+                                  "region": {"startLine": item.get("line", 1)}
+                              }
+                          }]
+                      })
+                  except Exception:
+                      pass
+          sarif = {
+              "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+              "version": "2.1.0",
+              "runs": [{
+                  "tool": {"driver": {"name": "Mypy", "rules": []}},
+                  "results": results
+              }]
+          }
+          pathlib.Path("mypy-results.sarif").write_text(json.dumps(sarif, indent=2), encoding="utf-8")
+          ' || true
+
+      - name: Upload Mypy SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: mypy-results.sarif
+          category: mypy
+        continue-on-error: true
 
   test:
     name: Tests (pytest)

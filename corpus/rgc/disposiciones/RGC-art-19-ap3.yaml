@@ -1,0 +1,72 @@
+id: RGC-art-19-ap3
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: La colocación de los distintivos previstos en la legislación de transportes o en otras
+  disposiciones deberá realizarse de forma que no impidan la correcta visión del conductor.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Conductor
+  descripcion: Conductor
+supuesto:
+  descripcion: Colocar los distintivos de la legislación de transportes de forma que no impidan la correcta
+    visión del conductor
+  formula:
+    pred: conduce
+    args:
+    - c
+    - v
+condiciones: []
+consecuencia:
+  descripcion: Colocar los distintivos de la legislación de transportes de forma que no impidan la correcta
+    visión del conductor
+  accion: llevar_elemento_en_cristales
+  formula:
+    pred: llevar_elemento_en_cristales
+    args:
+    - c
+    - v
+    - distintivo
+modalidad: obligacion
+excepciones:
+- id: e1
+  descripcion: La colocación impide la correcta visión del conductor
+  formula:
+    not:
+      pred: permite_visibilidad_diafana
+      args:
+      - v
+  fuente: Artículo 19. Visibilidad en el vehículo.
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-19-ap3-01
+  descripcion: '«De forma que no impidan la visión» se codifica como excepción: la colocación que la impide
+    queda fuera del permiso de llevar distintivos.'
+  estado: propuesta
+- id: H-art-19-ap3-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 19. Visibilidad en el vehículo. · párrafos [3]
+  hash_texto: sha256:8b8e5bab14f104c95eb2dcf983a50ebb6276d94c2dd8e4ec4274940a2ca51720

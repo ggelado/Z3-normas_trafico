@@ -1,0 +1,53 @@
+id: RGC-art-1-ap1-b
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: b) A los animales sueltos o en rebaño y a los vehículos de cualquier clase que, estáticos
+  o en movimiento, se encuentren incorporados al tráfico en las vías comprendidas en el primer inciso
+  del párrafo c).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: También se aplican a los animales sueltos o en rebaño y a los vehículos incorporados al
+    tráfico
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: También se aplican a los animales sueltos o en rebaño y a los vehículos incorporados al
+    tráfico
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-1-ap1-b-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: declarativa.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 1. Ámbito de aplicación. · párrafos [4]
+  hash_texto: sha256:991a1a24e155bad4d6bf53f954f0bbae540fddc2d88b13e7da9d30a6534d1918

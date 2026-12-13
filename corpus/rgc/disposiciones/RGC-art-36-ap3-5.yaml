@@ -1,0 +1,70 @@
+id: RGC-art-36-ap3-5
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 3. Se podrá habilitar el uso extraordinario del arcén de la derecha por motocicletas en
+  aquellos tramos previamente acordados entre el titular de la vía y el organismo autónomo Jefatura Central
+  de Tráfico o, en su caso, la autoridad autonómica o local responsable de la regulación del tráfico.
+version:
+  version_id: v-20261001
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2026-10-01'
+  valid_to: null
+  modificada_por:
+  - BOE-A-2026-13889
+sujeto:
+- rol: Autoridad
+  descripcion: Autoridad
+supuesto:
+  descripcion: Se puede habilitar el uso extraordinario del arcén derecho por motocicletas en tramos acordados
+    con la autoridad de tráfico
+  formula:
+    and:
+    - pred: es_competente_para
+      args:
+      - a
+      - via
+    - pred: esta_en
+      args:
+      - arcen
+      - via
+condiciones: []
+consecuencia:
+  descripcion: Se puede habilitar el uso extraordinario del arcén derecho por motocicletas en tramos acordados
+    con la autoridad de tráfico
+  accion: habilitar_arcen
+  formula:
+    pred: habilitar_arcen
+    args:
+    - a
+    - arcen
+modalidad: facultad
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-36-ap3-5-01
+  descripcion: «Tramos previamente acordados entre el titular de la vía y la autoridad» se recoge como
+    competencia de la autoridad sobre la vía; el acuerdo previo no tiene predicado.
+  estado: propuesta
+- id: H-art-36-ap3-5-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 36. Utilización de los arcenes. · párrafos [5]
+  hash_texto: sha256:06428217f438c82ed504926bac486146e0eccadef0c5a006cd068c5245d9e603

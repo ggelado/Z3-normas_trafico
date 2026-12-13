@@ -1,0 +1,65 @@
+id: RGC-art-6-ap1
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Se prohíbe arrojar a la vía o en sus inmediaciones cualquier objeto que pueda dar lugar
+  a la producción de incendios o, en general, poner en peligro la seguridad vial (artículo 10.4 del texto
+  articulado).
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Persona
+  descripcion: Persona
+supuesto:
+  descripcion: Prohibición de arrojar a la vía o sus inmediaciones objetos que puedan provocar incendios
+    o poner en peligro la seguridad vial
+  formula:
+    pred: puede_peligrar_seguridad_vial
+    args:
+    - o
+    - via
+condiciones: []
+consecuencia:
+  descripcion: Prohibición de arrojar a la vía o sus inmediaciones objetos que puedan provocar incendios
+    o poner en peligro la seguridad vial
+  accion: arrojar_objeto
+  formula:
+    pred: arrojar_objeto
+    args:
+    - p
+    - via
+modalidad: prohibicion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-6-ap1-01
+  descripcion: La alternativa «dar lugar a la producción de incendios» y la cláusula general de peligro
+    para la seguridad vial se agrupan en puede_peligrar_seguridad_vial; el riesgo de incendio se documenta
+    como interpretación.
+  estado: propuesta
+- id: H-art-6-ap1-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 6. Prevención de incendios. · párrafos [0]
+  hash_texto: sha256:365cceb481648978d460b3beeeef21719263b068c1978ddff6fff5fc9426c159

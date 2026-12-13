@@ -1,0 +1,54 @@
+id: RGC-art-26-ap2
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 2. Las infracciones a las distintas normas de este capítulo, relativas a la conducción
+  habiendo ingerido bebidas alcohólicas o a la obligación de someterse a las pruebas de detección alcohólica,
+  tendrán la consideración de infracciones muy graves, conforme se prevé en el artículo 65.5.a) y b) del
+  texto articulado.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Entidad
+  descripcion: no aplica
+supuesto:
+  descripcion: Las infracciones de este capítulo sobre alcohol son muy graves (art. 65.5.a y b del texto
+    articulado)
+  formula:
+    pred: tautologia
+    args: []
+condiciones: []
+consecuencia:
+  descripcion: Las infracciones de este capítulo sobre alcohol son muy graves (art. 65.5.a y b del texto
+    articulado)
+  accion: ninguna
+modalidad: ninguna
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-26-ap2-00
+  descripcion: 'Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana. Contenido no deóntico: clasificacion_infraccion.'
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 26. Obligaciones del personal sanitario. · párrafos [2]
+  hash_texto: sha256:f9906d18b299aaa0145bfd14ad22229eca172ed979abdcd3d713db9b0aec5e35

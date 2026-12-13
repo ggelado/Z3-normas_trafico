@@ -1,0 +1,82 @@
+id: RGC-art-23-ap1-informacion
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 1. Si el resultado de la prueba practicada diera un grado de impregnación alcohólica superior
+  a 0,5 gramos de alcohol por litro de sangre o a 0,25 miligramos de alcohol por litro de aire espirado,
+  o al previsto para determinados conductores en el artículo 20 o, aún sin alcanzar estos límites, presentara
+  la persona examinada síntomas evidentes de encontrarse bajo la influencia de bebidas alcohólicas, el
+  agente someterá al interesado, para una mayor garantía y a efecto de contraste, a la práctica de una
+  segunda prueba de detección alcohólica por el aire espirado, mediante un procedimiento similar al que
+  sirvió para efectuar la primera prueba, de lo que habrá de informarle previamente.
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: El agente debe informar previamente al interesado de la segunda prueba
+  formula:
+    and:
+    - pred: es_agente_de_trafico
+      args:
+      - ag
+    - or:
+      - cmp:
+          fn: tasa_alcohol_sangre
+          args:
+          - c
+          op: '>'
+          valor: 0.5
+      - cmp:
+          fn: tasa_alcohol_aire
+          args:
+          - c
+          op: '>'
+          valor: 0.25
+      - pred: presenta_sintomas
+        args:
+        - c
+        - alcohol
+condiciones: []
+consecuencia:
+  descripcion: El agente debe informar previamente al interesado de la segunda prueba
+  accion: advertir_derechos
+  formula:
+    pred: advertir_derechos
+    args:
+    - ag
+    - c
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-23-ap1-informacion-01
+  descripcion: «De lo que habrá de informarle previamente» se modela con advertir_derechos.
+  estado: propuesta
+- id: H-art-23-ap1-informacion-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 23. Práctica de las pruebas. · párrafos [0]
+  hash_texto: sha256:4463f560b4caff65d936d25397e5c399b1c9829a3ab79cb84451345624865b3a

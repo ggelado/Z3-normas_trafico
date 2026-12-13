@@ -1,0 +1,81 @@
+id: RGC-art-24-ap1-c
+naturaleza: norma
+norma:
+  id: ES-RD-1428-2003
+  titulo: Reglamento General de Circulación (RD 1428/2003)
+  rango: reglamento
+  naturaleza_juridica: real decreto
+  ambito: estado
+  boe_ref: BOE-A-2003-23514
+unidad: apartado
+texto_original: 'Si el resultado de la segunda prueba practicada por el agente, o el de los análisis efectuados
+  a instancia del interesado, fuera positivo, o cuando el que condujese un vehículo de motor presentara
+  síntomas evidentes de hacerlo bajo la influencia de bebidas alcohólicas o apareciera presuntamente implicado
+  en una conducta delictiva, el agente de la autoridad, además de ajustarse, en todo caso, a lo establecido
+  en la Ley de Enjuiciamiento Criminal , deberá:
+
+  c) Conducir al sometido a examen, o al que se negase a someterse a las pruebas de detección alcohólica,
+  en los supuestos en que los hechos revistan caracteres delictivos, de conformidad con lo dispuesto en
+  la Ley de Enjuiciamiento Criminal , al juzgado correspondiente a los efectos que procedan.'
+version:
+  version_id: v-20040123
+  publicacion: '2003-12-23'
+  entrada_vigor: '2004-01-23'
+  valid_from: '2004-01-23'
+  valid_to: null
+  modificada_por: []
+sujeto:
+- rol: Agente
+  descripcion: Agente
+supuesto:
+  descripcion: El agente conduce ante el juzgado al examinado o al que se negó a la prueba cuando los
+    hechos revisten caracteres delictivos
+  formula:
+    and:
+    - pred: es_agente_de_trafico
+      args:
+      - ag
+    - pred: hay_indicios_delictivos
+      args:
+      - x
+    - or:
+      - pred: es_resultado_positivo
+        args:
+        - p
+      - pred: se_niega_a
+        args:
+        - x
+        - p
+condiciones: []
+consecuencia:
+  descripcion: El agente conduce ante el juzgado al examinado o al que se negó a la prueba cuando los
+    hechos revisten caracteres delictivos
+  accion: conducir_ante_juzgado
+  formula:
+    pred: conducir_ante_juzgado
+    args:
+    - ag
+    - x
+modalidad: obligacion
+excepciones: []
+relaciones: []
+habilitacion: null
+calificacion: null
+sancion: null
+perdida_puntos: null
+hipotesis:
+- id: H-art-24-ap1-c-01
+  descripcion: La sujeción a la Ley de Enjuiciamiento Criminal se recoge en el supuesto como apariencia
+    delictiva; la norma procesal no forma parte del corpus.
+  estado: propuesta
+- id: H-art-24-ap1-c-00
+  descripcion: Formalización propuesta por IA sobre el texto consolidado del BOE; pendiente de validación
+    jurídica humana.
+  estado: propuesta
+estado_revision: propuesta_ia
+trazabilidad:
+  fuente: BOE
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+  fecha_consulta: '2026-12-13'
+  fragmento: Artículo 24. Diligencias del agente de la autoridad. · párrafos [0, 3]
+  hash_texto: sha256:ea7d9afbb2bccf188a473a79dc7b298c9bc1335c451f74060f4491a46053b693
