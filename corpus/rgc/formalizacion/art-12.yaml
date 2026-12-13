@@ -14,9 +14,8 @@ disposiciones:
         - {pred: es_menor_de_edad, args: [p]}
         - {pred: lleva_casco, args: [p]}
     consecuencia:
-      accion:
-        pred: viajar_como_pasajero
-        args: [p, v]
+      accion: viajar_como_pasajero
+      args: [p, v]
     hipotesis:
       - "«Mayor de doce años» se modela con cmp edad > 12; se omite por no ser umbral numérico directo del vocabulario cerrado."
       - "«Siempre que así conste en su licencia o permiso de circulación» se modela como tiene_autorizacion(c, circulacion_especial) o similar; se mantiene en hipotesis."
@@ -33,9 +32,8 @@ disposiciones:
         - {pred: es_pasajero_de, args: [p, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
     consecuencia:
-      accion:
-        pred: utilizar_dispositivo
-        args: [p, v, casco]
+      accion: utilizar_dispositivo
+      args: [p, v, casco]
 
   - id: ap1-b
     parrafos: [2]
@@ -48,9 +46,8 @@ disposiciones:
         - {pred: es_pasajero_de, args: [p, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
     consecuencia:
-      accion:
-        pred: viajar_como_pasajero
-        args: [p, v]
+      accion: viajar_como_pasajero
+      args: [p, v]
 
   - id: ap1-prohibicion-intermedio
     parrafos: [3]
@@ -63,9 +60,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
     consecuencia:
-      accion:
-        pred: ocupar_plaza_delantera
-        args: [p]
+      accion: ocupar_plaza_delantera
+      args: [p]
 
   - id: ap2
     parrafos: [4]
@@ -80,9 +76,8 @@ disposiciones:
         - {pred: es_menor_de_edad, args: [p]}
         - {pred: lleva_casco, args: [p]}
     consecuencia:
-      accion:
-        pred: viajar_como_pasajero
-        args: [p, v]
+      accion: viajar_como_pasajero
+      args: [p, v]
     hipotesis:
       - "«Mayores de siete años»: cmp edad >= 7; se omite por umbral numérico."
       - "«Conducidos por su padre, madre o tutor o por personas mayores de edad por ellos autorizadas»: relación de autorización del conductor; se mantiene en hipotesis."
@@ -100,9 +95,8 @@ disposiciones:
         - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
         - {pred: arrastra, args: [v, r]}
     consecuencia:
-      accion:
-        pred: arrastrar_remolque
-        args: [c, v]
+      accion: arrastrar_remolque
+      args: [c, v]
     hipotesis:
       - "«No superen el 50 por ciento de la masa en vacío del vehículo tractor»: cmp masa_en_vacio <= 50%; se omite por umbral numérico."
       - "«Vehículos de tres ruedas»: tiene_tipo_vehiculo(v, vehiculo_tres_ruedas); tiene_tipo_vehiculo(v, ciclomotor)."
@@ -118,9 +112,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: circula_por, args: [v, lugar]}
     consecuencia:
-      accion:
-        pred: mantener_atencion
-        args: [c, v]
+      accion: mantener_atencion
+      args: [c, v]
     hipotesis:
       - "«De día»: not es_de_noche(lugar); se omite por simplicidad."
       - "«Condiciones que no disminuyan la visibilidad»: not disminuye_visibilidad(lugar)."
@@ -136,9 +129,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, motocicleta]}
     consecuencia:
-      accion:
-        pred: reducir_velocidad
-        args: [c, v]
+      accion: reducir_velocidad
+      args: [c, v]
     hipotesis:
       - "«Reducida en un 10 por ciento respecto a las velocidades genéricas del artículo 48»: cmp velocidad <= 0.9 * limite_velocidad_general(v); se omite por umbral numérico."
 
@@ -152,9 +144,8 @@ disposiciones:
       and:
         - {pred: arrastra, args: [v, r]}
     consecuencia:
-      accion:
-        pred: transportar_personas
-        args: [c, r]
+      accion: transportar_personas
+      args: [c, r]
 
   - id: ap3-urbano
     parrafos: [9]
@@ -164,8 +155,7 @@ disposiciones:
     tipo_contenido: remision
     supuesto: {pred: esta_en_poblado, args: [lugar]}
     consecuencia:
-      accion:
-        pred: circular_por
-        args: [c, lugar]
+      accion: circular_por
+      args: [c, lugar]
     hipotesis:
       - "Remisión a las ordenanzas municipales correspondientes."

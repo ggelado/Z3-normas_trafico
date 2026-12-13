@@ -4,7 +4,7 @@ disposiciones:
   - id: ap1
     parrafos: [0]
     descripcion: "En las calzadas con doble sentido de la circulación y arcenes, cuando la anchura de la plataforma lo permita, la autoridad encargada de la regulación del tráfico podrá habilitar un carril adicional de circulación en uno de los sentidos de la marcha, mediante la utilización de elementos provisionales de señalización y balizamiento"
-    variables: {a: Autoridad, calzada: Calzada, via: Via}
+    variables: {a: Autoridad, calzada: Calzada, via: Via, c: Carril}
     modalidad: permiso
     sujeto: Autoridad
     supuesto:
@@ -12,9 +12,8 @@ disposiciones:
         - {pred: tiene_doble_sentido, args: [calzada]}
         - {pred: tiene_arcen_transitable, args: [via]}
     consecuencia:
-      accion:
-        pred: habilitar_carril
-        args: [a, Carril]
+      accion: habilitar_carril
+      args: [a, c]
 
   - id: ap1-vehiculos
     parrafos: [1]
@@ -27,9 +26,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: circula_por, args: [v, calzada]}
     consecuencia:
-      accion:
-        pred: encender_luz
-        args: [c, v, cruce]
+      accion: encender_luz
+      args: [c, v, cruce]
     hipotesis:
       - "«Velocidad máxima de 80 km/h y mínima de 60»: cmp velocidad >= 60 y <= 80; se omite por umbral numérico."
       - "«Alumbrado de corto alcance o de cruce»: encender_luz(c, v, cruce)."

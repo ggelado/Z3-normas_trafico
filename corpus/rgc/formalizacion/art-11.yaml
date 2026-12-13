@@ -12,9 +12,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
     consecuencia:
-      accion:
-        pred: circular_por_lado
-        args: [c, v, derecha]
+      accion: circular_por_lado
+      args: [c, v, derecha]
     hipotesis:
       - "«Paradas y arrancadas sin sacudidas ni movimientos bruscos» se modela como circular_por_lado(c, v, derecha) con atención a la conducción suave."
       - "«Se abstendrá de realizar acto alguno que le pueda distraer» se modela como prohibición de distraer_conductor; se incluye como nota."
@@ -22,7 +21,7 @@ disposiciones:
   - id: ap1-distraccion-prohibida
     parrafos: [0]
     descripcion: "El conductor se abstendrá de realizar acto alguno que le pueda distraer durante la marcha"
-    variables: {c: Conductor, v: Vehiculo}
+    variables: {c: Conductor, v: Vehiculo, p: Pasajero}
     modalidad: prohibicion
     sujeto: Conductor
     supuesto:
@@ -30,9 +29,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
     consecuencia:
-      accion:
-        pred: distraer_conductor
-        args: [Pasajero, c]
+      accion: distraer_conductor
+      args: [p, c]
 
   - id: ap2-a
     parrafos: [1, 2]
@@ -45,9 +43,8 @@ disposiciones:
         - {pred: es_pasajero_de, args: [p, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
     consecuencia:
-      accion:
-        pred: distraer_conductor
-        args: [p, c]
+      accion: distraer_conductor
+      args: [p, c]
 
   - id: ap2-b
     parrafos: [1, 3]
@@ -60,9 +57,8 @@ disposiciones:
         - {pred: es_pasajero_de, args: [p, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
     consecuencia:
-      accion:
-        pred: acceder_a_vehiculo
-        args: [p, v]
+      accion: acceder_a_vehiculo
+      args: [p, v]
 
   - id: ap2-c
     parrafos: [1, 4]
@@ -76,9 +72,8 @@ disposiciones:
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
         - {pred: esta_completo, args: [v]}
     consecuencia:
-      accion:
-        pred: acceder_a_vehiculo
-        args: [p, v]
+      accion: acceder_a_vehiculo
+      args: [p, v]
     hipotesis:
       - "«Está completo» es un estado del vehículo (plazas ocupadas); se mantiene como concepto indeterminado en hipotesis."
 
@@ -93,28 +88,26 @@ disposiciones:
         - {pred: es_pasajero_de, args: [p, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
     consecuencia:
-      accion:
-        pred: entorpecer_marcha
-        args: [c, v]
+      accion: entorpecer_marcha
+      args: [c, v]
     hipotesis:
       - "Sujeto: viajero (Pasajero). «Dificultar innecesariamente el paso» se modela como entorpecer_marcha; la variable conductor c se añade como actor de la marcha entorpecida."
 
   - id: ap2-e
     parrafos: [1, 6]
     descripcion: "Se prohíbe a los viajeros llevar consigo cualquier animal, salvo que exista en el vehículo lugar destinado para su transporte. Se exceptúan de esta prohibición, siempre bajo su responsabilidad, a los invidentes acompañados de perros, especialmente adiestrados como lazarillos"
-    variables: {p: Pasajero, v: Vehiculo, a: Animal}
+    variables: {p: Pasajero, v: Vehiculo, a: Animal, c: Carga}
     modalidad: prohibicion
     sujeto: Pasajero
     supuesto:
       and:
         - {pred: es_pasajero_de, args: [p, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
-        - {pred: lleva_carga, args: [v, Carga]}
+        - {pred: lleva_carga, args: [v, c]}
         - {pred: es_animal_de_tipo, args: [a, perro_guia]}
     consecuencia:
-      accion:
-        pred: llevar_animal
-        args: [p, v]
+      accion: llevar_animal
+      args: [p, v]
     hipotesis:
       - "Excepto invidentes acompañados de perros guía (es_animal_de_tipo(a, perro_guia))."
 
@@ -130,9 +123,8 @@ disposiciones:
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
         - {pred: es_carga_peligrosa, args: [carga]}
     consecuencia:
-      accion:
-        pred: transportar_carga
-        args: [c, v]
+      accion: transportar_carga
+      args: [c, v]
     hipotesis:
       - "«En condiciones distintas de las establecidas en la regulación específica» es referencia normativa externa; se mantiene en hipotesis."
 
@@ -147,9 +139,8 @@ disposiciones:
         - {pred: es_pasajero_de, args: [p, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
     consecuencia:
-      accion:
-        pred: obedecer_agente
-        args: [p, c]
+      accion: obedecer_agente
+      args: [p, c]
     hipotesis:
       - "«Instrucciones que den el conductor o el encargado» se modela como obedecer al conductor (c) como autoridad de servicio."
 
@@ -164,6 +155,5 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_colectivo]}
     consecuencia:
-      accion:
-        pred: acceder_a_vehiculo
-        args: [p, v]
+      accion: acceder_a_vehiculo
+      args: [p, v]

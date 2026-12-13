@@ -37,7 +37,7 @@ disposiciones:
     consecuencia: {accion: circular_por_lado, args: [c, v, derecha]}
     hipotesis:
       - "«Normalmente» se codifica como regla general de posición; la excepción del uso de otros carriles se formaliza en la disposición siguiente."
-  - id: ap1-otros_carriles
+  - id: ap1-otros-carriles
     parrafos: [0]
     descripcion: "Puede utilizar los demás carriles del sentido si las circunstancias lo aconsejan y no entorpece al vehículo que le sigue"
     variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, calzada: Calzada, ca: Carril}

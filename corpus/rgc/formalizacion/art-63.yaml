@@ -4,14 +4,13 @@ disposiciones:
   - id: ap1
     parrafos: [0]
     descripcion: "En los tramos de gran pendiente, en los que se den las circunstancias de estrechez señaladas en el artículo 60, la preferencia de paso será para el vehículo que circule ascendente"
-    variables: {v1: Vehiculo, v2: Vehiculo, tramo: Tramo}
+    variables: {v1: Vehiculo, v2: Vehiculo, tramo: Tramo, c: Conductor}
     modalidad: ninguna
     tipo_contenido: organizativa
     supuesto: {pred: tautologia, args: []}
     consecuencia:
-      accion:
-        pred: ceder_paso
-        args: [Conductor, v1]
+      accion: ceder_paso
+      args: [c, v1]
     hipotesis:
       - "Preferencia de paso para el vehículo que circula ascendente en tramos de gran pendiente con estrechez (art. 60)."
 

@@ -27,6 +27,8 @@ class Vocab:
     errores: list[str] = field(default_factory=list)
     avisos: list[str] = field(default_factory=list)
     hallazgos: list[Any] = field(default_factory=list)
+    uso_art: dict[str, set[str]] | None = None
+    lint_ok_enums: dict[str, str] = field(default_factory=dict)
 
     # -- sorts ---------------------------------------------------------
     def es_subsort(self, hijo: str, padre: str) -> bool:
@@ -81,6 +83,8 @@ def _fusionar(v: Vocab, datos: dict[str, Any], origen: str) -> None:
     for t in datos.get("tipos_contenido") or []:
         if t not in v.tipos_contenido:
             v.tipos_contenido.append(t)
+    for k, val in (datos.get("lint_ok_enums") or {}).items():
+        v.lint_ok_enums[k] = val
     for k, val in (datos.get("alias") or {}).items():
         v.alias[k] = val
     for definicion in datos.get("subsunciones") or []:
@@ -99,8 +103,32 @@ def cargar_vocab(raiz: Path, con_uso: bool = True) -> Vocab:
     al = raiz / "vocabulario" / "alias.yaml"
     if al.exists():
         v.alias.update(yaml.safe_load(al.read_text(encoding="utf-8")) or {})
-    lint_vocab(v, contar_uso(raiz) if con_uso else None)
+    v.uso_art = usos_por_unidad(raiz) if con_uso else None
+    lint_vocab(v, contar_uso(raiz) if con_uso else None, v.uso_art)
     return v
+
+
+def usos_por_unidad(raiz: Path) -> dict[str, set[str]]:
+    """Para cada símbolo (pred/accion/fn), el conjunto de unidades (artículos) que lo usan."""
+    out: dict[str, set[str]] = {}
+
+    def rec(x: Any, unidad: str) -> None:
+        if isinstance(x, dict):
+            for k in ("pred", "accion", "fn"):
+                if isinstance(x.get(k), str):
+                    out.setdefault(x[k], set()).add(unidad)
+            for y in x.values():
+                rec(y, unidad)
+        elif isinstance(x, list):
+            for y in x:
+                rec(y, unidad)
+
+    for f in sorted((raiz / "corpus" / "rgc" / "formalizacion").glob("*.yaml")):
+        try:
+            rec(yaml.safe_load(f.read_text(encoding="utf-8")), f.stem)
+        except yaml.YAMLError:
+            continue
+    return out
 
 
 def contar_uso(raiz: Path) -> Counter[str]:
@@ -126,7 +154,7 @@ def contar_uso(raiz: Path) -> Counter[str]:
     return c
 
 
-def lint_vocab(v: Vocab, uso: Counter[str] | None = None) -> None:
+def lint_vocab(v: Vocab, uso: Counter[str] | None = None, uso_art: dict[str, set[str]] | None = None) -> None:
     from auditoria.autoria.vocab_lint import analizar
 
     for s, padre in v.sorts.items():
@@ -152,7 +180,7 @@ def lint_vocab(v: Vocab, uso: Counter[str] | None = None) -> None:
     for c in set(v.predicados) & set(v.acciones):
         v.errores.append(f"'{c}' es a la vez predicado y acción")
     vistos: set[tuple[str, str]] = set()
-    for h in analizar(v, v.origen, uso):
+    for h in analizar(v, v.origen, uso, uso_art):
         clave = (h.regla, h.nombre)
         if clave in vistos:
             continue
@@ -163,4 +191,4 @@ def lint_vocab(v: Vocab, uso: Counter[str] | None = None) -> None:
 
     v.errores.extend(validar_subsunciones(v.subsunciones, v.enums, v.predicados))
 
-    v.hallazgos = [h for h in analizar(v, v.origen, uso)]
+    v.hallazgos = [h for h in analizar(v, v.origen, uso, uso_art)]

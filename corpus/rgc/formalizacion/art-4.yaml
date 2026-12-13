@@ -18,7 +18,7 @@ disposiciones:
     variables: {p: Persona, via: Via, o: Entidad}
     modalidad: prohibicion
     sujeto: Persona
-    supuesto: {pred: puede_entorpecer_circulacion, args: [o, via]}
+    supuesto: {pred: es_obstaculo_para_circulacion, args: [o, via]}
     consecuencia: {accion: arrojar_objeto, args: [p, via]}
     hipotesis:
       - "El objeto o materia se representa con una variable de sort Entidad; la condición de que pueda entorpecer, hacer peligrosa o deteriorar la vía se aproxima con puede_entorpecer_circulacion."
@@ -28,7 +28,7 @@ disposiciones:
     variables: {p: Persona, via: Via, e: Entidad}
     modalidad: prohibicion
     sujeto: Persona
-    supuesto: {pred: puede_entorpecer_circulacion, args: [e, via]}
+    supuesto: {pred: es_obstaculo_para_circulacion, args: [e, via]}
     consecuencia: {accion: colocar_elemento_en_via, args: [p, via]}
     hipotesis:
       - "La instalación se modela con colocar_elemento_en_via; la condición de potencial entorpecimiento se aplica al elemento instalado."
@@ -38,7 +38,7 @@ disposiciones:
     variables: {p: Persona, via: Via, e: Entidad}
     modalidad: prohibicion
     sujeto: Persona
-    supuesto: {pred: puede_entorpecer_circulacion, args: [e, via]}
+    supuesto: {pred: es_obstaculo_para_circulacion, args: [e, via]}
     consecuencia: {accion: realizar_actuacion_en_via, args: [p, via]}
     hipotesis:
       - "Las actuaciones temporales del precepto se agrupan en la acción realizar_actuacion_en_via; el elemento o actividad que entorpece se representa con la variable e."

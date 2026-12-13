@@ -13,9 +13,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: es_tipo_lugar, args: [lugar, refugio]}
     consecuencia:
-      accion:
-        pred: circular_por_lado
-        args: [c, v, derecha]
+      accion: circular_por_lado
+      args: [c, v, derecha]
 
   - id: ap1-salvo
     parrafos: [0]
@@ -29,9 +28,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: es_tipo_lugar, args: [lugar, interseccion]}
     consecuencia:
-      accion:
-        pred: circular_por_lado
-        args: [c, v, izquierda]
+      accion: circular_por_lado
+      args: [c, v, izquierda]
     hipotesis:
       - "Remisión al artículo 17 del texto articulado para vías de sentido único."
 
@@ -47,9 +45,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: es_tipo_lugar, args: [lugar, glorieta]}
     consecuencia:
-      accion:
-        pred: circular_por_lado
-        args: [c, v, izquierda]
+      accion: circular_por_lado
+      args: [c, v, izquierda]
 
   - id: ap3
     parrafos: [2]
@@ -62,8 +59,7 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: circula_en_sentido, args: [v, contrario]}
     consecuencia:
-      accion:
-        pred: circular_en_sentido_contrario
-        args: [c, v]
+      accion: circular_en_sentido_contrario
+      args: [c, v]
     hipotesis:
       - "Infracción muy grave conforme art. 65.5.f) del texto articulado."

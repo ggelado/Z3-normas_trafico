@@ -12,9 +12,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
     hipotesis:
       - "«No sobresaldrá de la proyección en planta»: prohibición de sobresalir_carga."
       - "«Tracción animal»: tiene_tipo_vehiculo(v, vehiculo_traccion_animal); proyección prolongada hacia adelante sin sobrepasar cabeza del animal de tiro."
@@ -30,9 +29,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: es_carga_indivisible, args: [carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
 
   - id: ap2-a-1
     parrafos: [2, 3]
@@ -45,9 +43,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: es_carga_indivisible, args: [carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
     hipotesis:
       - "«Vehículos de longitud superior a cinco metros»: cmp longitud(v) > 5 m."
       - "«Dos metros por la parte anterior y tres metros por la posterior»: saliente_carga_anterior <= 2 m, saliente_carga_posterior <= 3 m."
@@ -63,9 +60,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: es_carga_indivisible, args: [carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
     hipotesis:
       - "«Vehículos de longitud igual o inferior a cinco metros»: cmp longitud(v) <= 5 m."
       - "«El tercio de la longitud del vehículo por cada extremo»: saliente <= longitud(v) / 3."
@@ -81,9 +77,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: es_carga_indivisible, args: [carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
     hipotesis:
       - "«Dimensión menor de la carga indivisible superior al ancho del vehículo»: anchura(carga) > anchura(v)."
       - "«Hasta 0,40 metros por cada lateral»: saliente_carga_lateral <= 0.40 m."
@@ -100,9 +95,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: not es_carga_indivisible, args: [carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
     hipotesis:
       - "«Hasta un 10 por ciento de su longitud»: saliente_carga_posterior <= 0.10 * longitud(v)."
       - "«Si fuera indivisible, un 15 por ciento»: saliente_carga_posterior <= 0.15 * longitud(v)."
@@ -118,9 +112,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
     hipotesis:
       - "«Vehículos de anchura inferior a un metro»: anchura(v) < 1 m."
       - "«No sobresalir lateralmente más de 0,50 metros a cada lado»: saliente_carga_lateral <= 0.50 m."
@@ -138,9 +131,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: sobresalir_carga, args: [c, v]}
     consecuencia:
-      accion:
-        pred: senalizar_carga
-        args: [c, v]
+      accion: senalizar_carga
+      args: [c, v]
 
   - id: ap2-6
     parrafos: [1, 9, 10]
@@ -153,9 +145,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: sobresalir_carga, args: [c, v]}
     consecuencia:
-      accion:
-        pred: senalizar_carga
-        args: [c, v]
+      accion: senalizar_carga
+      args: [c, v]
     hipotesis:
       - "«Señal V-20»: muestra_senal(carga, v_20) o similar; se mantiene en hipotesis."
       - "«Entre la puesta y la salida del sol o bajo condiciones meteorológicas que disminuyan sensiblemente la visibilidad»: es_de_noche(lugar) o hay_condicion_ambiental(lugar, niebla/lluvia_intensa/nevada/nube_polvo/nube_humo)."
@@ -173,9 +164,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: sobresalir_carga, args: [c, v]}
     consecuencia:
-      accion:
-        pred: senalizar_carga
-        args: [c, v]
+      accion: senalizar_carga
+      args: [c, v]
     hipotesis:
       - "«Extremidad lateral a más de 0,40 metros del borde exterior de la luz delantera o trasera»: saliente_carga_lateral > 0.40 m respecto a luz de posición."
       - "«Entre la puesta y la salida del sol o condiciones meteorológicas que disminuyan visibilidad»: es_de_noche(lugar) o hay_condicion_ambiental(lugar, ...)."
@@ -193,9 +183,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: tiene_tipo_vehiculo, args: [v, vehiculo_transporte_especial]}
     consecuencia:
-      accion:
-        pred: circular_por_itinerario_fijado
-        args: [v]
+      accion: circular_por_itinerario_fijado
+      args: [v]
     hipotesis:
       - "«Régimen de transporte especial»: tiene_tipo_vehiculo(v, vehiculo_transporte_especial)."
       - "«Se estará a lo dispuesto en su autorización»: remisión a la autorización del vehículo especial."

@@ -7,7 +7,7 @@ disposiciones:
     variables: {p: Persona, via: Via, o: Entidad}
     modalidad: prohibicion
     sujeto: Persona
-    supuesto: {pred: puede_peligrar_seguridad_vial, args: [o, via]}
+    supuesto: {pred: existe_peligro, args: [o]}
     consecuencia: {accion: arrojar_objeto, args: [p, via]}
     hipotesis:
       - "La alternativa «dar lugar a la producción de incendios» y la cláusula general de peligro para la seguridad vial se agrupan en puede_peligrar_seguridad_vial; el riesgo de incendio se documenta como interpretación."

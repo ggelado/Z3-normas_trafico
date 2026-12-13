@@ -49,7 +49,7 @@ disposiciones:
       and:
         - {pred: conduce, args: [c, v]}
         - {pred: circula_por, args: [v, via]}
-        - {pred: realiza_frenado_brusco, args: [v]}
+        - {pred: intenta_maniobra, args: [v, frenado_brusco]}
     excepciones:
       - id: e1
         descripcion: "Inminente peligro"

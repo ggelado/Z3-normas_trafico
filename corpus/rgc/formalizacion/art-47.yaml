@@ -10,9 +10,8 @@ disposiciones:
     sujeto: Titular
     supuesto: {pred: tautologia, args: []}
     consecuencia:
-      accion:
-        pred: fijar_limite_velocidad
-        args: [a, via]
+      accion: fijar_limite_velocidad
+      args: [a, via]
 
   - id: ap2
     parrafos: [1]
@@ -23,6 +22,5 @@ disposiciones:
     sujeto: Titular
     supuesto: {pred: tautologia, args: []}
     consecuencia:
-      accion:
-        pred: fijar_limite_velocidad
-        args: [a, via]
+      accion: fijar_limite_velocidad
+      args: [a, via]

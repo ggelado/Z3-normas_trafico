@@ -15,7 +15,7 @@ disposiciones:
     hipotesis:
       - "«Muy especialmente en las curvas y cambios de rasante de reducida visibilidad» es un énfasis, no una condición de aplicación."
       - "«Separación lateral suficiente para el cruce con seguridad» es un concepto indeterminado que no se cuantifica."
-  - id: ap1-mitad_libre
+  - id: ap1-mitad-libre
     parrafos: [1]
     descripcion: "En cambios de rasante y curvas de reducida visibilidad, dejar libre la mitad de la calzada del sentido contrario"
     variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada}

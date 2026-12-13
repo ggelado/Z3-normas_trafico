@@ -37,6 +37,9 @@ REGLAS: dict[str, tuple[str, str]] = {
     "V15": ("A", "aridad excesiva (>3 argumentos); >4 es error"),
     "V16": ("E", "símbolo de extensión sin uso en el corpus (o usado una sola vez: aviso)"),
     "V17": ("A", "extensión demasiado grande: señal de que no se consultó el núcleo"),
+    "V19": ("A", "especialización no declarada: el nombre amplía el de un símbolo general sin subsunción/alias"),
+    "V20": ("A", "símbolo usado en un solo artículo: señal de que es demasiado específico (¿cmp, enum, o el general?)"),
+    "V21": ("E", "el mismo concepto con distinto símbolo (sinónimo/duplicado) sin alias ni subsunción"),
     "V18": ("E", "subsunción inválida: referencia inexistente, variable no ligada o justificación ausente"),
 }
 
@@ -134,13 +137,46 @@ def _valores_enum(v: Any) -> dict[str, list[str]]:
     return out
 
 
+SINONIMOS = [{"obstaculiza", "entorpece", "dificulta", "estorba"}, {"circula", "transita"},
+             {"dispone", "posee", "tiene"}, {"vehiculo", "automovil_generico"}, {"peligro", "riesgo"},
+             {"detiene", "inmoviliza"}, {"lugar", "zona"}, {"autoriza", "habilita", "permite_circular"},
+             {"anchura", "ancho"}, {"longitud", "largo"}]
+MIN_ARTICULOS = 8  # V20 solo tiene sentido cuando ya hay corpus suficiente
+
+
+def _canon(tok: str) -> str:
+    for g in SINONIMOS:
+        if tok in g:
+            return sorted(g)[0]
+    return tok
+
+
 def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
-             uso: Counter[str] | None = None) -> list[Hallazgo]:
+             uso: Counter[str] | None = None,
+             uso_art: dict[str, set[str]] | None = None) -> list[Hallazgo]:
     """Analiza el vocabulario efectivo. `origen[(cat, nombre)]` = archivo; `uso` = apariciones en el corpus."""
     origen = origen or {}
     hall: list[Hallazgo] = []
     enums = _valores_enum(v)
     inicios_nucleo = set(INICIOS_BASE)
+    subs = list(getattr(v, "subsunciones", []) or [])
+    particulares = {d["particular"]["pred"] for d in subs
+                    if d.get("tipo") == "predicado" and isinstance(d.get("particular"), dict)}
+    decl: set[tuple[str, str]] = {(d["particular"]["pred"], d["general"]["pred"]) for d in subs
+                                  if d.get("tipo") == "predicado" and isinstance(d.get("particular"), dict)
+                                  and isinstance(d.get("general"), dict)}
+    for k, val in getattr(v, "alias", {}).items():
+        decl.add((k, val))
+        decl.add((val, k))
+    cierre = set(decl)
+    cambio = True
+    while cambio:
+        cambio = False
+        for (a, b) in list(cierre):
+            for (c, d) in list(cierre):
+                if b == c and (a, d) not in cierre:
+                    cierre.add((a, d))
+                    cambio = True
     for n in v.predicados:
         if origen.get(("predicados", n), "rgc.yaml") == "rgc.yaml":
             inicios_nucleo.add(_tokens(n)[0])
@@ -220,8 +256,18 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
                                     continue  # el enum clasifica otra cosa (p. ej. TipoSemaforo vs Lugar)
                             tip = (f"usa {pred_cls}(x, {clave})" if pred_cls
                                    else f"añade un predicado de clasificación sobre {e}")
+                            if nombre in particulares:
+                                break  # ya declarado como subsunción del clasificador general
                             add("V07", tipo, nombre, f"es el valor {e}.{clave}; {tip}")
                             break
+                    else:
+                        st = {_stem(t) for t in toks_n}
+                        for e, vals in enums.items():
+                            hit = next((x for x in vals if len(x.split("_")) >= 2 and
+                                        {_stem(t) for t in _sin_acentos(x).split("_")} <= st), None)
+                            if hit:
+                                add("V07", tipo, nombre, f"contiene el valor de enum {e}.{hit}: ¿es una clasificación?", "A")
+                                break
             # -- definición --
             d = str(spec.get("def", "")).strip()
             dn = _norm_def(d)
@@ -269,7 +315,7 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
     # -- casi-duplicados ---------------------------------------------------------------------
     info: dict[str, tuple[tuple[str, ...], frozenset[str], frozenset[str], str]] = {}
     for n, spec in v.predicados.items():
-        nom = frozenset(_stem(t) for t in _tokens(n) if _sin_acentos(t) not in STOP | GENERICAS)
+        nom = frozenset(_canon(_stem(t)) for t in _tokens(n) if _sin_acentos(t) not in STOP | GENERICAS)
         dfn = frozenset(_stem(t) for t in re.findall(r"[a-z]+", _norm_def(str(spec.get("def", "")))) if
                         t not in STOP and len(t) > 2)
         defi = re.sub(r"\s+", " ", _norm_def(str(spec.get("def", "")))).strip()
@@ -302,11 +348,56 @@ def analizar(v: Any, origen: dict[tuple[str, str], str] | None = None,
             if o == "rgc.yaml" or cat not in ("predicados", "acciones", "funciones"):
                 continue
             tipo = {"predicados": "predicado", "acciones": "accion", "funciones": "funcion"}[cat]
-            c = uso.get(n, 0)
-            if c == 0:
+            if uso.get(n, 0) == 0:
                 add("V16", tipo, n, "símbolo de extensión que ningún archivo usa: bórralo")
-            elif c == 1:
-                add("V16", tipo, n, "símbolo de extensión usado una sola vez: ¿se puede expresar con el núcleo?", "A")
+    # -- V20: símbolos usados en un solo artículo ---------------------------------------------
+    if uso_art:
+        total = set().union(*uso_art.values()) if uso_art else set()
+        if len(total) >= MIN_ARTICULOS:
+            for tipo, cat in (("predicado", v.predicados), ("accion", v.acciones), ("funcion", v.funciones)):
+                for n in cat:
+                    arts = uso_art.get(n, set())
+                    if len(arts) == 1:
+                        add("V20", tipo, n, f"solo lo usa {next(iter(arts))} (de {len(total)} artículos formalizados): "
+                            "¿es demasiado específico? Reutiliza el general, un enum o cmp")
+    # -- V19/V21: especializaciones sin declarar y sinónimos ------------------------------------
+    TRIVIAL = STOP | GENERICAS | {"vehiculo", "via", "lugar", "zona", "conductor", "usuario", "persona"}
+
+    def cont(n: str) -> frozenset[str]:
+        return frozenset(_canon(_stem(t)) for t in _tokens(n) if _sin_acentos(t) not in TRIVIAL)
+
+    nm = {n: cont(n) for n in v.predicados}
+    for a in sorted(v.predicados):
+        for b in sorted(v.predicados):
+            if a >= b:
+                continue
+            sa, sb = v.predicados[a].get("args", []), v.predicados[b].get("args", [])
+            if len(sa) != len(sb) or not nm[a] or not nm[b]:
+                continue
+            compat = all(x == y or v.es_subsort(x, y) or v.es_subsort(y, x) for x, y in zip(sa, sb))
+            if not compat or (a, b) in cierre or (b, a) in cierre:
+                continue
+            if nm[a] == nm[b]:
+                add("V21", "predicado", b, f"mismo concepto que '{a}' con otro nombre: unifícalos (alias) o "
+                    "declara la subsunción")
+            elif nm[a] < nm[b] and len(nm[a]) >= 1:
+                add("V19", "predicado", b, f"parece una especialización de '{a}' (su nombre lo amplía): declara "
+                    f"la subsunción {b} ⇒ {a} en `subsunciones` o fusiónalos",
+                    "E" if origen.get(("predicados", b), "rgc.yaml") != "rgc.yaml" else "A")
+            elif nm[b] < nm[a] and len(nm[b]) >= 1:
+                add("V19", "predicado", a, f"parece una especialización de '{b}' (su nombre lo amplía): declara "
+                    f"la subsunción {a} ⇒ {b} en `subsunciones` o fusiónalos",
+                    "E" if origen.get(("predicados", a), "rgc.yaml") != "rgc.yaml" else "A")
+    valores_decl = {(d.get("enum"), d.get("particular"), d.get("general")) for d in subs if d.get("tipo") == "valor"}
+    for e, vals in enums.items():
+        for x in vals:
+            for y in vals:
+                tx, ty = cont(x), cont(y)
+                if x != y and ty and ty < tx and (e, x, y) not in valores_decl and \
+                        e not in getattr(v, "lint_ok_enums", {}):
+                    hall.append(Hallazgo("V19", "A", "enum", f"{e}.{x}", "rgc.yaml",
+                                         f"especialización de '{y}' sin subsunción de tipo valor ({x} ⇒ {y}); "
+                                         "decláralo en `subsunciones` o añade el enum a `lint_ok_enums` con motivo"))
     return hall
 
 

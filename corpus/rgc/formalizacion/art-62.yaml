@@ -4,14 +4,13 @@ disposiciones:
   - id: ap1
     parrafos: [0]
     descripcion: "Sin perjuicio de lo que pueda ordenar el agente de la autoridad o, en su caso, indicar el personal de obras y el de acompañamiento, el orden de preferencia de paso entre los vehículos que se encuentren en la misma vía es el siguiente: a) Vehículos especiales y en régimen de transporte especial que excedan de las masas o dimensiones establecidas en las normas reguladoras de los vehículos; b) Conjunto de vehículos, excepto los contemplados en el párrafo d); c) Vehículos de tracción animal; d) Turismos que arrastran remolques de hasta 750 kilogramos de masa máxima autorizada y autocaravanas; e) Vehículos destinados al transporte colectivo de viajeros; f) Camiones, tractocamiones y furgones; g) Turismos y vehículos derivados de turismos; h) Vehículos especiales que no excedan de las masas o dimensiones establecidas en las normas reguladoras de los vehículos; i) Vehículos de tres ruedas, motocicletas con sidecar y ciclomotores de tres ruedas; j) Motocicletas, ciclomotores de dos ruedas y bicicletas. Cuando se trate de vehículos del mismo tipo o de supuestos no enumerados, la preferencia de paso se decidirá a favor del vehículo que tenga más dificultades de maniobra"
-    variables: {v1: Vehiculo, v2: Vehiculo}
+    variables: {v1: Vehiculo, v2: Vehiculo, c: Conductor}
     modalidad: ninguna
     tipo_contenido: organizativa
     supuesto: {pred: tautologia, args: []}
     consecuencia:
-      accion:
-        pred: ceder_paso
-        args: [Conductor, v1]
+      accion: ceder_paso
+      args: [c, v1]
     hipotesis:
       - "Orden de preferencia: a) especial_excedido, b) conjunto, c) traccion_animal, d) turismo_remolque_ligero/autocaravana, e) transporte_colectivo, f) camion_furgon, g) turismo, h) especial_no_excedido, i) tres_ruedas, j) motocicleta_ciclo."
       - "Entre vehículos del mismo tipo, prevalece el que tenga más dificultades de maniobra (tiene_mayor_dificultad_maniobra)."

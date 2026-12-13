@@ -25,6 +25,8 @@ PATRON_SALVO = re.compile(r"\b(salvo|excepto|exceptuando|no ser[aá]n? de aplica
 PATRON_NUM = re.compile(r"\d+(?:[.,]\d+)?\s*(km/h|kil[oó]metros|metros|\bm\b|\bkg\b|kilogramos|\bt\b|toneladas|"
                         r"cent[ií]metros|\bcm\b|miligramos|gramos|a[nñ]os|minutos|horas|d[ií]as|%|por ciento|"
                         r"litros)", re.I)
+PATRON_RELEGADO = re.compile(r"(se (incluye|deja|mantiene|anota) como (una )?nota|no se (formaliza|modela|representa)|"
+                             r"se omite|queda fuera|se deja fuera|fuera del alcance)", re.I)
 PATRON_VERBO_ACCION = re.compile(r"^[a-z]+(ar|er|ir|ír)(_|$)")
 
 
@@ -220,8 +222,11 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
         if isinstance(cons, dict):
             if "accion" in cons:
                 nombre = cons["accion"]
-                spec = v.acciones.get(nombre)
-                if spec is None:
+                spec = v.acciones.get(nombre) if isinstance(nombre, str) else None
+                if not isinstance(nombre, str):
+                    rep.e(ctx, "[L01] 'accion' debe ser el NOMBRE de la acción (texto) y 'args' va a su lado: "
+                          "`accion: x` + `args: [...]`; no se anida {pred, args}")
+                elif spec is None:
                     rep.e(ctx, f"acción '{nombre}' no está en el vocabulario")
                 else:
                     args = cons.get("args", [])
@@ -267,11 +272,23 @@ def lint_archivo(v: Vocab, unidades: dict[str, dict[str, Any]], ruta: Path) -> I
                 rep.a(ctx, "el texto contiene 'salvo/excepto…' pero no hay 'excepciones'")
             if PATRON_NUM.search(texto) and not (_tiene_cmp(sup) or _tiene_cmp(cons) or _tiene_cmp(exc)):
                 rep.a(ctx, "el texto contiene magnitudes numéricas pero la formalización no usa 'cmp'")
+            for h in d.get("hipotesis") or []:
+                if PATRON_RELEGADO.search(str(h)):
+                    rep.a(ctx, "[L19] parte del texto relegada a 'hipotesis' («se modela como nota/no se formaliza…»): "
+                          "formalízala en otra disposición o en 'excepciones'")
+                    break
             if mod in ("obligacion", "prohibicion", "permiso") and not d.get("descripcion"):
                 rep.a(ctx, "falta 'descripcion' (una línea)")
             patron_ind = r"\b(adecuad|razonabl|suficient|peligro|notori|prudent|oportun|necesari)\w*"
             if d.get("hipotesis") is None and re.search(patron_ind, texto, re.I):
                 rep.a(ctx, "concepto jurídico indeterminado sin 'hipotesis' que fije la interpretación")
+    hip: dict[str, int] = {}
+    for d in datos["disposiciones"]:
+        for h in d.get("hipotesis") or []:
+            hip[str(h)] = hip.get(str(h), 0) + 1
+    for h, c in hip.items():
+        if c > 1:
+            rep.a(ctx0, f"[L20] la misma hipótesis aparece en {c} disposiciones (copia y pega): «{h[:70]}…»")
     huecos = [i for i in range(n) if i not in cubiertos]
     if huecos:
         rep.e(ctx0, f"párrafos sin cubrir: {huecos}")
@@ -493,7 +510,11 @@ def main(argv: list[str] | None = None) -> int:
     archivos = [Path(x) for x in a.archivos] or sorted((raiz / "corpus/rgc/formalizacion").glob("*.yaml"))
     resultados_sarif: list[dict] = []
     for f in archivos:
-        r = lint_archivo(v, unidades, f)
+        try:
+            r = lint_archivo(v, unidades, f)
+        except Exception as exc:  # un archivo mal formado no debe tumbar el lint de los demás
+            r = Informe()
+            r.e(f.name, f"[L00] estructura inválida; el linter no pudo analizarlo ({type(exc).__name__}: {exc})")
         err += r.errores
         avi += r.avisos
         archivo_rel = str(f).replace("\\", "/")

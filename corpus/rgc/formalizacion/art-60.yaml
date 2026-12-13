@@ -1,85 +1,123 @@
 # Art. 60 RGC — Tramos en obras y estrechamientos.
 unidad: art-60
 disposiciones:
-  - id: ap1
+  - id: ap1-preferencia-primero
     parrafos: [0]
-    descripcion: "En los tramos de la vía en los que por su estrechez sea imposible o muy difícil el paso simultáneo de dos vehículos que circulen en sentido contrario, donde no haya señalización expresa al efecto, tendrá derecho de preferencia de paso el que hubiese entrado primero. En caso de duda sobre dicha circunstancia, tendrá la preferencia el vehículo con mayores dificultades de maniobra, de acuerdo con lo que se determina en el artículo 62"
-    variables: {v1: Vehiculo, v2: Vehiculo, via: Via}
-    modalidad: ninguna
-    tipo_contenido: organizativa
-    supuesto: {pred: tautologia, args: []}
-    consecuencia:
-      accion:
-        pred: ceder_paso
-        args: [Conductor, v2]
-    hipotesis:
-      - "Preferencia: el que entró primero tiene preferencia; en caso de duda, el vehículo con mayores dificultades de maniobra (art. 62)."
-      - "«No haya señalización expresa al efecto»: lugar sin señalización que regule la prioridad."
-
-  - id: ap2
-    parrafos: [1]
-    descripcion: "Cuando en una vía se estén efectuando obras de reparación, los vehículos, caballerías y toda especie de ganado marcharán por el sitio señalado al efecto"
-    variables: {u: Usuario, lugar: Lugar}
-    modalidad: obligacion
-    sujeto: Usuario
+    descripcion: "En un tramo tan estrecho que impide o dificulta el paso simultáneo de dos vehículos en sentido contrario y sin señalización expresa, tiene preferencia el que entró primero"
+    variables: {c: Conductor, v1: Vehiculo, v2: Vehiculo, l: Lugar}
+    modalidad: derecho
+    sujeto: Conductor
     supuesto:
       and:
-        - {pred: hay_obras_en, args: [lugar]}
+        - {pred: conduce, args: [c, v1]}
+        - {pred: hay_condicion_via, args: [l, estrechamiento]}
+        - {not: {pred: esta_senalizada, args: [l]}}
+        - {pred: se_cruza_con, args: [v1, v2]}
+        - {pred: ha_llegado_antes_que, args: [v1, v2]}
     consecuencia:
-      accion:
-        pred: circular_por
-        args: [u, lugar]
-
-  - id: ap3
+      estado: {pred: tiene_preferencia_de_paso, args: [v1, v2]}
+    hipotesis:
+      - "«Imposible o muy difícil el paso simultáneo» se resume en la condición de vía 'estrechamiento'; la apreciación es del conductor y de los agentes."
+  - id: ap1-preferencia-duda
+    parrafos: [1]
+    descripcion: "En caso de duda sobre la estrechez, tiene preferencia el vehículo con mayores dificultades de maniobra (art. 62)"
+    variables: {c: Conductor, v1: Vehiculo, v2: Vehiculo, l: Lugar}
+    modalidad: derecho
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v1]}
+        - {pred: hay_condicion_via, args: [l, estrechamiento]}
+        - {not: {pred: esta_senalizada, args: [l]}}
+        - {pred: se_cruza_con, args: [v1, v2]}
+        - {pred: tiene_mayor_dificultad_maniobra, args: [v1, v2]}
+    consecuencia:
+      estado: {pred: tiene_preferencia_de_paso, args: [v1, v2]}
+    relaciones:
+      - {tipo: remision, destino: art-62, nota: "las dificultades de maniobra se determinan por el orden del art. 62"}
+    hipotesis:
+      - "La 'duda' no es un hecho observable; se modela la regla de desempate sin la condición de duda."
+  - id: ap2-obras-sitio-senalado
     parrafos: [2]
-    descripcion: "Siempre que sea posible efectuarlo sin peligro ni daño a la obra realizada, se permitirá el paso por el trozo de vía en reparación a los vehículos de servicios de policía, extinción de incendios, protección civil y salvamento, y de asistencia sanitaria, pública o privada, que circulen en servicio urgente y cuyos conductores lo adviertan mediante el uso de la correspondiente señalización"
-    variables: {c: Conductor, v: Vehiculo, lugar: Lugar}
+    descripcion: "Con obras de reparación en la vía, vehículos, caballerías y ganado marchan por el sitio señalado al efecto"
+    variables: {c: Conductor, l: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto: {pred: hay_obras_en, args: [l]}
+    consecuencia: {accion: circular_por, args: [c, l]}
+    hipotesis:
+      - "El sitio señalado se representa por el lugar l; la señalización del itinerario no se detalla."
+  - id: ap3-paso-urgente-por-obra
+    parrafos: [3]
+    descripcion: "Si es posible sin peligro ni daño a la obra, se permite el paso por el trozo en reparación a los vehículos de servicio urgente que lo adviertan con la señalización correspondiente"
+    variables: {c: Conductor, v: Vehiculo, l: Lugar}
     modalidad: permiso
     sujeto: Conductor
     supuesto:
       and:
         - {pred: conduce, args: [c, v]}
+        - {pred: hay_obras_en, args: [l]}
         - {pred: presta_servicio_urgente, args: [v]}
-        - {pred: hay_obras_en, args: [lugar]}
-    consecuencia:
-      accion:
-        pred: circular_por
-        args: [c, lugar]
-
-  - id: ap4
-    parrafos: [3]
-    descripcion: "En todo caso, cualquier vehículo que se acerque a una obra de reparación de la vía y encuentre esperando a otro llegado con anterioridad y en el mismo sentido, se colocará detrás de él, lo más arrimado que sea posible al borde de la derecha, y no intentará pasar sino siguiendo al que tiene delante"
-    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, lugar: Lugar}
+        - {not: {pred: existe_peligro, args: [l]}}
+    consecuencia: {accion: circular_por, args: [c, l]}
+  - id: ap4-esperar-detras
+    parrafos: [4]
+    descripcion: "Ante una obra de reparación, quien encuentre esperando a otro llegado antes en el mismo sentido se coloca detrás, junto al borde derecho, y solo avanza siguiéndolo"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, l: Lugar}
     modalidad: obligacion
     sujeto: Conductor
     supuesto:
       and:
         - {pred: conduce, args: [c, v]}
-        - {pred: se_aproxima_a, args: [v, v2]}
-        - {pred: hay_obras_en, args: [lugar]}
+        - {pred: hay_obras_en, args: [l]}
+        - {pred: se_aproxima_a, args: [v, l]}
         - {pred: esta_detenido, args: [v2]}
-    consecuencia:
-      accion:
-        pred: esperar
-        args: [c, v]
-
-  - id: ap5
+        - {pred: ha_llegado_antes_que, args: [v2, v]}
+        - {pred: circula_detras_de, args: [v, v2]}
+    consecuencia: {accion: esperar, args: [c, v]}
+    hipotesis:
+      - "«Lo más arrimado posible al borde derecho» se cubre con circular_por_lado en la disposición siguiente."
+  - id: ap4-borde-derecho
     parrafos: [4]
-    descripcion: "En todos los casos previstos en este artículo, los usuarios de la vía están obligados a seguir las indicaciones del personal destinado a la regulación del paso de vehículos"
-    variables: {u: Usuario, p: PersonalSanitario}
+    descripcion: "Quien espera detrás de otro ante una obra lo hace lo más arrimado posible al borde derecho"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, l: Lugar}
+    modalidad: obligacion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: hay_obras_en, args: [l]}
+        - {pred: esta_detenido, args: [v2]}
+        - {pred: circula_detras_de, args: [v, v2]}
+    consecuencia: {accion: situarse_en_borde, args: [c, v, derecha]}
+  - id: ap4-no-adelantar
+    parrafos: [4]
+    descripcion: "No intentará pasar sino siguiendo al que tiene delante"
+    variables: {c: Conductor, v: Vehiculo, v2: Vehiculo, l: Lugar}
+    modalidad: prohibicion
+    sujeto: Conductor
+    supuesto:
+      and:
+        - {pred: conduce, args: [c, v]}
+        - {pred: hay_obras_en, args: [l]}
+        - {pred: esta_detenido, args: [v2]}
+        - {pred: circula_detras_de, args: [v, v2]}
+    consecuencia: {accion: adelantar, args: [c, v2]}
+  - id: ap5-seguir-regulacion
+    parrafos: [5]
+    descripcion: "En todos los casos de este artículo los usuarios siguen las indicaciones del personal que regula el paso"
+    variables: {u: Usuario, p: Persona, l: Lugar}
     modalidad: obligacion
     sujeto: Usuario
-    supuesto: {pred: tautologia, args: []}
-    consecuencia:
-      accion:
-        pred: seguir_indicaciones
-        args: [u, p]
-
-  - id: ap6
-    parrafos: [5]
-    descripcion: "Las infracciones a las normas de este precepto tendrán la consideración de graves, conforme lo dispuesto en el artículo 65.4.c) del texto articulado de la Ley sobre tráfico, circulación de vehículos a motor y seguridad vial"
-    variables: {c: Conductor, v: Vehiculo}
+    supuesto:
+      and:
+        - {pred: esta_en_servicio, args: [p]}
+        - {pred: esta_regulado_por_agente, args: [l]}
+    consecuencia: {accion: seguir_indicaciones, args: [u, p]}
+  - id: ap6-infraccion-grave
+    parrafos: [6]
+    descripcion: "Las infracciones de este precepto son graves conforme al art. 65.4.c) del texto articulado"
     modalidad: ninguna
     tipo_contenido: clasificacion_infraccion
     hipotesis:
-      - "Infracciones graves conforme art. 65.4.c) del texto articulado."
+      - "La remisión es al texto articulado de la Ley de tráfico, que no es una unidad del RGC."

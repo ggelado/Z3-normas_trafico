@@ -12,9 +12,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: es_vehiculo_a_motor, args: [v]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
     hipotesis:
       - "Si fuera preciso, se detendrá el vehículo (accion detener)."
       - "Los casos siguientes (a-k) son supuestos donde especialmente se exige moderación o detención."
@@ -31,9 +30,8 @@ disposiciones:
         - {pred: circula_por, args: [v, via]}
         - {pred: hay_peatones_en, args: [via]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-b
     parrafos: [2]
@@ -47,9 +45,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: hay_ciclos_en, args: [lugar]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-c
     parrafos: [3]
@@ -63,9 +60,8 @@ disposiciones:
         - {pred: circula_por, args: [v, via]}
         - {pred: hay_animales_en, args: [via]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-d
     parrafos: [4]
@@ -79,9 +75,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: hay_edificios_junto_a, args: [lugar]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-e
     parrafos: [5]
@@ -96,9 +91,8 @@ disposiciones:
         - {pred: tiene_tipo_vehiculo, args: [v2, autobus]}
         - {pred: esta_parado, args: [v2]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-f
     parrafos: [6]
@@ -114,9 +108,8 @@ disposiciones:
         - {pred: circula_por, args: [v, via]}
         - {pred: hay_vehiculo_inmovilizado_en, args: [via]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-g
     parrafos: [7]
@@ -130,9 +123,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: hay_condicion_via, args: [lugar, pavimento_deslizante]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-h
     parrafos: [8]
@@ -146,9 +138,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: hay_visibilidad_reducida, args: [lugar]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-h-limit
     parrafos: [9]
@@ -183,9 +174,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: se_aproxima_a, args: [v, v2]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap1-j
     parrafos: [11]
@@ -199,9 +189,8 @@ disposiciones:
         - {pred: es_vehiculo_a_motor, args: [v]}
         - {pred: esta_deslumbrado, args: [c]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
     hipotesis:
       - "Remisión al artículo 102.3 del texto articulado para el deslumbramiento."
 
@@ -217,9 +206,8 @@ disposiciones:
         - {pred: circula_por, args: [v, lugar]}
         - {pred: hay_condicion_ambiental, args: [lugar, niebla]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
 
   - id: ap2
     parrafos: [13]

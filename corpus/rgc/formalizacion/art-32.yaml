@@ -28,7 +28,7 @@ disposiciones:
     tipo_contenido: definicion
     hipotesis:
       - "El carril de emergencia se identifica con el valor `emergencia` de TipoCarril (es_carril_de_tipo)."
-  - id: ap1-dos_carriles
+  - id: ap1-dos-carriles
     parrafos: [1]
     descripcion: "En autopistas y autovías de dos carriles por sentido, el carril de emergencia se forma en el centro, entre los dos carriles"
     variables: {c: Conductor, v: Vehiculo, via: Via, calzada: Calzada}

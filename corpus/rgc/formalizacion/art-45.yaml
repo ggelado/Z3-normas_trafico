@@ -12,9 +12,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: es_vehiculo_a_motor, args: [v]}
     consecuencia:
-      accion:
-        pred: moderar_velocidad
-        args: [c, v]
+      accion: moderar_velocidad
+      args: [c, v]
     hipotesis:
       - "«Siempre pueda detenerlo dentro de los límites de su campo de visión y ante cualquier obstáculo» se formaliza con moderar_velocidad que implica detener ante imprevisto (definición del predicado en vocabulario)."
       - "Remisión al artículo 19.1 del texto articulado para el límite de velocidad aplicable."

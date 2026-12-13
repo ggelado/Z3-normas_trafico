@@ -12,9 +12,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: esta_sujeta
-        args: [carga]
+      accion: esta_sujeta
+      args: [carga]
 
   - id: ap1-a
     parrafos: [1]
@@ -26,9 +25,8 @@ disposiciones:
       and:
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: sobresalir_carga
-        args: [c, v]
+      accion: sobresalir_carga
+      args: [c, v]
     hipotesis:
       - "«Arrastrar, caer total o parcialmente o desplazarse de manera peligrosa»: se modela como prohibición de sobresalir_carga o desplazarse peligrosamente; se mantiene en hipotesis."
 
@@ -43,9 +41,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: afecta_estabilidad_vehiculo
-        args: [v]
+      accion: afecta_estabilidad_vehiculo
+      args: [v]
 
   - id: ap1-c
     parrafos: [3]
@@ -58,9 +55,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: emitir_contaminantes
-        args: [c, v]
+      accion: emitir_contaminantes
+      args: [c, v]
 
   - id: ap1-d
     parrafos: [4]
@@ -73,9 +69,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: oculta_dispositivos
-        args: [carga]
+      accion: oculta_dispositivos
+      args: [carga]
 
   - id: ap2
     parrafos: [5]
@@ -88,9 +83,8 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: lleva_carga, args: [v, carga]}
     consecuencia:
-      accion:
-        pred: esta_cubierta
-        args: [carga]
+      accion: esta_cubierta
+      args: [carga]
 
   - id: ap3
     parrafos: [6]
@@ -103,8 +97,7 @@ disposiciones:
         - {pred: conduce, args: [c, v]}
         - {pred: es_carga_peligrosa, args: [carga]}
     consecuencia:
-      accion:
-        pred: transportar_carga
-        args: [c, v]
+      accion: transportar_carga
+      args: [c, v]
     hipotesis:
       - "«Normas específicas que regulan la materia»: referencia normativa externa; se mantiene en hipotesis."

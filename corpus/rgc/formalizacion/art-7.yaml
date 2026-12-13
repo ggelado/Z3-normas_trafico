@@ -16,7 +16,7 @@ disposiciones:
             - {pred: emite_sobre_limite, args: [v, gases]}
             - {pred: emite_sobre_limite, args: [v, humos]}
             - and:
-                - {pred: tiene_reforma_de_importancia, args: [v]}
+                - {pred: ha_sufrido_reforma, args: [v]}
                 - {not: {pred: tiene_autorizacion, args: [v, reforma_de_importancia]}}
     consecuencia: {accion: circular_por, args: [c, via]}
     hipotesis:
